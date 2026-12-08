@@ -68,11 +68,11 @@ test("notification centre stays out of public navigation and dedicated terminal 
 test("Derived disclosure is removed and mobile market selection uses the bottom Markets navigation", async () => {
   const desktop = await read("src/app/client/derived-terminal/page.tsx");
   const mobile = await read("src/components/terminal/MobileDerivedTerminal.tsx");
-  assert.match(desktop, /aria-label="Derived market toolbar"[\s\S]*id="tour-derived-market"/);
+  assert.match(desktop, /aria-label="Derived market toolbar"[\s\S]*aria-label="Derived market"/);
   assert.doesNotMatch(desktop, /DerivedIndexDisclosure/);
-  assert.doesNotMatch(mobile, /DerivedIndexDisclosure|id="tour-derived-mobile-market"/);
-  assert.match(mobile, /id="tour-derived-mobile-markets"/);
-  assert.match(mobile, /id="tour-derived-mobile-chart" className="flex min-h-0 min-w-0 flex-1/);
+  assert.doesNotMatch(mobile, /DerivedIndexDisclosure|id="tour-/);
+  assert.match(mobile, /activeView === 'MARKETS'/);
+  assert.match(mobile, /activeView === 'CHART'/);
   assert.doesNotMatch(desktop, /NotificationCenter/);
   assert.doesNotMatch(mobile, /NotificationCenter/);
 });

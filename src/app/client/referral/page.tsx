@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Users, 
-  Copy, 
-  Check, 
-  TrendingUp, 
-  DollarSign, 
+import {
+  Users,
+  Copy,
+  Check,
+  TrendingUp,
+  DollarSign,
   Trophy,
   ArrowRight,
   Gift
@@ -19,7 +19,6 @@ import { authFetch } from "@/app/lib/auth-fetch";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { cn } from "@/app/lib/utils";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import { clientCopy as c } from "@/app/lib/client-copy";
 
 export default function ReferralPortal() {
@@ -75,34 +74,16 @@ export default function ReferralPortal() {
     { label: t('referral.partnerLevel'), value: "Standard", icon: Trophy, color: "text-[#C9A227]" }
   ];
 
-  const tutorialSteps: TutorialStep[] = [
-    {
-      selector: "#tour-referral-banner",
-      title: c(locale, "refGrowthTitle"),
-      description: c(locale, "refGrowthDesc")
-    },
-    {
-      selector: "#tour-referral-metrics",
-      title: c(locale, "refPerformanceTitle"),
-      description: c(locale, "refPerformanceDesc")
-    },
-    {
-      selector: "#tour-referral-ledger",
-      title: c(locale, "refLogTitle"),
-      description: c(locale, "refLogDesc")
-    }
-  ];
-
   return (
-    <AuthedLayout 
-      title={t('referral.portalTitle')} 
+    <AuthedLayout
+      title={t('referral.portalTitle')}
       subtitle={t('referral.portalSubtitle')}
     >
-      <PageTutorial steps={tutorialSteps} storageKey="varban_referral_tutorial" />
+
 
       <div className="max-w-5xl mx-auto space-y-8">
-        
-        <Card id="tour-referral-banner" className="bg-white text-[#0A0A0A] p-8 md:p-12 relative overflow-hidden border-[#E4E4E4] shadow-sm">
+
+        <Card className="bg-white text-[#0A0A0A] p-8 md:p-12 relative overflow-hidden border-[#E4E4E4] shadow-sm">
           <div className="relative z-10 max-w-2xl">
             <div className="flex items-center gap-2 text-[#0055FF] mb-4">
               <Gift className="w-5 h-5" />
@@ -114,18 +95,18 @@ export default function ReferralPortal() {
             <p className="text-sm text-[#6B7280] leading-relaxed mb-8">
               {t('referral.bannerDesc')}
             </p>
-            
+
             <div className="flex flex-col sm:flex-row items-center gap-4">
               <div className="w-full sm:w-auto flex-grow bg-[#F7F7F5] border border-[#E4E4E4] p-3 flex items-center justify-between group">
                 <code className="text-xs font-mono text-[#0A0A0A] truncate mr-4">{referralLink || (referralsLoading ? "Preparing your personal link…" : "Referral link unavailable")}</code>
-                <button 
+                <button
                   onClick={copyToClipboard}
                   className="p-2 hover:bg-[#E4E4E4] transition-colors shrink-0"
                 >
                   {copied ? <Check className="w-4 h-4 text-[#16835B]" /> : <Copy className="w-4 h-4 text-[#6B7280]" />}
                 </button>
               </div>
-              <button 
+              <button
                 onClick={copyToClipboard}
                 className="w-full sm:w-auto btn-institutional-primary bg-[#0055FF] border-[#0055FF] hover:bg-[#0A0A0A] hover:border-[#0A0A0A] text-white"
               >
@@ -136,7 +117,7 @@ export default function ReferralPortal() {
           </div>
         </Card>
 
-        <div id="tour-referral-metrics" className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {metrics.map((m, idx) => (
             <Card key={idx} className="bg-white border-[#E4E4E4] p-5 shadow-sm">
               <div className="flex items-center justify-between mb-2">
@@ -153,7 +134,7 @@ export default function ReferralPortal() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
             <h3 className="text-xs font-bold uppercase tracking-wider px-1">{m(locale, "referralList")}</h3>
-            <Card id="tour-referral-ledger" className="bg-white border-[#E4E4E4] overflow-hidden">
+            <Card className="bg-white border-[#E4E4E4] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>

@@ -12,8 +12,7 @@ import { User, Loader2, Info, MapPin, Briefcase, Globe, Smartphone } from 'lucid
 import { Card } from '@/components/ui/card';
 import { COUNTRIES } from '@/app/lib/countries';
 import { cn } from '@/app/lib/utils';
-import { useUser, useFirestore } from '@/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { useUser } from '@/lib/supabase/use-user';
 import { getProfileGaps, ageFromDate, isValidPhone, MIN_AGE_YEARS, ProfileGap } from '@/app/lib/profile-completion';
 import StatusDialog, { DialogStatus } from '@/components/shared/StatusDialog';
 import ProfileImageManager from '@/components/account/ProfileImageManager';
@@ -37,14 +36,13 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
   const { user } = useUser();
   const { locale } = useTranslation();
   const countryNames = new Intl.DisplayNames([locale], { type: "region" });
-  const db = useFirestore();
-  
+
   const [profileData, setProfileData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [storedGaps, setStoredGaps] = useState<ProfileGap[]>([]);
-  
+
 
   const [dialog, setDialog] = useState<{ status: DialogStatus; title: string; message: string }>({
     status: null,
@@ -53,11 +51,11 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
   });
 
   const [form, setForm] = useState({
-    firstName: "", 
-    lastName: "", 
-    phone: "", 
+    firstName: "",
+    lastName: "",
+    phone: "",
     dateOfBirth: "",
-    country: "", 
+    country: "",
     dialCode: "+44",
     addressLine1: "",
     addressLine2: "",
@@ -76,19 +74,20 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
 
   useEffect(() => {
     async function loadProfile() {
-      if (!user?.uid || !db) return;
+      if (!user?.uid) { setLoading(false); return; }
       try {
-        const snap = await getDoc(doc(db, 'users', user.uid));
-        const data: any = snap.exists() ? snap.data() : null;
+        const response = await authFetch(user, "/api/account/profile", { cache: "no-store" });
+        const data: any = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Account profile could not be loaded.");
         setProfileData(data);
         setStoredGaps(getProfileGaps(data));
-        
+
         if (data) {
           const p = data?.profile ?? {};
           const inv = data?.investor ?? {};
           const rawPhone: string = typeof p?.phone === 'string' ? p.phone : "";
           const phoneParts = rawPhone.split(' ');
-          
+
           setForm({
             firstName: p?.firstName || "",
             lastName: p?.lastName || "",
@@ -111,17 +110,21 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
             sourceWealth: inv?.sourceWealth || ""
           });
         }
-      } catch (err: any) {
-        console.error("Profile Fetch Error:", err);
+      } catch (err: unknown) {
+        setDialog({
+          status: 'error',
+          title: c(locale, 'profileSaveFailedTitle'),
+          message: err instanceof Error ? err.message : 'Account profile could not be loaded. Please retry.',
+        });
       } finally {
         setLoading(false);
       }
     }
     loadProfile();
-  }, [user?.uid, db]);
+  }, [user?.uid]);
 
   const cleanPhone = `${form.dialCode} ${form.phone}`.trim();
-  
+
   const formDoc = {
     profile: {
       firstName: form.firstName, lastName: form.lastName, dateOfBirth: form.dateOfBirth,
@@ -169,16 +172,16 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user?.uid || !db || isSaving) return;
+    if (!user?.uid || isSaving) return;
     setSubmitted(true);
     if (formGaps.length > 0) return;
     setIsSaving(true);
-    
+
     try {
       const fullName = `${form.firstName.trim()} ${form.lastName.trim()}`.trim();
       const nowIso = new Date().toISOString();
-      
-      await setDoc(doc(db, 'users', user.uid), {
+
+      const response = await authFetch(user, "/api/account/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         profile: {
           firstName: form.firstName.trim(),
           lastName: form.lastName.trim(),
@@ -194,7 +197,6 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
           profileCompleted: true,
           completedAt: nowIso
         },
-        phoneNumber: cleanPhone,
         investor: {
           accountPurpose: form.accountPurpose,
           originFunds: form.originFunds,
@@ -205,7 +207,10 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
           employmentStatus: form.employmentStatus,
           sourceWealth: form.sourceWealth
         }
-      }, { merge: true });
+      }) });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Your profile could not be saved.");
+      setProfileData(result);
 
       if (onCompleted) {
         onCompleted();
@@ -236,11 +241,11 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
 
   return (
     <div className="max-w-5xl mx-auto pb-20">
-      <StatusDialog 
-        status={dialog.status} 
-        title={dialog.title} 
-        message={dialog.message} 
-        onClose={() => setDialog({ ...dialog, status: null })} 
+      <StatusDialog
+        status={dialog.status}
+        title={dialog.title}
+        message={dialog.message}
+        onClose={() => setDialog({ ...dialog, status: null })}
       />
 
       <div className="mb-6"><ProfileImageManager profile={profileData} onChange={setProfileData} /></div>
@@ -262,7 +267,7 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 space-y-6">
           <form onSubmit={handleSave} noValidate className="space-y-6">
-            
+
             {/* 1. PERSONAL INFORMATION */}
             <Card className="p-8 bg-white border-[#E4E4E4] shadow-sm space-y-8">
               <div className="flex items-center gap-3 border-b border-[#F7F7F5] pb-4">
@@ -371,7 +376,7 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
                   </AppSelect>
                   {errText('accountPurpose')}
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "netWorth")}</label>
@@ -431,9 +436,9 @@ export default function ProfileTab({ showGateBanner = false, onCompleted }: Prof
               </div>
             </Card>
 
-            <button 
-              type="submit" 
-              disabled={isSaving} 
+            <button
+              type="submit"
+              disabled={isSaving}
               className={cn(
                 "w-full py-5 text-xs font-bold uppercase tracking-[0.25em] shadow-xl transition-all rounded-xl",
                 "bg-[#0A0A0A] text-white hover:bg-[#0055FF]"

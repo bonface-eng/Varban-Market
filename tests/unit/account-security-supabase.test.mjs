@@ -6,7 +6,7 @@ const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), "ut
 
 test("security session inventory uses verified Supabase identity and owner-scoped RLS queries", () => {
   const route = read("src/app/api/account/security/sessions/route.ts");
-  const migration = read("db/migrations/20261208_003_account_security_onboarding.sql");
+  const migration = read("db/migrations/20261208_003_account_security.sql");
   assert.match(route, /verifyUser\(req\)/);
   assert.match(route, /createUserServerClient\(user\.idToken\)/);
   assert.match(route, /from\("security_device_sessions"\)/);
@@ -20,7 +20,7 @@ test("security session inventory uses verified Supabase identity and owner-scope
 test("security question answers remain server-only salted hashes and recovery no longer uses Firestore", () => {
   const route = read("src/app/api/account/security/questions/route.ts");
   const recovery = read("src/app/api/auth/security-recovery/route.ts");
-  const migration = read("db/migrations/20261208_003_account_security_onboarding.sql");
+  const migration = read("db/migrations/20261208_003_account_security.sql");
   assert.match(route, /scryptSync/);
   assert.match(route, /createAdminClient\(\)/);
   assert.match(route, /eq\("user_id", user\.uid\)/);
@@ -48,6 +48,31 @@ test("account security profile, browser preferences, and phone OTP records use S
   assert.match(otpSend, /account_phone_otp/);
   assert.match(otpVerify, /timingSafeEqual/);
   for (const source of [securityTab, preferences, profileRoute, prefRoute, otpSend, otpVerify]) assert.doesNotMatch(source, /firebase-admin|firebase\/firestore/);
+});
+
+test("account profile API verifies ownership, creates missing records, and validates profile updates", () => {
+  const route = read("src/app/api/account/profile/route.ts");
+  const component = read("src/components/account/ProfileTab.tsx");
+  const migration = read("db/migrations/20261208_003_account_security.sql");
+  assert.match(route, /export async function GET/);
+  assert.match(route, /export async function PATCH/);
+  assert.match(route, /verifyUser\(req\)/);
+  assert.match(route, /eq\("id", uid\)/);
+  assert.match(route, /from\("profiles"\)\.upsert/);
+  assert.match(route, /age < MIN_AGE_YEARS/);
+  assert.match(route, /phone_verified: false/);
+  assert.match(component, /\/api\/account\/profile/);
+  assert.doesNotMatch(component, /firebase\/firestore|useFirestore/);
+  assert.match(migration, /ADD COLUMN IF NOT EXISTS profile_data jsonb/);
+});
+
+test("walkthrough popup and persistence code are removed while legacy browser flags are cleaned", async () => {
+  const cleanup = read("src/components/layout/ClientStorageCleanup.tsx");
+  const rootLayout = read("src/app/layout.tsx");
+  assert.match(cleanup, /localStorage/);
+  assert.match(cleanup, /sessionStorage/);
+  assert.match(cleanup, /tutorial\|walkthrough/);
+  assert.match(rootLayout, /<ClientStorageCleanup\s*\/>/);
 });
 
 test("Supabase auth verification does not require the privileged database key", () => {

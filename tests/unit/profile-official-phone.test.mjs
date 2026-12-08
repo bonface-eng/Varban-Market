@@ -7,8 +7,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("profile completion no longer requires SMS OTP and persists the official phone number", async () => {
   const profile = await read("../../src/components/account/ProfileTab.tsx");
   const completion = await read("../../src/app/lib/profile-completion.ts");
-  assert.match(profile, /phoneNumber: cleanPhone/);
   assert.match(profile, /phone: cleanPhone/);
+  assert.match(profile, /"\/api\/account\/profile"/);
   assert.doesNotMatch(profile, /handleSendOtp|handleVerifyOtp|otpSent|isPhoneVerified|phoneVerified/);
   assert.doesNotMatch(profile, /disabled=\{isSaving \|\| !/);
   assert.match(completion, /need\(isValidPhone\(text\(p\.phone\)\), "phone"/);

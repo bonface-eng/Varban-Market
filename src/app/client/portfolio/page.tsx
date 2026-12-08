@@ -7,7 +7,6 @@ import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
 import { Briefcase, TrendingUp, PieChart, Activity } from "lucide-react";
 import { useTranslation } from "@/app/lib/i18n-context";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import { Skeleton } from "@/components/ui/skeleton";
 import { clientCopy as c } from "@/app/lib/client-copy";
 
@@ -51,12 +50,6 @@ export default function PortfolioPage() {
     }).join(" ");
   }, [performance]);
 
-  const tutorialSteps: TutorialStep[] = [
-    { selector: "#tour-portfolio-stats", title: c(locale, "portfolioSummary"), description: c(locale, "portfolioSummaryDesc") },
-    { selector: "#tour-asset-allocation", title: c(locale, "assetDistribution"), description: c(locale, "assetDistributionDesc") },
-    { selector: "#tour-performance-curve", title: c(locale, "growthProgress"), description: c(locale, "growthProgressDesc") }
-  ];
-
   const stats = [
     { label: t("wallet.equity"), value: equity, icon: Briefcase, prefix: "$" },
     { label: t("pages.totalStake"), value: openRisk, icon: TrendingUp, prefix: "$" },
@@ -66,8 +59,8 @@ export default function PortfolioPage() {
 
   return (
     <AuthedLayout title={t("pages.portfolioTitle")}>
-      <PageTutorial steps={tutorialSteps} storageKey="varban_portfolio_tutorial" />
-      <div id="tour-portfolio-stats" className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-4">
+
+      <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-4">
         {stats.map((stat, index) => (
           <Card key={index} className="bg-white border-[#E4E4E4] p-4 shadow-sm">
             <div className="mb-2 flex items-center justify-between">
@@ -83,7 +76,7 @@ export default function PortfolioPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <Card id="tour-asset-allocation" className="border-[#E4E4E4] bg-white p-6 shadow-sm">
+        <Card className="border-[#E4E4E4] bg-white p-6 shadow-sm">
           <div className="mb-5 border-b border-[#E4E4E4] pb-4">
             <h3 className="text-xs font-bold uppercase tracking-wider">{t("pages.assetAllocation")}</h3>
             <p className="mt-1 text-xs text-[#6B7280]">{c(locale, "assetDistributionDesc")}</p>
@@ -106,7 +99,7 @@ export default function PortfolioPage() {
             </div>}
         </Card>
 
-        <Card id="tour-performance-curve" className="border-[#E4E4E4] bg-white p-6 shadow-sm">
+        <Card className="border-[#E4E4E4] bg-white p-6 shadow-sm">
           <div className="mb-5 border-b border-[#E4E4E4] pb-4">
             <h3 className="text-xs font-bold uppercase tracking-wider">{t("pages.performanceCurve")}</h3>
             <p className="mt-1 text-xs text-[#6B7280]">{c(locale, "growthProgressDesc")}</p>

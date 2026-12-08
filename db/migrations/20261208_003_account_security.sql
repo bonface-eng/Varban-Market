@@ -1,4 +1,4 @@
--- Account security inventory, private recovery hashes, and guide progress.
+-- Account security inventory, private recovery hashes, and device preferences.
 -- RLS is enabled on every table and all owner access is tied to auth.uid().
 
 CREATE TABLE IF NOT EXISTS public.security_device_sessions (
@@ -93,32 +93,14 @@ $$;
 REVOKE ALL ON FUNCTION public.consume_security_recovery_attempts(text[]) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.consume_security_recovery_attempts(text[]) TO service_role;
 
-CREATE TABLE IF NOT EXISTS public.onboarding_progress (
-  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  guide_id text NOT NULL CHECK (length(guide_id) BETWEEN 1 AND 120),
-  current_step integer NOT NULL DEFAULT 0 CHECK (current_step >= 0),
-  total_steps integer NOT NULL CHECK (total_steps > 0),
-  completed_steps integer[] NOT NULL DEFAULT '{}',
-  completed boolean NOT NULL DEFAULT false,
-  dismissed boolean NOT NULL DEFAULT false,
-  completed_at timestamptz,
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (user_id, guide_id),
-  CHECK (current_step < total_steps)
-);
-ALTER TABLE public.onboarding_progress ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON public.onboarding_progress FROM anon;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.onboarding_progress TO authenticated;
-DROP POLICY IF EXISTS "Users manage own onboarding progress" ON public.onboarding_progress;
-CREATE POLICY "Users manage own onboarding progress" ON public.onboarding_progress
-  FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
-
 -- Existing signed-in users receive no blanket access to other users' rows.
 
 ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS phone_verified boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS phone_verified_at timestamptz,
-  ADD COLUMN IF NOT EXISTS phone_verification_disabled_at timestamptz;
+  ADD COLUMN IF NOT EXISTS phone_verification_disabled_at timestamptz,
+  ADD COLUMN IF NOT EXISTS profile_data jsonb NOT NULL DEFAULT '{}'::jsonb,
+  ADD COLUMN IF NOT EXISTS investor_data jsonb NOT NULL DEFAULT '{}'::jsonb;
 
 CREATE OR REPLACE FUNCTION public.guard_profile_sensitive_updates()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$

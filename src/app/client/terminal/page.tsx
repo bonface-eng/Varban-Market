@@ -12,8 +12,8 @@ import { useState, useEffect, Suspense, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { 
-  Menu, 
+import {
+  Menu,
   ChevronDown,
   Clock as ClockIcon,
   MousePointer2,
@@ -44,7 +44,6 @@ import ExecutionTicket from "@/components/terminal/ExecutionTicket";
 import PortfolioManager from "@/components/terminal/PortfolioManager";
 import MobileTerminal from "@/components/terminal/MobileTerminal";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import { useAutomationEngine } from "@/app/lib/automations/use-automation-engine";
 import {
   ResizableHandle,
@@ -68,7 +67,7 @@ function TerminalContent() {
   const activeTimezone = profile?.preferences?.timezone || "UTC+0";
 
   // Filter out synthetic markets from the standard terminal
-  const standardInstruments = useMemo(() => 
+  const standardInstruments = useMemo(() =>
     AVAILABLE_INSTRUMENTS.filter(i => i.category !== 'Synthetic Indices' && i.executionEnabled !== false)
   , []);
 
@@ -131,30 +130,30 @@ function TerminalContent() {
       try {
         const data = await fetchLivePrice(activeInst.symbol);
         if (!active) return;
-        
+
         // Never zero out the price if the API returns a valid numeric value, even if "stale".
         if (data && data.price > 0) {
-          setMarketData(prev => ({ 
-            ...prev, 
-            [activeInst.symbol]: { 
-              price: data.price, 
-              percent: data.changePercent, 
-              timestamp: data.timestamp, 
-              status: String(data.status || '').toLowerCase() === 'closed' ? 'Closed' : isFreshQuote(data) ? 'Open' : 'Stale' 
-            } 
+          setMarketData(prev => ({
+            ...prev,
+            [activeInst.symbol]: {
+              price: data.price,
+              percent: data.changePercent,
+              timestamp: data.timestamp,
+              status: String(data.status || '').toLowerCase() === 'closed' ? 'Closed' : isFreshQuote(data) ? 'Open' : 'Stale'
+            }
           }));
         } else {
-          setMarketData(prev => { 
-            const previous = prev[activeInst.symbol]; 
-            return { 
-              ...prev, 
-              [activeInst.symbol]: { 
-                price: previous?.price || 0, 
-                percent: previous?.percent || 0, 
-                timestamp: previous?.timestamp || 0, 
-                status: 'Unavailable' 
-              } 
-            }; 
+          setMarketData(prev => {
+            const previous = prev[activeInst.symbol];
+            return {
+              ...prev,
+              [activeInst.symbol]: {
+                price: previous?.price || 0,
+                percent: previous?.percent || 0,
+                timestamp: previous?.timestamp || 0,
+                status: 'Unavailable'
+              }
+            };
           });
         }
       } catch (err) {}
@@ -247,19 +246,6 @@ function TerminalContent() {
     if (pos) cancelOrder(db, user?.uid, pos);
   };
 
-  const mobileTerminalTutorialSteps: TutorialStep[] = [
-    { selector: "#tour-standard-mobile-markets", title: "Choose an instrument", description: "Open Markets to search and select a forex pair, cryptocurrency or supported index." },
-    { selector: "#tour-standard-mobile-chart", title: "Analyse the live chart", description: "Review price movement and chart tools. Confirm that the market quote is current before trading." },
-    { selector: "#tour-standard-mobile-trade", title: "Open the order ticket", description: "Use Trade to open the order ticket. Review direction, order type, stake, account mode and executable quote before submitting." },
-    { selector: "#tour-standard-mobile-positions", title: "Monitor positions and orders", description: "Review open positions, pending orders and recent activity. Check live profit and loss and use the supported close controls when you need to exit." },
-  ];
-
-  const terminalTutorialSteps: TutorialStep[] = [
-    { selector: "#tour-standard-market-selector", title: "Choose an instrument", description: "Select a forex pair, cryptocurrency or supported index. Review the instrument and confirm that its market quote is current before trading." },
-    { selector: "#tour-standard-chart", title: "Analyse the live chart", description: "Review price movement, timeframe and available chart tools. Reference chart prices are not a substitute for the executable bid and ask shown in the order ticket." },
-    { selector: "#tour-standard-order-ticket", title: "Configure and confirm an order", description: "Choose direction, order type, stake and any available risk controls. Review the account mode, executable quote and confirmation before submitting." },
-    { selector: "#tour-standard-portfolio", title: "Monitor positions and orders", description: "Review open positions, pending orders and closed activity. Check live profit and loss and use the supported close controls when you need to exit." },
-  ];
 
   const positionRows = toPositionRows(open, (s) => { const quote = marketData[s]; return (quote?.price || 0) > 0 ? quote.price : undefined; });
   const historyRows = toHistoryRows(closed);
@@ -271,11 +257,11 @@ function TerminalContent() {
   if (isMobileViewport) {
     return (
       <>
-      <MobileTerminal 
-        activeInst={activeInst} 
-        onSelect={setActiveInst} 
-        livePrices={marketData} 
-        positions={positionRows} 
+      <MobileTerminal
+        activeInst={activeInst}
+        onSelect={setActiveInst}
+        livePrices={marketData}
+        positions={positionRows}
         orders={pending}
         onClosePosition={handleClose}
         onCancelOrder={handleCancel}
@@ -284,7 +270,7 @@ function TerminalContent() {
         onDismissPositionMonitor={() => setShowMonitorNotice(false)}
         positionMonitorTone={monitorTone}
       />
-      <PageTutorial steps={mobileTerminalTutorialSteps} storageKey="varban_tutorial_standard_terminal_mobile" delay={1600} />
+
       </>
     );
   }
@@ -300,7 +286,7 @@ function TerminalContent() {
           <div className="h-8 w-px bg-[#E4E4E4]"></div>
           <span className="hidden md:block text-xs font-bold text-[#0055FF] whitespace-nowrap uppercase tracking-widest text-[10px]">{m(locale, "standardTerminal")}</span>
           <div className="h-8 w-px bg-[#E4E4E4] hidden md:block"></div>
-          
+
           <Link href="/client/automations?tab=backtest" className="hidden md:inline-flex shrink-0 items-center rounded-lg border border-[#D0D5DD] px-3 py-2 text-[10px] font-semibold text-[#344054] hover:border-[#98A2B3]">{c(locale, "backtestStrategies")}</Link>
           <div className="hidden lg:flex items-center space-x-6 px-4">
             <div className="flex flex-col">
@@ -318,7 +304,7 @@ function TerminalContent() {
               <ClockIcon className="w-3.5 h-3.5 text-[#0055FF] mr-2" />
               <div className="relative flex items-center justify-center">
                 <span className="text-sm font-mono font-bold text-[#0A0A0A] tracking-tighter mr-1">{currentTime}</span>
-                <AppSelect 
+                <AppSelect
                   value={activeTimezone}
                   onChange={async (e) => {
                     if (user && db) {
@@ -344,8 +330,8 @@ function TerminalContent() {
 
             <div className="relative flex items-center justify-center min-w-[70px]">
               <div className="w-4 h-3 overflow-hidden rounded-sm mr-2 shrink-0 border border-black/5">
-                <img 
-                  src={`https://flagcdn.io/w40/${LANGUAGE_FLAGS[locale]}.png`} 
+                <img
+                  src={`https://flagcdn.io/w40/${LANGUAGE_FLAGS[locale]}.png`}
                   alt={locale}
                   className="w-full h-full object-cover"
                 />
@@ -354,7 +340,7 @@ function TerminalContent() {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A] mr-1">
                   {LANGUAGE_INITIALS[locale]}
                 </span>
-                <AppSelect 
+                <AppSelect
                   value={locale}
                   onChange={(e) => setLocale(e.target.value as LocaleCode)}
                   className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
@@ -374,7 +360,7 @@ function TerminalContent() {
               ${formatNumber(balance, { minimumFractionDigits: 2 })}
             </span>
           </div>
-          <button 
+          <button
             data-profile-trigger
             aria-label="Account menu"
             onClick={() => setIsProfileDropdownOpen(v => !v)}
@@ -382,14 +368,14 @@ function TerminalContent() {
           >
             <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
           </button>
-          
-          <ProfileDropdown 
-            user={user} 
-            profile={profile} 
-            accountMode={accountMode} 
-            demoBalance={demoBalance} 
-            isOpen={isProfileDropdownOpen} 
-            onClose={() => setIsProfileDropdownOpen(false)} 
+
+          <ProfileDropdown
+            user={user}
+            profile={profile}
+            accountMode={accountMode}
+            demoBalance={demoBalance}
+            isOpen={isProfileDropdownOpen}
+            onClose={() => setIsProfileDropdownOpen(false)}
             onSelectMode={setAccountMode}
           />
         </div>
@@ -405,15 +391,15 @@ function TerminalContent() {
             <ResizablePanel defaultSize={75} minSize={40}>
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={70} minSize={30}>
-                  <div id="tour-standard-chart" className="h-full w-full bg-[#F7F7F5] relative">
-                    <div id="tour-standard-market-selector" className="absolute left-3 top-3 z-[80] rounded-xl border border-[#E4E4E4] bg-white/95 px-3 shadow-sm"><MarketSelector activeSymbol={activeInst.symbol} onSelect={setActiveInst} livePrices={marketData} /></div>
+                  <div className="h-full w-full bg-[#F7F7F5] relative">
+                    <div className="absolute left-3 top-3 z-[80] rounded-xl border border-[#E4E4E4] bg-white/95 px-3 shadow-sm"><MarketSelector activeSymbol={activeInst.symbol} onSelect={setActiveInst} livePrices={marketData} /></div>
                     <TradingViewChart symbol={activeInst.symbol} referencePrice={ticketReferencePrice ?? marketData[activeInst.symbol]?.price ?? null} />
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
                 <ResizablePanel defaultSize={30} minSize={10}>
-                  <div id="tour-standard-portfolio" className="h-full w-full flex flex-col shrink-0 relative">
-                    <PortfolioManager 
+                  <div className="h-full w-full flex flex-col shrink-0 relative">
+                    <PortfolioManager
                       positions={positionRows}
                       orders={pending}
                       history={historyRows}
@@ -424,17 +410,17 @@ function TerminalContent() {
                 </ResizablePanel>
               </ResizablePanelGroup>
             </ResizablePanel>
-            
+
             <ResizableHandle withHandle />
-            
+
             <ResizablePanel defaultSize={25} minSize={20}>
-              <div id="tour-standard-order-ticket" className="h-full w-full border-l border-[#E4E4E4] bg-white flex flex-col overflow-hidden">
+              <div className="h-full w-full border-l border-[#E4E4E4] bg-white flex flex-col overflow-hidden">
                 <div className="flex border-b border-[#E4E4E4] shrink-0">
                    {[
                      { id: 'TRADE', label: 'Order Ticket', icon: MousePointer2 },
                      { id: 'STATS', label: 'Market Data', icon: Layout }
                    ].map(tab => (
-                     <button 
+                     <button
                       key={tab.id}
                       onClick={() => setActiveRightTab(tab.id as any)}
                       className={cn(
@@ -450,8 +436,8 @@ function TerminalContent() {
 
                 <div className="flex-grow overflow-y-auto no-scrollbar">
                    {activeRightTab === 'TRADE' ? (
-                      <ExecutionTicket 
-                        instrument={activeInst} 
+                      <ExecutionTicket
+                        instrument={activeInst}
                         livePrice={marketData[activeInst.symbol]?.price}
                         marketStatus={marketData[activeInst.symbol]?.status}
                         balance={balance}
@@ -484,7 +470,7 @@ function TerminalContent() {
           </div>
         </div>
       )}
-      <PageTutorial steps={terminalTutorialSteps} storageKey="varban_tutorial_standard_terminal_desktop" delay={1600} />
+
     </div>
   );
 }

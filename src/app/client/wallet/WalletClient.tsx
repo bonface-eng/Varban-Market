@@ -10,12 +10,12 @@ import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Wallet, 
-  ArrowDownCircle, 
-  ArrowUpCircle, 
-  Activity, 
-  Bitcoin, 
+import {
+  Wallet,
+  ArrowDownCircle,
+  ArrowUpCircle,
+  Activity,
+  Bitcoin,
   CreditCard,
   ArrowDownLeft,
   ArrowUpRight,
@@ -30,7 +30,6 @@ import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { clientCopy as c } from "@/app/lib/client-copy";
 import { cn } from "@/app/lib/utils";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import { TransactionReceipt } from "@/components/wallet/TransactionReceipt";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
@@ -64,14 +63,14 @@ export default function WalletClient() {
   const emailVerified = user?.emailVerified === true;
   const phoneDigits = officialPhone.replace(/\D/g, "");
   const hasValidOfficialPhone = /^254[17]\d{8}$/.test(phoneDigits) || /^0[17]\d{8}$/.test(phoneDigits) || /^[17]\d{8}$/.test(phoneDigits);
-  
+
   const txQuery = useMemo(() => {
     if (!db || !user) return null;
     return query(collection(db, `users/${user.uid}/transactions`), orderBy("timestamp", "desc"), limit(50));
   }, [db, user]);
 
   const { data: transactions, loading: txLoading } = useCollection<any>(txQuery);
-  
+
   const [activeTab, setActiveTab] = useState<FundTab>('overview');
   const [selectedDepositMethod, setSelectedDepositMethod] = useState<"mpesa" | "airtel" | "card" | "usdt" | null>(null);
   const [cardAmount, setCardAmount] = useState("25");
@@ -293,8 +292,8 @@ export default function WalletClient() {
 
   return (
     <AuthedLayout title={t('nav.wallet')} subtitle={m(locale, "walletSubtitle")}>
-      <PageTutorial steps={[{ selector: "#tour-fund-nav", title: c(locale, "walletTutorialTitle"), description: c(locale, "walletTutorialDesc") }]} storageKey="varban_consolidated_funds_tutorial" />
-      
+
+
       <div className="fixed -left-[9999px] top-0 opacity-0 pointer-events-none">
         {activeReceiptTx && <TransactionReceipt id="institutional-receipt-render" transaction={activeReceiptTx} profile={{ ...profile, id: user?.uid }} />}
       </div>
@@ -309,7 +308,7 @@ export default function WalletClient() {
             </div>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6B7280]">Wallet services</span>
           </div>
-          <nav id="tour-fund-nav" aria-label="Wallet pages" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <nav aria-label="Wallet pages" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
               { id: 'overview', label: 'Overview', description: 'Balance and account metrics', icon: Wallet },
               { id: 'deposit', label: t('wallet.deposit'), description: 'Add funds to your wallet', icon: ArrowDownCircle },
@@ -346,7 +345,7 @@ export default function WalletClient() {
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div id="tour-fund-stats" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="bg-white border-[#E4E4E4] p-8 shadow-sm md:col-span-2 relative overflow-hidden">
                   <div className="relative z-10 flex justify-between items-start">
                     <div>
@@ -356,8 +355,8 @@ export default function WalletClient() {
                         <button onClick={() => handleTabChange('deposit')} aria-label="Open deposit page" className="min-h-11 px-5 py-2.5 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-all flex items-center gap-2 rounded-xl"><ArrowDownLeft className="w-3 h-3 text-[#16835B]" /> {t('wallet.deposit')}</button>
                         <button onClick={() => handleTabChange('withdraw')} aria-label="Open withdraw page" className="min-h-11 px-5 py-2.5 bg-white border border-[#E4E4E4] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F7F7F5] transition-all flex items-center gap-2 rounded-xl"><ArrowUpRight className="w-3 h-3 text-[#0055FF]" /> {t('wallet.withdraw')}</button>
                         {accountMode === 'DEMO' && (
-                          <button 
-                            onClick={handleResetBalance} 
+                          <button
+                            onClick={handleResetBalance}
                             disabled={isResetting}
                             className="min-h-11 px-5 py-2.5 bg-white border border-[#E4E4E4] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F7F7F5] transition-all flex items-center gap-2 rounded-xl"
                           >

@@ -9,10 +9,10 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import AuthedLayout from "@/components/layout/AdaptiveLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Newspaper, 
-  Search, 
-  Loader2, 
+import {
+  Newspaper,
+  Search,
+  Loader2,
   RefreshCw,
   ArrowRight,
   AlertTriangle,
@@ -21,8 +21,6 @@ import {
 } from "lucide-react";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { cn } from "@/app/lib/utils";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
-
 interface NewsItem {
   uuid: string;
   title: string;
@@ -57,28 +55,28 @@ export default function NewsHubPage() {
     if (!silent) setIsLoading(true);
     else setIsRefreshing(true);
     setError(null);
-    
+
     try {
       const queryStr = query ? `query=${encodeURIComponent(query)}` : '';
       const catStr = category && category !== 'all' ? `category=${category}` : '';
       const params = [queryStr, catStr].filter(Boolean).join('&');
-      
+
       const endpoint = `/api/news${params ? `?${params}` : ''}`;
       const res = await fetch(endpoint);
       const json = await res.json();
-      
+
       if (!res.ok) {
-        setError({ 
-          code: json.status || res.status.toString(), 
-          message: json.msg || "Unable to synchronize news feed." 
+        setError({
+          code: json.status || res.status.toString(),
+          message: json.msg || "Unable to synchronize news feed."
         });
       } else {
         setNews(json.data || []);
       }
     } catch (err) {
-      setError({ 
-        code: "500", 
-        message: "Network handshake interrupted. Check your connectivity." 
+      setError({
+        code: "500",
+        message: "Network handshake interrupted. Check your connectivity."
       });
     } finally {
       setIsLoading(false);
@@ -95,29 +93,16 @@ export default function NewsHubPage() {
     loadNews(searchQuery.trim() || undefined, activeCategory);
   };
 
-  const tutorialSteps: TutorialStep[] = [
-    {
-      selector: "#tour-news-banner",
-      title: "Live Intelligence",
-      description: "Monitor high-precision headlines from global financial data nodes."
-    },
-    {
-      selector: "#tour-news-categories",
-      title: "Sector Filters",
-      description: "Filter headlines by market domain to focus on your preferred trading assets."
-    }
-  ];
-
   return (
-    <AuthedLayout ownHeading 
-      title={t('nav.news')} 
+    <AuthedLayout ownHeading
+      title={t('nav.news')}
       subtitle="Institutional Market Intelligence Hub"
     >
-      <PageTutorial steps={tutorialSteps} storageKey="varban_news_tutorial" />
+
 
       <div className="space-y-6 max-w-6xl mx-auto pb-12">
-        
-        <div id="tour-news-banner" className="p-6 bg-[#0055FF] text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b-4 border-[#0A0A0A]">
+
+        <div className="p-6 bg-[#0055FF] text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b-4 border-[#0A0A0A]">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Market Intelligence</span>
@@ -129,7 +114,7 @@ export default function NewsHubPage() {
             </div>
             <h1 className="text-2xl font-bold uppercase tracking-tight">Global Trading Feed</h1>
           </div>
-          <button 
+          <button
             onClick={() => loadNews(searchQuery, activeCategory)}
             disabled={isLoading || isRefreshing}
             className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold uppercase tracking-widest transition-colors flex items-center gap-2 border border-white/20 disabled:opacity-50"
@@ -140,7 +125,7 @@ export default function NewsHubPage() {
         </div>
 
         {/* Categories Bar */}
-        <div id="tour-news-categories" className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
           <div className="flex items-center gap-2 pr-4 border-r border-[#E4E4E4] mr-2 shrink-0">
              <Filter className="w-3.5 h-3.5 text-[#6B7280]" />
              <span className="text-[9px] font-bold uppercase text-[#6B7280] tracking-widest">Sectors:</span>
@@ -151,8 +136,8 @@ export default function NewsHubPage() {
               onClick={() => setActiveCategory(cat.id)}
               className={cn(
                 "px-4 py-2 text-[10px] font-bold uppercase tracking-wider border transition-all whitespace-nowrap",
-                activeCategory === cat.id 
-                  ? "bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-sm" 
+                activeCategory === cat.id
+                  ? "bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-sm"
                   : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5] hover:text-[#0A0A0A]"
               )}
             >
@@ -165,16 +150,16 @@ export default function NewsHubPage() {
           <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-grow">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder="Search asset intelligence (e.g. BTC, Trump, Oil)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 bg-[#F7F7F5] border border-[#E4E4E4] text-xs focus:outline-none focus:border-[#0055FF]"
               />
             </div>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="px-8 py-3 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-colors"
             >
               Update Search
@@ -191,7 +176,7 @@ export default function NewsHubPage() {
               <h3 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">Sync Interrupted</h3>
               <p className="text-xs text-[#6B7280] mt-2 max-w-md mx-auto">{error.message}</p>
             </div>
-            <button 
+            <button
               onClick={() => loadNews(searchQuery, activeCategory)}
               className="px-6 py-2 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-colors"
             >

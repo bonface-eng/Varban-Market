@@ -12,7 +12,6 @@ import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { clientCopy as c } from "@/app/lib/client-copy";
 import { useMemo } from "react";
 import { collection, query, limit } from "firebase/firestore";
-import OnboardingTutorial from "@/components/dashboard/OnboardingTutorial";
 import MarketNewsFeed from "@/components/dashboard/MarketNewsFeed";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/app/lib/utils";
@@ -22,7 +21,7 @@ export default function UserDashboard() {
   const db = useFirestore();
   const { t, formatNumber, locale } = useTranslation();
   const { mode: accountMode, balance, equity, profile, profileLoading } = useAccountMode();
-  
+
   const watchlistQuery = useMemo(() => {
     if (!db || !user) return null;
     return query(collection(db, `users/${user.uid}/watchlist`), limit(6));
@@ -54,10 +53,10 @@ export default function UserDashboard() {
 
   return (
     <AuthedLayout title={t("nav.dashboard")} subtitle={profile?.profile?.fullName ? m(locale, "welcomeBack", { name: profile.profile.fullName }) : m(locale, "welcomeAccount")}>
-      <OnboardingTutorial />
+
       <div className="space-y-8">
         {accountMode === "DEMO" && <div className="bg-[#0055FF]/10 border border-[#0055FF] p-3 text-[10px] font-bold uppercase tracking-wider text-[#0055FF]">{t("dashboard.practiceNotice")}</div>}
-        <div id="tour-metrics" className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {metrics.map((metric, idx) => (
             <Card key={idx} className="bg-white border-[#E4E4E4] p-4 flex flex-col justify-between shadow-sm">
               <div className="flex flex-row items-center justify-between mb-2">
@@ -74,7 +73,7 @@ export default function UserDashboard() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8 space-y-8">
-            <div id="tour-trades" className="space-y-4">
+            <div className="space-y-4">
               <div className="flex justify-between items-center px-1">
                 <h3 className="text-xs font-bold uppercase tracking-wider">{t("dashboard.recentTrades")}</h3>
                 <Link href="/client/history" className="text-[10px] font-bold text-[#0055FF] uppercase tracking-widest flex items-center">{t("dashboard.viewHistory")} <ArrowRight className="ml-1 w-3 h-3" /></Link>
@@ -104,7 +103,7 @@ export default function UserDashboard() {
                 </div>
               </Card>
             </div>
-            <div id="tour-watchlist" className="space-y-4">
+            <div className="space-y-4">
               <div className="flex justify-between items-center px-1">
                 <h3 className="text-xs font-bold uppercase tracking-wider">{t("dashboard.watchlist")}</h3>
                 <Link href="/client/watchlist" className="text-[10px] font-bold text-[#0055FF] uppercase tracking-widest flex items-center">{t("dashboard.manageWatchlist")} <Star className="ml-1 w-3 h-3" /></Link>
@@ -120,8 +119,8 @@ export default function UserDashboard() {
             </div>
           </div>
           <div className="lg:col-span-4 space-y-6">
-            <div id="tour-market-news"><MarketNewsFeed /></div>
-            <Card id="tour-platform-integrity" className="bg-white text-[#0A0A0A] p-6 shadow-sm border border-[#E4E4E4] border-b-4 border-b-[#0055FF]">
+            <div><MarketNewsFeed /></div>
+            <Card className="bg-white text-[#0A0A0A] p-6 shadow-sm border border-[#E4E4E4] border-b-4 border-b-[#0055FF]">
               <div className="flex items-center space-x-2 text-[#0055FF] mb-4"><Shield className="w-5 h-5" /><h3 className="text-xs font-bold uppercase tracking-widest text-[#0A0A0A]">{t("dashboard.integrityTitle")}</h3></div>
               <p className="text-[11px] text-[#6B7280] leading-relaxed">{t("dashboard.integrityDesc")}</p>
               <div className="mt-4 pt-4 border-t border-[#F7F7F5] flex justify-between items-center"><span className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280]">{t("common.status")}:</span><span className="text-[10px] font-mono font-bold text-[#16835B]">{m(locale, "statusOperational").toUpperCase()}</span></div>

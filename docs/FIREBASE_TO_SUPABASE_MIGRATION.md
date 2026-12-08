@@ -2,16 +2,16 @@
 
 ## Current cutover attempt (2026-12-08)
 
-This migration is **not complete**. Registration, login, Google OAuth initiation, email verification, password recovery, TOTP MFA, session restoration, route guards, admin token verification, and account identity provisioning now use Supabase Auth and Supabase APIs. Middleware refreshes cookie sessions and protects private pages. The account security tab now uses Supabase for device inventory, security-question hashes, account profile fields, browser preferences, and phone-verification OTP state. The onboarding guide now reads and saves authenticated progress through a Supabase API with per-user RLS. These new tables and policies are in `db/migrations/20261208_003_account_security_onboarding.sql` and have **not** been applied to the target database. Phone OTP sending still requires Twilio configuration. Automation settings, settlement listeners, and the wider financial/trading data layer still use Firestore; Firebase packages remain required.
+This migration is **not complete**. Registration, login, Google OAuth initiation, email verification, password recovery, TOTP MFA, session restoration, route guards, admin token verification, and account identity provisioning now use Supabase Auth and Supabase APIs. Middleware refreshes cookie sessions and protects private pages. The step-by-step guide and its route mounts, storage, API, tests, and rules are removed. The account security tab uses Supabase for device inventory, security-question hashes, account profile fields, browser preferences, and phone-verification OTP state. Account profile GET/PATCH operations now have a Supabase API route. The security tables and policies are in `db/migrations/20261208_003_account_security.sql` and have **not** been applied to the target database. Phone OTP sending still requires Twilio configuration. Automation settings, settlement listeners, and the wider financial/trading data layer still use Firestore; Firebase packages remain required.
 
 Verification of this attempt:
 
-- `npm run test:unit`: passed, 511 passed and 0 failed, including 4 new account security Supabase contract tests.
-- `npm run lint`: passed (568 TypeScript/JavaScript files).
+- `npm run test:unit`: passed, 507 passed and 0 failed, including account security Supabase contract tests.
+- `npm run lint`: passed (566 TypeScript/JavaScript files).
 - `npm run typecheck`: passed.
 - `npm run build`: passed, including static generation of 162 pages. The existing `@vladmandic/face-api` dynamic-dependency warning remains.
 - Source scan: no Firebase Auth SDK, Firebase Admin Auth, or Identity Toolkit calls remain under `src`; Firestore, Firebase Admin Firestore, and Firebase Messaging still remain.
-- The account security, phone verification, and onboarding feature code has no direct Firestore dependency, but the Supabase migration has not been applied or integration-tested. Vercel deployment, live registration/login, financial/RLS verification, broker flows, automation listener migration, and push/realtime verification have not been performed. Vercel production logs were not available in this workspace, so the exact live exception behind the previous 503s is unconfirmed; the affected handlers previously mapped all Firestore service-account/database errors to 503.
+- The account security and phone verification code has no direct Firestore dependency, but its Supabase migration has not been applied or integration-tested. Vercel deployment, live registration/login, financial/RLS verification, broker flows, automation listener migration, and push/realtime verification have not been performed. Vercel production logs were not available in this workspace, so exact live exceptions behind reported HTTP errors remain unconfirmed.
 
 The repo still has Firebase-related imports in 173 source files, and the Firebase SDK/Admin packages remain necessary for those paths. Do not remove those dependencies or switch production traffic until the remaining application data paths are migrated, data is backed up and reconciled, and the target schema/policies are applied and verified.
 
@@ -38,8 +38,9 @@ No Firebase Realtime Database, Cloud Functions, or Firebase Hosting integration 
 - [x] Move VSMI persistence from Neon to server-only Supabase PostgREST and atomic RPCs; remove the Neon package from manifests and lockfile.
 - [x] Add additive VSMI tables, append-only tick protection, restricted grants, and atomic bootstrap/commit RPC definitions in `db/migrations/20261208_001_vsmi_engine_supabase.sql`.
 - [ ] Apply and integration-test the VSMI migration in staging, then reconcile/transfer any existing VSMI records before production use.
-- [x] Move account security device inventory, private question hashes, recovery throttling, device preferences, phone OTP records, and onboarding guide progress onto Supabase APIs with owner-scoped RLS or server-only access.
-- [ ] Apply `db/migrations/20261208_003_account_security_onboarding.sql` to a backed-up staging project and integration-test account security and onboarding before production.
+- [x] Move account security device inventory, private question hashes, recovery throttling, device preferences, phone OTP records, and profile operations onto Supabase APIs with owner-scoped RLS or server-only access.
+- [x] Remove the walkthrough guide UI, route triggers, local state consumers, progress endpoint, rule, and tests.
+- [ ] Apply `db/migrations/20261208_003_account_security.sql` to a staging project and integration-test account security before production.
 - [ ] Migrate automation settings, settlement state, and remaining account/trading records from Firestore; preserve and reconcile existing user data first.
 - [ ] Verify client login, registration, email verification, password recovery, Google OAuth, and TOTP MFA against the target project's configured Auth providers and redirect URLs.
 - [x] Add Supabase session refresh middleware for the Next.js 15 App Router and update API authorization to validate Supabase access tokens.
@@ -70,7 +71,7 @@ No Firebase export, production backup, financial reconciliation, auth user impor
 
 ## Verification record (2026-12-08)
 
-- `npm run test:unit`: 506 passed, 0 failed. This includes the VSMI persistence assertion updated for Supabase RPC use.
+- `npm run test:unit`: 506 passed, 0 failed at the 2026-12-08 baseline. This includes the VSMI persistence assertion updated for Supabase RPC use.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed, with the existing `@vladmandic/face-api` dynamic dependency warning.

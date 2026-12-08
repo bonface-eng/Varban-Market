@@ -163,8 +163,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     preferencesSavedMessage:"Your display settings have been saved.",
     preferencesFailedTitle:"Could not save preferences",
     preferencesFailedMessage:"Check your connection and try again.",
-
-    tutorialGotIt:"Got it",
     vpsInsufficientBalance:"Your balance is {balance}, but the {plan} plan costs {price}. Add funds before continuing.",
     vpsSetupFailed:"We could not set up your server. Please try again.",
     vpsLog1:"Preparing your server…",
@@ -179,10 +177,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     vpsSetupFailedTitle:"Server setup failed",
 
     openNews:"Open news",
-    tutorialModule:"Step {step} of {total}",
-    tutorialSkip:"Skip",
-    tutorialStart:"Start",
-    tutorialNext:"Next",
     wealthSnapshot:"Your account at a glance",
     wealthSnapshotDesc:"See your total account value, money at risk and today's results in one place.",
     activityFeed:"Recent activity",
@@ -480,7 +474,7 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     watchlistTitle:"Watchlist",watchlistSubtitle:"Keep an eye on markets you want to follow.",trackedDerivativeInstruments:"Markets you follow",addInstrument:"Add a market",allMarkets:"All markets",searchMarkets:"Search markets…",remove:"Remove",noTrackedMarkets:"You have not added any markets yet.",trackedMarkets:"Markets being followed",
     accountProfile:"Your details",accountKyc:"Identity check",accountSecurity:"Sign-in and security",accountAlerts:"Notifications",accountDisplay:"Language and display",
     noPendingContracts:"You have no pending orders.",liveContracts:"{mode} orders",cancelAction:"Cancel",
-  
+
     depositUnavailableTitle:"Deposits are temporarily unavailable.",
     depositUnavailableMessage:"Deposits are paused while secure provider callbacks and server-side settlement are completed. Do not send cryptocurrency to any address previously shown here.",
     withdrawUnavailableTitle:"Withdrawals are temporarily unavailable.",
@@ -694,8 +688,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     preferencesSavedMessage:"Vos paramètres d’affichage ont été enregistrés.",
     preferencesFailedTitle:"Impossible d’enregistrer les préférences",
     preferencesFailedMessage:"Vérifiez votre connexion et réessayez.",
-
-    tutorialGotIt:"Compris",
     vpsInsufficientBalance:"Votre solde est de {balance}, mais la formule {plan} coûte {price}. Ajoutez des fonds pour continuer.",
     vpsSetupFailed:"Nous n’avons pas pu configurer votre serveur. Veuillez réessayer.",
     vpsLog1:"Préparation de votre serveur…",
@@ -710,10 +702,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     vpsSetupFailedTitle:"Échec de la configuration du serveur",
 
     openNews:"Voir les actualités",
-    tutorialModule:"Étape {step} sur {total}",
-    tutorialSkip:"Passer",
-    tutorialStart:"Commencer",
-    tutorialNext:"Suivant",
     wealthSnapshot:"Aperçu de votre compte",
     wealthSnapshotDesc:"Consultez au même endroit la valeur de votre compte, le montant exposé et les résultats du jour.",
     activityFeed:"Activité récente",
@@ -1013,7 +1001,7 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     watchlistTitle:"Liste de suivi",watchlistSubtitle:"Suivez les marchés qui vous intéressent.",trackedDerivativeInstruments:"Marchés suivis",addInstrument:"Ajouter un marché",allMarkets:"Tous les marchés",searchMarkets:"Rechercher des marchés…",remove:"Retirer",noTrackedMarkets:"Vous n’avez encore ajouté aucun marché.",trackedMarkets:"Marchés suivis",
     accountProfile:"Vos informations",accountKyc:"Vérification d’identité",accountSecurity:"Connexion et sécurité",accountAlerts:"Notifications",accountDisplay:"Langue et affichage",
     noPendingContracts:"Vous n’avez aucun ordre en attente.",liveContracts:"Ordres du compte {mode}",cancelAction:"Annuler",
-  
+
     depositUnavailableTitle:"Les dépôts sont temporairement indisponibles.",
     depositUnavailableMessage:"Les dépôts sont suspendus pendant la mise en place des notifications sécurisées des prestataires et du règlement côté serveur. N’envoyez pas de cryptomonnaie à une adresse affichée précédemment ici.",
     withdrawUnavailableTitle:"Les retraits sont temporairement indisponibles.",
@@ -1227,8 +1215,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     preferencesSavedMessage:"Se han guardado tus ajustes de pantalla.",
     preferencesFailedTitle:"No se pudieron guardar las preferencias",
     preferencesFailedMessage:"Comprueba tu conexión e inténtalo de nuevo.",
-
-    tutorialGotIt:"Entendido",
     vpsInsufficientBalance:"Tu saldo es de {balance}, pero el plan {plan} cuesta {price}. Añade fondos para continuar.",
     vpsSetupFailed:"No se ha podido configurar el servidor. Inténtalo de nuevo.",
     vpsLog1:"Preparando tu servidor…",
@@ -1243,10 +1229,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     vpsSetupFailedTitle:"No se pudo configurar el servidor",
 
     openNews:"Abrir noticias",
-    tutorialModule:"Paso {step} de {total}",
-    tutorialSkip:"Omitir",
-    tutorialStart:"Empezar",
-    tutorialNext:"Siguiente",
     wealthSnapshot:"Resumen de tu cuenta",
     wealthSnapshotDesc:"Consulta en un solo lugar el valor de tu cuenta, el importe en riesgo y los resultados de hoy.",
     activityFeed:"Actividad reciente",
@@ -1544,7 +1526,7 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     watchlistTitle:"Lista de seguimiento",watchlistSubtitle:"Sigue los mercados que te interesan.",trackedDerivativeInstruments:"Mercados que sigues",addInstrument:"Añadir mercado",allMarkets:"Todos los mercados",searchMarkets:"Buscar mercados…",remove:"Quitar",noTrackedMarkets:"Todavía no has añadido ningún mercado.",trackedMarkets:"Mercados seguidos",
     accountProfile:"Tus datos",accountKyc:"Verificación de identidad",accountSecurity:"Acceso y seguridad",accountAlerts:"Notificaciones",accountDisplay:"Idioma y pantalla",
     noPendingContracts:"No tienes órdenes pendientes.",liveContracts:"Órdenes de la cuenta {mode}",cancelAction:"Cancelar",
-  
+
     depositUnavailableTitle:"Los depósitos no están disponibles temporalmente.",
     depositUnavailableMessage:"Los depósitos están pausados mientras completamos las notificaciones seguras de los proveedores y la liquidación en el servidor. No envíes criptomonedas a ninguna dirección que se haya mostrado aquí anteriormente.",
     withdrawUnavailableTitle:"Los retiros no están disponibles temporalmente.",
@@ -1758,8 +1740,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     preferencesSavedMessage:"As suas definições de visualização foram guardadas.",
     preferencesFailedTitle:"Não foi possível guardar as preferências",
     preferencesFailedMessage:"Verifique a ligação e tente novamente.",
-
-    tutorialGotIt:"Percebi",
     vpsInsufficientBalance:"O seu saldo é {balance}, mas o plano {plan} custa {price}. Adicione fundos para continuar.",
     vpsSetupFailed:"Não foi possível configurar o servidor. Tente novamente.",
     vpsLog1:"A preparar o seu servidor…",
@@ -1774,10 +1754,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     vpsSetupFailedTitle:"Falha na configuração do servidor",
 
     openNews:"Abrir notícias",
-    tutorialModule:"Passo {step} de {total}",
-    tutorialSkip:"Ignorar",
-    tutorialStart:"Começar",
-    tutorialNext:"Seguinte",
     wealthSnapshot:"Resumo da sua conta",
     wealthSnapshotDesc:"Consulte num só lugar o valor da sua conta, o montante em risco e os resultados de hoje.",
     activityFeed:"Atividade recente",
@@ -2075,7 +2051,7 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     watchlistTitle:"Lista de acompanhamento",watchlistSubtitle:"Acompanhe os mercados que lhe interessam.",trackedDerivativeInstruments:"Mercados acompanhados",addInstrument:"Adicionar mercado",allMarkets:"Todos os mercados",searchMarkets:"Pesquisar mercados…",remove:"Remover",noTrackedMarkets:"Ainda não adicionou mercados.",trackedMarkets:"Mercados acompanhados",
     accountProfile:"Os seus dados",accountKyc:"Verificação de identidade",accountSecurity:"Acesso e segurança",accountAlerts:"Notificações",accountDisplay:"Idioma e visualização",
     noPendingContracts:"Não tem ordens pendentes.",liveContracts:"Ordens da conta {mode}",cancelAction:"Cancelar",
-  
+
     depositUnavailableTitle:"Os depósitos estão temporariamente indisponíveis.",
     depositUnavailableMessage:"Os depósitos estão suspensos enquanto concluímos os callbacks seguros dos fornecedores e a liquidação no servidor. Não envie criptomoedas para qualquer endereço apresentado anteriormente nesta página.",
     withdrawUnavailableTitle:"Os levantamentos estão temporariamente indisponíveis.",
@@ -2289,8 +2265,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     preferencesSavedMessage:"您的显示设置已保存。",
     preferencesFailedTitle:"无法保存偏好设置",
     preferencesFailedMessage:"请检查网络连接后重试。",
-
-    tutorialGotIt:"知道了",
     vpsInsufficientBalance:"您的余额为 {balance}，但 {plan} 配置的费用为 {price}。请先充值再继续。",
     vpsSetupFailed:"无法完成服务器设置，请重试。",
     vpsLog1:"正在准备服务器…",
@@ -2305,10 +2279,6 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     vpsSetupFailedTitle:"服务器设置失败",
 
     openNews:"打开新闻",
-    tutorialModule:"第 {step} 步，共 {total} 步",
-    tutorialSkip:"跳过",
-    tutorialStart:"开始",
-    tutorialNext:"下一步",
     wealthSnapshot:"账户概览",
     wealthSnapshotDesc:"在同一处查看账户总额、风险金额和今日结果。",
     activityFeed:"近期活动",
@@ -2599,7 +2569,7 @@ const COPY: Record<LocaleCode, Record<string, string>> = {
     watchlistTitle:"关注列表",watchlistSubtitle:"关注您感兴趣的市场。",trackedDerivativeInstruments:"您关注的市场",addInstrument:"添加市场",allMarkets:"所有市场",searchMarkets:"搜索市场…",remove:"移除",noTrackedMarkets:"您还没有添加任何市场。",trackedMarkets:"已关注的市场",
     accountProfile:"个人资料",accountKyc:"身份验证",accountSecurity:"登录与安全",accountAlerts:"通知",accountDisplay:"语言与显示",
     noPendingContracts:"您目前没有待处理订单。",liveContracts:"{mode}账户订单",cancelAction:"取消",
-  
+
     depositUnavailableTitle:"存款暂时不可用。",
     depositUnavailableMessage:"我们正在完善安全的支付服务商回调和服务器端结算，因此已暂停存款。请勿向此页面此前显示过的任何地址发送加密货币。",
     withdrawUnavailableTitle:"提现暂时不可用。",

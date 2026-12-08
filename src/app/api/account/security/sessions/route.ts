@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createUserServerClient } from "@/lib/supabase/user-server";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
+import { backendFailure } from "@/lib/supabase/api-error";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,8 +30,9 @@ function sessionId(value: unknown) {
   if (!/^[a-zA-Z0-9_-]{12,96}$/.test(id)) throw new Error("INVALID_SESSION_ID");
   return id;
 }
-function unavailable() {
-  return NextResponse.json({ error: "Device security is temporarily unavailable. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
+function unavailable(error: unknown) {
+  const result = backendFailure(error, "Device security");
+  return NextResponse.json(result.body, { status: result.status, headers: { "Cache-Control": "no-store" } });
 }
 
 export async function GET(req: NextRequest) {
@@ -51,8 +53,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ sessions }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
-    console.error("[Account security sessions] GET failed", error instanceof Error ? error.message : "Unknown error");
-    return unavailable();
+    return unavailable(error);
   }
 }
 
@@ -116,7 +117,6 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
     if (error instanceof Error && error.message === "INVALID_SESSION_ID") return NextResponse.json({ error: "A valid device session is required." }, { status: 400 });
-    console.error("[Account security sessions] POST failed", error instanceof Error ? error.message : "Unknown error");
-    return unavailable();
+    return unavailable(error);
   }
 }

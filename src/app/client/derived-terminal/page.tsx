@@ -12,8 +12,8 @@ import { useState, useEffect, Suspense, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { 
-  Menu, 
+import {
+  Menu,
   BarChart2,
   FilePenLine
 } from "lucide-react";
@@ -40,7 +40,6 @@ import DerivedTradeControls from "@/components/terminal/DerivedTradeControls";
 import DigitStats from "@/components/terminal/DigitStats";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
 import MobileDerivedTerminal from "@/components/terminal/MobileDerivedTerminal";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -195,7 +194,7 @@ function DerivedTerminalContent() {
   if (isMobileViewport) {
     return (
       <>
-            <MobileDerivedTerminal 
+            <MobileDerivedTerminal
         activeInst={activeInst}
         onSelect={setActiveInst}
         ticks={ticks}
@@ -210,26 +209,10 @@ function DerivedTerminalContent() {
         instruments={derivedInstruments}
         chartAppearance={chartAppearance}
       />
-        <PageTutorial
-          steps={[
-            { selector: "#tour-derived-mobile-markets", title: "Choose a Derived market", description: "Browse the synthetic indices available to this account and select the market you want to review." },
-            { selector: "#tour-derived-mobile-chart", title: "Review live ticks", description: "Read the current chart and last-digit statistics. Confirm the feed is updating before entering a contract." },
-            { selector: "#tour-derived-mobile-trade", title: "Configure a contract", description: "Choose the contract conditions, stake and duration in the trade drawer, then review the payout before submission." },
-            { selector: "#tour-derived-mobile-orders", title: "Review orders and cash out", description: "Review open and settled contracts in Orders, including remaining time or ticks, running profit and loss, and early cash-out availability." },
-          ]}
-          storageKey="varban_page_tutorial_derived_terminal_mobile"
-          delay={1400}
-        />
+
       </>
     );
   }
-
-  const derivedTutorialSteps: TutorialStep[] = [
-    { selector: "#tour-derived-market", title: "Choose a Derived market", description: "Select the synthetic index you want to review. Confirm that the Deriv feed is live and the latest tick is current before entering a contract." },
-    { selector: "#tour-derived-chart", title: "Read the live tick chart", description: "Review recent tick movement and any contract markers. The chart is market information, not a prediction or guarantee of the next tick." },
-    { selector: "#tour-derived-order-controls", title: "Configure a contract", description: "Choose the contract type, direction, duration in ticks or time, and stake. Check the payout and account mode before submitting." },
-    { selector: "#tour-derived-activity", title: "Monitor and cash out", description: "Track open and settled contracts, elapsed time or ticks remaining, and recorded results. Use early cash-out only while the contract is still eligible and a fresh market quote is available." },
-  ];
 
   return (
     <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#101828]">
@@ -255,7 +238,7 @@ function DerivedTerminalContent() {
       <div aria-label="Derived market toolbar" className="z-[100] flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[#E4E4E4] bg-white px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-2">
           <span className="hidden text-[9px] font-bold uppercase tracking-widest text-[#667085] sm:inline">Market</span>
-          <AppSelect id="tour-derived-market" aria-label="Derived market" value={activeInst.symbol} onChange={e => { const item = derivedInstruments.find(i => i.symbol === e.target.value); if (item) setActiveInst(item); }} disabled={catalogueLoading || derivedInstruments.length === 0} className="max-w-[min(70vw,280px)] border border-[#E4E4E4] bg-white px-3 py-2 text-[10px] font-semibold text-[#344054] disabled:opacity-50">
+          <AppSelect aria-label="Derived market" value={activeInst.symbol} onChange={e => { const item = derivedInstruments.find(i => i.symbol === e.target.value); if (item) setActiveInst(item); }} disabled={catalogueLoading || derivedInstruments.length === 0} className="max-w-[min(70vw,280px)] border border-[#E4E4E4] bg-white px-3 py-2 text-[10px] font-semibold text-[#344054] disabled:opacity-50">
             {derivedInstruments.map(item => <option key={item.symbol} value={item.symbol}>{item.name} ({item.symbol})</option>)}
             {catalogueLoading && <option value={activeInst.symbol}>Loading Deriv catalogue…</option>}
           </AppSelect>
@@ -271,12 +254,12 @@ function DerivedTerminalContent() {
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={68} minSize={32}>
                   <div className="flex h-full min-h-0 flex-col bg-[#F7F7F5]">
-                    <div id="tour-derived-chart" className="min-h-0 flex-1 p-1"><SyntheticChart activeInst={activeInst} ticks={ticks} loading={syntheticLoading} contractLines={contractLines} lastTick={lastTick} feedStatus={feedStatus} source={accountMode === 'REAL' ? 'DERIV' : 'SYNTHETIC'} onSelectMarket={setActiveInst} showRangeSelector={false} initialRange="all" appearance={chartAppearance}/></div>
+                    <div className="min-h-0 flex-1 p-1"><SyntheticChart activeInst={activeInst} ticks={ticks} loading={syntheticLoading} contractLines={contractLines} lastTick={lastTick} feedStatus={feedStatus} source={accountMode === 'REAL' ? 'DERIV' : 'SYNTHETIC'} onSelectMarket={setActiveInst} showRangeSelector={false} initialRange="all" appearance={chartAppearance}/></div>
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
                 <ResizablePanel defaultSize={32} minSize={18}>
-                  <section id="tour-derived-activity" aria-label="Contract activity" className="h-full min-h-0 overflow-y-auto border-t border-[#E4E4E4] bg-white p-3">
+                  <section aria-label="Contract activity" className="h-full min-h-0 overflow-y-auto border-t border-[#E4E4E4] bg-white p-3">
                     <div className="mb-2 flex items-center justify-between">
                       <h3 className="text-[10px] font-bold uppercase tracking-widest">Contract activity</h3>
                       <span className="text-[9px] font-semibold text-[#667085]">{ledger.open.length} open · {ledger.history.length} settled</span>
@@ -293,7 +276,7 @@ function DerivedTerminalContent() {
                   {([{id:"TRADE",label:"Trade",icon:FilePenLine},{id:"STATS",label:"Last digits",icon:BarChart2}] as const).map(tab=><button key={tab.id} type="button" onClick={()=>setActiveRightTab(tab.id)} className={cn("flex flex-col items-center gap-1 border-b-2 py-3 text-[8px] font-bold uppercase tracking-wide",activeRightTab===tab.id?"border-[#0055FF] bg-[#0055FF]/5 text-[#0055FF]":"border-transparent text-[#667085] hover:bg-[#F7F7F5]")}><tab.icon className="h-3.5 w-3.5"/>{tab.label}</button>)}
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto">
-                  {activeRightTab==="TRADE"?<><div id="tour-derived-order-controls"><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price??null} balance={balance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={ledger.place} confirmationPresentation="sidebar"/></div></>:activeRightTab==="STATS"?<div className="p-3"><div className="mb-3"><h3 className="text-xs font-bold">Last Digit Intelligence</h3><p className="text-[10px] text-[#667085]">Live distribution across the observed tick sample</p></div><DigitStats symbol={activeInst.symbol} livePrice={lastTick?.price??null} ticks={ticks}/></div>: null}
+                  {activeRightTab==="TRADE"?<><div><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price??null} balance={balance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={ledger.place} confirmationPresentation="sidebar"/></div></>:activeRightTab==="STATS"?<div className="p-3"><div className="mb-3"><h3 className="text-xs font-bold">Last Digit Intelligence</h3><p className="text-[10px] text-[#667085]">Live distribution across the observed tick sample</p></div><DigitStats symbol={activeInst.symbol} livePrice={lastTick?.price??null} ticks={ticks}/></div>: null}
                 </div>
               </div>
             </ResizablePanel>
@@ -301,7 +284,7 @@ function DerivedTerminalContent() {
         </main>
       </div>
       {isMobileMenuOpen&&<div className="fixed inset-0 z-[400] xl:hidden"><button aria-label="Close navigation" className="absolute inset-0 bg-[#101828]/50" onClick={()=>setIsMobileMenuOpen(false)}/><div className="absolute bottom-0 left-0 top-0 w-[min(280px,86vw)] overflow-y-auto bg-white shadow-2xl"><AuthedSidebar isMobile onLinkClick={()=>setIsMobileMenuOpen(false)}/></div></div>}
-      <PageTutorial steps={derivedTutorialSteps} storageKey="varban_page_tutorial_derived_terminal" delay={1400} />
+
     </div>
   );
 }

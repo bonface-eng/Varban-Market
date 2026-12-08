@@ -84,8 +84,8 @@ test('mobile ticket wrappers fill the sheet and compact typography is enabled fo
   const forex = read('../../src/components/terminal/MobileTerminal.tsx');
   const derived = read('../../src/components/terminal/MobileDerivedTerminal.tsx');
   const css = read('../../src/app/globals.css');
-  assert.match(forex, /tour-standard-mobile-order-ticket" className="h-full min-h-0 min-w-0 flex-1 overflow-hidden"/);
-  assert.match(derived, /tour-derived-mobile-order-controls" className="h-full min-h-0 min-w-0 flex-1 overflow-hidden"/);
+  assert.match(forex, /<div className="h-full min-h-0 min-w-0 flex-1 overflow-hidden">\s*<ExecutionTicket/);
+  assert.match(derived, /<div className="h-full min-h-0 min-w-0 flex-1 overflow-hidden"><DerivedTradeControls/);
   assert.ok(css.includes("@media (max-width: 430px) and (max-height: 900px)"));
   assert.ok(css.includes('[class*="text-[11px]"]'));
 });

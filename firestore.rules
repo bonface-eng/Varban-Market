@@ -100,7 +100,7 @@ service cloud.firestore {
         && request.resource.data.equity == 0
         && request.resource.data.status.verificationStatus == 'Not Verified'
         && !request.resource.data.keys().hasAny(['accountNumber', 'referralCode', 'mpesaPendingPaymentId', 'withdrawalPendingId']);
-      
+
       allow update: if (isAdmin() && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['balance', 'equity', 'tradingPermissions', 'derivedLiveTradingConsent', 'standardLiveTradingConsent'])) || (
         isOwner(userId)
         && validOfficialPhoneUpdate()
@@ -141,24 +141,6 @@ service cloud.firestore {
         allow update: if isOwner(userId)
           && validDevicePreferences(request.resource.data)
           && request.resource.data.createdAt == resource.data.createdAt;
-        allow delete: if isOwner(userId);
-      }
-
-      match /tutorialProgress/{tutorialId} {
-        function validTutorialProgress(data) {
-          return data.uid == userId
-            && data.tutorialId == tutorialId
-            && data.completed is bool
-            && data.dismissed is bool
-            && data.currentStep is number && data.currentStep >= 0 && data.currentStep <= 50
-            && data.totalSteps is number && data.totalSteps >= 1 && data.totalSteps <= 50
-            && data.updatedAt is number
-            && (!('completedAt' in data) || data.completedAt is number)
-            && data.keys().hasAll(['uid', 'tutorialId', 'completed', 'dismissed', 'currentStep', 'totalSteps', 'updatedAt'])
-            && data.keys().hasOnly(['uid', 'tutorialId', 'completed', 'dismissed', 'currentStep', 'totalSteps', 'updatedAt', 'completedAt']);
-        }
-        allow read: if isOwner(userId);
-        allow create, update: if isOwner(userId) && validTutorialProgress(request.resource.data);
         allow delete: if isOwner(userId);
       }
 

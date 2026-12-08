@@ -19,7 +19,6 @@ import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { AVAILABLE_INSTRUMENTS } from "@/app/lib/instruments";
 import { cn } from "@/app/lib/utils";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import { Skeleton } from "@/components/ui/skeleton";
 import { clientCopy as c } from "@/app/lib/client-copy";
 
@@ -27,7 +26,7 @@ export default function WatchlistPage() {
   const { user } = useUser();
   const db = useFirestore();
   const { t, formatNumber, locale } = useTranslation();
-  
+
   const watchlistQuery = useMemo(() => {
     if (!db || !user?.uid) return null;
     return query(collection(db, `users/${user.uid}/watchlist`));
@@ -35,7 +34,7 @@ export default function WatchlistPage() {
   const { data: watchlistData, loading } = useCollection<any>(watchlistQuery);
   const watchlist = useMemo(() => watchlistData || [], [watchlistData]);
   const [prices, setPrices] = useState<Record<string, any>>({});
-  
+
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -46,7 +45,7 @@ export default function WatchlistPage() {
 
   useEffect(() => {
     if (watchlist.length === 0) return;
-    
+
     let active = true;
     const updatePrices = async () => {
       const newPrices: Record<string, any> = {};
@@ -71,7 +70,7 @@ export default function WatchlistPage() {
 
   const toggleSymbol = async (inst: any) => {
     if (!user?.uid || !db) return;
-    
+
     try {
       if (trackedSymbols.has(inst.symbol)) {
         const existing = watchlist.find((w: any) => w.symbol === inst.symbol);
@@ -92,20 +91,15 @@ export default function WatchlistPage() {
   const filteredInstruments = useMemo(() => {
     return AVAILABLE_INSTRUMENTS.filter((inst) => {
       const matchesCategory = selectedCategory === "All" || inst.category === selectedCategory;
-      const matchesSearch = inst.symbol.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      const matchesSearch = inst.symbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             inst.name.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
   }, [searchQuery, selectedCategory]);
 
-  const tutorialSteps: TutorialStep[] = [
-    { selector: "#tour-watchlist-grid", title: c(locale, "watchlistTitle"), description: c(locale, "watchlistSubtitle") },
-    { selector: "#tour-add-instrument", title: c(locale, "addInstrument"), description: c(locale, "searchMarkets") }
-  ];
-
   return (
     <AuthedLayout title={c(locale, "watchlistTitle")} subtitle={c(locale, "watchlistSubtitle")}>
-      <PageTutorial steps={tutorialSteps} storageKey="varban_watchlist_tutorial" />
+
 
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E4E4E4]">
@@ -113,13 +107,13 @@ export default function WatchlistPage() {
             <h2 className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">{m(locale, "trackedMarkets")}</h2>
             <p className="text-[10px] text-[#6B7280] uppercase tracking-widest mt-0.5">{watchlist.length} {c(locale, "trackedMarkets").toLowerCase()}</p>
           </div>
-          <button id="tour-add-instrument" onClick={() => setIsAddModalOpen(true)} className="btn-institutional-primary py-2.5 px-4 flex items-center justify-center space-x-2 text-[10px] shadow-sm">
+          <button onClick={() => setIsAddModalOpen(true)} className="btn-institutional-primary py-2.5 px-4 flex items-center justify-center space-x-2 text-[10px] shadow-sm">
             <Plus className="w-3.5 h-3.5" />
             <span>{m(locale, "addMarket")}</span>
           </button>
         </div>
 
-        <div id="tour-watchlist-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {loading ? (
             [1, 2, 3, 4].map(i => (
               <Card key={i} className="bg-white border-[#E4E4E4] p-5 shadow-sm space-y-4">

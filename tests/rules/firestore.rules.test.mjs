@@ -425,25 +425,3 @@ test("device permission preferences are private, per-device and owner-writable o
     ...valid, unexpected: true,
   }));
 });
-
-test("tutorial progress is private, owner-writable and schema constrained", async () => {
-  const progress = {
-    uid: "alice",
-    tutorialId: "varban_page_tutorial_dashboard",
-    completed: false,
-    dismissed: false,
-    currentStep: 2,
-    totalSteps: 5,
-    updatedAt: Date.now(),
-  };
-  const own = doc(as("alice"), "users/alice/tutorialProgress/varban_page_tutorial_dashboard");
-  await assertSucceeds(setDoc(own, progress));
-  await assertSucceeds(updateDoc(own, { completed: true, completedAt: Date.now(), updatedAt: Date.now() }));
-  await assertFails(getDoc(doc(as("bob"), "users/alice/tutorialProgress/varban_page_tutorial_dashboard")));
-  await assertFails(setDoc(doc(as("alice"), "users/alice/tutorialProgress/varban_page_tutorial_dashboard"), {
-    ...progress, currentStep: 51,
-  }));
-  await assertFails(setDoc(doc(as("alice"), "users/alice/tutorialProgress/varban_page_tutorial_dashboard"), {
-    ...progress, unexpected: true,
-  }));
-});

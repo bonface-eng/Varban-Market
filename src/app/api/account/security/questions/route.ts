@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomBytes, scryptSync } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
+import { backendFailure } from "@/lib/supabase/api-error";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,8 +30,8 @@ function requireRecentAuthentication(user: Awaited<ReturnType<typeof verifyUser>
 }
 function errorResponse(error: unknown) {
   if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
-  console.error("[Account security questions] Request failed", error instanceof Error ? error.message : "Unknown error");
-  return NextResponse.json({ error: "Security question settings are temporarily unavailable. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
+  const result = backendFailure(error, "Security question settings");
+  return NextResponse.json(result.body, { status: result.status, headers: { "Cache-Control": "no-store" } });
 }
 
 export async function GET(req: NextRequest) {

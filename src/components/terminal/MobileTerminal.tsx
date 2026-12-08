@@ -10,13 +10,13 @@ import ProfileAvatar from "@/components/layout/ProfileAvatar";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  Globe, 
+import {
+  Globe,
   History,
   Star,
-  ArrowLeftRight, 
-  User, 
-  Menu, 
+  ArrowLeftRight,
+  User,
+  Menu,
   X,
   Search,
   ChevronDown,
@@ -82,7 +82,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
 
   const filteredInstruments = AVAILABLE_INSTRUMENTS.filter(i => {
     const catMatch = selectedCat === "All" || i.category === selectedCat;
-    const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) || 
+    const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) ||
                         i.name.toLowerCase().includes(search.toLowerCase());
     return catMatch && searchMatch;
   });
@@ -96,7 +96,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
     <div className="fixed inset-0 flex w-full min-w-0 flex-col overflow-hidden bg-white text-[#0A0A0A] z-[200]">
       <MobilePermissionAudit />
       {/* 1. MOBILE TOP BAR */}
-      <header id="tour-standard-mobile-account" className="h-14 border-b border-[#E4E4E4] bg-white flex items-center justify-between px-4 shrink-0 z-50">
+      <header className="h-14 border-b border-[#E4E4E4] bg-white flex items-center justify-between px-4 shrink-0 z-50">
         <div className="flex min-w-0 items-center space-x-3">
           <button onClick={() => setIsMenuOpen(true)} aria-label="Open navigation" className="shrink-0 p-1">
             <Menu className="w-6 h-6 text-[#0A0A0A]" />
@@ -113,7 +113,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
               ${formatNumber(activeBalance, { minimumFractionDigits: 2 })}
             </span>
           </div>
-          <button 
+          <button
             onClick={() => setIsProfileOpen(!isProfileOpen)}
             className="w-8 h-8 rounded-full bg-[#0055FF] text-white flex items-center justify-center font-bold text-xs overflow-hidden"
           >
@@ -134,7 +134,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
             <div className="p-4 bg-white border-b border-[#E4E4E4] space-y-4">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                <input 
+                <input
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder={c(locale, "searchRegistry")}
@@ -143,7 +143,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
               </div>
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
                 {["All", "Crypto", "Forex", "Indices"].map(cat => (
-                  <button 
+                  <button
                     key={cat}
                     onClick={() => setSelectedCat(cat)}
                     className={cn(
@@ -191,7 +191,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
 
         {/* Chart View */}
         {activeView === 'CHART' && (
-          <div id="tour-standard-mobile-chart" className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white relative animate-in fade-in duration-300 touch-pan-y">
+          <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-white relative animate-in fade-in duration-300 touch-pan-y">
             <div className="min-h-0 flex-1 overflow-hidden">
               <TradingViewChart symbol={activeInst.symbol} />
             </div>
@@ -283,10 +283,10 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
 
       {/* Four-item navigation. Watchlist stays inside the Forex terminal. */}
       <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#E4E4E4] bg-white grid grid-cols-4 shrink-0 z-[100] shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <button id="tour-standard-mobile-markets" onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
-        <button id="tour-standard-mobile-watchlist" onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
-        <button id="tour-standard-mobile-trade" onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
-        <button id="tour-standard-mobile-positions" onClick={() => setActiveView('POSITIONS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'POSITIONS' ? "text-[#173D66]" : "text-[#8995A5]")}><History className="h-5 w-5" /><span className="text-[9px] font-semibold">Positions</span></button>
+        <button onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
+        <button onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
+        <button onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
+        <button onClick={() => setActiveView('POSITIONS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'POSITIONS' ? "text-[#173D66]" : "text-[#8995A5]")}><History className="h-5 w-5" /><span className="text-[9px] font-semibold">Positions</span></button>
       </footer>
 
       {/* Shared trade parameters drawer */}
@@ -297,7 +297,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
         side={selectedSide}
         onClose={() => setIsDrawerOpen(false)}
       >
-        <div id="tour-standard-mobile-order-ticket" className="h-full min-h-0 min-w-0 flex-1 overflow-hidden">
+        <div className="h-full min-h-0 min-w-0 flex-1 overflow-hidden">
         <ExecutionTicket
           instrument={activeInst}
           livePrice={livePrices[activeInst.symbol]?.price}

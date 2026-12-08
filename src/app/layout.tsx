@@ -11,6 +11,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import CookieConsent from "@/components/layout/CookieConsent";
 import ChatSupport from "@/components/ChatSupport";
 import RecaptchaBadgeControl from "@/components/layout/RecaptchaBadgeControl";
+import ClientStorageCleanup from "@/components/layout/ClientStorageCleanup";
 
 export const metadata: Metadata = {
   title: {
@@ -124,6 +125,7 @@ export default function RootLayout({
           <I18nProvider>
             <ToastProvider>
               <RecaptchaBadgeControl />
+              <ClientStorageCleanup />
               <SiteChrome position="header" />
               <PublicPageViewport>
                 <main className="flex-grow flex-shrink-0 flex flex-col">

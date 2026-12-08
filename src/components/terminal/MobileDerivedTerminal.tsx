@@ -8,12 +8,12 @@ import { useAccountMode } from "@/app/lib/use-account-mode";
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  Globe, 
-  History, 
+import {
+  Globe,
+  History,
   Star,
   ArrowLeftRight,
-  Menu, 
+  Menu,
   X,
   Search,
   Zap,
@@ -59,11 +59,11 @@ interface MobileDerivedTerminalProps {
   chartAppearance?: DerivedChartAppearance;
 }
 
-export default function MobileDerivedTerminal({ 
-  activeInst, 
-  onSelect, 
-  ticks, 
-  lastTick, 
+export default function MobileDerivedTerminal({
+  activeInst,
+  onSelect,
+  ticks,
+  lastTick,
   loading,
   feedStatus = 'connecting',
   source = 'SYNTHETIC',
@@ -94,9 +94,9 @@ export default function MobileDerivedTerminal({
 
   const activeBalance = accountMode === 'REAL' ? (profile?.balance || 0) : demoBalance;
 
-  const filteredInstruments = useMemo(() => 
-    instruments.filter(i => 
-      (i.symbol.toLowerCase().includes(search.toLowerCase()) || 
+  const filteredInstruments = useMemo(() =>
+    instruments.filter(i =>
+      (i.symbol.toLowerCase().includes(search.toLowerCase()) ||
        i.name.toLowerCase().includes(search.toLowerCase()))
     )
   , [search, instruments]);
@@ -147,7 +147,7 @@ export default function MobileDerivedTerminal({
               ${formatNumber(activeBalance, { minimumFractionDigits: 2 })}
             </span>
           </div>
-          <button 
+          <button
             onClick={() => setIsProfileOpen(!isProfileOpen)}
             className="w-8 h-8 rounded-full bg-[#0055FF] text-white flex items-center justify-center font-bold text-xs overflow-hidden border border-[#E4E4E4]"
           >
@@ -182,7 +182,7 @@ export default function MobileDerivedTerminal({
             <div className="p-4 bg-white border-b border-[#E4E4E4] space-y-3">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
-                <input 
+                <input
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder={c(locale, "searchRegistry")}
@@ -217,7 +217,7 @@ export default function MobileDerivedTerminal({
 
         {activeView === 'CHART' && (
           <>
-          <div id="tour-derived-mobile-chart" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain bg-white animate-in fade-in duration-300">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain bg-white animate-in fade-in duration-300">
             <section aria-label="Live price chart" className="h-[52dvh] min-h-[280px] shrink-0 overflow-hidden bg-white">
               <SyntheticChart compact activeInst={activeInst} ticks={ticks} lastTick={lastTick} loading={loading} feedStatus={feedStatus} source={source} contractLines={contractLines} onSelectMarket={onSelect} appearance={chartAppearance} />
             </section>
@@ -240,7 +240,7 @@ export default function MobileDerivedTerminal({
                 );
               })}
             </section>
-            
+
           </div>
           </>
         )}
@@ -304,10 +304,10 @@ export default function MobileDerivedTerminal({
       </main>
 
       <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#E4E4E4] bg-white grid grid-cols-4 shrink-0 z-[100] shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <button id="tour-derived-mobile-markets" onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
-        <button id="tour-derived-mobile-watchlist" onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
-        <button id="tour-derived-mobile-trade" onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
-        <button id="tour-derived-mobile-orders" onClick={() => setActiveView('ORDERS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'ORDERS' ? "text-[#173D66]" : "text-[#8995A5]")}><History className="h-5 w-5" /><span className="text-[9px] font-semibold">Positions</span></button>
+        <button onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
+        <button onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
+        <button onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
+        <button onClick={() => setActiveView('ORDERS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'ORDERS' ? "text-[#173D66]" : "text-[#8995A5]")}><History className="h-5 w-5" /><span className="text-[9px] font-semibold">Positions</span></button>
       </footer>
 
       <TradeParametersDrawer
@@ -317,7 +317,7 @@ export default function MobileDerivedTerminal({
         side="TRADE"
         onClose={() => setIsDrawerOpen(false)}
       >
-        <div id="tour-derived-mobile-order-controls" className="h-full min-h-0 min-w-0 flex-1 overflow-hidden"><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price || null} balance={activeBalance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={handleLocalExecute} confirmationPresentation="dialog" selectedType={selectedType} onSelectedTypeChange={setSelectedType} initialSide={selectedSide} showTypeSelector={false} onAvailableTypesChange={setAvailableTradeTypes} /></div>
+        <div className="h-full min-h-0 min-w-0 flex-1 overflow-hidden"><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price || null} balance={activeBalance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={handleLocalExecute} confirmationPresentation="dialog" selectedType={selectedType} onSelectedTypeChange={setSelectedType} initialSide={selectedSide} showTypeSelector={false} onAvailableTypesChange={setAvailableTradeTypes} /></div>
       </TradeParametersDrawer>
 
       {isMenuOpen && (

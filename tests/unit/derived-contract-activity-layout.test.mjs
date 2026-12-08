@@ -13,22 +13,21 @@ test("signup registration is form-only without promotional artwork", () => {
 });
 
 test("desktop derived terminal places contract activity in a resizable panel below the chart", () => {
-  const chartPanel = derived.indexOf('id="tour-derived-chart"');
-  const activityPanel = derived.indexOf('id="tour-derived-activity"');
-  const orderControls = derived.indexOf('id="tour-derived-order-controls"');
+  const chartPanel = derived.indexOf("<SyntheticChart");
+  const activityPanel = derived.indexOf('<section aria-label="Contract activity"');
+  const orderControls = derived.indexOf("<DerivedTradeControls");
   assert.ok(chartPanel >= 0 && activityPanel > chartPanel);
   assert.ok(derived.lastIndexOf('<ResizablePanelGroup direction="vertical"', chartPanel) >= 0);
   assert.ok(activityPanel < orderControls);
-  assert.match(derived, /direction="vertical"[\s\S]{0,2600}id="tour-derived-activity"/);
+  assert.match(derived, /direction="vertical"[\s\S]{0,2600}<section aria-label="Contract activity"/);
 });
 
 test("mobile Derived keeps chart focused and moves contract activity into Orders", () => {
-  assert.match(mobile, /id="tour-derived-mobile-chart" className="[^"]*overflow-y-auto/);
-  assert.doesNotMatch(mobile, /tour-derived-mobile-activity/);
+  assert.match(mobile, /activeView === 'CHART'[\s\S]*?overflow-y-auto/);
+  assert.doesNotMatch(mobile, /id="tour-/);
   assert.match(mobile, /activeView === 'ORDERS'/);
   assert.match(mobile, /Contract activity · open and settled/);
   assert.match(mobile, /rows\.positions\.map/);
   assert.match(mobile, /rows\.history\.map/);
-  assert.match(mobile, /tour-derived-mobile-orders/);
   assert.match(mobile, /handleClosePosition\(pos\.id\)/);
 });

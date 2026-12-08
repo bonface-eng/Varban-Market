@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
 import { createUserServerClient } from "@/lib/supabase/user-server";
+import { backendFailure } from "@/lib/supabase/api-error";
 
 export const dynamic = "force-dynamic";
 const noStore = { "Cache-Control": "no-store" };
 const keys = ["notifications", "geolocation", "camera", "microphone"] as const;
 function invalid(error: unknown) {
   if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: noStore });
-  console.error("[Security preferences] Request failed", error instanceof Error ? error.message : "Unknown error");
-  return NextResponse.json({ error: "Device preferences are temporarily unavailable." }, { status: 500, headers: noStore });
+  const result = backendFailure(error, "Device preferences");
+  return NextResponse.json(result.body, { status: result.status, headers: noStore });
 }
 function deviceId(value: unknown): value is string { return typeof value === "string" && /^[A-Za-z0-9_-]{12,96}$/.test(value); }
 

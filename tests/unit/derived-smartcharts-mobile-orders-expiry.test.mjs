@@ -11,12 +11,12 @@ test("mobile Derived chart has no activity list; Orders owns open and settled co
   assert.ok(chartStart >= 0 && ordersStart > chartStart);
   const chartView = mobile.slice(chartStart, ordersStart);
   const ordersView = mobile.slice(ordersStart);
-  assert.doesNotMatch(chartView, /Contract activity|tour-derived-mobile-activity/);
+  assert.doesNotMatch(chartView, /Contract activity|id="tour-/);
   assert.match(ordersView, /Contract activity · open and settled/);
   assert.match(ordersView, /rows\.positions\.map/);
   assert.match(ordersView, /rows\.history\.map/);
   assert.match(ordersView, /Cash out early/);
-  assert.match(mobile, /tour-derived-mobile-orders/);
+  assert.doesNotMatch(mobile, /id="tour-/);
 });
 
 test("live tick contracts do not use a fabricated 500ms tick countdown", async () => {

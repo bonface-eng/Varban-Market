@@ -25,7 +25,6 @@ import { cn } from "@/app/lib/utils";
 import { LANGUAGE_LABELS, LocaleCode, LANGUAGE_INITIALS, LANGUAGE_FLAGS } from "@/app/lib/i18n-dictionary";
 import MobilePermissionAudit from "@/components/layout/MobilePermissionAudit";
 import DeviceSessionTracker from "@/components/layout/DeviceSessionTracker";
-import WorkspacePageTutorial from "@/components/shared/WorkspacePageTutorial";
 import NotificationCenter from "@/components/notifications/NotificationCenter";
 
 export default function AuthedLayout({ children, title, subtitle }: { children: React.ReactNode; title: string; subtitle?: string }) {
@@ -33,12 +32,12 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
   const db = useFirestore();
   const { formatNumber, locale, setLocale, t } = useTranslation();
   const pathname = usePathname();
-  
+
   const { profile, profileLoading, mode: accountMode, setMode: setAccountMode, demoBalance, balance } = useAccountMode();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDesktopSidebarExpanded, setIsDesktopSidebarExpanded] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-  
+
   const [currentTime, setCurrentTime] = useState("");
   const workspaceScrollRef = useRef<HTMLElement | null>(null);
   const isAdminPath = pathname?.startsWith('/admin');
@@ -62,14 +61,14 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
       else if (activeTimezone === "UTC-5") offset = -5;
       else if (activeTimezone === "UTC+1") offset = 1;
       else if (activeTimezone === "UTC+8") offset = 8;
-      
+
       const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
       const nd = new Date(utc + (3600000 * offset));
-      setCurrentTime(nd.toLocaleTimeString([], { 
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit', 
-        hour12: false 
+      setCurrentTime(nd.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
       }));
     };
     updateTime();
@@ -83,7 +82,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
     <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#0A0A0A]">
       <DeviceSessionTracker user={user} />
       {!isAdminPath && <MobilePermissionAudit />}
-      
+
       <header className="h-16 border-b border-[#E4E4E4] bg-white flex items-center justify-between px-4 md:px-6 shrink-0 z-[200] shadow-sm relative">
         <div className="flex items-center space-x-4">
           <button
@@ -111,7 +110,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
               <ClockIcon className="w-3.5 h-3.5 text-[#0055FF] mr-2" />
               <div className="relative flex items-center justify-center">
                 <span className="text-sm font-mono font-bold text-[#0A0A0A] tracking-tighter mr-1">{currentTime}</span>
-                <AppSelect 
+                <AppSelect
                   value={activeTimezone}
                   onChange={async (e) => {
                     if (user && db) {
@@ -136,8 +135,8 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
 
             <div className="relative flex items-center justify-center min-w-[70px]">
               <div className="w-4 h-3 overflow-hidden rounded-sm mr-2 shrink-0 border border-black/5">
-                <img 
-                  src={`https://flagcdn.io/w40/${LANGUAGE_FLAGS[locale]}.png`} 
+                <img
+                  src={`https://flagcdn.io/w40/${LANGUAGE_FLAGS[locale]}.png`}
                   alt={locale}
                   className="w-full h-full object-cover"
                 />
@@ -146,7 +145,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A] mr-1">
                   {LANGUAGE_INITIALS[locale]}
                 </span>
-                <AppSelect 
+                <AppSelect
                   value={locale}
                   aria-label={t("workspace.menu.selectLanguage")}
                   onChange={(e) => setLocale(e.target.value as LocaleCode)}
@@ -168,7 +167,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
           </div>
 
           {user && <NotificationCenter />}
-          <button 
+          <button
             data-profile-trigger
             aria-label="Account menu"
             onClick={() => setIsProfileDropdownOpen(v => !v)}
@@ -176,14 +175,14 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
           >
             <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
           </button>
-          
-          <ProfileDropdown 
-            user={user} 
-            profile={profile} 
-            accountMode={accountMode} 
-            demoBalance={demoBalance} 
-            isOpen={isProfileDropdownOpen} 
-            onClose={() => setIsProfileDropdownOpen(false)} 
+
+          <ProfileDropdown
+            user={user}
+            profile={profile}
+            accountMode={accountMode}
+            demoBalance={demoBalance}
+            isOpen={isProfileDropdownOpen}
+            onClose={() => setIsProfileDropdownOpen(false)}
             onSelectMode={setAccountMode}
           />
         </div>
@@ -222,7 +221,6 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
           <div data-workspace-content className={isAIWorkspace ? "h-full min-h-0 w-full max-w-none" : "mx-auto min-h-full w-full max-w-7xl"}>
             {children}
           </div>
-          {!isAdminPath && pathname?.startsWith("/client/") && <WorkspacePageTutorial pathname={pathname} />}
         </main>
       </div>
 

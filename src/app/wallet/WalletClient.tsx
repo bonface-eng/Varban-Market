@@ -4,13 +4,13 @@ import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Wallet, 
-  ArrowDownCircle, 
-  ArrowUpCircle, 
-  Activity, 
-  Bitcoin, 
-  Building2, 
+import {
+  Wallet,
+  ArrowDownCircle,
+  ArrowUpCircle,
+  Activity,
+  Bitcoin,
+  Building2,
   CreditCard,
   ArrowDownLeft,
   ArrowUpRight,
@@ -21,7 +21,6 @@ import {
 import { useUser, useDoc, useCollection, useFirestore } from "@/firebase";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { cn } from "@/app/lib/utils";
-import PageTutorial, { TutorialStep } from "@/components/shared/PageTutorial";
 import CryptoDepositForm from "@/components/CryptoDepositForm";
 import CryptoWithdrawForm from "@/components/CryptoWithdrawForm";
 import dynamic from "next/dynamic";
@@ -61,14 +60,14 @@ export default function WalletClient() {
   const { t, formatNumber, formatDate, locale } = useTranslation();
 
   const { data: profile, loading: profileLoading } = useDoc<any>(db, user ? `users/${user.uid}` : null);
-  
+
   const txQuery = useMemo(() => {
     if (!db || !user) return null;
     return query(collection(db, `users/${user.uid}/transactions`), orderBy("timestamp", "desc"), limit(50));
   }, [db, user]);
 
   const { data: transactions, loading: txLoading } = useCollection<any>(txQuery);
-  
+
   const [activeTab, setActiveTab] = useState<FundTab>('overview');
   const [accountMode, setAccountMode] = useState<'REAL' | 'DEMO'>('REAL');
   const [demoBalance, setDemoBalance] = useState<number>(10000);
@@ -113,14 +112,14 @@ export default function WalletClient() {
 
   return (
     <AuthedLayout title={t('nav.wallet')} subtitle="Unified financial administration and ledger workspace">
-      <PageTutorial steps={[{ selector: "#tour-fund-nav", title: "Consolidated Cashier", description: "Manage your entire capital lifecycle from this single workspace." }]} storageKey="varban_consolidated_funds_tutorial" />
-      
+
+
       <div className="fixed -left-[9999px] top-0 opacity-0 pointer-events-none">
         {activeReceiptTx && <TransactionReceipt id="institutional-receipt-render" transaction={activeReceiptTx} profile={{ ...profile, id: user?.uid }} />}
       </div>
 
       <div className="max-w-6xl mx-auto space-y-6">
-        <div id="tour-fund-nav" className="flex border-b border-[#E4E4E4] bg-white sticky top-[-1px] z-20 shadow-sm overflow-x-auto no-scrollbar">
+        <div className="flex border-b border-[#E4E4E4] bg-white sticky top-[-1px] z-20 shadow-sm overflow-x-auto no-scrollbar">
           {[
             { id: 'overview', label: 'Overview', icon: Wallet },
             { id: 'deposit', label: t('wallet.deposit'), icon: ArrowDownCircle },
@@ -136,7 +135,7 @@ export default function WalletClient() {
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div id="tour-fund-stats" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="bg-white border-[#E4E4E4] p-8 shadow-sm md:col-span-2 relative overflow-hidden">
                   <div className="relative z-10 flex justify-between items-start">
                     <div>
