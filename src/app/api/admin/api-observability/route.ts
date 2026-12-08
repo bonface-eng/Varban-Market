@@ -17,7 +17,7 @@ const providers = [
   { id: "alpha-vantage", name: "Alpha Vantage", kind: "API key", keyName: "ALPHA_VANTAGE_API_KEY", configured: has("ALPHA_VANTAGE_API_KEY") },
   { id: "firebase-admin", name: "Firebase Admin / Firestore", kind: "Internal API", keyName: "FIREBASE_SERVICE_ACCOUNT_JSON", configured: has("FIREBASE_SERVICE_ACCOUNT_JSON") },
   { id: "firebase-auth", name: "Firebase Identity Toolkit", kind: "Internal API", keyName: "NEXT_PUBLIC_FIREBASE_API_KEY", configured: has("NEXT_PUBLIC_FIREBASE_API_KEY") },
-  { id: "neon", name: "Neon PostgreSQL", kind: "Internal API", keyName: "DATABASE_URL", configured: has("DATABASE_URL") || has("NEON_DATABASE_URL") },
+  { id: "supabase", name: "Supabase PostgreSQL", kind: "Internal API", keyName: "SUPABASE_SECRET_KEY", configured: has("NEXT_PUBLIC_SUPABASE_URL") && has("SUPABASE_SECRET_KEY") },
   { id: "cloudflare-r2", name: "Cloudflare R2", kind: "Internal API", keyName: "R2_ACCESS_KEY_ID", configured: has("R2_ACCESS_KEY_ID") && has("R2_SECRET_ACCESS_KEY") },
   { id: "mpesa", name: "Safaricom Daraja / M-Pesa", kind: "API credentials", keyName: "MPESA_CONSUMER_KEY", configured: has("MPESA_CONSUMER_KEY") && has("MPESA_CONSUMER_SECRET") },
 ];

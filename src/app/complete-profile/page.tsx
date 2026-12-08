@@ -8,8 +8,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { doc, getDoc } from "firebase/firestore";
-import { useUser, useFirestore, initializeFirebase } from "@/firebase";
+import { useUser } from "@/firebase";
+import { createClient } from "@/lib/supabase/client";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
 import ProfileTab from "@/components/account/ProfileTab";
 import { getProfileGaps } from "@/app/lib/profile-completion";
@@ -31,7 +31,7 @@ function CompleteProfileInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading } = useUser();
-  const db = useFirestore();
+  const supabase = createClient();
   const [checked, setChecked] = useState(false);
 
   useEffect(() => {
@@ -41,12 +41,12 @@ function CompleteProfileInner() {
 
   // If the profile is already complete, don't show the form; continue on.
   useEffect(() => {
-    if (!user?.uid || !db) return;
+    if (!user?.uid) return;
     let cancelled = false;
-    getDoc(doc(db, "users", user.uid))
-      .then((snap) => {
+    supabase.from("profiles").select("*").eq("id", user.uid).maybeSingle()
+      .then(({ data, error }) => {
         if (cancelled) return;
-        if (snap.exists() && getProfileGaps(snap.data()).length === 0) {
+        if (!error && data && getProfileGaps(data).length === 0) {
           router.replace(safeNext(searchParams.get("next")));
         } else {
           setChecked(true);
@@ -54,11 +54,11 @@ function CompleteProfileInner() {
       })
       .catch(() => { if (!cancelled) setChecked(true); });
     return () => { cancelled = true; };
-  }, [user?.uid, db, router, searchParams]);
+  }, [user?.uid, supabase, router, searchParams]);
 
   const signOut = async () => {
     try {
-      await initializeFirebase().auth.signOut();
+      await createClient().auth.signOut();
     } finally {
       router.replace("/");
     }

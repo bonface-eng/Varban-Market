@@ -3,22 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { initializeFirebase } from "@/firebase";
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, getMultiFactorResolver, TotpMultiFactorGenerator } from "firebase/auth";
+import { createClient } from "@/lib/supabase/client";
 import { evaluatePassword } from "@/app/lib/password-policy";
-import { doc, getDoc, setDoc, collection, query, where, getDocs } from "firebase/firestore";
 import { Eye, EyeOff, Loader2, ArrowLeft, AlertCircle } from "lucide-react";
 import { useTranslation } from "@/app/lib/i18n-context";
 
 /**
- * @fileOverview Login Workspace (Firebase).
+ * @fileOverview Login Workspace (Supabase Auth).
  * Enhanced with Google OAuth and Twilio Phone Auth.
  */
 
 export default function LoginPage() {
   const router = useRouter();
   const { t } = useTranslation();
-  const { auth, db } = initializeFirebase();
+  const auth = createClient();
   const requestedDestination = () => {
     if (typeof window === "undefined") return "/client/dashboard";
     const next = new URLSearchParams(window.location.search).get("next");
@@ -43,83 +41,33 @@ export default function LoginPage() {
     router.replace("/sign-in-success");
   };
 
-  const captureMfaChallenge = (err: any) => {
-    if (err?.code !== "auth/multi-factor-auth-required") return false;
-    try {
-      setMfaResolver(getMultiFactorResolver(auth, err));
-      setMfaCode("");
-      setError(null);
-      return true;
-    } catch { return false; }
-  };
-
   const handleMfaSignIn = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!mfaResolver || !/^\d{6}$/.test(mfaCode) || loading) return;
     setLoading(true); setError(null);
     try {
-      const hint = mfaResolver.hints.find((item: any) => item.factorId === TotpMultiFactorGenerator.FACTOR_ID);
-      if (!hint) throw new Error("No supported authenticator factor was found for this account.");
-      const assertion = TotpMultiFactorGenerator.assertionForSignIn(hint.uid, mfaCode);
-      const result = await mfaResolver.resolveSignIn(assertion);
-      if (!result.user.emailVerified) { router.replace("/verify-email?notice=verification-required&next=" + encodeURIComponent(requestedDestination())); return; }
+      const { error } = await auth.auth.mfa.verify({
+        factorId: mfaResolver.factorId,
+        challengeId: mfaResolver.challengeId,
+        code: mfaCode,
+      });
+      if (error) throw error;
       completeSignIn(requestedDestination());
     } catch (err: any) {
-      setError(err?.code === "auth/invalid-verification-code" ? "That authenticator code is invalid or expired. Wait for a new code and try again." : err?.message || "Multi-factor verification failed.");
+      setError(err?.code === "mfa_verification_failed" ? "That authenticator code is invalid or expired. Wait for a new code and try again." : "Multi-factor verification failed. Check the current code and try again.");
     } finally { setLoading(false); }
   };
 
   const handleGoogleSignIn = async () => {
     setError(null);
     setGoogleLoading(true);
-    const provider = new GoogleAuthProvider();
-
     try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      if (!user.emailVerified) {
-        setGoogleLoading(false);
-        router.replace("/verify-email");
-        return;
-      }
-
-      const docRef = doc(db, "users", user.uid);
-      const docSnap = await getDoc(docRef);
-
-      if (!docSnap.exists()) {
-        await setDoc(docRef, {
-          balance: 0,
-          equity: 0,
-          currency: "USD",
-          profile: {
-            firstName: user.displayName?.split(' ')[0] || "Trader",
-            lastName: user.displayName?.split(' ').slice(1).join(' ') || "",
-            fullName: user.displayName || "Trader",
-            email: user.email,
-            country: "Global",
-            createdAt: new Date().toISOString()
-          },
-          status: {
-            verificationStatus: "Not Verified",
-            role: "Trader",
-            createdAt: new Date().toISOString()
-          },
-          referral: {
-            code: `VRB-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-            referredBy: null
-          },
-          preferences: {
-            language: "ENGLISH",
-            timezone: "UTC+0",
-            mfaEnabled: false
-          }
-        });
-      }
-
-      completeSignIn(requestedDestination());
+      await auth.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/sign-in-success")}` },
+      });
     } catch (err: any) {
-      if (captureMfaChallenge(err)) { setGoogleLoading(false); return; }
-      setError(err.message || "Google Handshake Failed.");
+      setError("Google sign-in is unavailable right now. Please try again later.");
       setGoogleLoading(false);
     }
   };
@@ -130,10 +78,27 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
-      if (!credential.user.emailVerified) {
+      const { error: signInError } = await auth.auth.signInWithPassword({ email: email.trim(), password });
+      if (signInError) {
+        if (signInError.code === "email_not_confirmed") {
+          router.replace("/verify-email?notice=verification-required&email=" + encodeURIComponent(email.trim()) + "&next=" + encodeURIComponent(requestedDestination()));
+          return;
+        }
+        throw signInError;
+      }
+
+      const { data: assurance, error: assuranceError } = await auth.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+      if (assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
+        const { data: factors, error: factorError } = await auth.auth.mfa.listFactors();
+        if (factorError) throw factorError;
+        const factor = factors.totp.find((entry) => entry.status === "verified");
+        if (!factor) throw new Error("No verified authenticator is available for this account.");
+        const { data: challenge, error: challengeError } = await auth.auth.mfa.challenge({ factorId: factor.id });
+        if (challengeError) throw challengeError;
+        setMfaResolver({ factorId: factor.id, challengeId: challenge.id });
+        setMfaCode("");
         setLoading(false);
-        router.replace("/verify-email?notice=verification-required&next=" + encodeURIComponent(requestedDestination()));
         return;
       }
 
@@ -146,19 +111,7 @@ export default function LoginPage() {
       completeSignIn(destination);
 
     } catch (err: any) {
-      if (captureMfaChallenge(err)) { setLoading(false); return; }
-      const errCode = String(err?.code || "");
-      const messages: Record<string, string> = {
-        "auth/invalid-credential": "The email address or password is incorrect. Check your details and try again.",
-        "auth/wrong-password": "The email address or password is incorrect. Check your details and try again.",
-        "auth/user-not-found": "The email address or password is incorrect. Check your details and try again.",
-        "auth/invalid-email": "Enter a valid email address and try again.",
-        "auth/user-disabled": "This account is currently disabled. Contact support@varbanmarkets.com for assistance.",
-        "auth/too-many-requests": "Too many unsuccessful sign-in attempts. Please wait a moment before trying again or reset your password.",
-        "auth/network-request-failed": "We could not reach the authentication service. Check your internet connection and try again.",
-        "auth/account-exists-with-different-credential": "This email uses a different sign-in method. Try the Google sign-in option or use the method you originally registered with.",
-      };
-      setError(messages[errCode] || "We could not sign you in. Check your details and try again.");
+      setError(err?.status === 429 ? "Too many attempts. Wait a little and try again." : "The email address or password is incorrect. Check your details and try again.");
       setLoading(false);
     }
   };

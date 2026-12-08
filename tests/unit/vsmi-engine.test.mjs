@@ -62,16 +62,21 @@ test("invalid secrets and non-monotonic tick sequence are rejected", () => {
   assert.throws(() => stepVSMI(secret, config, previous, 10), /tick sequence/);
 });
 
-test("VSMI persistence is Neon-only and its SQL migration enforces append-only ticks", () => {
+test("VSMI persistence uses Supabase RPCs and its SQL migration enforces append-only ticks", () => {
   const fs = require("node:fs");
   const engine = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../src/app/lib/server/vsmi-engine.ts"), "utf8");
-  const migration = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../db/migrations/20261122_001_vsmi_engine.sql"), "utf8");
-  assert.ok(engine.includes("@neondatabase/serverless"));
+  const migration = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../db/migrations/20261208_001_vsmi_engine_supabase.sql"), "utf8");
+  assert.ok(engine.includes("@/lib/supabase/admin"));
+  assert.ok(engine.includes('rpc("vsmi_bootstrap_state"'));
+  assert.ok(engine.includes('rpc("vsmi_commit_ticks"'));
+  assert.doesNotMatch(engine, /@neondatabase|DATABASE_URL/);
   assert.match(engine, /vsmi_market_state/);
   assert.doesNotMatch(engine, /firebase-admin|Firestore|Deriv/i);
   assert.ok(migration.includes("PRIMARY KEY (symbol, tick)"));
   assert.ok(migration.includes("BEFORE UPDATE OR DELETE ON public.vsmi_ticks"));
   assert.ok(migration.includes("VARBAN_VSMI"));
+  assert.ok(migration.includes("ENABLE ROW LEVEL SECURITY"));
+  assert.ok(migration.includes("TO service_role"));
 });
 
 test("RSJ regime mix is normalized and has self-exciting jump controls", () => {

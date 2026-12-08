@@ -5,22 +5,18 @@ import AppSelect from "@/components/ui/app-select";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { initializeFirebase } from "@/firebase";
-import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import type { User } from "firebase/auth";
+import { createClient } from "@/lib/supabase/client";
 import { Check as CheckIcon, Circle as CircleIcon, Check, Eye, EyeOff, Loader2, AlertCircle, Smartphone, ChevronDown, Clock, CheckCircle2 } from "lucide-react";
-import { evaluatePassword, checkWithFirebase } from "@/app/lib/password-policy";
-import { doc, setDoc, getDoc } from "firebase/firestore";
+import { evaluatePassword } from "@/app/lib/password-policy";
 import { COUNTRIES } from "@/app/lib/countries";
 import { detectLocation } from "@/app/lib/geolocation-service";
 import { cn } from "@/app/lib/utils";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
-import { authFetch } from "@/app/lib/auth-fetch";
 import RegistrationTermsConsent, { CURRENT_TERMS_VERSION, REGISTRATION_LEGAL_DOCUMENTS } from "@/components/registration/RegistrationTermsConsent";
 
 /**
- * @fileOverview Onboarding Workspace (Firebase).
+ * @fileOverview Onboarding Workspace (Supabase Auth).
  * Enhanced with 3D Institutional Globe and flexible dial-code entry.
  * Hardened JSON parsing to prevent runtime crashes.
  */
@@ -29,7 +25,7 @@ export default function RegisterClient() {
   const router = useRouter();
   const { t, locale } = useTranslation();
   const searchParams = useSearchParams();
-  const { auth, db } = initializeFirebase();
+  const supabase = createClient();
   const requestedDestination = () => {
     const next = searchParams.get("next");
     if (!next || !next.startsWith("/client/") || next.startsWith("//") || next.includes("\\")) return "/client/dashboard";
@@ -119,73 +115,16 @@ export default function RegisterClient() {
   
   const canSubmit = !policyLoading && !policyError && termsAccepted && isPasswordValid && passwordsMatch && formData.isNotUSCitizen && !loading && !googleLoading && formData.firstName && formData.lastName && formData.email && formData.phone && (accountType === "personal" || companyName.trim().length > 1);
 
-  const handleSendOtp = async (userObj: any) => {
-    setOtpLoading(true);
+  const resendSignupEmail = async () => {
+    if (resendTimer > 0 || !formData.email) return;
     setError(null);
-    const fullPhone = "+" + formData.dialCode.replace(/\D/g, "") + formData.phone.replace(/\D/g, "");
-
-    try {
-      const resp = await authFetch(userObj, '/api/auth/otp/send', {
-        method: 'POST',
-        body: JSON.stringify({ phoneNumber: fullPhone })
-      });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data.error || "Verification failed.");
-      setResendTimer(60);
-    } catch (err: any) {
-      setError(err.message || 'Verification token transmission failed.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
-
-  const handleSendEmailVerification = async (userObj: any) => {
-    if (!userObj) throw new Error("Your registration session has expired. Please sign in to request another verification email.");
-    const response = await authFetch(userObj, "/api/auth/email-verification/resend", { method: "POST" });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || "Verification email could not be sent.");
-    setResendTimer(60);
-  };
-
-  const handleVerifyOtp = async () => {
-    if (!otpCode || otpLoading || !auth.currentUser) return;
-    setOtpLoading(true);
-    setError(null);
-    const fullPhone = "+" + formData.dialCode.replace(/\D/g, "") + formData.phone.replace(/\D/g, "");
-
-    try {
-      const resp = await authFetch(auth.currentUser, '/api/auth/otp/verify', {
-        method: 'POST',
-        body: JSON.stringify({ phoneNumber: fullPhone, code: otpCode })
-      });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data.error || "Invalid code.");
-
-      const identityResponse = await authFetch(auth.currentUser, "/api/account/identity", {
-        method: "POST",
-        body: JSON.stringify({ referralCode: formData.partnerCode })
-      });
-      const identityData = await identityResponse.json().catch(() => ({}));
-      if (!identityResponse.ok) throw new Error(identityData.error || "Account identity setup failed.");
-      
-      setShowEmailStep(true);
-      setShowOtpStep(false);
-      await handleSendEmailVerification(auth.currentUser);
-    } catch (err: any) {
-      setError(err.message || 'The verification code is invalid or has expired.');
-    } finally {
-      setOtpLoading(false);
-    }
-  };
-
-  const recordTermsAcceptance = async (userObj: any) => {
-    if (!termsAccepted) throw new Error("Please accept the legal agreement before registering.");
-    const response = await authFetch(userObj, "/api/account/terms/accept", {
-      method: "POST",
-      body: JSON.stringify({ accepted: true, termsVersion: CURRENT_TERMS_VERSION }),
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email: formData.email.trim(),
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/sign-in-success")}` },
     });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.success !== true) throw new Error(result.error || "Your legal acceptance could not be recorded.");
+    if (resendError) setError(resendError.status === 429 ? "Too many requests. Wait a little before trying again." : "Unable to resend the verification email. Please try again shortly.");
+    else setResendTimer(60);
   };
 
   const handleGoogleRegister = async () => {
@@ -196,67 +135,20 @@ export default function RegisterClient() {
     if (policyLoading || policyError) { setError(policyError || "Registration requirements are still loading."); return; }
     if (phoneOtpRequired) { setError("Phone OTP is required by the platform. Please use email registration so your phone number can be verified."); return; }
     setGoogleLoading(true);
-    const provider = new GoogleAuthProvider();
-
     try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-
-      const docRef = doc(db, "users", user.uid);
-      const docSnap = await getDoc(docRef);
-
-      if (!docSnap.exists()) {
-        await setDoc(docRef, {
-          balance: 0,
-          equity: 0,
-          currency: "USD",
-          profile: {
-            firstName: user.displayName?.split(' ')[0] || "Trader",
-            lastName: user.displayName?.split(' ').slice(1).join(' ') || "",
-            fullName: user.displayName || "Trader",
-            email: user.email,
-            country: formData.country || "Global",
-            accountType,
-            ...(accountType === "corporate" ? { companyName: companyName.trim() } : {}),
-            createdAt: new Date().toISOString()
-          },
-          status: {
-            verificationStatus: "Not Verified",
-            role: "Trader",
-            createdAt: new Date().toISOString()
-          },
-          referral: {
-            referredBy: formData.partnerCode || null
-          },
-          preferences: {
-            language: "ENGLISH",
-            timezone: "UTC+0",
-            mfaEnabled: false
-          },
-          legalAcceptance: {
-            accepted: true,
-            version: CURRENT_TERMS_VERSION,
-            documentsAccepted: [...REGISTRATION_LEGAL_DOCUMENTS],
-            clientAcceptedAt: new Date().toISOString()
-          }
-        });
-      }
-
-      await recordTermsAcceptance(user);
-      if (!user.emailVerified) {
-        setFormData((previous) => ({ ...previous, email: user.email || previous.email }));
-        setShowEmailStep(true);
-        await handleSendEmailVerification(user);
-        setGoogleLoading(false);
-        return;
-      }
-      const identityResponse = await authFetch(user, "/api/account/identity", {
-        method: "POST",
-        body: JSON.stringify({ referralCode: docSnap.exists() ? "" : formData.partnerCode })
+      sessionStorage.setItem("varban_registration_metadata", JSON.stringify({
+        first_name: formData.firstName.trim(),
+        last_name: formData.lastName.trim(),
+        country: formData.country || "Global",
+        account_type: accountType,
+        company_name: accountType === "corporate" ? companyName.trim() : null,
+        referral_code: formData.partnerCode.trim() || null,
+        legal_acceptance: { accepted: true, version: CURRENT_TERMS_VERSION, documents: REGISTRATION_LEGAL_DOCUMENTS, accepted_at: new Date().toISOString() },
+      }));
+      await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/sign-in-success")}` },
       });
-      
-      setSuccess(true);
-      setTimeout(() => router.push(requestedDestination()), 1500);
     } catch (err: any) {
       setError(err.message || "Google Handshake Failed.");
       setGoogleLoading(false);
@@ -286,88 +178,41 @@ export default function RegisterClient() {
     setLoading(true);
 
     try {
-      const policyCheck = await checkWithFirebase(auth, formData.password);
-      if (!policyCheck.ok) {
-        setError(policyCheck.message || "Your password does not meet requirements.");
-        setLoading(false);
-        return;
-      }
-
-      let user: User;
-      try {
-        ({ user } = await createUserWithEmailAndPassword(auth, formData.email.trim(), formData.password));
-      } catch (createError: any) {
-        if (createError?.code !== "auth/email-already-in-use") throw createError;
-
-        // A previous attempt may have created the Firebase identity but failed
-        // while saving the profile or sending verification. Resume only when
-        // the supplied password proves ownership and the email is still unverified.
-        const existingCredential = await signInWithEmailAndPassword(auth, formData.email.trim(), formData.password);
-        if (existingCredential.user.emailVerified) {
-          await signOut(auth).catch(() => undefined);
-          throw new Error("An account with this email already exists. Please sign in instead.");
-        }
-        user = existingCredential.user;
-      }
-
-      const profileRef = doc(db, "users", user.uid);
-      const existingProfile = await getDoc(profileRef);
       const fullPhone = "+" + formData.dialCode.replace(/\D/g, "") + formData.phone.replace(/\D/g, "");
+      const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`;
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: formData.email.trim(),
+        password: formData.password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/sign-in-success")}`,
+          data: {
+            first_name: formData.firstName.trim(),
+            last_name: formData.lastName.trim(),
+            full_name: fullName,
+            phone: fullPhone,
+            country: formData.country,
+            account_type: accountType,
+            company_name: accountType === "corporate" ? companyName.trim() : null,
+            referral_code: formData.partnerCode.trim() || null,
+            legal_acceptance: { accepted: true, version: CURRENT_TERMS_VERSION, documents: REGISTRATION_LEGAL_DOCUMENTS, accepted_at: new Date().toISOString() },
+          },
+        },
+      });
+      if (signUpError) throw signUpError;
+      if (!data.user) throw new Error("Supabase did not create the account.");
 
-      if (!existingProfile.exists()) {
-        await setDoc(profileRef, {
-        balance: 0,
-        equity: 0,
-        currency: "USD",
-        profile: {
-          firstName: formData.firstName.trim(),
-          lastName: formData.lastName.trim(),
-          fullName: `${formData.firstName.trim()} ${formData.lastName.trim()}`,
-          email: formData.email.trim(),
-          phone: fullPhone,
-          country: formData.country,
-          accountType,
-          ...(accountType === "corporate" ? { companyName: companyName.trim() } : {}),
-          createdAt: new Date().toISOString()
-        },
-        status: {
-          verificationStatus: "Not Verified",
-          role: "Trader",
-          createdAt: new Date().toISOString(),
-          phoneVerified: false
-        },
-        referral: {
-          referredBy: formData.partnerCode.trim() || null
-        },
-        preferences: {
-          language: "ENGLISH",
-          timezone: "UTC+0",
-          mfaEnabled: false
-        },
-        legalAcceptance: {
-          accepted: true,
-          version: CURRENT_TERMS_VERSION,
-          documentsAccepted: [...REGISTRATION_LEGAL_DOCUMENTS],
-          clientAcceptedAt: new Date().toISOString()
-        }
-        });
-      }
-      await recordTermsAcceptance(user);
-      
-      void authFetch(user, "/api/account/identity", { method: "POST", body: JSON.stringify({ referralCode: formData.partnerCode }) }).catch(err => console.error("Account identity provisioning:", err));
-      
-      if (phoneOtpRequired) {
-        await handleSendOtp(user);
-        setShowOtpStep(true);
-      } else {
+      if (!data.session) {
+        setFormData((previous) => ({ ...previous, email: formData.email.trim() }));
         setShowEmailStep(true);
-        await handleSendEmailVerification(user);
+      } else {
+        setSuccess(true);
+        setTimeout(() => router.push(requestedDestination()), 1500);
       }
     } catch (err: any) {
       let msg = err?.message || "Registration failed.";
-      if (err?.code === 'auth/email-already-in-use') {
-        msg = "An account with this email already exists.";
-      }
+      if (err?.code === "user_already_exists" || err?.code === "email_exists") msg = "An account with this email already exists. Please sign in instead.";
+      else if (err?.code === "weak_password") msg = "Choose a stronger password that meets the requirements above.";
+      else if (err?.status === 429) msg = "Too many registration attempts. Wait a little and try again.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -667,14 +512,7 @@ export default function RegisterClient() {
                       />
                     </div>
 
-                    <button 
-                      onClick={handleVerifyOtp}
-                      disabled={otpCode.length < 6 || otpLoading}
-                      className="w-full btn-institutional-primary py-4 flex items-center justify-center gap-2 rounded-xl"
-                    >
-                      {otpLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-                      <span>{m(locale, "confirmToken")}</span>
-                    </button>
+                  <p className="text-xs text-[#6B7280]">Phone verification is required by the current registration policy. Supabase phone verification is not yet configured for this project. Contact support to complete registration.</p>
 
                     <div className="flex justify-between items-center px-1">
                       <span className="text-[9px] font-bold uppercase text-[#6B7280] flex items-center gap-1">
@@ -682,7 +520,7 @@ export default function RegisterClient() {
                       </span>
                       <button 
                         disabled={resendTimer > 0 || otpLoading}
-                        onClick={() => handleSendOtp(auth.currentUser)}
+                        onClick={() => setError("Phone verification is not yet configured for this Supabase project.")}
                         className="text-[9px] font-bold uppercase text-[#0055FF] hover:underline disabled:text-[#6B7280]"
                       >
                         {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend SMS"}
@@ -714,7 +552,7 @@ export default function RegisterClient() {
                     </ol>
                   </div>
                   {error && <p role="alert" className="text-sm text-[#C43D3D]">{error}</p>}
-                  <button type="button" onClick={() => handleSendEmailVerification(auth.currentUser).then(() => setError(null)).catch((err) => setError(err?.message || "Unable to resend the verification email."))} disabled={resendTimer > 0 || !auth.currentUser} className="w-full rounded-xl border border-[#E4E4E4] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:border-[#0055FF] disabled:cursor-not-allowed disabled:opacity-50">
+                  <button type="button" onClick={resendSignupEmail} disabled={resendTimer > 0 || !formData.email} className="w-full rounded-xl border border-[#E4E4E4] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:border-[#0055FF] disabled:cursor-not-allowed disabled:opacity-50">
                     {resendTimer > 0 ? "Resend available in " + resendTimer + "s" : "Resend verification email"}
                   </button>
                   <Link href="/login" className="inline-flex min-h-11 items-center justify-center text-xs font-bold uppercase tracking-wider text-[#0055FF] underline underline-offset-4">Continue to sign in</Link>

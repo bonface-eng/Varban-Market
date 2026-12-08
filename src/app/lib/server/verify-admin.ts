@@ -1,16 +1,14 @@
 import { NextRequest } from "next/server";
-import { firebaseConfig } from "@/firebase/config";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { hasValidAdminPinSession } from "@/app/lib/server/admin-pin";
-import { createAdminDocument, getAdminDocument } from "@/app/lib/server/firestore-admin-rest";
+import { createAdminDocument } from "@/app/lib/server/firestore-admin-rest";
 
 /**
  * @fileOverview Server-side admin verification for API routes.
  *
- * The caller sends its Firebase ID token as `Authorization: Bearer <token>`.
- * The token is validated by Google's Identity Toolkit (signature + expiry),
- * then admin authority is confirmed the same way firestore.rules does:
- * a verified super-admin email, or `users/{uid}.status.role == "Admin"` (read
- * through the server-only Firebase service account, never client input).
+ * The caller sends a Supabase access token as `Authorization: Bearer <token>`.
+ * Supabase Auth validates the signature and expiry. Admin authority is read
+ * from the server-only Supabase profile client, never from client input.
  * No client-supplied field is ever trusted.
  */
 
@@ -38,32 +36,22 @@ export async function verifyUser(req: NextRequest, options: { allowUnverified?: 
   const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) throw new AuthError("Authentication required.", 401);
   const idToken = match[1];
-
-  let lookup: Response;
+  const supabase = createAdminClient();
+  let account;
   try {
-    lookup = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${firebaseConfig.apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken }),
-        cache: "no-store",
-      }
-    );
+    const { data, error } = await supabase.auth.getUser(idToken);
+    if (error || !data.user) throw error || new Error("Invalid session");
+    account = data.user;
   } catch {
     throw new AuthError("Could not verify your session right now. Please try again.", 503);
   }
-  if (!lookup.ok) throw new AuthError("Invalid or expired session.", 401);
-  const payload = await lookup.json();
-  const account = payload?.users?.[0];
-  if (!account?.localId) throw new AuthError("Invalid or expired session.", 401);
-  const emailVerified = account.emailVerified === true;
+  const emailVerified = Boolean(account.email_confirmed_at);
   if (!emailVerified && options.allowUnverified !== true) {
     throw new AuthError("Verify your email address before using this service.", 403);
   }
 
   return {
-    uid: account.localId,
+    uid: account.id,
     email: String(account.email || "").toLowerCase(),
     emailVerified,
     idToken,
@@ -105,8 +93,10 @@ export async function verifyAdminIdentity(req: NextRequest): Promise<VerifiedUse
     let isAdmin = user.emailVerified && SUPER_ADMIN_EMAILS.includes(user.email);
     if (!isAdmin) {
       try {
-        const profile = await getAdminDocument(`users/${user.uid}`);
-        const role = String(profile?.status?.role || "").trim().toLowerCase();
+        const { data: profile, error } = await createAdminClient()
+          .from("profiles").select("role").eq("id", user.uid).maybeSingle();
+        if (error) throw error;
+        const role = String(profile?.role || "").trim().toLowerCase();
         isAdmin = role === "admin";
       } catch (roleReadError) {
         console.error("[Admin authorization] Server-side role lookup failed:", roleReadError instanceof Error ? roleReadError.message : "Unknown error");

@@ -4,15 +4,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { onAuthStateChanged, type User } from "firebase/auth";
-import { initializeFirebase } from "@/firebase";
+import { useUser } from "@/firebase";
 import { Check, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function SignInSuccessPage() {
   const router = useRouter();
-  const { auth } = initializeFirebase();
-  const [user, setUser] = useState<User | null>(null);
-  const [checking, setChecking] = useState(true);
+  const { user, loading } = useUser();
   const [destination, setDestination] = useState("/client/dashboard");
 
   useEffect(() => {
@@ -23,23 +20,15 @@ export default function SignInSuccessPage() {
         if (parsed.origin === window.location.origin) setDestination(parsed.pathname + parsed.search + parsed.hash);
       }
     } catch {}
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (!currentUser || !currentUser.emailVerified) {
-        router.replace("/login");
-        return;
-      }
-      setUser(currentUser);
-      setChecking(false);
-    });
-    return unsubscribe;
-  }, [auth, router]);
+    if (!loading && (!user || !user.emailVerified)) router.replace("/login");
+  }, [loading, user, router]);
 
   const continueToPlatform = () => {
     try { sessionStorage.removeItem("varban_signin_success_destination"); } catch {}
     router.replace(destination);
   };
 
-  if (checking || !user) {
+  if (loading || !user || !user.emailVerified) {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#F7F7F5] px-5">
         <p className="text-xs font-semibold text-[#66716B]" role="status">Verifying your session…</p>

@@ -2,7 +2,6 @@ import "server-only";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
-import { getStorage } from "firebase-admin/storage";
 import { firebaseConfig } from "@/firebase/config";
 import { parseServiceAccountJson } from "@/app/lib/server/firebase-service-account";
 
@@ -53,9 +52,4 @@ export function getAdminFirestore() {
 export function getAdminMessaging() {
   getAdminFirestore();
   return getMessaging();
-}
-
-export function getAdminStorageBucket() {
-  getAdminFirestore();
-  return getStorage().bucket(firebaseConfig.storageBucket);
 }

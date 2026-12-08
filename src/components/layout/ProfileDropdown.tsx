@@ -27,7 +27,7 @@ import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { clientCopy as c } from "@/app/lib/client-copy";
 import { cn } from "@/app/lib/utils";
-import { initializeFirebase } from "@/firebase";
+import { createClient } from "@/lib/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { LANGUAGE_LABELS, LocaleCode } from "@/app/lib/i18n-dictionary";
 
@@ -135,7 +135,7 @@ export default function ProfileDropdown({
         }
       }
       if (onSignOut) onSignOut();
-      else await initializeFirebase().auth.signOut();
+      else await createClient().auth.signOut();
     } catch (e) {
       console.error("Sign out failed:", e);
     } finally {

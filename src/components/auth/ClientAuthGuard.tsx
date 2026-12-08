@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { initializeFirebase, useUser } from "@/firebase";
+import { useUser } from "@/firebase";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
 
 /**
@@ -41,20 +41,10 @@ export default function ClientAuthGuard({ children }: { children: React.ReactNod
       setRestoringSession(true);
 
       try {
-        const { auth } = initializeFirebase();
-        const currentUser = auth.currentUser;
-        
-        // If we don't have a synchronous user, give the persistence layer a moment
-        if (!currentUser) {
-          // Wait briefly for persistence restoration
-          await new Promise(resolve => setTimeout(resolve, 300));
-        }
-
-        const freshUser = auth.currentUser;
-        if (freshUser) {
-          await freshUser.reload();
-          await freshUser.getIdToken(true); // Force refresh to verify session validity
-          if (!freshUser.emailVerified && active) {
+        if (user) {
+          await user.reload();
+          await user.getIdToken(true);
+          if (!user.emailVerified && active) {
             const next = pathname && pathname.startsWith("/") ? pathname : "/client/dashboard";
             router.replace(`/verify-email?next=${encodeURIComponent(next)}`);
           }
@@ -85,7 +75,7 @@ export default function ClientAuthGuard({ children }: { children: React.ReactNod
       window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("popstate", onPopState);
     };
-  }, [pathname, router]);
+  }, [pathname, router, user]);
 
   if (loading || restoringSession) return <LoadingOverlay message="" />;
   if (!user || !user.emailVerified) return null;
