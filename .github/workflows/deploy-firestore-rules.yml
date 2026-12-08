@@ -1,0 +1,36 @@
+name: Deploy Firestore rules (manual production approval)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Type DEPLOY_FIRESTORE_RULES to deploy rules to production"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-rules:
+    if: ${{ inputs.confirm_production == 'DEPLOY_FIRESTORE_RULES' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@latest
+      - name: Authenticate
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || { echo "Missing FIREBASE_SERVICE_ACCOUNT secret"; exit 1; }
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
+      - name: Deploy Firestore security rules only
+        run: firebase deploy --only firestore:rules --project studio-4710165847-c7c96 --non-interactive
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"

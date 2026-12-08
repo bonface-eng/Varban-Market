@@ -1,0 +1,104 @@
+{
+  "hero": {
+    "url": "https://media.marketmaker.cc/images/blog/tbricks-overview.png",
+    "width": 1920,
+    "height": 1080,
+    "hint": "institutional trading desk"
+  },
+  "hero_alt": {
+    "url": "https://mdb.ad-hoc-news.de/bild/bild-2672536_1200_0.webp",
+    "width": 1920,
+    "height": 1080,
+    "hint": "global trading floor"
+  },
+  "auth": {
+    "url": "/assets/auth.png",
+    "width": 1080,
+    "height": 1920,
+    "hint": "modern architecture"
+  },
+  "infrastructure": {
+    "url": "https://media.licdn.com/dms/image/v2/D4E12AQFvfkik_yDGcw/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1734100357636?e=2147483647&t=9WT22lCEtnPUAG7ArMGTg-gxvNMOU6bBqxWd4ZuIpV8&v=beta",
+    "width": 800,
+    "height": 600,
+    "hint": "server corridor"
+  },
+  "logo": {
+    "url": "https://picsum.photos/seed/varban_logo/180/40",
+    "width": 180,
+    "height": 40,
+    "hint": "company logo"
+  },
+  "terminal_showcase": {
+    "url": "https://g.foolcdn.com/editorial/images/863189/looking-at-stock-charts-on-laptop-and-smartphone_large.jpg",
+    "width": 800,
+    "height": 500,
+    "hint": "trading on laptop and smartphone"
+  },
+  "mobile_app_hero": {
+    "url": "https://g.foolcdn.com/editorial/images/863189/looking-at-stock-charts-on-laptop-and-smartphone_large.jpg",
+    "width": 1920,
+    "height": 1080,
+    "hint": "phone and laptop trading"
+  },
+  "mobile_showcase": {
+    "url": "/assets/mobile.jpg",
+    "width": 500,
+    "height": 900,
+    "hint": "Varban Markets mobile trading app"
+  },
+  "footer_banner": {
+    "url": "/assets/footer.jpg",
+    "width": 1920,
+    "height": 600,
+    "hint": "gold particles abstract"
+  },
+  "app_store": {
+    "url": "/assets/appstore.png",
+    "width": 135,
+    "height": 40,
+    "hint": "app store"
+  },
+  "google_play": {
+    "url": "/assets/google.png",
+    "width": 135,
+    "height": 40,
+    "hint": "google play"
+  },
+  "commodities_hero": {
+    "url": "https://goldbroker.com/media/cache/news_social/logo/6a2ac677e0137979943396.jpg",
+    "width": 1200,
+    "height": 600,
+    "hint": "gold and commodities"
+  },
+  "trading_lifestyle": {
+    "url": "https://www.stonex.com/en/-/media/project/gain-capital/stonex/stonex-pro/feature/liquidity-solutions/multi-asset-liquidity.png?h=396&iar=0&w=588",
+    "width": 1000,
+    "height": 1000,
+    "hint": "professional multi asset trading"
+  },
+  "forex_hero": {
+    "url": "https://www.stonex.com/en/-/media/project/gain-capital/stonex/stonex-pro/feature/liquidity-solutions/multi-asset-liquidity.png?h=396&iar=0&w=588",
+    "width": 1920,
+    "height": 800,
+    "hint": "professional forex trading"
+  },
+  "pro_hero": {
+    "url": "https://media.marketmaker.cc/images/blog/tbricks-overview.png",
+    "width": 1920,
+    "height": 800,
+    "hint": "institutional trading environment"
+  },
+  "mt5_hero": {
+    "url": "https://mdb.ad-hoc-news.de/bild/bild-2672536_1200_0.webp",
+    "width": 1200,
+    "height": 800,
+    "hint": "global trading floor"
+  },
+  "company_profile": {
+    "url": "https://netzbh.com/img/nosotros/netz-nosotros-dsktp.jpg",
+    "width": 1200,
+    "height": 700,
+    "hint": "corporate leadership meeting"
+  }
+}

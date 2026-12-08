@@ -1,0 +1,67 @@
+name: Responsive visual audit
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Exact Vercel preview URL to audit (defaults to this PR's Vercel preview alias)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install application dependencies
+        run: npm ci
+      - name: Install browser test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.55.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Detect optional authenticated browser state
+        id: auth-state
+        env:
+          AUTH_STATE_BASE64: ${{ secrets.PLAYWRIGHT_AUTH_STATE_BASE64 }}
+        run: |
+          if [ -n "$AUTH_STATE_BASE64" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare optional authenticated browser state
+        if: steps.auth-state.outputs.available == 'true'
+        env:
+          AUTH_STATE_BASE64: ${{ secrets.PLAYWRIGHT_AUTH_STATE_BASE64 }}
+        run: |
+          mkdir -p .playwright-auth
+          printf '%s' "$AUTH_STATE_BASE64" | base64 --decode > .playwright-auth/state.json
+          chmod 600 .playwright-auth/state.json
+          echo "AUTH_STORAGE_STATE_PATH=$GITHUB_WORKSPACE/.playwright-auth/state.json" >> "$GITHUB_ENV"
+      - name: Run responsive visual checks
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://varban-markets-git-audit-e2e-ui-admin-tra-c3c1e0-varban-limited.vercel.app' }}
+        run: npx playwright test --config=playwright.responsive.config.cjs
+      - name: Upload screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: varban-responsive-audit
+          path: |
+            test-results/responsive/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove temporary auth state
+        if: always()
+        run: rm -rf .playwright-auth

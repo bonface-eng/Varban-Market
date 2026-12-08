@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // KYC documents are private. Clients can only access files in their own
+    // folder; administrator review must use an authenticated server endpoint
+    // that verifies the administrator PIN and issues a short-lived URL.
+    match /users/{userId}/kyc/{fileName} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)|application/pdf');
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny: no public bucket access and no unreviewed upload paths.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

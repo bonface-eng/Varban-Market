@@ -1,0 +1,58 @@
+"use client";
+
+import { useState } from "react";
+import { useUser } from "@/firebase";
+import { authFetch } from "@/app/lib/auth-fetch";
+import { Card } from "@/components/ui/card";
+import { ShieldCheck, Clock3, Copy } from "lucide-react";
+
+export default function CryptoWithdrawForm() {
+  const { user } = useUser();
+  const [amount, setAmount] = useState("25");
+  const [address, setAddress] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [reference, setReference] = useState("");
+
+  const submit = async () => {
+    if (!user || busy) return;
+    setBusy(true); setStatus("Submitting your withdrawal request…"); setReference("");
+    try {
+      const response = await authFetch(user, "/api/client/crypto-withdrawals", {
+        method: "POST", body: JSON.stringify({ amountUsd: Number(amount), address: address.trim() }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not submit your crypto withdrawal.");
+      setReference(result.reference || result.withdrawalId);
+      setStatus(result.message || "Your request has entered the settlement queue.");
+      setAmount("25"); setAddress("");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not submit your crypto withdrawal.");
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <Card className="bg-white border-[#E4E4E4] p-6 sm:p-8 shadow-sm">
+      <div className="max-w-xl space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E4] bg-white"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tether%20USDT.png" alt="Tether USDT" className="h-8 w-8 rounded-full object-contain" /></div>
+          <div><h3 className="text-sm font-bold text-[#0A0A0A]">Withdraw USDT · TRC20</h3><p className="mt-1 text-xs leading-relaxed text-[#6B7280]">Request a crypto payout to your TRON wallet address. The request enters the settlement queue after submission.</p></div>
+        </div>
+        <div className="rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-4">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#30343B]"><Clock3 className="h-4 w-4" /> Settlement target: within 15 minutes</div>
+          <p className="mt-1 text-[11px] leading-relaxed text-[#6B7280]">This is a processing target after request acceptance, not a guarantee of blockchain confirmation. Account verification, review and network conditions may affect completion.</p>
+        </div>
+        <label className="block text-xs font-semibold text-[#30343B]">Amount (USD)
+          <input type="number" min="10" max="5000" step="0.01" inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#D9DDE2] bg-white px-4 text-sm text-[#0A0A0A]" />
+        </label>
+        <label className="block text-xs font-semibold text-[#30343B]">USDT destination address · TRON network
+          <input value={address} onChange={e => setAddress(e.target.value)} maxLength={40} autoCapitalize="off" autoCorrect="off" spellCheck={false} placeholder="Enter TRON address beginning with T" className="mt-2 min-h-12 w-full rounded-xl border border-[#D9DDE2] bg-white px-4 text-xs font-mono text-[#0A0A0A]" />
+        </label>
+        <p className="text-[11px] leading-relaxed text-[#6B7280]">Only USDT on TRON (TRC20) is supported. Sending to an address on another network may result in permanent loss. Check the address carefully before submitting.</p>
+        <button type="button" onClick={submit} disabled={busy || !address.trim()} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#0A0A0A] px-6 text-xs font-bold text-white disabled:opacity-50">{busy ? "Submitting…" : "Request crypto withdrawal"}</button>
+        {status && <div role="status" aria-live="polite" className="rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-4 text-xs leading-relaxed text-[#30343B]">{reference && <div className="mb-2 flex items-center justify-between gap-2"><strong>Reference: {reference}</strong><button type="button" onClick={() => navigator.clipboard?.writeText(reference)} aria-label="Copy withdrawal reference"><Copy className="h-4 w-4" /></button></div>}{status}</div>}
+        <p className="flex items-center gap-2 text-[10px] text-[#6B7280]"><ShieldCheck className="h-4 w-4" /> Funds are reserved on submission. Transfers are recorded only after settlement verification.</p>
+      </div>
+    </Card>
+  );
+}

@@ -1,0 +1,430 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Official phone values are stored as an international dial code, a space,
+    // and a subscriber number. Keep the user profile and account-level alias in sync.
+    function isValidOfficialPhone(value) {
+      return value is string
+        && value.size() >= 10
+        && value.size() <= 26
+        && value.matches('^[+][1-9][0-9]{0,3} [0-9][0-9 ()-]{5,17}$');
+    }
+
+    function validOfficialPhoneUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let profile = request.resource.data.get('profile', {});
+      return (
+          !changed.hasAny(['phoneNumber'])
+          || (
+            isValidOfficialPhone(request.resource.data.phoneNumber)
+            && profile is map
+            && profile.get('phone', '') == request.resource.data.phoneNumber
+          )
+        )
+        && (
+          !changed.hasAny(['profile'])
+          || !profile.keys().hasAny(['phone'])
+          || (
+            isValidOfficialPhone(profile.phone)
+            && (!request.resource.data.keys().hasAny(['phoneNumber']) || request.resource.data.phoneNumber == profile.phone)
+          )
+        );
+    }
+
+    function isKycSubmissionUpdate() {
+      let oldStatus = resource.data.get('status', {});
+      let newStatus = request.resource.data.get('status', {});
+      return newStatus is map
+        && newStatus.get('verificationStatus', '') == 'Pending'
+        && oldStatus.get('verificationStatus', 'Not Verified') == 'Not Verified'
+        && newStatus.diff(oldStatus).affectedKeys()
+          .hasOnly(['verificationStatus', 'kycSubmittedAt']);
+    }
+
+    function hasAdminPinSession() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/adminPinSessions/$(request.auth.uid))
+        && get(/databases/$(database)/documents/adminPinSessions/$(request.auth.uid)).data.expiresAt is timestamp
+        && get(/databases/$(database)/documents/adminPinSessions/$(request.auth.uid)).data.expiresAt > request.time;
+    }
+
+    function marketEntryAllowed(symbol) {
+      let controlsPath = /databases/$(database)/documents/settings/market_controls;
+      return !exists(controlsPath) || (
+        get(controlsPath).data.get('globalHalt', false) != true
+        && get(controlsPath).data.get('maintenanceMode', false) != true
+        && get(controlsPath).data.get('instrumentStatuses', {}).get(symbol, 'Open') == 'Open'
+      );
+    }
+
+    function isAdmin() {
+      return signedIn() && hasAdminPinSession() && (
+        (request.auth.token.email_verified == true &&
+          request.auth.token.email in ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com']) ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status.role in ['Admin', 'admin', 'ADMIN'])
+      );
+    }
+
+    // Collection-group reads are restricted to administrators.
+    match /{path=**}/transactions/{txId} { allow read, list: if isAdmin(); }
+    match /{path=**}/positions/{posId} { allow read, list: if isAdmin(); }
+    match /{path=**}/kyc_submissions/{subId} { allow read, list: if isAdmin(); }
+    match /{path=**}/messages/{msgId} { allow read, list: if isAdmin(); }
+
+    function hasAcceptedRegistrationTerms() {
+      let legal = request.resource.data.get('legalAcceptance', {});
+      let documents = legal.get('documentsAccepted', []);
+      return legal is map
+        && legal.get('accepted', false) == true
+        && legal.get('version', '') == '2026-11-18'
+        && legal.get('clientAcceptedAt', '') is string
+        && documents is list
+        && documents.size() == 8
+        && documents.hasAll([
+          '/terms', '/terms/privacy', '/terms/risk-disclosure', '/terms/aml-kyc',
+          '/terms/trading-rules', '/terms/fees', '/terms/complaints', '/terms/market-data'
+        ]);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+        && hasAcceptedRegistrationTerms()
+        && request.resource.data.status.role == 'Trader'
+        && request.resource.data.balance == 0
+        && request.resource.data.equity == 0
+        && request.resource.data.status.verificationStatus == 'Not Verified'
+        && !request.resource.data.keys().hasAny(['accountNumber', 'referralCode', 'mpesaPendingPaymentId', 'withdrawalPendingId']);
+      
+      allow update: if (isAdmin() && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['balance', 'equity', 'tradingPermissions', 'derivedLiveTradingConsent', 'standardLiveTradingConsent'])) || (
+        isOwner(userId)
+        && validOfficialPhoneUpdate()
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['balance', 'equity', 'referral', 'role', 'accountNumber', 'referralCode', 'mpesaPendingPaymentId', 'withdrawalPendingId', 'tradingPermissions', 'derivedLiveTradingConsent', 'standardLiveTradingConsent'])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status'])
+          || isKycSubmissionUpdate()
+        )
+      );
+      allow delete: if isAdmin();
+
+      match /devicePreferences/{deviceId} {
+        function validDevicePreferences(data) {
+          return data.uid == userId
+            && data.deviceId == deviceId
+            && data.preferences is map
+            && data.preferences.keys().hasAll(['notifications', 'geolocation', 'camera', 'microphone'])
+            && data.preferences.keys().hasOnly(['notifications', 'geolocation', 'camera', 'microphone'])
+            && data.preferences.notifications is bool
+            && data.preferences.geolocation is bool
+            && data.preferences.camera is bool
+            && data.preferences.microphone is bool
+            && data.browserPermissions is map
+            && data.browserPermissions.keys().hasAll(['notifications', 'geolocation', 'camera', 'microphone'])
+            && data.browserPermissions.keys().hasOnly(['notifications', 'geolocation', 'camera', 'microphone'])
+            && data.browserPermissions.notifications in ['granted', 'denied', 'prompt', 'unsupported', 'unknown']
+            && data.browserPermissions.geolocation in ['granted', 'denied', 'prompt', 'unsupported', 'unknown']
+            && data.browserPermissions.camera in ['granted', 'denied', 'prompt', 'unsupported', 'unknown']
+            && data.browserPermissions.microphone in ['granted', 'denied', 'prompt', 'unsupported', 'unknown']
+            && data.createdAt is number
+            && data.updatedAt is number
+            && data.keys().hasAll(['uid', 'deviceId', 'preferences', 'browserPermissions', 'createdAt', 'updatedAt'])
+            && data.keys().hasOnly(['uid', 'deviceId', 'preferences', 'browserPermissions', 'createdAt', 'updatedAt']);
+        }
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validDevicePreferences(request.resource.data);
+        allow update: if isOwner(userId)
+          && validDevicePreferences(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      match /tutorialProgress/{tutorialId} {
+        function validTutorialProgress(data) {
+          return data.uid == userId
+            && data.tutorialId == tutorialId
+            && data.completed is bool
+            && data.dismissed is bool
+            && data.currentStep is number && data.currentStep >= 0 && data.currentStep <= 50
+            && data.totalSteps is number && data.totalSteps >= 1 && data.totalSteps <= 50
+            && data.updatedAt is number
+            && (!('completedAt' in data) || data.completedAt is number)
+            && data.keys().hasAll(['uid', 'tutorialId', 'completed', 'dismissed', 'currentStep', 'totalSteps', 'updatedAt'])
+            && data.keys().hasOnly(['uid', 'tutorialId', 'completed', 'dismissed', 'currentStep', 'totalSteps', 'updatedAt', 'completedAt']);
+        }
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validTutorialProgress(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+
+      match /transactions/{txId} {
+        allow read, list: if isOwner(userId) || isAdmin();
+        allow create, update, delete: if false;
+      }
+
+      match /positions/{positionId} {
+        allow read, list: if isOwner(userId) || isAdmin();
+
+        allow create: if isOwner(userId)
+          && request.resource.data.isDemo == true
+          && request.resource.data.stake is number
+          && request.resource.data.stake >= 0.1
+          && request.resource.data.stake <= 1000000
+          && request.resource.data.status in ['Open', 'Pending']
+          && marketEntryAllowed(request.resource.data.instrument)
+          && (!('profit' in request.resource.data) || request.resource.data.profit == 0)
+          && request.resource.data.keys().hasOnly([
+            'id', 'instrument', 'symbol', 'vector', 'side', 'stake', 'entryPrice', 'status',
+            'isDemo', 'timestamp', 'openedAt', 'filledAt', 'kind', 'orderType', 'limitPrice', 'sl',
+            'tp', 'leverage', 'positionSize', 'duration', 'expiresAt',
+            'type', 'digit', 'multiplier', 'payout', 'entryTick',
+            'entryTime', 'unit', 'resetTick', 'automationId', 'strategyId',
+            'signal', 'signalPrice', 'algorithmAudit', 'pricing'
+          ]);
+
+        allow update: if (isAdmin() || (
+          isOwner(userId)
+          && resource.data.isDemo == true
+          && request.resource.data.isDemo == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'exitPrice', 'profit', 'closedAt', 'closeReason',
+            'filledAt', 'entryPrice', 'resetPrice', 'resetTick',
+            'result', 'earlyExit', 'automationSettlementProcessed'
+          ])
+          && (request.resource.data.status != 'Open' || resource.data.status == 'Open' || marketEntryAllowed(resource.data.instrument))
+        ));
+        allow delete: if isAdmin() || (
+          isOwner(userId)
+          && resource.data.isDemo == true
+          && resource.data.status == 'Pending'
+        );
+      }
+
+      match /kyc_submissions/{submissionId} {
+        allow read, list: if isOwner(userId) || isAdmin();
+        allow create: if isOwner(userId)
+          && request.resource.data.status == 'Pending'
+          && request.resource.data.keys().hasOnly([
+            'type', 'status', 'storageKey', 'createdAt', 'submittedAt',
+            'documentType', 'documentCountry', 'documentNumber',
+            'backKey', 'selfieKey', 'faceCheck'
+          ])
+          && request.resource.data.storageKey is string
+          && request.resource.data.storageKey.matches('users/' + userId + '/kyc/.*')
+          && request.resource.data.selfieKey is string
+          && request.resource.data.selfieKey.matches('users/' + userId + '/kyc/.*')
+          && (!('backKey' in request.resource.data)
+            || request.resource.data.backKey == null
+            || (request.resource.data.backKey is string
+              && request.resource.data.backKey.matches('users/' + userId + '/kyc/.*')));
+        allow update, delete: if isAdmin();
+      }
+
+      match /automationEntitlements/{templateId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow create, update, delete: if false;
+      }
+
+      match /priceAlerts/{alertId} {
+        function isValidPriceAlertData(data) {
+          return data.uid == userId
+            && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+            && data.symbol is string && data.symbol.size() >= 2 && data.symbol.size() <= 32
+            && data.instrumentName is string && data.instrumentName.size() >= 1 && data.instrumentName.size() <= 80
+            && data.marketType in ['STANDARD', 'DERIVED']
+            && data.condition in ['ABOVE', 'BELOW', 'CROSSES']
+            && data.targetPrice is number && data.targetPrice > 0 && data.targetPrice <= 10000000
+            && (!('referencePrice' in data) || data.referencePrice == null || (data.referencePrice is number && data.referencePrice > 0))
+            && data.repeat is bool
+            && data.cooldownSeconds is number && data.cooldownSeconds >= 0 && data.cooldownSeconds <= 86400
+            && data.status in ['Active', 'Triggered', 'Paused']
+            && data.channels is map
+            && data.channels.keys().hasAll(['push', 'inApp'])
+            && data.channels.keys().hasOnly(['push', 'inApp'])
+            && data.channels.push is bool && data.channels.inApp is bool
+            && data.note is string && data.note.size() <= 160
+            && data.triggerCount is number && data.triggerCount >= 0
+            && (!('lastCheckedPrice' in data) || data.lastCheckedPrice == null || data.lastCheckedPrice is number)
+            && (!('lastTriggeredPrice' in data) || data.lastTriggeredPrice == null || data.lastTriggeredPrice is number)
+            && (!('lastTriggeredAt' in data) || data.lastTriggeredAt == null || data.lastTriggeredAt is number)
+            && data.createdAt is number && data.updatedAt is number
+            && data.keys().hasAll([
+              'id', 'uid', 'symbol', 'instrumentName', 'marketType', 'condition',
+              'targetPrice', 'repeat', 'cooldownSeconds', 'status', 'channels',
+              'note', 'triggerCount', 'createdAt', 'updatedAt'
+            ])
+            && data.keys().hasOnly([
+              'id', 'uid', 'symbol', 'instrumentName', 'marketType', 'condition',
+              'targetPrice', 'referencePrice', 'repeat', 'cooldownSeconds', 'status',
+              'channels', 'note', 'triggerCount', 'lastCheckedPrice',
+              'lastTriggeredPrice', 'lastTriggeredAt', 'createdAt', 'updatedAt'
+            ]);
+        }
+
+        allow read, list: if isOwner(userId) || isAdmin();
+        allow create: if (isOwner(userId) || isAdmin())
+          && alertId == request.resource.data.id
+          && request.resource.data.status == 'Active'
+          && request.resource.data.triggerCount == 0
+          && isValidPriceAlertData(request.resource.data);
+        allow update: if isAdmin() || (
+          isOwner(userId)
+          && isValidPriceAlertData(request.resource.data)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'targetPrice', 'referencePrice', 'condition', 'repeat', 'cooldownSeconds',
+            'status', 'channels', 'note', 'triggerCount', 'lastCheckedPrice',
+            'lastTriggeredPrice', 'lastTriggeredAt', 'updatedAt'
+          ])
+        );
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /fcmTokens/{tokenId} {
+        function isValidFcmTokenData(data) {
+          return data.uid == userId
+            && data.id is string && data.id.size() >= 8 && data.id.size() <= 128
+            && data.token is string && data.token.size() >= 16 && data.token.size() <= 4096
+            && data.platform in ['web']
+            && data.deviceLabel is string && data.deviceLabel.size() >= 1 && data.deviceLabel.size() <= 120
+            && data.userAgent is string && data.userAgent.size() <= 240
+            && data.enabled is bool
+            && (!('lastDeliveredAt' in data) || data.lastDeliveredAt == null || data.lastDeliveredAt is number)
+            && (!('lastError' in data) || data.lastError == null || (data.lastError is string && data.lastError.size() <= 240))
+            && data.createdAt is number && data.updatedAt is number
+            && data.keys().hasAll([
+              'id', 'uid', 'token', 'platform', 'deviceLabel', 'userAgent',
+              'enabled', 'createdAt', 'updatedAt'
+            ])
+            && data.keys().hasOnly([
+              'id', 'uid', 'token', 'platform', 'deviceLabel', 'userAgent',
+              'enabled', 'lastDeliveredAt', 'lastError', 'createdAt', 'updatedAt'
+            ]);
+        }
+
+        allow read, list: if isOwner(userId) || isAdmin();
+        allow create: if (isOwner(userId) || isAdmin())
+          && tokenId == request.resource.data.id
+          && isValidFcmTokenData(request.resource.data);
+        allow update: if isAdmin() || (
+          isOwner(userId)
+          && isValidFcmTokenData(request.resource.data)
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.id == resource.data.id
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'token', 'deviceLabel', 'userAgent', 'enabled', 'lastDeliveredAt', 'lastError', 'updatedAt'
+          ])
+        );
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /{sub}/{docId} {
+        allow read: if (isOwner(userId) || isAdmin())
+          && sub in ['watchlist', 'forexWatchlist', 'derivedWatchlist', 'notifications', 'sessions', 'bots'];
+        allow create, update: if isAdmin() || (
+          isOwner(userId)
+          && sub in ['watchlist', 'forexWatchlist', 'derivedWatchlist', 'notifications', 'sessions', 'bots']
+        );
+        allow delete: if isAdmin() || (
+          isOwner(userId) && sub in ['watchlist', 'forexWatchlist', 'derivedWatchlist', 'notifications', 'sessions', 'bots']
+        );
+      }
+    }
+
+    match /conversations/{convId} {
+      allow read, list: if isAdmin() || (signedIn() && convId == 'sess_' + request.auth.uid);
+      allow create: if signedIn() && convId == 'sess_' + request.auth.uid;
+      allow update: if isAdmin() || (signedIn() && convId == 'sess_' + request.auth.uid);
+      allow delete: if isAdmin();
+      match /messages/{msgId} {
+        allow read, write, list: if isAdmin() || (signedIn() && convId == 'sess_' + request.auth.uid);
+      }
+    }
+
+    // M-Pesa payment orchestration and replay-protection records are server-only.
+    // These are written by trusted API routes using the Admin SDK, never by browsers.
+    match /mpesaIdempotency/{recordId} { allow read, write: if false; }
+    match /mpesaCallbackTokens/{tokenId} { allow read, write: if false; }
+    match /adminMpesaPromptRateLimits/{adminId} { allow read, write: if false; }
+
+    match /error_reports/{reportId} {
+      allow create: if signedIn();
+      allow read, list: if isAdmin();
+    }
+
+    match /challenges/{uid} { allow read, write: if false; }
+    match /otp_codes/{uid} { allow read, write: if false; }
+    match /contact_messages/{msgId} {
+      allow create: if true;
+      allow read, list, write: if isAdmin();
+    }
+    match /articles/{articleId} {
+      allow read, list: if true;
+      allow write: if isAdmin();
+    }
+    match /news_cache/{itemId} {
+      allow read, list: if true;
+      allow write: if isAdmin();
+    }
+    match /site_profile/{docId} {
+      allow read, list: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{settingId} {
+      allow read, list: if isAdmin() || (signedIn() && settingId == 'market_controls');
+      allow write: if isAdmin() && settingId != 'market_controls';
+    }
+    match /certificates/{docId} {
+      allow read, list: if resource.data.visible == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /adminLogs/{logId} {
+      allow create, update, delete: if false;
+      allow read, list: if isAdmin();
+    }
+    match /adminSecurity/{uid} {
+      allow read, write: if false;
+    }
+    match /adminPinSessions/{uid} {
+      allow read, write: if false;
+    }
+    match /derivedLiveLedger/{entryId} { allow read, write: if false; }
+    match /derivedLiveCustomerEscrow/{uid} { allow read, write: if false; }
+    match /derivedLiveAccounts/{accountId} { allow read, write: if false; }
+    match /derivedLiveMarketRisk/{symbol} { allow read, write: if false; }
+    match /derivedLiveUserRisk/{uid} { allow read, write: if false; }
+    match /derivedLiveAudit/{eventId} { allow read, write: if false; }
+    match /derivedLiveSettlementQueue/{contractId} { allow read, write: if false; }
+    match /derivedLiveAutomationQueue/{jobId} { allow read, write: if false; }
+    match /derivedLiveApprovers/{uid} { allow read, write: if false; }
+    match /derivedLiveApprovalProposals/{domain} { allow read, write: if false; }
+    match /derivedLiveTreasuryApprovers/{uid} { allow read, write: if false; }
+    match /derivedLiveTreasuryProposal/{proposalId} { allow read, write: if false; }
+    match /derivedLiveModelValidationProposal/{proposalId} { allow read, write: if false; }
+    match /systemControls/{controlId} { allow read, write: if false; }
+    match /liveOrderIntents/{intentId} { allow read, write: if false; }
+    match /liveExecutions/{executionId} { allow read, write: if false; }
+    match /liveExecutionExceptions/{exceptionId} { allow read, write: if false; }
+    match /liveLedger/{entryId} { allow read, write: if false; }
+    match /liveCustomerEscrow/{uid} { allow read, write: if false; }
+    match /liveUserRisk/{uid} { allow read, write: if false; }
+    match /liveExecutionAudit/{eventId} { allow read, write: if false; }
+    match /liveStops/{stopId} { allow read, write: if false; }
+    match /derivedLiveProposals/{proposalId} { allow read, write: if false; }
+    match /standardLiveTreasuryProposals/{proposalId} { allow read, write: if false; }
+    match /standardLiveReleaseProposals/{proposalId} { allow read, write: if false; }
+    match /standardLiveReleaseAdministrators/{docId} { allow read, write: if false; }
+    match /standardLiveQuotes/{quoteId} { allow read, write: if false; }
+    match /standardLiveHouseExposure/{docId} {
+      allow read, write: if false;
+      match /bySymbol/{symbol} { allow read, write: if false; }
+    }
+  }
+}

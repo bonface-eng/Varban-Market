@@ -1,0 +1,43 @@
+name: Trading ledger emulator verification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/app/lib/server/trading/**"
+      - "src/app/lib/server/derived-live-execution.ts"
+      - "src/app/lib/server/deriv-public-api.ts"
+      - "src/app/api/derived/live/**"
+      - "src/app/api/trade/live/**"
+      - "tests/integration/**"
+      - "tests/unit/**"
+      - "tests/rules/**"
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - "firebase.json"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firestore-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Standard REAL ledger integration
+        run: npm run test:standard:emulator
+      - name: Derived REAL ledger and settlement integration
+        run: npm run test:derived:emulator
+      - name: Firestore security rules
+        run: npm run test:rules

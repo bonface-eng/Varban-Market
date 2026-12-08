@@ -1,0 +1,24 @@
+{
+  "crons": [
+    {
+      "path": "/api/derived/settle",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/withdrawals/auto-dispatch",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/trade/stop-out",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/alerts/evaluate",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/cron/mpesa/reconcile",
+      "schedule": "*/2 * * * *"
+    }
+  ]
+}

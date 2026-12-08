@@ -1,0 +1,143 @@
+name: Security validation
+
+on:
+  push:
+    branches:
+      - main
+      - security-hardening-nov-2026
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-validation:
+    name: Firestore rules, Supabase migration and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: varban_security_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d varban_security_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up Java for Firestore emulator
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Firestore security rules tests
+        run: npm run test:rules
+
+      - name: Validate Supabase hardening migration
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: varban_security_test
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE SCHEMA auth;
+          CREATE FUNCTION auth.uid() RETURNS uuid
+            LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+          CREATE FUNCTION auth.jwt() RETURNS jsonb
+            LANGUAGE sql STABLE AS $$ SELECT '{}'::jsonb $$;
+          CREATE TABLE public.profiles (
+            id uuid PRIMARY KEY,
+            role text,
+            balance numeric,
+            equity numeric,
+            verification_status text
+          );
+          CREATE TABLE public.news_cache (id text PRIMARY KEY);
+          CREATE TABLE public.transactions (id uuid PRIMARY KEY, user_id uuid);
+          CREATE TABLE public.positions (id uuid PRIMARY KEY, user_id uuid);
+          -- Seed permissive legacy policies to prove the migration removes them.
+          CREATE POLICY "Legacy open profile" ON public.profiles
+            FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+          CREATE POLICY "Legacy transaction writes" ON public.transactions
+            FOR ALL TO authenticated USING (true) WITH CHECK (true);
+          CREATE POLICY "Legacy position writes" ON public.positions
+            FOR ALL TO authenticated USING (true) WITH CHECK (true);
+          CREATE POLICY "Legacy news writes" ON public.news_cache
+            FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);
+          SQL
+          psql -v ON_ERROR_STOP=1 -f SUPABASE_SECURITY_HARDENING.sql
+          # Verify the migration is idempotent as well as syntactically valid.
+          psql -v ON_ERROR_STOP=1 -f SUPABASE_SECURITY_HARDENING.sql
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF EXISTS (
+              SELECT 1
+              FROM pg_class
+              WHERE oid IN (
+                'public.profiles'::regclass,
+                'public.news_cache'::regclass,
+                'public.transactions'::regclass,
+                'public.positions'::regclass
+              )
+              AND NOT relrowsecurity
+            ) THEN
+              RAISE EXCEPTION 'RLS is not enabled on every protected table';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_policies
+              WHERE schemaname = 'public' AND tablename = 'news_cache'
+                AND policyname = 'Public read news cache' AND cmd = 'SELECT'
+            ) THEN
+              RAISE EXCEPTION 'Public news cache read policy was not installed';
+            END IF;
+            IF EXISTS (
+              SELECT 1 FROM pg_policies
+              WHERE schemaname = 'public' AND tablename IN ('transactions', 'positions')
+                AND cmd <> 'SELECT'
+            ) THEN
+              RAISE EXCEPTION 'Write policy found on transactions or positions';
+            END IF;
+            IF EXISTS (
+              SELECT 1 FROM pg_policies
+              WHERE schemaname = 'public' AND tablename = 'profiles'
+                AND 'anon' = ANY(roles)
+            ) THEN
+              RAISE EXCEPTION 'Anonymous profile policy survived migration';
+            END IF;
+          END;
+          $$;
+          SQL
+
+      - name: Build production application
+        run: npm run build

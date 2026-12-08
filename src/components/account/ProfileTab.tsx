@@ -1,0 +1,462 @@
+'use client';
+
+import AppSelect from "@/components/ui/app-select";
+
+/**
+ * @fileOverview Profile Management Tab.
+ * Collects required profile data and stores the customer's official payment phone number.
+ */
+
+import React, { useState, useEffect } from 'react';
+import { User, Loader2, Info, MapPin, Briefcase, Globe, Smartphone } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { COUNTRIES } from '@/app/lib/countries';
+import { cn } from '@/app/lib/utils';
+import { useUser, useFirestore } from '@/firebase';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { getProfileGaps, ageFromDate, isValidPhone, MIN_AGE_YEARS, ProfileGap } from '@/app/lib/profile-completion';
+import StatusDialog, { DialogStatus } from '@/components/shared/StatusDialog';
+import ProfileImageManager from '@/components/account/ProfileImageManager';
+import { authFetch } from '@/app/lib/auth-fetch';
+import { useTranslation } from '@/app/lib/i18n-context';
+import { clientCopy as c } from '@/app/lib/client-copy';
+
+const todayMinusYears = (years: number) => {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - years);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+};
+
+interface ProfileTabProps {
+  showGateBanner?: boolean;
+  onCompleted?: () => void;
+}
+
+export default function ProfileTab({ showGateBanner = false, onCompleted }: ProfileTabProps = {}) {
+  const { user } = useUser();
+  const { locale } = useTranslation();
+  const countryNames = new Intl.DisplayNames([locale], { type: "region" });
+  const db = useFirestore();
+  
+  const [profileData, setProfileData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [storedGaps, setStoredGaps] = useState<ProfileGap[]>([]);
+  
+
+  const [dialog, setDialog] = useState<{ status: DialogStatus; title: string; message: string }>({
+    status: null,
+    title: '',
+    message: ''
+  });
+
+  const [form, setForm] = useState({
+    firstName: "", 
+    lastName: "", 
+    phone: "", 
+    dateOfBirth: "",
+    country: "", 
+    dialCode: "+44",
+    addressLine1: "",
+    addressLine2: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    accountPurpose: "",
+    originFunds: "",
+    netWorth: "",
+    annualIncome: "",
+    tradeForecast: "",
+    education: "",
+    employmentStatus: "",
+    sourceWealth: ""
+  });
+
+  useEffect(() => {
+    async function loadProfile() {
+      if (!user?.uid || !db) return;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        const data: any = snap.exists() ? snap.data() : null;
+        setProfileData(data);
+        setStoredGaps(getProfileGaps(data));
+        
+        if (data) {
+          const p = data?.profile ?? {};
+          const inv = data?.investor ?? {};
+          const rawPhone: string = typeof p?.phone === 'string' ? p.phone : "";
+          const phoneParts = rawPhone.split(' ');
+          
+          setForm({
+            firstName: p?.firstName || "",
+            lastName: p?.lastName || "",
+            phone: phoneParts.length > 1 ? phoneParts.slice(1).join(' ') : rawPhone,
+            dateOfBirth: typeof p?.dateOfBirth === 'string' ? p.dateOfBirth : "",
+            country: p?.country || "",
+            dialCode: phoneParts.length > 1 ? phoneParts[0] : "+44",
+            addressLine1: p?.addressLine1 || "",
+            addressLine2: p?.addressLine2 || "",
+            city: p?.city || "",
+            state: p?.state || "",
+            zipCode: p?.zipCode || "",
+            accountPurpose: inv?.accountPurpose || "",
+            originFunds: inv?.originFunds || "",
+            netWorth: inv?.netWorth || "",
+            annualIncome: inv?.annualIncome || "",
+            tradeForecast: inv?.tradeForecast || "",
+            education: inv?.education || "",
+            employmentStatus: inv?.employmentStatus || "",
+            sourceWealth: inv?.sourceWealth || ""
+          });
+        }
+      } catch (err: any) {
+        console.error("Profile Fetch Error:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadProfile();
+  }, [user?.uid, db]);
+
+  const cleanPhone = `${form.dialCode} ${form.phone}`.trim();
+  
+  const formDoc = {
+    profile: {
+      firstName: form.firstName, lastName: form.lastName, dateOfBirth: form.dateOfBirth,
+      phone: cleanPhone, country: form.country, addressLine1: form.addressLine1,
+      city: form.city, zipCode: form.zipCode,
+    },
+    investor: {
+      accountPurpose: form.accountPurpose, employmentStatus: form.employmentStatus,
+      sourceWealth: form.sourceWealth, annualIncome: form.annualIncome,
+      netWorth: form.netWorth, originFunds: form.originFunds,
+    },
+  };
+
+  const formGaps = getProfileGaps(formDoc);
+  const gapKeys = new Set(formGaps.map(g => g.key));
+  const dobAge = ageFromDate(form.dateOfBirth);
+
+  const fieldError = (key: string): string | null => {
+    if (!submitted || !gapKeys.has(key)) return null;
+    if (key === 'dateOfBirth') {
+      if (dobAge === null) return c(locale, 'dobInvalid');
+      return c(locale, 'ageRequired');
+    }
+    if (key === 'phone') return isValidPhone(cleanPhone) ? null : c(locale, 'phoneInvalid');
+    return c(locale, 'fieldRequired');
+  };
+
+  const gapLabel = (key: string) => {
+    const mapped: Record<string, string> = {
+      phone: "phoneVerification",
+      country: "countryResidence",
+      addressLine1: "streetAddress",
+      zipCode: "postalCode",
+      dateOfBirth: "dateOfBirthGap",
+    };
+    return c(locale, mapped[key] || key);
+  };
+
+  const errText = (key: string) => {
+    const msg = fieldError(key);
+    return msg ? <p role="alert" className="text-[9px] font-bold uppercase text-[#C43D3D] mt-1">{msg}</p> : null;
+  };
+
+  const errBorder = (key: string) => (fieldError(key) ? ' !border-[#C43D3D]' : '');
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user?.uid || !db || isSaving) return;
+    setSubmitted(true);
+    if (formGaps.length > 0) return;
+    setIsSaving(true);
+    
+    try {
+      const fullName = `${form.firstName.trim()} ${form.lastName.trim()}`.trim();
+      const nowIso = new Date().toISOString();
+      
+      await setDoc(doc(db, 'users', user.uid), {
+        profile: {
+          firstName: form.firstName.trim(),
+          lastName: form.lastName.trim(),
+          fullName,
+          dateOfBirth: form.dateOfBirth,
+          phone: cleanPhone,
+          country: form.country,
+          addressLine1: form.addressLine1.trim(),
+          addressLine2: form.addressLine2.trim(),
+          city: form.city.trim(),
+          state: form.state.trim(),
+          zipCode: form.zipCode.trim(),
+          profileCompleted: true,
+          completedAt: nowIso
+        },
+        phoneNumber: cleanPhone,
+        investor: {
+          accountPurpose: form.accountPurpose,
+          originFunds: form.originFunds,
+          netWorth: form.netWorth,
+          annualIncome: form.annualIncome,
+          tradeForecast: form.tradeForecast,
+          education: form.education,
+          employmentStatus: form.employmentStatus,
+          sourceWealth: form.sourceWealth
+        }
+      }, { merge: true });
+
+      if (onCompleted) {
+        onCompleted();
+      } else {
+        setDialog({
+          status: 'success',
+          title: c(locale, 'profileSavedTitle'),
+          message: c(locale, 'profileSavedMessage')
+        });
+      }
+    } catch (err: any) {
+      setDialog({
+        status: 'error',
+        title: c(locale, 'profileSaveFailedTitle'),
+        message: c(locale, 'profileSaveFailedMessage')
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  if (loading) return (
+    <div className="p-20 text-center flex flex-col items-center justify-center space-y-4">
+      <Loader2 className="w-8 h-8 text-[#0055FF] animate-spin" />
+      <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-widest">{c(locale, "syncIdentity")}</span>
+    </div>
+  );
+
+  return (
+    <div className="max-w-5xl mx-auto pb-20">
+      <StatusDialog 
+        status={dialog.status} 
+        title={dialog.title} 
+        message={dialog.message} 
+        onClose={() => setDialog({ ...dialog, status: null })} 
+      />
+
+      <div className="mb-6"><ProfileImageManager profile={profileData} onChange={setProfileData} /></div>
+
+      {(showGateBanner || (submitted && formGaps.length > 0)) && (
+        <div className="mb-6 flex items-start gap-3 p-4 bg-[#C43D3D]/5 border border-[#C43D3D]/20" role="status">
+          <Info className="w-4 h-4 text-[#C43D3D] shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="text-[10px] font-bold uppercase text-[#C43D3D] tracking-widest">
+              Regulatory compliance required
+            </p>
+            <p className="text-[9px] text-[#C43D3D] uppercase font-bold leading-relaxed">
+              {c(locale, "remainingGaps")}: {(submitted ? formGaps : storedGaps).map(g => g.label).join(', ')}
+            </p>
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 space-y-6">
+          <form onSubmit={handleSave} noValidate className="space-y-6">
+            
+            {/* 1. PERSONAL INFORMATION */}
+            <Card className="p-8 bg-white border-[#E4E4E4] shadow-sm space-y-8">
+              <div className="flex items-center gap-3 border-b border-[#F7F7F5] pb-4">
+                <User className="w-5 h-5 text-[#0055FF]" />
+                <h3 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">{c(locale, "personalInfo")}</h3>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-bold uppercase text-[#6B7280]">Email address</label>
+                <input type="email" value={user?.email || ""} readOnly aria-readonly="true" className="w-full cursor-not-allowed rounded-xl border border-[#E4E4E4] bg-[#F3F4F6] p-3 text-xs font-semibold text-[#667085]" />
+                <p className="text-[10px] text-[#667085]">Your sign-in email is managed by your verified authentication account.</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "firstName")}</label>
+                  <input value={form.firstName} onChange={e => setForm({...form, firstName: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold uppercase outline-none focus:border-[#0A0A0A] bg-[#F7F7F5]${errBorder('firstName')}`} />
+                  {errText('firstName')}
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "lastName")}</label>
+                  <input value={form.lastName} onChange={e => setForm({...form, lastName: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold uppercase outline-none focus:border-[#0A0A0A] bg-[#F7F7F5]${errBorder('lastName')}`} />
+                  {errText('lastName')}
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "dateOfBirth", { age: MIN_AGE_YEARS })}</label>
+                <input type="date" value={form.dateOfBirth} max={todayMinusYears(MIN_AGE_YEARS)} onChange={e => setForm({...form, dateOfBirth: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold outline-none focus:border-[#0A0A0A] bg-[#F7F7F5]${errBorder('dateOfBirth')}`} />
+                {errText('dateOfBirth')}
+              </div>
+
+              {/* OFFICIAL PHONE NUMBER */}
+              <div className="space-y-4 pt-4 border-t border-[#F7F7F5]">
+                <div className="space-y-2">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "phoneVerification")}</label>
+                  <div className="flex w-full min-w-0 flex-col sm:flex-row gap-2">
+                    <AppSelect value={form.dialCode} onChange={e => setForm({...form, dialCode: e.target.value})} className="w-full sm:w-[128px] shrink-0 p-3 border border-[#E4E4E4] text-xs bg-[#F7F7F5] outline-none rounded-xl">
+                      {COUNTRIES.map(country => <option key={country.code} value={country.dial_code}>{country.flag} {country.dial_code}</option>)}
+                    </AppSelect>
+                    <input type="tel" autoComplete="tel" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})} className={`w-full min-w-0 flex-1 p-3 border border-[#E4E4E4] text-xs font-mono outline-none focus:border-[#0055FF] bg-white rounded-xl${errBorder('phone')}`} placeholder={c(locale, "phoneNumberPlaceholder")} />
+                  </div>
+                  <p className="text-[10px] leading-relaxed text-[#667085]">This number is saved as your official account phone number and is used as the default destination for M-Pesa payment prompts and withdrawals. Enter the mobile number registered with M-Pesa.</p>
+                  {errText('phone')}
+                </div>
+              </div>
+            </Card>
+
+            {/* 2. ADDRESS INFORMATION */}
+            <Card className="p-8 bg-white border-[#E4E4E4] shadow-sm space-y-8">
+              <div className="flex items-center gap-3 border-b border-[#F7F7F5] pb-4">
+                <MapPin className="w-5 h-5 text-[#0055FF]" />
+                <h3 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">{c(locale, "addressInfo")}</h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="md:col-span-2 space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "streetAddress")}</label>
+                  <input value={form.addressLine1} onChange={e => setForm({...form, addressLine1: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none focus:border-[#0A0A0A] rounded-xl${errBorder('addressLine1')}`} />
+                  {errText('addressLine1')}
+                </div>
+                <div className="md:col-span-2 space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">Address line 2 (optional)</label>
+                  <input value={form.addressLine2} onChange={e => setForm({...form, addressLine2: e.target.value})} className="w-full rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-xs font-bold outline-none focus:border-[#0A0A0A]" placeholder="Apartment, building, area" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "city")}</label>
+                  <input value={form.city} onChange={e => setForm({...form, city: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none focus:border-[#0A0A0A] rounded-xl${errBorder('city')}`} />
+                  {errText('city')}
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">State / County (optional)</label>
+                  <input value={form.state} onChange={e => setForm({...form, state: e.target.value})} className="w-full rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-xs font-bold outline-none focus:border-[#0A0A0A]" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "postalCode")}</label>
+                  <input value={form.zipCode} onChange={e => setForm({...form, zipCode: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-mono font-bold bg-[#F7F7F5] outline-none focus:border-[#0A0A0A] rounded-xl${errBorder('zipCode')}`} />
+                  {errText('zipCode')}
+                </div>
+                <div className="col-span-full space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "countryResidence")}</label>
+                  <AppSelect value={form.country} onChange={e => setForm({...form, country: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold uppercase bg-white outline-none rounded-xl${errBorder('country')}`}>
+                    <option value="" disabled>{c(locale, "selectOption")}</option>
+                    {COUNTRIES.map(country => <option key={country.code} value={country.name}>{countryNames.of(country.code) || country.name}</option>)}
+                  </AppSelect>
+                  {errText('country')}
+                </div>
+              </div>
+            </Card>
+
+            {/* 3. INVESTOR PROFILE */}
+            <Card className="p-8 bg-white border-[#E4E4E4] shadow-sm space-y-8">
+              <div className="flex items-center gap-3 border-b border-[#F7F7F5] pb-4">
+                <Briefcase className="w-5 h-5 text-[#0055FF]" />
+                <h3 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">{c(locale, "investorProfile")}</h3>
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "accountPurpose")}</label>
+                  <AppSelect value={form.accountPurpose} onChange={e => setForm({...form, accountPurpose: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none rounded-xl${errBorder('accountPurpose')}`}>
+                    <option value="" disabled>{c(locale, "selectOption")}</option>
+                    <option value="Portfolio Diversification">{c(locale, "diversification")}</option>
+                    <option value="Speculative Trading">{c(locale, "speculativeTrading")}</option>
+                    <option value="Hedging">{c(locale, "hedging")}</option>
+                  </AppSelect>
+                  {errText('accountPurpose')}
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "netWorth")}</label>
+                    <AppSelect value={form.netWorth} onChange={e => setForm({...form, netWorth: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none rounded-xl${errBorder('netWorth')}`}>
+                    <option value="" disabled>{c(locale, "selectOption")}</option>
+                      <option value="Less than $10,000">{c(locale, "less10k")}</option>
+                      <option value="$10,000 - $50,000">{c(locale, "range10k50k")}</option>
+                      <option value="Over $100,000">{c(locale, "over100k")}</option>
+                    </AppSelect>
+                    {errText('netWorth')}
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "annualIncome")}</label>
+                    <AppSelect value={form.annualIncome} onChange={e => setForm({...form, annualIncome: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none rounded-xl${errBorder('annualIncome')}`}>
+                    <option value="" disabled>{c(locale, "selectOption")}</option>
+                      <option value="Less than $10,000">{c(locale, "less10k")}</option>
+                      <option value="Over $100,000">{c(locale, "over100k")}</option>
+                    </AppSelect>
+                    {errText('annualIncome')}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">{c(locale, "employmentStatus")}</label>
+                  <AppSelect value={form.employmentStatus} onChange={e => setForm({...form, employmentStatus: e.target.value})} className={`w-full p-3 border border-[#E4E4E4] text-xs font-bold bg-[#F7F7F5] outline-none rounded-xl${errBorder('employmentStatus')}`}>
+                    <option value="" disabled>{c(locale, "selectOption")}</option>
+                    <option value="Employed">{c(locale, "employed")}</option>
+                    <option value="Self-Employed">{c(locale, "selfEmployed")}</option>
+                    <option value="Unemployed">{c(locale, "unemployed")}</option>
+                  </AppSelect>
+                  {errText('employmentStatus')}
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">Source of wealth</label>
+                  <AppSelect value={form.sourceWealth} onChange={e => setForm({...form, sourceWealth: e.target.value})} className={`w-full rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-xs font-bold outline-none focus:border-[#0A0A0A]${errBorder('sourceWealth')}`}>
+                    <option value="" disabled>Select source of wealth</option>
+                    <option value="Employment income">Employment income</option>
+                    <option value="Business ownership">Business ownership</option>
+                    <option value="Investments">Investments</option>
+                    <option value="Savings">Savings</option>
+                    <option value="Inheritance or gifts">Inheritance or gifts</option>
+                    <option value="Pension">Pension</option>
+                    <option value="Other">Other</option>
+                  </AppSelect>
+                  {errText('sourceWealth')}
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[9px] font-bold uppercase text-[#6B7280]">Funds originate from</label>
+                  <AppSelect value={form.originFunds} onChange={e => setForm({...form, originFunds: e.target.value})} className={`w-full rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-xs font-bold outline-none focus:border-[#0A0A0A]${errBorder('originFunds')}`}>
+                    <option value="" disabled>Select country of origin</option>
+                    {COUNTRIES.map(country => <option key={country.code} value={country.name}>{countryNames.of(country.code) || country.name}</option>)}
+                  </AppSelect>
+                  {errText('originFunds')}
+                </div>
+              </div>
+            </Card>
+
+            <button 
+              type="submit" 
+              disabled={isSaving} 
+              className={cn(
+                "w-full py-5 text-xs font-bold uppercase tracking-[0.25em] shadow-xl transition-all rounded-xl",
+                "bg-[#0A0A0A] text-white hover:bg-[#0055FF]"
+              )}
+            >
+              {isSaving ? c(locale, "savingProfile") : c(locale, "completeRegistration")}
+            </button>
+          </form>
+        </div>
+
+        <div className="lg:col-span-4 space-y-6">
+          <Card className="p-6 bg-[#010813] text-white border-none shadow-xl space-y-6 rounded-2xl">
+            <div className="flex items-center gap-2">
+              <Smartphone className="w-5 h-5 text-[#0055FF]" />
+              <span className="text-[10px] font-bold uppercase tracking-widest">{c(locale, "identityNode")}</span>
+            </div>
+            <p className="text-[11px] text-[#94A3B8] leading-relaxed uppercase font-bold tracking-tight">
+              Your saved profile phone number is the official contact number used for M-Pesa prompts and supported withdrawals.
+            </p>
+
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --color-brand-black: #0A0A0A;
+  --color-brand-charcoal: #141414;
+  --color-brand-border: #E4E4E4;
+  --color-brand-muted: #6B7280;
+  --color-brand-green: #16835B;
+  --color-brand-red: #C43D3D;
+  --color-brand-blue: #0055FF;
+  --color-brand-white: #FFFFFF;
+  --color-brand-offwhite: #F7F7F5;
+
+  /* Varban institutional UI tokens */
+  --vm-primary: #0A0A0A;
+  --vm-primary-hover: #141414;
+  --vm-accent: #0055FF;
+  --vm-accent-hover: #0044CC;
+  --vm-surface: #FFFFFF;
+  --vm-surface-muted: #F7F7F5;
+  --vm-border: #E4E4E4;
+  --vm-text-muted: #6B7280;
+  --vm-success: #16835B;
+  --vm-danger: #C43D3D;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 45.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+    font-style: normal !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .btn-institutional-primary {
+    @apply inline-flex items-center justify-center bg-[#0A0A0A] text-white font-bold text-[10px] uppercase tracking-widest px-6 py-3.5 transition-all border border-[#0A0A0A] hover:bg-[#0055FF] hover:border-[#0055FF] rounded-xl disabled:opacity-40;
+  }
+  
+  .btn-institutional-secondary {
+    @apply inline-flex items-center justify-center bg-white text-[#0A0A0A] font-bold text-[10px] uppercase tracking-widest px-6 py-3.5 transition-all border border-[#E4E4E4] hover:bg-[#F7F7F5] rounded-xl disabled:opacity-40;
+  }
+}
+
+/* reCAPTCHA is loaded only on authentication routes. Hide any badge left behind by SPA navigation elsewhere. */
+html[data-hide-recaptcha] .grecaptcha-badge { display: none !important; visibility: hidden !important; }
+.auth-recaptcha-container { position: relative; padding-bottom: 60px; }
+.auth-recaptcha-container .grecaptcha-badge { position: absolute !important; left: 50% !important; right: auto !important; bottom: 6px !important; transform: translateX(-50%) scale(.8) !important; transform-origin: bottom center !important; z-index: 80 !important; }
+
+button, input, textarea, select { border-radius: 0.75rem; }
+/* Unified institutional controls. Directional trade controls are explicitly excluded. */
+@layer components {
+  .btn-institutional-primary {
+    background-color: var(--vm-primary);
+    border-color: var(--vm-primary);
+    color: #FFFFFF;
+  }
+  .btn-institutional-primary:hover:not(:disabled),
+  .btn-institutional-primary:focus-visible {
+    background-color: var(--vm-primary-hover);
+    border-color: var(--vm-primary-hover);
+    color: #FFFFFF;
+  }
+  .btn-institutional-secondary:hover:not(:disabled),
+  .btn-institutional-secondary:focus-visible {
+    background-color: var(--vm-surface-muted);
+    border-color: var(--vm-border);
+    color: var(--vm-primary);
+  }
+}
+
+/* One accessible focus treatment across non-trading controls and form fields. */
+@layer utilities {
+  button:not([data-trade-action="true"]):focus-visible,
+  [role="button"]:not([data-trade-action="true"]):focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--vm-accent);
+    outline-offset: 2px;
+    --tw-ring-color: var(--vm-accent);
+  }
+}
+
+
+/* Mobile viewport stability:
+   - iOS Safari zooms the page when a focused form control uses text below 16px.
+   - Long labels, tables, charts and portaled menus must not widen the layout viewport.
+   - Overlays stay inside the visible mobile viewport and scroll internally when needed. */
+html {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+/* Keep every dialog and centered fixed-overlay panel inside the visible viewport on desktop, tablet and mobile. */
+[class*="fixed"][class*="inset-0"] > [class*="max-w-"]:not(.trade-parameters-panel) {
+  box-sizing: border-box;
+  max-width: min(calc(100vw - 1.5rem), 48rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Semantic dialogs receive the same bounds even when rendered through a portal. */
+[role="dialog"]:not(.trade-parameters-dialog),
+[aria-modal="true"]:not(.trade-parameters-dialog) {
+  box-sizing: border-box;
+  max-width: min(calc(100vw - 1.5rem), 48rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-height: 760px) {
+  [role="dialog"]:not(.trade-parameters-dialog),
+  [aria-modal="true"]:not(.trade-parameters-dialog) { max-height: calc(100dvh - 1rem); }
+}
+
+@media (max-width: 767px) {
+  /* Prevent automatic focus zoom in iOS Safari on inputs and editable controls. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  textarea,
+  select,
+  [contenteditable="true"],
+  [role="combobox"],
+  [role="textbox"] {
+    font-size: 16px !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Keep form rows and common layout primitives from forcing a wider page. */
+  main,
+  main > *,
+  section,
+  article,
+  form,
+  fieldset,
+  .min-w-0 {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Dropdowns rendered in portals and dialog sheets must fit the screen. */
+  [data-radix-popper-content-wrapper],
+  [data-radix-select-content],
+  [role="listbox"],
+  [role="menu"],
+  [role="dialog"]:not(.trade-parameters-dialog),
+  [aria-modal="true"]:not(.trade-parameters-dialog) {
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+  }
+
+  [role="dialog"]:not(.trade-parameters-dialog),
+  [aria-modal="true"]:not(.trade-parameters-dialog) {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Tables and dense market data may scroll within their own region,
+     never by expanding the entire page horizontally. */
+  table {
+    max-width: 100%;
+  }
+}
+
+
+/* AI conversation scrollbar: slim, visible and consistent across Chromium, Firefox and Safari. */
+.ai-conversation-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #555555 #171717;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.ai-conversation-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.ai-conversation-scrollbar::-webkit-scrollbar-track {
+  background: #171717;
+  border-radius: 999px;
+}
+.ai-conversation-scrollbar::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  background: #4A4A4A;
+  border: 2px solid #171717;
+  border-radius: 999px;
+}
+.ai-conversation-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #777777;
+}
+@media (max-width: 767px) {
+  .ai-conversation-scrollbar::-webkit-scrollbar { width: 4px; }
+}
+
+
+/* Public document shell. The page content and footer scroll inside one
+   bounded viewport below the sticky navigation; the body never competes
+   with that surface for touch gestures. */
+html {
+  height: 100%;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.public-page-viewport {
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #9CA3AF #F3F4F6;
+}
+.public-page-viewport--full {
+  height: calc(100dvh - 5rem);
+}
+.public-page-viewport::-webkit-scrollbar { width: 6px; }
+.public-page-viewport::-webkit-scrollbar-track { background: #F3F4F6; }
+.public-page-viewport::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  background: #9CA3AF;
+  border: 1px solid #F3F4F6;
+  border-radius: 999px;
+}
+
+main {
+  min-width: 0;
+}
+
+/* Authenticated workspace retains its own dedicated scroll surface. */
+.workspace-page-scroll {
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+.workspace-page-scroll > [data-workspace-content] {
+  min-width: 0;
+  min-height: 100%;
+}
+
+
+/* Compact execution sheets for narrow iPhones (including iPhone 11 width). */
+@media (max-width: 430px) and (max-height: 900px) {
+  .trade-parameters-panel {
+    font-size: 12px;
+  }
+  .trade-parameters-panel .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.8rem !important; }
+  .trade-parameters-panel .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.7rem !important; }
+  .trade-parameters-panel .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.6rem !important; }
+  .trade-parameters-panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+  }
+  .trade-parameters-panel [data-trade-action="true"] {
+    min-height: 3rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .trade-parameters-panel button {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Attribute selectors avoid escaping Tailwind's arbitrary-value class names. */
+@media (max-width: 430px) and (max-height: 900px) {
+  .trade-parameters-panel [class*="text-[11px]"] { font-size: 10px !important; line-height: 1rem !important; }
+  .trade-parameters-panel [class*="text-[10px]"] { font-size: 9px !important; line-height: 0.9rem !important; }
+  .trade-parameters-panel [class*="text-[9px]"] { font-size: 8px !important; line-height: 0.8rem !important; }
+  .trade-parameters-panel [class*="text-[8px]"] { font-size: 7px !important; line-height: 0.75rem !important; }
+}
+
+/* Scale the standard Tailwind type ramp inside narrow mobile execution sheets. */
+@media (max-width: 430px) and (max-height: 900px) {
+  .trade-parameters-panel .text-2xl { font-size: 1.15rem !important; line-height: 1.45rem !important; }
+  .trade-parameters-panel .text-xl { font-size: 1.05rem !important; line-height: 1.35rem !important; }
+  .trade-parameters-panel .text-lg { font-size: 0.95rem !important; line-height: 1.25rem !important; }
+  .trade-parameters-panel .text-base { font-size: 0.875rem !important; line-height: 1.2rem !important; }
+  .trade-parameters-panel .text-sm { font-size: 0.78rem !important; line-height: 1.1rem !important; }
+  .trade-parameters-panel .text-xs { font-size: 0.7rem !important; line-height: 1rem !important; }
+}
+
+
+/* Authentication routes: preserve vertical scrolling and native pinch zoom on mobile. */
+html, body { touch-action: auto; }
+.public-page-viewport { touch-action: auto; }
+.public-page-viewport--full {
+  flex: 1 1 0%;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  .public-page-viewport--full { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
