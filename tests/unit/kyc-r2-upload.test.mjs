@@ -180,9 +180,10 @@ test("account owner can disable phone verification only through authenticated se
   assert.match(component, /Disable verification/);
   assert.match(component, /api\/account\/phone-verification\/disable/);
   assert.match(route, /await verifyUser\(req\)/);
-  assert.match(route, /phoneVerified: false/);
-  assert.match(route, /phoneVerificationDisabledAt/);
-  assert.match(route, /otp_codes/);
+  assert.match(route, /phone_verified: false/);
+  assert.match(route, /phone_verification_disabled_at/);
+  assert.match(route, /account_phone_otp/);
+  assert.doesNotMatch(route, /firebase-admin|firestore/i);
 });
 
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useUser } from '@/firebase';
+import { useUser } from '@/lib/supabase/use-user';
 import { Check, Clock3, Laptop, Loader2, MapPin, MapPinCheck, RefreshCw, ShieldCheck, Smartphone } from 'lucide-react';
 
 type DeviceSession = {
@@ -160,7 +160,7 @@ export default function DeviceSecurityPanel() {
           <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[#98A2B3]"><Clock3 className="h-3 w-3"/>Last seen {session.lastActive ? new Date(session.lastActive).toLocaleString() : 'recently'}</p>
         </article>;
       })}</div>}
-      <p className="rounded-lg border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-[11px] leading-5 text-[#6B7280]">IP locations are approximate and can be affected by mobile networks, VPNs and internet providers. Trusted labels help you recognise familiar sign-ins; they do not bypass two-step verification or automatically block a new sign-in. Removing a record does not remotely end that device’s Firebase session.</p>
+      <p className="rounded-lg border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-[11px] leading-5 text-[#6B7280]">IP locations are approximate and can be affected by mobile networks, VPNs and internet providers. Trusted labels help you recognise familiar sign-ins; they do not bypass two-step verification or automatically block a new sign-in. Removing a device removes its security inventory record; it does not remotely end the signed-in account session.</p>
     </div>
   </section>;
 }

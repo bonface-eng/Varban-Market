@@ -1,13 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Bell, Camera, MapPin, Mic, RefreshCw, ShieldCheck, ExternalLink, Zap, Loader2, CheckCircle2 } from 'lucide-react';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from '@/app/lib/i18n-context';
 import { clientPageText } from '@/app/lib/client-page-translations';
 import { useLiveTrading } from '@/app/lib/live-trading';
-import { useUser, useDoc, useFirestore } from '@/firebase';
+import { useUser } from '@/lib/supabase/use-user';
 import { cn } from '@/app/lib/utils';
 
 type PermissionKey = 'notifications' | 'geolocation' | 'camera' | 'microphone';
@@ -64,9 +63,7 @@ export default function PermissionsTab() {
   const { locale } = useTranslation();
   const tx = (value: string) => clientPageText(locale, value);
   const { user, loading: authLoading } = useUser();
-  const db = useFirestore();
-  const { data: profile } = useDoc<any>(db, user ? `users/${user.uid}` : null);
-  const isAdmin = profile?.status?.role === 'Admin' || profile?.status?.role === 'admin';
+  const [isAdmin, setIsAdmin] = useState(false);
   const liveStandard = useLiveTrading('standard');
   const liveDerived = useLiveTrading('derived');
 
@@ -81,19 +78,13 @@ export default function PermissionsTab() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [savedAt, setSavedAt] = useState<number | null>(null);
-  const [createdAt, setCreatedAt] = useState<number | null>(null);
-
-  const permissionRef = useMemo(
-    () => user && db && deviceId ? doc(db, 'users', user.uid, 'devicePreferences', deviceId) : null,
-    [user?.uid, db, deviceId],
-  );
 
   const refresh = useCallback(async () => {
     setBrowserStates(await readBrowserPermissions());
   }, []);
 
   useEffect(() => {
-    if (authLoading || !user || !db) return;
+    if (authLoading || !user) return;
     let active = true;
     const load = async () => {
       setLoading(true); setError('');
@@ -101,19 +92,14 @@ export default function PermissionsTab() {
         const id = getDeviceId();
         if (!active) return;
         setDeviceId(id);
-        const ref = doc(db, 'users', user.uid, 'devicePreferences', id);
-        const [snapshot, currentStates] = await Promise.all([getDoc(ref), readBrowserPermissions()]);
+        const [token, currentStates] = await Promise.all([user.getIdToken(), readBrowserPermissions()]);
+        const response = await fetch(`/api/account/security/preferences?deviceId=${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+        const stored = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(stored.error || 'Could not load device preferences.');
         if (!active) return;
-        if (snapshot.exists()) {
-          const stored = snapshot.data();
-          setPreferences({ ...DEFAULTS, ...(stored.preferences || {}) });
-          setCreatedAt(Number(stored.createdAt) || null);
-          setSavedAt(Number(stored.updatedAt) || null);
-        } else {
-          setPreferences(DEFAULTS);
-          setCreatedAt(null);
-          setSavedAt(null);
-        }
+        setIsAdmin(String(stored.role || '').toLowerCase() === 'admin');
+        setPreferences({ ...DEFAULTS, ...(stored.preferences || {}) });
+        setSavedAt(stored.updatedAt ? Date.parse(stored.updatedAt) : null);
         setBrowserStates(currentStates);
       } catch {
         if (active) setError('Could not load this device’s saved preferences. Your existing browser permissions have not been changed.');
@@ -121,29 +107,21 @@ export default function PermissionsTab() {
     };
     void load();
     return () => { active = false; };
-  }, [authLoading, user?.uid, db]);
+  }, [authLoading, user?.uid]);
 
   const save = async () => {
-    if (!user || !db || !deviceId || !permissionRef || saving) return;
+    if (!user || !deviceId || saving) return;
     setSaving(true); setNotice(''); setError('');
     const now = Date.now();
     try {
       const currentStates = await readBrowserPermissions();
-      await setDoc(permissionRef, {
-        uid: user.uid,
-        deviceId,
-        preferences,
-        browserPermissions: currentStates,
-        createdAt: createdAt || now,
-        updatedAt: now,
-      }, { merge: true });
-      const verified = await getDoc(permissionRef);
-      if (!verified.exists()) throw new Error('The saved device preferences could not be verified.');
-      const persisted = verified.data();
+      const token = await user.getIdToken();
+      const response = await fetch('/api/account/security/preferences', { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceId, preferences, browserPermissions: currentStates }), cache: 'no-store' });
+      const persisted = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(persisted.error || 'The saved device preferences could not be verified.');
       setPreferences({ ...DEFAULTS, ...(persisted.preferences || {}) });
       setBrowserStates(currentStates);
-      setCreatedAt(Number(persisted.createdAt) || now);
-      setSavedAt(Number(persisted.updatedAt) || now);
+      setSavedAt(persisted.updatedAt ? Date.parse(persisted.updatedAt) : now);
       setNotice('Your device preferences are saved to your account and will be restored on this browser.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save device preferences. Your changes are still on this screen; please retry.');

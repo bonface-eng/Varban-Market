@@ -3,7 +3,7 @@
 import AppSelect from '@/components/ui/app-select';
 
 import { useEffect, useState } from 'react';
-import { useUser } from '@/firebase';
+import { useUser } from '@/lib/supabase/use-user';
 import { CheckCircle2, Loader2, ShieldQuestion } from 'lucide-react';
 
 const QUESTIONS = [

@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * Reusable tutorial overlay. Progress is saved to the signed-in user's
- * Firestore profile, with local storage retained only as an offline fallback.
+ * Reusable tutorial overlay. Signed-in progress is stored in Supabase;
+ * anonymous visitors retain only browser-local progress.
  * The overlay is portalled to document.body so transformed workspace shells
  * cannot clip it outside the viewport.
  */
@@ -11,8 +11,7 @@ import { createPortal } from 'react-dom';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from '@/app/lib/i18n-context';
 import { clientCopy as copy } from '@/app/lib/client-copy';
-import { useUser, useFirestore } from '@/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { useUser } from '@/lib/supabase/use-user';
 import { Info, X, Loader2 } from 'lucide-react';
 
 export interface TutorialStep {
@@ -32,6 +31,7 @@ type TutorialProgress = {
   dismissed?: boolean;
   currentStep?: number;
   totalSteps?: number;
+  completedSteps?: number[];
 };
 
 function tutorialDocumentId(key: string) {
@@ -75,7 +75,6 @@ function scrollTargetIntoView(element: Element) {
 export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTutorialProps) {
   const { locale } = useTranslation();
   const { user, loading: authLoading } = useUser();
-  const db = useFirestore();
   const tutorialId = useMemo(() => tutorialDocumentId(storageKey), [storageKey]);
   const completionStorageKey = `${storageKey}:completed`;
   const [currentStep, setCurrentStep] = useState(0);
@@ -85,6 +84,8 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [completedSteps, setCompletedSteps] = useState<number[]>([]);
+  const [progressLoadFailed, setProgressLoadFailed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [guidePosition, setGuidePosition] = useState<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'>('bottom-right');
 
@@ -98,9 +99,12 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
       setHasLoaded(false);
       try {
         let progress: TutorialProgress | null = null;
-        if (user && db) {
-          const snapshot = await getDoc(doc(db, 'users', user.uid, 'tutorialProgress', tutorialId));
-          if (snapshot.exists()) progress = snapshot.data() as TutorialProgress;
+        if (user) {
+          const token = await user.getIdToken();
+          const response = await fetch(`/api/account/onboarding/progress?guideId=${encodeURIComponent(tutorialId)}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || 'Could not load guide progress.');
+          progress = result.progress || null;
         }
         if (!active) return;
 
@@ -109,12 +113,10 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
         const legacyCompleted = localStorage.getItem(completionStorageKey) === 'true';
         if (!progress && legacySeen) {
           progress = { completed: legacyCompleted, dismissed: !legacyCompleted, currentStep: 0, totalSteps: steps.length };
-          if (user && db) {
-            await setDoc(doc(db, 'users', user.uid, 'tutorialProgress', tutorialId), {
-              uid: user.uid, tutorialId, completed: legacyCompleted, dismissed: !legacyCompleted,
-              currentStep: 0, totalSteps: steps.length, updatedAt: Date.now(),
-              ...(legacyCompleted ? { completedAt: Date.now() } : {}),
-            }, { merge: true });
+          if (user) {
+            const token = await user.getIdToken();
+            const response = await fetch('/api/account/onboarding/progress', { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ guideId: tutorialId, currentStep: 0, totalSteps: steps.length, completedSteps: [], completed: legacyCompleted, dismissed: !legacyCompleted }), cache: 'no-store' });
+            if (!response.ok) throw new Error('Could not migrate saved guide progress.');
           }
         }
 
@@ -122,26 +124,35 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
         const alreadyDismissed = Boolean(completed || progress?.dismissed);
         setIsCompleted(completed);
         setCurrentStep(Math.min(Math.max(0, Number(progress?.currentStep) || 0), Math.max(0, steps.length - 1)));
+        setCompletedSteps(Array.isArray(progress?.completedSteps) ? progress.completedSteps : []);
         setIsVisible(!alreadyDismissed);
         setHasLoaded(true);
         if (!alreadyDismissed) timer = window.setTimeout(() => { if (active) setIsVisible(true); }, delay);
       } catch (error) {
         if (!active) return;
-        // Do not block the guide if Firestore is temporarily unavailable.
+        // Keep the guide available but do not let authenticated users advance
+        // until the authoritative progress record can be read and written.
+        if (user) {
+          setProgressLoadFailed(true);
+          setCurrentStep(0); setCompletedSteps([]); setIsCompleted(false); setIsVisible(true);
+          setSaveError('Saved guide progress could not be loaded. Retry before continuing.');
+          setHasLoaded(true);
+          return;
+        }
         const legacySeen = localStorage.getItem(storageKey) === 'true';
         setIsCompleted(localStorage.getItem(completionStorageKey) === 'true');
         setIsVisible(!legacySeen);
         setHasLoaded(true);
         if (!legacySeen) timer = window.setTimeout(() => { if (active) setIsVisible(true); }, delay);
-        console.warn('[Tutorial] Could not load saved progress:', error);
+        console.warn('[Tutorial] Could not load saved progress:', error instanceof Error ? error.message : 'Unknown error');
       }
     };
     void load();
     return () => { active = false; if (timer) window.clearTimeout(timer); };
-  }, [authLoading, user?.uid, db, tutorialId, storageKey, completionStorageKey, delay, steps.length]);
+  }, [authLoading, user?.uid, tutorialId, storageKey, completionStorageKey, delay, steps.length]);
 
-  const persistProgress = useCallback(async (next: { completed: boolean; dismissed: boolean; currentStep: number }) => {
-    if (!user || !db) {
+  const persistProgress = useCallback(async (next: { completed: boolean; dismissed: boolean; currentStep: number; completedSteps?: number[] }) => {
+    if (!user) {
       if (next.completed || next.dismissed) localStorage.setItem(storageKey, 'true');
       else localStorage.removeItem(storageKey);
       if (next.completed) localStorage.setItem(completionStorageKey, 'true');
@@ -150,22 +161,18 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
       return;
     }
     const now = Date.now();
-    await setDoc(doc(db, 'users', user.uid, 'tutorialProgress', tutorialId), {
-      uid: user.uid,
-      tutorialId,
-      completed: next.completed,
-      dismissed: next.dismissed,
-      currentStep: next.currentStep,
-      totalSteps: steps.length,
-      updatedAt: now,
-      ...(next.completed ? { completedAt: now } : {}),
-    }, { merge: true });
+    const token = await user.getIdToken();
+    const nextCompletedSteps = next.completedSteps || completedSteps;
+    const response = await fetch('/api/account/onboarding/progress', { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ guideId: tutorialId, completed: next.completed, dismissed: next.dismissed, currentStep: next.currentStep, totalSteps: steps.length, completedSteps: nextCompletedSteps }), cache: 'no-store' });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || 'Could not save guide progress.');
+    setCompletedSteps(nextCompletedSteps);
     if (next.completed || next.dismissed) localStorage.setItem(storageKey, 'true');
     else localStorage.removeItem(storageKey);
     if (next.completed) localStorage.setItem(completionStorageKey, 'true');
     else localStorage.removeItem(completionStorageKey);
     setIsCompleted(next.completed);
-  }, [user?.uid, db, tutorialId, storageKey, completionStorageKey, steps.length]);
+  }, [user, tutorialId, storageKey, completionStorageKey, steps.length, completedSteps]);
 
   const targetSelectorSignature = steps.map(step => step.selector).join('\n');
 
@@ -259,8 +266,9 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
     setSaving(true); setSaveError('');
     const isLast = currentStep >= steps.length - 1;
     const nextStep = isLast ? currentStep : currentStep + 1;
+    const nextCompletedSteps = [...new Set([...completedSteps, currentStep])].sort((a, b) => a - b);
     try {
-      await persistProgress({ completed: isLast, dismissed: false, currentStep: nextStep });
+      await persistProgress({ completed: isLast, dismissed: false, currentStep: nextStep, completedSteps: nextCompletedSteps });
       if (isLast) setIsVisible(false);
       else setCurrentStep(nextStep);
     } catch {
@@ -268,14 +276,47 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
     } finally { setSaving(false); }
   };
 
-  const restart = () => {
-    setCurrentStep(0);
-    setIsCompleted(false);
-    setSaveError('');
-    setIsVisible(true);
-    void persistProgress({ completed: false, dismissed: false, currentStep: 0 }).catch(() => {
-      setSaveError('Your guide opened, but progress could not be saved yet.');
-    });
+  const handlePrevious = async () => {
+    if (saving || currentStep <= 0) return;
+    setSaving(true); setSaveError('');
+    const previousStep = currentStep - 1;
+    try {
+      await persistProgress({ completed: false, dismissed: false, currentStep: previousStep, completedSteps });
+      setCurrentStep(previousStep);
+    } catch {
+      setSaveError('Progress could not be saved. Please retry before continuing.');
+    } finally { setSaving(false); }
+  };
+
+  const retryLoadProgress = async () => {
+    if (!user || saving) return;
+    setSaving(true); setSaveError('');
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(`/api/account/onboarding/progress?guideId=${encodeURIComponent(tutorialId)}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Could not load saved guide progress.');
+      const progress = result.progress as TutorialProgress | null;
+      const completed = Boolean(progress?.completed);
+      setCurrentStep(Math.min(Math.max(0, Number(progress?.currentStep) || 0), Math.max(0, steps.length - 1)));
+      setCompletedSteps(Array.isArray(progress?.completedSteps) ? progress.completedSteps : []);
+      setIsCompleted(completed);
+      setIsVisible(!completed && !progress?.dismissed);
+      setProgressLoadFailed(false);
+    } catch {
+      setSaveError('Saved guide progress could not be loaded. Retry before continuing.');
+    } finally { setSaving(false); }
+  };
+
+  const restart = async () => {
+    if (saving) return;
+    setSaving(true); setSaveError('');
+    try {
+      await persistProgress({ completed: false, dismissed: false, currentStep: 0, completedSteps: [] });
+      setCurrentStep(0); setCompletedSteps([]); setIsCompleted(false); setIsVisible(true);
+    } catch {
+      setSaveError('Your guide could not be reopened because progress did not save. Retry.');
+    } finally { setSaving(false); }
   };
 
   if (!mounted || !hasLoaded || !steps.length) return null;
@@ -285,7 +326,7 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
       {!isVisible && !isCompleted && (
         <button
           type="button"
-          onClick={restart}
+          onClick={() => void restart()}
           style={guidePosition === 'top-left' ? { top: 76, left: 20 } : guidePosition === 'top-right' ? { top: 76, right: 20 } : guidePosition === 'bottom-left' ? { bottom: 'calc(env(safe-area-inset-bottom) + 96px)', left: 20 } : { bottom: 'calc(env(safe-area-inset-bottom) + 96px)', right: 20 }}
           aria-label="Open this page's tutorial"
           className="fixed z-[980] flex h-11 w-11 items-center justify-center rounded-full border border-[#D0D5DD] bg-white text-[#344054] shadow-lg transition hover:bg-[#F9FAFB] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF] focus-visible:ring-offset-2"
@@ -318,13 +359,16 @@ export default function PageTutorial({ steps, storageKey, delay = 1500 }: PageTu
                 <h3 className="text-base font-semibold tracking-tight text-[#111827]">{steps[currentStep].title}</h3>
                 <p className="text-sm leading-6 text-[#4B5563]">{steps[currentStep].description}</p>
                 {!targetRect && <p className="text-[10px] leading-4 text-[#8A4B08]">This control is not currently visible. You can continue the guide and return to it when the relevant panel is open.</p>}
-                {saveError && <p role="alert" className="text-xs leading-5 text-[#B42318]">{saveError}</p>}
+                {saveError && <div role="alert" className="space-y-2 text-xs leading-5 text-[#B42318]"><p>{saveError}</p><button type="button" onClick={() => progressLoadFailed ? void retryLoadProgress() : void handleNext()} disabled={saving} className="underline underline-offset-2 disabled:opacity-50">{progressLoadFailed ? 'Retry loading progress' : 'Retry saving'}</button></div>}
                 <div className="flex items-center justify-between gap-3 border-t border-[#F0F0F0] pt-3">
                   <button type="button" onClick={() => void handleDismiss()} disabled={saving} className="min-h-10 text-xs font-semibold text-[#667085] hover:text-[#101828] disabled:opacity-50">Skip guide</button>
-                  <button type="button" onClick={() => void handleNext()} disabled={saving} className="inline-flex min-h-10 items-center gap-2 bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#273449] disabled:opacity-50">
+                  <div className="flex gap-2">
+                  {currentStep > 0 && <button type="button" onClick={() => void handlePrevious()} disabled={saving} className="min-h-10 rounded-lg border border-[#D0D5DD] px-3 py-2 text-xs font-semibold text-[#344054] disabled:opacity-50">Previous</button>}
+                  <button type="button" onClick={() => void handleNext()} disabled={saving || Boolean(saveError && user)} className="inline-flex min-h-10 items-center gap-2 bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#273449] disabled:opacity-50">
                     {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     {currentStep === steps.length - 1 ? 'Finish guide' : copy(locale, 'tutorialNext')}
                   </button>
+                  </div>
                 </div>
               </div>
             </Card>

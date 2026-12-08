@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { FieldValue } from "firebase-admin/firestore";
-import { getAdminFirestore } from "@/app/lib/server/firebase-admin";
+import { createUserServerClient } from "@/lib/supabase/user-server";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
 
 export const runtime = "nodejs";
@@ -25,90 +24,99 @@ function ipLocation(req: NextRequest) {
   const country = safeText(req.headers.get("x-vercel-ip-country") || req.headers.get("cf-ipcountry"), 80);
   return { city, region, country, label: [city, region, country].filter(Boolean).join(", ") || "Location unavailable" };
 }
+function sessionId(value: unknown) {
+  const id = safeText(value, 96);
+  if (!/^[a-zA-Z0-9_-]{12,96}$/.test(id)) throw new Error("INVALID_SESSION_ID");
+  return id;
+}
+function unavailable() {
+  return NextResponse.json({ error: "Device security is temporarily unavailable. Please try again." }, { status: 500, headers: { "Cache-Control": "no-store" } });
+}
 
 export async function GET(req: NextRequest) {
   try {
     const user = await verifyUser(req);
-    const db = getAdminFirestore();
-    const snapshot = await db.collection("users").doc(user.uid).collection("sessions").limit(50).get();
-    const sessions = snapshot.docs.map(item => ({ id: item.id, ...item.data(), lastActive: item.data().lastActive?.toDate?.()?.toISOString?.() || null }))
-      .sort((a, b) => Date.parse(b.lastActive || "") - Date.parse(a.lastActive || ""))
-      .slice(0, 25);
+    const db = createUserServerClient(user.idToken);
+    const { data, error } = await db.from("security_device_sessions")
+      .select("session_id,device_name,os,browser,ip,location,precise_location,location_source,timezone,last_active,is_trusted_device,is_trusted_location,trusted_location_label")
+      .eq("user_id", user.uid).order("last_active", { ascending: false }).limit(25);
+    if (error) throw error;
+    const sessions = (data || []).map(row => ({
+      id: row.session_id, deviceName: row.device_name, os: row.os, browser: row.browser,
+      ip: row.ip, location: row.location, preciseLocation: row.precise_location,
+      locationSource: row.location_source, timezone: row.timezone,
+      lastActive: row.last_active, isTrustedDevice: row.is_trusted_device,
+      isTrustedLocation: row.is_trusted_location, trustedLocationLabel: row.trusted_location_label,
+    }));
     return NextResponse.json({ sessions }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status });
-    console.error("[Account security sessions] GET failed", error);
-    return NextResponse.json({ error: "Device security records are temporarily unavailable. Please try again later." }, { status: 503 });
+    if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
+    console.error("[Account security sessions] GET failed", error instanceof Error ? error.message : "Unknown error");
+    return unavailable();
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
     const user = await verifyUser(req);
-    const body = await req.json().catch(() => ({}));
-    const action = safeText(body.action, 32);
-    const sessionId = safeText(body.sessionId, 96);
-    if (!/^[a-zA-Z0-9_-]{12,96}$/.test(sessionId)) {
-      return NextResponse.json({ error: "A valid device session is required." }, { status: 400 });
-    }
-    const db = getAdminFirestore();
-    const ref = db.collection("users").doc(user.uid).collection("sessions").doc(sessionId);
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return NextResponse.json({ error: "A valid request body is required." }, { status: 400 });
+    const id = sessionId(body.sessionId);
+    const db = createUserServerClient(user.idToken);
 
-    if (action === "register") {
+    if (body.action === "register") {
       const agent = safeText(req.headers.get("user-agent"), 500);
       const parsed = deviceFromAgent(agent);
       const ip = requestIp(req);
-      const networkLocation = ipLocation(req);
+      const location = ipLocation(req);
       const coords = body.location && Number.isFinite(body.location.latitude) && Number.isFinite(body.location.longitude)
         && Math.abs(body.location.latitude) <= 90 && Math.abs(body.location.longitude) <= 180
         ? { latitude: Number(body.location.latitude.toFixed(3)), longitude: Number(body.location.longitude.toFixed(3)), accuracy: Math.min(100000, Math.max(0, Number(body.location.accuracy) || 0)) }
         : null;
-      const existingSession = await ref.get();
-      const existingData = existingSession.data() || {};
-      await ref.set({
-        uid: user.uid,
-        deviceName: parsed.deviceName,
-        os: parsed.os,
-        browser: parsed.browser,
-        userAgent: agent,
-        ip,
-        location: networkLocation,
-        preciseLocation: coords || existingData.preciseLocation || null,
-        locationSource: coords ? "device-permission" : existingData.locationSource || (networkLocation.label !== "Location unavailable" ? "ip-estimate" : "unknown"),
-        timezone: safeText(body.timezone, 80),
-        language: safeText(body.language, 40),
-        ...(existingSession.exists ? {} : { firstSeen: FieldValue.serverTimestamp() }),
-        lastActive: FieldValue.serverTimestamp(),
-        lastSeenAt: new Date().toISOString(),
-        isCurrent: true,
-        ...(existingSession.exists ? {} : { isTrustedDevice: false, isTrustedLocation: false }),
-      }, { merge: true });
-      return NextResponse.json({ ok: true, sessionId, device: { ...parsed, ip, location: networkLocation, preciseLocation: coords } });
+      const { data: existing, error: readError } = await db.from("security_device_sessions")
+        .select("precise_location,location_source,is_trusted_device,is_trusted_location,trusted_location_label")
+        .eq("user_id", user.uid).eq("session_id", id).maybeSingle();
+      if (readError) throw readError;
+      const { error } = await db.from("security_device_sessions").upsert({
+        user_id: user.uid, session_id: id, device_name: parsed.deviceName, os: parsed.os,
+        browser: parsed.browser, user_agent: agent, ip, location,
+        precise_location: coords || existing?.precise_location || null,
+        location_source: coords ? "device-permission" : existing?.location_source || (location.label !== "Location unavailable" ? "ip-estimate" : "unknown"),
+        timezone: safeText(body.timezone, 80), language: safeText(body.language, 40),
+        last_active: new Date().toISOString(),
+        is_trusted_device: existing?.is_trusted_device ?? false,
+        is_trusted_location: existing?.is_trusted_location ?? false,
+        trusted_location_label: existing?.trusted_location_label || null,
+      }, { onConflict: "user_id,session_id" });
+      if (error) throw error;
+      return NextResponse.json({ ok: true, sessionId: id, device: { ...parsed, ip, location, preciseLocation: coords } });
     }
 
-    if (action === "trust-device" || action === "trust-location") {
-      const existing = await ref.get();
-      if (!existing.exists) return NextResponse.json({ error: "This device record could not be found." }, { status: 404 });
-      const field = action === "trust-device" ? "isTrustedDevice" : "isTrustedLocation";
-      const value = body.value === true;
-      const update: Record<string, unknown> = { [field]: value, trustUpdatedAt: FieldValue.serverTimestamp() };
-      if (action === "trust-location" && value) {
-        const current = existing.data()?.location || {};
-        update.trustedLocationLabel = safeText(body.locationLabel, 180) || current.label || "Saved location";
+    if (body.action === "trust-device" || body.action === "trust-location") {
+      const field = body.action === "trust-device" ? "is_trusted_device" : "is_trusted_location";
+      const changes: Record<string, unknown> = { [field]: body.value === true };
+      if (body.action === "trust-location") {
+        changes.trusted_location_label = body.value === true ? safeText(body.locationLabel, 180) || "Saved location" : null;
       }
-      if (action === "trust-location" && !value) update.trustedLocationLabel = FieldValue.delete();
-      await ref.set(update, { merge: true });
-      return NextResponse.json({ ok: true, [field]: value });
+      const { data, error } = await db.from("security_device_sessions").update(changes)
+        .eq("user_id", user.uid).eq("session_id", id).select("session_id").maybeSingle();
+      if (error) throw error;
+      if (!data) return NextResponse.json({ error: "This device record could not be found." }, { status: 404 });
+      return NextResponse.json({ ok: true, [field === "is_trusted_device" ? "isTrustedDevice" : "isTrustedLocation"]: body.value === true });
     }
 
-    if (action === "remove-device") {
-      await ref.delete();
-      return NextResponse.json({ ok: true });
+    if (body.action === "remove-device") {
+      const { data, error } = await db.from("security_device_sessions").delete()
+        .eq("user_id", user.uid).eq("session_id", id).select("session_id").maybeSingle();
+      if (error) throw error;
+      if (!data) return NextResponse.json({ error: "This device record could not be found." }, { status: 404 });
+      return NextResponse.json({ ok: true, removedRecordOnly: true });
     }
     return NextResponse.json({ error: "Unsupported security action." }, { status: 400 });
   } catch (error) {
-    if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status });
-    console.error("[Account security sessions] POST failed", error);
-    return NextResponse.json({ error: "Could not update device security. Please try again." }, { status: 503 });
+    if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
+    if (error instanceof Error && error.message === "INVALID_SESSION_ID") return NextResponse.json({ error: "A valid device session is required." }, { status: 400 });
+    console.error("[Account security sessions] POST failed", error instanceof Error ? error.message : "Unknown error");
+    return unavailable();
   }
 }

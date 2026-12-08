@@ -2,15 +2,14 @@
 'use client';
 
 /**
- * @fileOverview Institutional Identity Protection & Session Security.
- * Hardened against Firebase null database references to prevent runtime crashes.
+ * @fileOverview Account identity protection and session security.
  */
 
 import { useState, useEffect } from 'react';
 import { Key, AlertTriangle, Smartphone } from 'lucide-react';
 import { PASSWORD_POLICY } from '@/app/lib/password-policy';
 import { Card } from '@/components/ui/card';
-import { useUser, useFirestore, useDoc } from '@/firebase';
+import { useUser } from '@/lib/supabase/use-user';
 import { authFetch } from '@/app/lib/auth-fetch';
 import { useTranslation } from '@/app/lib/i18n-context';
 import { clientCopy as c } from '@/app/lib/client-copy';
@@ -22,10 +21,22 @@ import SecurityQuestionsPanel from './SecurityQuestionsPanel';
 
 export default function SecurityTab() {
   const { user } = useUser();
-  const db = useFirestore();
   const { locale } = useTranslation();
-  
-  const { data: profile } = useDoc<any>(db, user ? `users/${user.uid}` : null);
+  const [profile, setProfile] = useState<{ phone?: string; phoneVerified?: boolean } | null>(null);
+  const [profileError, setProfileError] = useState('');
+  useEffect(() => {
+    if (!user) { setProfile(null); setProfileError(''); return; }
+    let active = true;
+    setProfileError('');
+    void authFetch(user, '/api/account/security/profile').then(async response => {
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Account security details are unavailable.');
+      if (active) setProfile(result.profile || null);
+    }).catch(error => {
+      if (active) setProfileError(error instanceof Error ? error.message : 'Account security details could not be loaded.');
+    });
+    return () => { active = false; };
+  }, [user?.uid]);
   const [needsUpgrade, setNeedsUpgrade] = useState(false);
   useEffect(() => {
     try { setNeedsUpgrade(sessionStorage.getItem('varban_password_upgrade') === '1'); } catch {}
@@ -112,9 +123,10 @@ export default function SecurityTab() {
             <Smartphone className="w-5 h-5 text-[#0055FF]" />
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#0A0A0A]">{c(locale, "identityCheckSms")}</h3>
           </div>
-          <PhoneVerification 
-            currentPhone={profile?.profile?.phone} 
-            isVerified={profile?.status?.phoneVerified} 
+          {profileError && <p role="alert" className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#B42318]">{profileError}</p>}
+          <PhoneVerification
+            currentPhone={profile?.phone}
+            isVerified={profile?.phoneVerified}
           />
         </Card>
       </div>

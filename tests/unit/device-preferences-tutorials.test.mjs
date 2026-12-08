@@ -6,20 +6,17 @@ const read = path => readFile(new URL(`../../${path.replace(/^\.\.\//, "")}`, im
 
 test("device permission preferences are stored per authenticated user and browser device", async () => {
   const component = await read("../src/components/account/PermissionsTab.tsx");
-  const rules = await read("../firestore.rules");
-  assert.match(component, /devicePreferences', deviceId/);
-  assert.match(component, /preferences,\s*browserPermissions: currentStates/);
-  assert.match(component, /await setDoc\(permissionRef/);
-  assert.ok(component.includes("createdAt: createdAt || now"));
-  assert.ok(component.includes("setCreatedAt(Number(stored.createdAt) || null"));
-  assert.ok(component.includes("setCreatedAt(Number(persisted.createdAt) || now"));
-  assert.match(component, /const verified = await getDoc\(permissionRef\)/);
+  const route = await read("../src/app/api/account/security/preferences/route.ts");
+  const migration = await read("../db/migrations/20261208_003_account_security_onboarding.sql");
+  assert.match(component, /api\/account\/security\/preferences/);
+  assert.match(component, /preferences, browserPermissions: currentStates/);
+  assert.match(component, /setSavedAt\(persisted\.updatedAt \? Date\.parse\(persisted\.updatedAt\)/);
   assert.match(component, /const key = 'varban_security_device_id'/);
   assert.match(component, /localStorage\.getItem\(key\)/);
-  assert.match(rules, /match \/devicePreferences\/\{deviceId\}/);
-  assert.match(rules, /allow read: if isOwner\(userId\)/);
-  assert.match(rules, /allow create: if isOwner\(userId\) && validDevicePreferences/);
-  assert.match(rules, /allow update: if isOwner\(userId\)/);
+  assert.match(route, /verifyUser\(req\)/);
+  assert.match(route, /eq\("user_id", user\.uid\)/);
+  assert.match(migration, /security_device_preferences ENABLE ROW LEVEL SECURITY/);
+  assert.match(migration, /auth\.uid\(\) = user_id/);
 });
 
 test("browser permission grants are distinct from saved app preferences", async () => {
@@ -31,15 +28,21 @@ test("browser permission grants are distinct from saved app preferences", async 
   assert.match(component, /Notification\.requestPermission/);
 });
 
-test("tutorial completion and progress are persisted in the user's Firestore record", async () => {
+test("tutorial completion and progress are persisted in the user's Supabase record", async () => {
   const component = await read("../src/components/shared/PageTutorial.tsx");
-  const rules = await read("../firestore.rules");
-  assert.match(component, /users', user\.uid, 'tutorialProgress'/);
-  assert.match(component, /await setDoc\(/);
+  const route = await read("../src/app/api/account/onboarding/progress/route.ts");
+  const migration = await read("../db/migrations/20261208_003_account_security_onboarding.sql");
+  assert.match(component, /api\/account\/onboarding\/progress/);
+  assert.match(component, /completedSteps/);
   assert.match(component, /completed: next\.completed/);
   assert.match(component, /currentStep: next\.currentStep/);
+  assert.match(component, /handlePrevious/);
+  assert.match(component, /Retry saving/);
   assert.match(component, /createPortal\(overlay, document\.body\)/);
-  assert.match(rules, /match \/tutorialProgress\/\{tutorialId\}/);
+  assert.match(route, /verifyUser\(req\)/);
+  assert.match(route, /onConflict: "user_id,guide_id"/);
+  assert.match(migration, /onboarding_progress ENABLE ROW LEVEL SECURITY/);
+  assert.match(migration, /auth\.uid\(\) = user_id/);
 });
 
 test("tutorial card remains within viewport and is vertically scrollable", async () => {

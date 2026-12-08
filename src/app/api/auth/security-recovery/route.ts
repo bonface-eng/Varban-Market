@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { getAdminFirestore } from "@/app/lib/server/firebase-admin";
-import type { Firestore } from "firebase-admin/firestore";
+import { createHash, scryptSync, timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const WINDOW_MS = 15 * 60 * 1000;
-const MAX_ATTEMPTS = 5;
 const QUESTIONS = new Set([
   "first_school", "childhood_city", "first_pet", "memorable_teacher",
   "first_job", "childhood_friend", "favourite_book", "family_nickname",
@@ -28,27 +24,6 @@ function matches(answer: string, salt: string, expected: string): boolean {
   return stored.length === actual.length && timingSafeEqual(actual, stored);
 }
 
-async function consumeAttempts(db: Firestore, keys: string[]) {
-  const now = Date.now();
-  const refs = keys.map(key => db.collection("securityRecoveryRateLimits").doc(digest(key)));
-  return db.runTransaction(async tx => {
-    const snapshots = await Promise.all(refs.map(ref => tx.get(ref)));
-    const blocked = snapshots.some(snap => {
-      const data = snap.data();
-      return Number(data?.blockedUntil || 0) > now;
-    });
-    if (blocked) return false;
-    const updates = snapshots.map(snap => {
-      const data = snap.data() || {};
-      const started = Number(data.windowStartedAt || 0);
-      const active = started > 0 && now - started < WINDOW_MS;
-      const count = active ? Number(data.count || 0) + 1 : 1;
-      return { windowStartedAt: active ? started : now, count, blockedUntil: count >= MAX_ATTEMPTS ? now + WINDOW_MS : 0, updatedAt: now };
-    });
-    updates.forEach((data, index) => tx.set(refs[index], data));
-    return updates.every(data => data.count <= MAX_ATTEMPTS);
-  });
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -67,18 +42,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    const db = getAdminFirestore();
+    const supabase = createAdminClient();
     const ip = req.headers.get("x-real-ip") || req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const allowed = await consumeAttempts(db, [
-      "email:" + email,
-      "ip:" + ip,
-      "combined:" + email + ":" + ip,
-    ]);
-    if (!allowed) {
+    const { data: allowed, error: rateLimitError } = await supabase.rpc("consume_security_recovery_attempts", {
+      p_key_hashes: ["email:" + email, "ip:" + ip, "combined:" + email + ":" + ip].map(digest),
+    });
+    if (rateLimitError) throw rateLimitError;
+    if (allowed !== true) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    const supabase = createAdminClient();
     const { data: profile, error: profileError } = await supabase.from("profiles").select("id").eq("email", email).maybeSingle();
     if (profileError || !profile?.id) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
@@ -88,8 +61,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    const saved = await db.collection("users").doc(profile.id).collection("private").doc("securityQuestions").get();
-    const savedEntries = saved.data()?.entries;
+    const { data: saved, error: savedError } = await supabase.from("security_question_sets")
+      .select("entries").eq("user_id", profile.id).maybeSingle();
+    if (savedError) throw savedError;
+    const savedEntries = saved?.entries;
     if (!Array.isArray(savedEntries) || savedEntries.length !== 3) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }

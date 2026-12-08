@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { hasValidAdminPinSession } from "@/app/lib/server/admin-pin";
 import { createAdminDocument } from "@/app/lib/server/firestore-admin-rest";
 
@@ -36,7 +38,10 @@ export async function verifyUser(req: NextRequest, options: { allowUnverified?: 
   const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) throw new AuthError("Authentication required.", 401);
   const idToken = match[1];
-  const supabase = createAdminClient();
+  const { url, publishableKey } = getSupabasePublicConfig();
+  const supabase = createSupabaseClient(url, publishableKey, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  });
   let account;
   try {
     const { data, error } = await supabase.auth.getUser(idToken);
