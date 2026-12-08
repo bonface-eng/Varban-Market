@@ -31,8 +31,6 @@
     "@supabase/supabase-js": "^2.120.0",
     "@simplewebauthn/browser": "^13.1.1",
     "@simplewebauthn/server": "^13.1.1",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/postcss": "^4.0.0",
     "@tanstack/react-table": "^9.0.0-beta.0",
     "@vercel/speed-insights": "^2.1.0",

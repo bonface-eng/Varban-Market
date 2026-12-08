@@ -103,7 +103,8 @@ test("responsive browser suite covers mobile, tablet and desktop widths", () => 
 test("sign-in success confirmation is a dedicated authenticated page outside the login form", () => {
   assert.ok(login.includes('router.replace("/sign-in-success")'));
   assert.ok(!login.includes("Sign-in successful"));
-  assert.ok(signInSuccess.includes("onAuthStateChanged"));
+  assert.ok(signInSuccess.includes("useUser"));
+  assert.ok(signInSuccess.includes("/api/account/identity"));
   assert.ok(signInSuccess.includes("Sign-in successful"));
   assert.ok(signInSuccess.includes("min-h-[100dvh]"));
   assert.ok(signInSuccess.includes("Continue to terminal"));

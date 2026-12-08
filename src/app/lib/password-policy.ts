@@ -1,11 +1,8 @@
 /**
  * @fileOverview Password policy for email/password sign-up.
  *
- * This mirrors the policy configured in Firebase Console ->
- * Authentication -> Settings -> Password policy. Firebase is the authority
- * (it enforces the policy on its servers); this file gives users instant
- * feedback and must be kept in step with the console. Change the values here
- * and in the console together.
+ * Supabase Auth enforces the server-side password rules. This file gives users
+ * immediate feedback; keep it aligned with the target project's Auth settings.
  */
 
 export const PASSWORD_POLICY = {
@@ -18,7 +15,7 @@ export const PASSWORD_POLICY = {
 } as const;
 
 /** The exact characters Firebase counts as "special" (anything else does not satisfy the rule). */
-export const FIREBASE_SPECIAL_CHARACTERS = "^$*.[]{}()?-\"!@#%&/\\,><':;|_~`+=";
+export const PASSWORD_SPECIAL_CHARACTERS = "^$*.[]{}()?-\"!@#%&/\\,><':;|_~`+=";
 
 export interface PasswordCheck {
   id: "length" | "uppercase" | "lowercase" | "numeric" | "special";
@@ -42,37 +39,13 @@ export function evaluatePassword(password: string): { checks: PasswordCheck[]; v
     checks.push({
       id: "special",
       label: "One special character (e.g. ! @ # $ %)",
-      met: [...password].some((c) => FIREBASE_SPECIAL_CHARACTERS.includes(c)),
+      met: [...password].some((c) => PASSWORD_SPECIAL_CHARACTERS.includes(c)),
     });
   }
   return { checks, valid: checks.every((c) => c.met) };
 }
 
-/**
- * Ask Firebase whether the password satisfies the policy configured in the
- * console. Best effort: if the check cannot run (offline, policy not set up)
- * it returns ok so the local rules and Firebase's own sign-up enforcement
- * remain the safety net.
- */
-export async function checkWithFirebase(auth: any, password: string): Promise<{ ok: boolean; message?: string }> {
-  try {
-    const { validatePassword } = await import("firebase/auth");
-    const status = await validatePassword(auth, password);
-    if (status.isValid) return { ok: true };
-    const missing: string[] = [];
-    if (status.meetsMinPasswordLength === false) missing.push("the minimum length");
-    if (status.meetsMaxPasswordLength === false) missing.push("the maximum length");
-    if (status.containsLowercaseLetter === false) missing.push("a lowercase letter");
-    if (status.containsUppercaseLetter === false) missing.push("an uppercase letter");
-    if (status.containsNumericCharacter === false) missing.push("a number");
-    if (status.containsNonAlphanumericCharacter === false) missing.push("a special character");
-    return { ok: false, message: `Your password is missing ${missing.join(", ") || "a required element"}.` };
-  } catch {
-    return { ok: true };
-  }
-}
-
-export const PASSWORD_POLICY_ERROR_CODE = "auth/password-does-not-meet-requirements";
+export const PASSWORD_POLICY_ERROR_CODE = "weak_password";
 
 export function isPasswordPolicyError(err: any): boolean {
   const text = `${err?.code || ""} ${err?.message || ""}`;

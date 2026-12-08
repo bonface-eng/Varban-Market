@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
-import type { User } from 'firebase/auth';
+type SessionUser = { getIdToken: (forceRefresh?: boolean) => Promise<string> };
 
 /** Registers a signed-in browser with the account security inventory.
  * IP and approximate network location are resolved by the server; precise
  * browser geolocation is never requested here.
  */
-export default function DeviceSessionTracker({ user }: { user: User | null | undefined }) {
+export default function DeviceSessionTracker({ user }: { user: SessionUser | null | undefined }) {
   useEffect(() => {
     if (!user) return;
     let cancelled = false;

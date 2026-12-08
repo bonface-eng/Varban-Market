@@ -30,7 +30,7 @@ export interface VerifiedUser {
   isAdmin: boolean;
 }
 
-/** Validate the caller's Firebase ID token; verified email is required except for explicit onboarding calls. */
+/** Validate the caller's Supabase access token; verified email is required except for explicit onboarding calls. */
 export async function verifyUser(req: NextRequest, options: { allowUnverified?: boolean } = {}): Promise<VerifiedUser> {
   const header = req.headers.get("authorization") || "";
   const match = header.match(/^Bearer\s+(.+)$/i);
@@ -40,9 +40,16 @@ export async function verifyUser(req: NextRequest, options: { allowUnverified?: 
   let account;
   try {
     const { data, error } = await supabase.auth.getUser(idToken);
-    if (error || !data.user) throw error || new Error("Invalid session");
+    if (error) {
+      if ([401, 403].includes(error.status || 0) || /invalid|expired|jwt/i.test(`${error.code || ""} ${error.message || ""}`)) {
+        throw new AuthError("Your session has expired. Sign in again.", 401);
+      }
+      throw new AuthError("Could not verify your session right now. Please try again.", 503);
+    }
+    if (!data.user) throw new AuthError("Your session has expired. Sign in again.", 401);
     account = data.user;
-  } catch {
+  } catch (error) {
+    if (error instanceof AuthError) throw error;
     throw new AuthError("Could not verify your session right now. Please try again.", 503);
   }
   const emailVerified = Boolean(account.email_confirmed_at);

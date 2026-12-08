@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
-import { getAuth } from "firebase-admin/auth";
 import { getAdminFirestore } from "@/app/lib/server/firebase-admin";
 import type { Firestore } from "firebase-admin/firestore";
-import { firebaseConfig } from "@/firebase/config";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -79,17 +78,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    let userRecord;
-    try {
-      userRecord = await getAuth().getUserByEmail(email);
-    } catch {
+    const supabase = createAdminClient();
+    const { data: profile, error: profileError } = await supabase.from("profiles").select("id").eq("email", email).maybeSingle();
+    if (profileError || !profile?.id) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
-    if (!userRecord.emailVerified) {
+    const { data: userData, error: userError } = await supabase.auth.admin.getUserById(profile.id);
+    if (userError || !userData.user?.email_confirmed_at || userData.user.banned_until) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    const saved = await db.collection("users").doc(userRecord.uid).collection("private").doc("securityQuestions").get();
+    const saved = await db.collection("users").doc(profile.id).collection("private").doc("securityQuestions").get();
     const savedEntries = saved.data()?.entries;
     if (!Array.isArray(savedEntries) || savedEntries.length !== 3) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
@@ -109,13 +108,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
     }
 
-    const send = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${firebaseConfig.apiKey}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ requestType: "PASSWORD_RESET", email }),
-      cache: "no-store",
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin}/auth/callback?next=${encodeURIComponent("/auth/action?mode=recovery")}`,
     });
-    if (!send.ok) console.error("[Security recovery] Firebase could not dispatch password reset email.");
+    if (resetError) console.error("[Security recovery] Supabase could not dispatch password reset email.");
     return NextResponse.json({ ok: true, message: "If the details match a verified account, a password-reset email will be sent." });
   } catch (error) {
     console.error("[Security recovery] Request failed", error);

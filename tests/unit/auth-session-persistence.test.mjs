@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const authHook = readFileSync("src/firebase/auth/use-user.tsx", "utf8");
-const firebaseCore = readFileSync("src/firebase/index.ts", "utf8");
+const authHook = readFileSync("src/lib/supabase/use-user.ts", "utf8");
+const middleware = readFileSync("src/middleware.ts", "utf8");
 const clientGuard = readFileSync("src/components/auth/ClientAuthGuard.tsx", "utf8");
 const clientLayout = readFileSync("src/app/client/layout.tsx", "utf8");
 const workspace = readFileSync("src/components/layout/AuthedLayout.tsx", "utf8");
@@ -12,10 +12,22 @@ const pinRoute = readFileSync("src/app/api/admin/pin/route.ts", "utf8");
 const profile = readFileSync("src/components/layout/ProfileDropdown.tsx", "utf8");
 const login = readFileSync("src/app/login/page.tsx", "utf8");
 
-test("Firebase authentication uses browser-local persistence across reloads", () => {
-  assert.match(firebaseCore, /browserLocalPersistence/);
-  assert.match(firebaseCore, /setPersistence\(singletonAuth, browserLocalPersistence\)/);
-  assert.match(authHook, /onAuthStateChanged/);
+test("Supabase authentication restores and observes the cookie-backed session", () => {
+  assert.match(authHook, /createClient\(\)/);
+  assert.match(authHook, /supabase\.auth\.getUser\(\)/);
+  assert.match(authHook, /supabase\.auth\.onAuthStateChange/);
+  assert.match(authHook, /subscription\.unsubscribe\(\)/);
+  assert.doesNotMatch(authHook, /firebase\/auth|onAuthStateChanged/);
+});
+
+test("Supabase middleware validates users, refreshes cookies, and protects account routes", () => {
+  assert.match(middleware, /createServerClient/);
+  assert.match(middleware, /supabase\.auth\.getUser\(\)/);
+  assert.match(middleware, /cookiesToSet\.forEach/);
+  assert.match(middleware, /protectedPage/);
+  assert.match(middleware, /user\.email_confirmed_at/);
+  assert.match(middleware, /\/verify-email/);
+  assert.doesNotMatch(middleware, /@\/firebase|firebase\/auth/);
 });
 
 test("all client routes are protected by a route-level guard", () => {
@@ -24,7 +36,10 @@ test("all client routes are protected by a route-level guard", () => {
   assert.match(clientGuard, /router\.replace\(\`\/login\?next=/);
   assert.match(clientGuard, /pageshow/);
   assert.match(clientGuard, /popstate/);
-  assert.match(clientGuard, /const currentUser = auth\.currentUser/);
+  assert.match(clientGuard, /useUser/);
+  assert.match(clientGuard, /user\.reload\(\)/);
+  assert.match(clientGuard, /user\.getIdToken\(true\)/);
+  assert.doesNotMatch(clientGuard, /@\/firebase/);
 });
 
 test("authenticated workspace delegates auth-loss redirects and history restoration to the route guard", () => {
@@ -32,7 +47,7 @@ test("authenticated workspace delegates auth-loss redirects and history restorat
   assert.match(clientGuard, /router\.replace\(\`\/login\?next=/);
   assert.match(clientGuard, /event\.persisted/);
   assert.match(clientGuard, /window\.addEventListener\("popstate"/);
-  assert.match(clientGuard, /freshUser\.getIdToken\(true\)/);
+  assert.match(clientGuard, /user\.getIdToken\(true\)/);
   assert.doesNotMatch(workspace, /router\.replace\(\`\/login\?next=/);
 });
 

@@ -4,21 +4,20 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("manual signup resumes a previously-created unverified Firebase account", async () => {
+test("manual signup detects duplicate Supabase users and points them to sign-in or recovery", async () => {
   const registration = await read("../../src/app/register/RegisterClient.tsx");
-  assert.match(registration, /createUserWithEmailAndPassword\(auth, formData\.email\.trim\(\), formData\.password\)/);
-  assert.match(registration, /createError\?\.code !== "auth\/email-already-in-use"/);
-  assert.match(registration, /signInWithEmailAndPassword\(auth, formData\.email\.trim\(\), formData\.password\)/);
-  assert.match(registration, /existingCredential\.user\.emailVerified/);
-  assert.match(registration, /await signOut\(auth\)\.catch/);
-  assert.match(registration, /if \(!existingProfile\.exists\(\)\)/);
-  assert.match(registration, /await recordTermsAcceptance\(user\)/);
-  assert.match(registration, /await handleSendEmailVerification\(user\)/);
-  assert.match(registration, /await handleSendOtp\(user\)/);
+  assert.match(registration, /supabase\.auth\.signUp/);
+  assert.match(registration, /data\.user\.identities\?\.length === 0/);
+  assert.match(registration, /An account with this email already exists/);
+  assert.match(registration, /supabase\.auth\.resend/);
+  assert.doesNotMatch(registration, /firebase\/auth|createUserWithEmailAndPassword|signInWithEmailAndPassword/);
 });
 
-test("manual signup does not replace an existing profile when resuming onboarding", async () => {
+test("Supabase auth trigger owns idempotent profile creation", async () => {
   const registration = await read("../../src/app/register/RegisterClient.tsx");
-  assert.match(registration, /const existingProfile = await getDoc\(profileRef\)/);
-  assert.match(registration, /if \(!existingProfile\.exists\(\)\) \{\s*await setDoc\(profileRef/);
+  const migration = await read("../../db/migrations/20261208_002_supabase_auth_profiles.sql");
+  assert.match(registration, /supabase\.auth\.signUp/);
+  assert.match(migration, /AFTER INSERT ON auth\.users/);
+  assert.match(migration, /ON CONFLICT \(id\) DO NOTHING/);
+  assert.doesNotMatch(registration, /setDoc\(doc\(db, "users"/);
 });

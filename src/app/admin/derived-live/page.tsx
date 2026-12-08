@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AuthedLayout from "@/components/layout/AuthedLayout";
-import { initializeFirebase } from "@/firebase";
+import { createClient } from "@/lib/supabase/client";
 import { AlertTriangle, CheckCircle2, ClipboardCheck, FileCheck2, Landmark, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
 
 const DOMAINS = [
@@ -48,10 +48,12 @@ export default function DerivedManagementPage() {
   const [busy, setBusy] = useState(false);
 
   const request = useCallback(async (url: string, body?: unknown) => {
-    const { auth } = initializeFirebase();
-    const user = auth.currentUser;
-    if (!user) throw new Error("Sign in with an administrator account.");
-    const token = await user.getIdToken();
+    const supabase = createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) throw new Error("Sign in with an administrator account.");
+    const { data: { session } } = await supabase.auth.getSession();
+    const token = session?.access_token;
+    if (!token) throw new Error("Your administrator session expired. Sign in again.");
     const response = await fetch(url, {
       method: body ? "POST" : "GET",
       credentials: "include",

@@ -2,25 +2,25 @@
 
 ## Current cutover attempt (2026-12-08)
 
-This migration is **not complete**. The registration and login UI now call Supabase Auth, a Supabase auth callback route and profile-trigger migration have been added, the shared `useUser` hook now observes Supabase sessions, and the complete-profile gate reads the Supabase `profiles` row. These changes are not yet production-ready: the SQL migration has not been applied, phone OTP is not configured, and existing account/API components still depend on Firebase user types and Firestore.
+This migration is **not complete**. Registration, login, Google OAuth initiation, email verification, password recovery, TOTP MFA, session restoration, route guards, admin token verification, and account identity provisioning now use Supabase Auth and Supabase APIs. Middleware refreshes cookie sessions and protects private pages. Profile creation/synchronization and account/referral identifiers are described in a versioned SQL migration that has **not** been applied to the target database. Phone OTP is not configured. Many application data features still use Firestore, and Firebase packages remain required for those features and push delivery.
 
 Verification of this attempt:
 
-- `npm run lint`: passed (562 TypeScript/JavaScript files).
-- `npm run test:unit`: failed, 490 passed and 16 failed. The failing assertions still expect Firebase authentication/session behaviors, including login/MFA, auth guards, resend handling, and registration identity provisioning.
-- `npm run typecheck`: failed because Supabase `AppUser` is passed to remaining components/functions typed for Firebase `User`, including TOTP MFA, alerts, push delivery, and device-session tracking.
-- `npx next build`: failed during Next.js type validation at `src/app/client/alerts/page.tsx:116` for the same Supabase/Firebase user type mismatch. Compilation emitted the existing `@vladmandic/face-api` dynamic-dependency warning before type validation.
+- `npm run test:unit`: passed, 507 passed and 0 failed. Stale Firebase-auth assertions were replaced with checks for Supabase flows and middleware.
+- `npm run lint`: passed (564 TypeScript/JavaScript files).
+- `npm run typecheck`: passed.
+- `npm run build`: passed, including static generation of 164 pages. An initial build exposed `node:crypto` entering a shared instrumentation bundle through the Firestore logging helper; the hook now uses edge-safe console logging. The existing `@vladmandic/face-api` dynamic-dependency warning remains.
+- Source scan: no Firebase Auth SDK, Firebase Admin Auth, or Identity Toolkit calls remain under `src`; Firestore, Firebase Admin Firestore, and Firebase Messaging still remain.
 - Supabase migration application, live registration/login, Vercel deployment, financial/RLS verification, broker flows, and push/realtime verification have not been performed.
 
-The repo still has direct Firebase imports in 191 source files, and Firebase Auth/Firestore dependencies remain. Do not remove those dependencies or switch production traffic until the remaining application data paths are migrated, data is backed up and reconciled, and the target schema/policies are applied and verified.
+The repo still has direct Firebase data/messaging imports in 191 source files, and the Firebase SDK/Admin packages remain necessary for those paths. Do not remove those dependencies or switch production traffic until the remaining application data paths are migrated, data is backed up and reconciled, and the target schema/policies are applied and verified.
 
 ## Repository findings
 
-Varban Market is a Next.js 15 App Router application. Firebase remains the active identity and general application data backend. A Supabase-only VSMI persistence slice is now implemented, with versioned SQL, but that migration is not yet applied to the target project. The repository has no prior Supabase application source in Git history (one initial commit and one branch).
+Varban Market is a Next.js 15 App Router application. Supabase Auth is now the active identity backend, while Firestore remains the general application data backend. A Supabase-only VSMI persistence slice is implemented with versioned SQL, but that migration is not yet applied to the target project. The repository has no prior Supabase application source in Git history (one initial commit and one branch).
 
-Firebase services found in active code:
+Firebase services still found in active code:
 
-- Firebase Authentication: email/password, Google OAuth, email verification, a TOTP MFA flow, session state, and Firebase ID-token checks in API routes.
 - Cloud Firestore and Firebase Admin Firestore: user profiles and nested account data, wallets and transaction records, payment callbacks, KYC, notifications, support chats, admin settings and audit logs, automation queues, and standard/derived live trading ledgers.
 - Firebase Cloud Messaging: browser push token registration and server-side notification delivery.
 - Firebase Storage: an Admin SDK bucket accessor exists but has no application call sites; KYC file uploads and signed review links use Cloudflare R2 instead.
@@ -38,8 +38,8 @@ No Firebase Realtime Database, Cloud Functions, or Firebase Hosting integration 
 - [x] Move VSMI persistence from Neon to server-only Supabase PostgREST and atomic RPCs; remove the Neon package from manifests and lockfile.
 - [x] Add additive VSMI tables, append-only tick protection, restricted grants, and atomic bootstrap/commit RPC definitions in `db/migrations/20261208_001_vsmi_engine_supabase.sql`.
 - [ ] Apply and integration-test the VSMI migration in staging, then reconcile/transfer any existing VSMI records before production use.
-- [ ] Finish and verify client login, registration, verification, password recovery, Google OAuth, and TOTP MFA with Supabase Auth. UI cutover is partial; TOTP management still calls Firebase.
-- [ ] Add Supabase session refresh middleware for the Next.js 15 App Router and update API authorization to validate Supabase claims.
+- [ ] Verify client login, registration, email verification, password recovery, Google OAuth, and TOTP MFA against the target project's configured Auth providers and redirect URLs.
+- [x] Add Supabase session refresh middleware for the Next.js 15 App Router and update API authorization to validate Supabase access tokens.
 - [ ] Map each Firestore collection/subcollection and query to relational tables, indexes, constraints, and least-privilege RLS policies.
 - [ ] Move financial, payment, withdrawal, and trading mutations to transactional PostgreSQL functions or trusted server routes.
 - [ ] Replace Firestore realtime listeners with Supabase Realtime where the UI depends on live updates.

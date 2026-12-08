@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, Loader2, MailCheck, RefreshCw } from "lucide-react";
@@ -8,7 +8,7 @@ import { useUser } from "@/firebase";
 import { createClient } from "@/lib/supabase/client";
 import { useSearchParams } from "next/navigation";
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading } = useUser();
@@ -127,4 +127,8 @@ export default function VerifyEmailPage() {
       </section>
     </main>
   );
+}
+
+export default function VerifyEmailPage() {
+  return <Suspense fallback={<main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F7F7F5]"><Loader2 className="h-7 w-7 animate-spin text-[#0055FF]" /></main>}><VerifyEmailContent /></Suspense>;
 }

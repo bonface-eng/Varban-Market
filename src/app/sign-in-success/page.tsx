@@ -1,16 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
+import { useUser } from "@/lib/supabase/use-user";
+import { createClient } from "@/lib/supabase/client";
+import { authFetch } from "@/app/lib/auth-fetch";
 import { Check, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function SignInSuccessPage() {
   const router = useRouter();
   const { user, loading } = useUser();
   const [destination, setDestination] = useState("/client/dashboard");
+  const [setupReady, setSetupReady] = useState(false);
+  const [setupError, setSetupError] = useState("");
+  const [retry, setRetry] = useState(0);
+  const processedUser = useRef("");
+  const supabase = createClient();
 
   useEffect(() => {
     try {
@@ -23,15 +30,50 @@ export default function SignInSuccessPage() {
     if (!loading && (!user || !user.emailVerified)) router.replace("/login");
   }, [loading, user, router]);
 
+  useEffect(() => {
+    if (loading || !user?.emailVerified || processedUser.current === user.id) return;
+    processedUser.current = user.id;
+    let active = true;
+    void (async () => {
+      setSetupError("");
+      setSetupReady(false);
+      try {
+        let registration: Record<string, unknown> = {};
+        try {
+          const stored = sessionStorage.getItem("varban_registration_metadata");
+          if (stored) registration = JSON.parse(stored) as Record<string, unknown>;
+        } catch { throw new Error("Registration details could not be read. Sign out and restart registration."); }
+
+        if (Object.keys(registration).length) {
+          const { error: metadataError } = await supabase.auth.updateUser({ data: registration });
+          if (metadataError) throw metadataError;
+        }
+        const referralCode = String(registration.pending_referral_code || user.user_metadata?.pending_referral_code || "");
+        const response = await authFetch(user, "/api/account/identity", {
+          method: "POST",
+          body: JSON.stringify({ referralCode }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Account profile setup is not available yet.");
+        try { sessionStorage.removeItem("varban_registration_metadata"); } catch {}
+        if (active) setSetupReady(true);
+      } catch (cause) {
+        processedUser.current = "";
+        if (active) setSetupError(cause instanceof Error ? cause.message : "Account setup could not be completed. Retry shortly.");
+      }
+    })();
+    return () => { active = false; };
+  }, [loading, user?.id, user?.emailVerified, retry]);
+
   const continueToPlatform = () => {
     try { sessionStorage.removeItem("varban_signin_success_destination"); } catch {}
     router.replace(destination);
   };
 
-  if (loading || !user || !user.emailVerified) {
+  if (loading || !user || !user.emailVerified || !setupReady) {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[#F7F7F5] px-5">
-        <p className="text-xs font-semibold text-[#66716B]" role="status">Verifying your session…</p>
+        <div className="max-w-md text-center"><p className="text-xs font-semibold text-[#66716B]" role="status">{setupError ? "Your account needs one more setup step." : "Verifying your session and preparing your account…"}</p>{setupError && <><p role="alert" className="mt-3 text-sm text-red-700">{setupError}</p><button type="button" onClick={() => setRetry(value => value + 1)} className="mt-4 rounded-lg bg-[#173B32] px-5 py-3 text-sm font-semibold text-white">Retry setup</button></>}</div>
       </main>
     );
   }

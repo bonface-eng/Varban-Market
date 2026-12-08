@@ -3,13 +3,12 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { FirebaseApp } from 'firebase/app';
-import { Auth } from 'firebase/auth';
 import { Firestore } from 'firebase/firestore';
 import { initializeFirebase } from './index';
 
 interface FirebaseContextType {
   app: FirebaseApp | null;
-  auth: Auth | null;
+  auth: null;
   db: Firestore | null;
 }
 
@@ -27,8 +26,8 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
-    const { app, auth, db } = initializeFirebase();
-    setServices({ app, auth, db });
+    const { app, db } = initializeFirebase();
+    setServices({ app, auth: null, db });
   }, []);
 
   return (

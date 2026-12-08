@@ -26,8 +26,10 @@ test("email and Google registration require explicit consent and record the curr
   assert.match(registration, /jurisdiction-consent-hint/);
   assert.match(registration, /Please confirm the jurisdiction eligibility declaration/);
   assert.doesNotMatch(registration, /disabled=\{[^}]*!termsAccepted/);
-  assert.match(registration, /await recordTermsAcceptance\(user\)/);
-  assert.match(registration, /termsVersion: CURRENT_TERMS_VERSION/);
+  assert.match(registration, /legal_acceptance:\s*\{\s*accepted:\s*true,\s*version:\s*CURRENT_TERMS_VERSION/);
+  const profileMigration = await read("../../db/migrations/20261208_002_supabase_auth_profiles.sql");
+  assert.match(profileMigration, /legal_acceptance = CASE WHEN meta \? 'legal_acceptance'/);
+  assert.match(registration, /documents: REGISTRATION_LEGAL_DOCUMENTS/);
   assert.doesNotMatch(registration, /termsDocumentsRead|documentsRead/);
   assert.match(route, /body\?\.accepted !== true/);
   assert.match(route, /body\?\.termsVersion !== TERMS_VERSION/);

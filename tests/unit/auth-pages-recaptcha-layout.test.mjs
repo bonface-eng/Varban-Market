@@ -18,19 +18,20 @@ test("login and registration use the same institutional authentication layout", 
   assert.match(register, /RegistrationTermsConsent/);
 });
 
-test("Google authentication and existing Firebase email flows remain connected", () => {
-  assert.match(login, /signInWithPopup\(auth, provider\)/);
-  assert.match(login, /signInWithEmailAndPassword\(auth, email\.trim\(\), password\)/);
-  assert.match(register, /signInWithPopup\(auth, provider\)/);
-  assert.match(register, /createUserWithEmailAndPassword\(auth, formData\.email\.trim\(\), formData\.password\)/);
-  assert.match(register, /api\/auth\/email-verification\/resend/);
+test("Google and email authentication use Supabase Auth", () => {
+  assert.match(login, /auth\.auth\.signInWithOAuth/);
+  assert.match(login, /auth\.auth\.signInWithPassword/);
+  assert.match(register, /supabase\.auth\.signInWithOAuth/);
+  assert.match(register, /supabase\.auth\.signUp/);
+  assert.match(register, /supabase\.auth\.resend/);
+  assert.doesNotMatch(login + register, /firebase\/auth|signInWithPopup|createUserWithEmailAndPassword/);
 });
 
 test("reCAPTCHA is temporarily disabled without blocking authentication", () => {
   assert.doesNotMatch(login, /executeRecaptcha|NEXT_PUBLIC_RECAPTCHA_SITE_KEY|grecaptcha/);
   assert.doesNotMatch(register, /executeRecaptcha|NEXT_PUBLIC_RECAPTCHA_SITE_KEY|grecaptcha/);
-  assert.match(login, /signInWithEmailAndPassword/);
-  assert.match(register, /createUserWithEmailAndPassword/);
+  assert.match(login, /signInWithPassword/);
+  assert.match(register, /supabase\.auth\.signUp/);
   assert.match(badgeControl, /return null/);
 });
 

@@ -79,21 +79,21 @@ test("Windows Markdown guide is published at the customer download path", () => 
   assert.match(publicGuide, /prompts for the server host and port|CMD launcher/i);
 });
 
-test("account security uses real Firebase TOTP enrollment instead of a Firestore preference flag", () => {
+test("account security uses real Supabase TOTP enrollment instead of a profile preference flag", () => {
   assert.match(security, /<TotpMfaManager \/>/);
-  assert.match(mfa, /TotpMultiFactorGenerator\.generateSecret/);
-  assert.match(mfa, /TotpMultiFactorGenerator\.assertionForEnrollment/);
-  assert.match(mfa, /multiFactor\(user\)\.enroll/);
-  assert.match(mfa, /multiFactor\(user\)\.unenroll/);
-  assert.match(mfa, /reauthenticateWithCredential|reauthenticateWithPopup/);
+  assert.match(mfa, /supabase\.auth\.mfa\.enroll/);
+  assert.match(mfa, /supabase\.auth\.mfa\.verify/);
+  assert.match(mfa, /supabase\.auth\.mfa\.unenroll/);
+  assert.match(mfa, /supabase\.auth\.mfa\.listFactors/);
+  assert.doesNotMatch(mfa, /firebase\/auth|multiFactor\(/);
   assert.doesNotMatch(security, /preferences:\s*\{\s*mfaEnabled/);
 });
 
-test("email and Google sign-in both handle Firebase multi-factor challenges", () => {
-  assert.match(login, /getMultiFactorResolver/);
-  assert.match(login, /auth\/multi-factor-auth-required/);
-  assert.match(login, /TotpMultiFactorGenerator\.assertionForSignIn/);
-  assert.match(login, /captureMfaChallenge\(err\)/);
+test("Supabase sign-in challenges and verifies TOTP MFA factors", () => {
+  assert.match(login, /auth\.auth\.mfa\.getAuthenticatorAssuranceLevel/);
+  assert.match(login, /auth\.auth\.mfa\.challenge/);
+  assert.match(login, /auth\.auth\.mfa\.verify/);
+  assert.doesNotMatch(login, /firebase\/auth|getMultiFactorResolver/);
 });
 
 

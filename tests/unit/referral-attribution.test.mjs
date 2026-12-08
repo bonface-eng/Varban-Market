@@ -7,24 +7,30 @@ const referrals = readFileSync("src/app/api/referrals/route.ts", "utf8");
 const registration = readFileSync("src/app/register/RegisterClient.tsx", "utf8");
 const portal = readFileSync("src/app/client/referral/page.tsx", "utf8");
 
-test("referral codes are resolved through a trusted index, not stored as an unverified UID", () => {
-  assert.ok(identity.includes("referralCodeIndex/\${attributionCode}"));
-  assert.match(identity, /indexSnap\.data\(\)\?\.uid/);
-  assert.match(identity, /referredBy:\s*referrerUid/);
-  assert.match(identity, /referralCodeUsed:\s*attributionCode/);
+test("referral codes are resolved by the privileged Supabase identity RPC", () => {
+  assert.match(identity, /createAdminClient\(\)\.rpc\("provision_account_identity"/);
+  assert.match(identity, /p_user_id: user\.uid/);
+  const migration = readFileSync("db/migrations/20261208_002_supabase_auth_profiles.sql", "utf8");
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.referral_code_index/);
+  assert.match(migration, /referrer\.code = upper\(trim\(p_referral_code\)\)/);
+  assert.match(migration, /referrer\.user_id::text/);
 });
 
-test("existing referral attribution cannot be overwritten and self-referrals are rejected", () => {
-  assert.match(identity, /if \(data\.referredBy\)/);
-  assert.match(identity, /referrerUid === user\.uid/);
+test("Supabase referral attribution is immutable and rejects self-referrals", () => {
+  const migration = readFileSync("db/migrations/20261208_002_supabase_auth_profiles.sql", "utf8");
+  assert.match(migration, /existing_profile\.referred_by IS NOT NULL/);
+  assert.match(migration, /target\.referred_by IS NULL/);
+  assert.match(migration, /referrer\.user_id <> p_user_id/);
 });
 
-test("email and Google signup submit the URL invite code to server-side identity provisioning", () => {
+test("Supabase registration retains the invite code for trusted profile provisioning", () => {
   assert.match(registration, /searchParams\.get\('ref'\)/);
-  assert.match(registration, /JSON\.stringify\(\{ referralCode: formData\.partnerCode \}\)/);
-  assert.match(registration, /await authFetch\(auth\.currentUser, "\/api\/account\/identity"/);
-  assert.match(registration, /await authFetch\(user, "\/api\/account\/identity"/);
-  assert.match(registration, /docSnap\.exists\(\) \? "" : formData\.partnerCode/);
+  assert.match(registration, /pending_referral_code: formData\.partnerCode\.trim\(\) \|\| null/);
+  assert.match(registration, /supabase\.auth\.signUp/);
+  const identityRoute = readFileSync("src/app/api/account/identity/route.ts", "utf8");
+  assert.match(identityRoute, /provision_account_identity/);
+  assert.match(identityRoute, /p_referral_code: requestedCode \|\| null/);
+  assert.doesNotMatch(identityRoute, /getAdminFirestore/);
 });
 
 test("referral portal provisions the signed-in user's link and loads referrals from private API", () => {

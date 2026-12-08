@@ -133,7 +133,7 @@ export default function RegisterClient() {
     if (!termsAccepted) { setError("Please tick the legal agreement box below before continuing with Google."); return; }
     if (!formData.isNotUSCitizen) { setError("Please confirm the jurisdiction eligibility declaration before continuing."); return; }
     if (policyLoading || policyError) { setError(policyError || "Registration requirements are still loading."); return; }
-    if (phoneOtpRequired) { setError("Phone OTP is required by the platform. Please use email registration so your phone number can be verified."); return; }
+    if (phoneOtpRequired) { setError("Phone verification is required by the platform, but Supabase phone verification is not configured. Contact support to complete registration."); return; }
     setGoogleLoading(true);
     try {
       sessionStorage.setItem("varban_registration_metadata", JSON.stringify({
@@ -142,7 +142,7 @@ export default function RegisterClient() {
         country: formData.country || "Global",
         account_type: accountType,
         company_name: accountType === "corporate" ? companyName.trim() : null,
-        referral_code: formData.partnerCode.trim() || null,
+        pending_referral_code: formData.partnerCode.trim() || null,
         legal_acceptance: { accepted: true, version: CURRENT_TERMS_VERSION, documents: REGISTRATION_LEGAL_DOCUMENTS, accepted_at: new Date().toISOString() },
       }));
       await supabase.auth.signInWithOAuth({
@@ -170,6 +170,11 @@ export default function RegisterClient() {
       return;
     }
 
+    if (phoneOtpRequired) {
+      setError("Phone verification is required by the platform, but Supabase phone verification is not configured. Contact support to complete registration.");
+      return;
+    }
+
     if (formData.password !== formData.confirmPassword) {
       setError("Validation Error: Passwords do not match.");
       return;
@@ -193,13 +198,14 @@ export default function RegisterClient() {
             country: formData.country,
             account_type: accountType,
             company_name: accountType === "corporate" ? companyName.trim() : null,
-            referral_code: formData.partnerCode.trim() || null,
+            pending_referral_code: formData.partnerCode.trim() || null,
             legal_acceptance: { accepted: true, version: CURRENT_TERMS_VERSION, documents: REGISTRATION_LEGAL_DOCUMENTS, accepted_at: new Date().toISOString() },
           },
         },
       });
       if (signUpError) throw signUpError;
       if (!data.user) throw new Error("Supabase did not create the account.");
+      if (data.user.identities?.length === 0) throw new Error("An account with this email already exists. Please sign in or reset its password.");
 
       if (!data.session) {
         setFormData((previous) => ({ ...previous, email: formData.email.trim() }));

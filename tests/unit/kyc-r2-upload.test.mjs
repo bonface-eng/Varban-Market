@@ -16,15 +16,16 @@ const review = readFileSync("src/components/admin/KycReviewPanel.tsx", "utf8");
 
 test("phone sign-in option, OTP form and phone icon are not rendered", () => {
   assert.doesNotMatch(login, /Use Phone|registeredPhone|<Smartphone/);
-  assert.match(login, /signInWithEmailAndPassword/);
+  assert.match(login, /signInWithPassword/);
   assert.match(login, /handleGoogleSignIn/);
 });
 
-test("registration hides the phone shortcut and supports optional phone verification", () => {
+test("registration collects phone details and blocks when required Supabase phone verification is unavailable", () => {
   assert.doesNotMatch(registration, /getElementById\('phone-input'\)/);
   assert.match(registration, /id="phone-input"/);
-  assert.match(registration, /handleSendOtp\(user\)/);
-  assert.match(registration, /setShowOtpStep\(true\)/);
+  assert.match(registration, /phoneOtpRequired/);
+  assert.match(registration, /Supabase phone verification is not configured/);
+  assert.doesNotMatch(registration, /api\/auth\/otp\/send/);
 });
 
 test("KYC documents and selfie upload through an authenticated same-origin R2 API", () => {
@@ -158,7 +159,7 @@ test("Google and email registration require one explicit legal consent checkbox"
   const firestoreRules = readFileSync("firestore.rules", "utf8");
   assert.match(registration, /RegistrationTermsConsent/);
   assert.match(registration, /!termsAccepted/);
-  assert.match(registration, /await recordTermsAcceptance\(user\)/);
+  assert.match(registration, /legal_acceptance:/);
   assert.match(registration, /CURRENT_TERMS_VERSION/);
   assert.match(consent, /type="checkbox"/);
   assert.match(consent, /href="\/terms"/);

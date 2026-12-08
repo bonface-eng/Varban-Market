@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
+import { useUser } from "@/lib/supabase/use-user";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
 
 /**

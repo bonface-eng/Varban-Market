@@ -8,6 +8,7 @@ import Image from "next/image";
 
 import placeholderImages from "@/app/lib/placeholder-images.json";
 import { ArrowLeft, CheckCircle2, Mail, Loader2, AlertCircle, ShieldQuestion } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 const QUESTIONS = [
   { id: "first_school", label: "What was the name of your first school?" },
@@ -21,40 +22,24 @@ const QUESTIONS = [
 ];
 
 export default function ForgotPasswordPage() {
+  const supabase = createClient();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  const [otpCode, setOtpCode] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [mode, setMode] = useState<"email" | "questions">("email");
   const [answers, setAnswers] = useState([{ questionId: "", answer: "" }, { questionId: "", answer: "" }, { questionId: "", answer: "" }]);
 
   const handleEmailReset = async (e: React.FormEvent) => {
     e.preventDefault(); setLoading(true); setError(null);
     try {
-      const response = await fetch("/api/auth/password-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "request-reset", email: email.trim() }) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Could not request a reset code.");
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/auth/action?mode=recovery")}`,
+      });
+      if (resetError) throw resetError;
       setSuccess(true);
     } catch (err: any) {
       setError(err?.message || "We could not send a reset code. Please try again later.");
-    } finally { setLoading(false); }
-  };
-
-  const handleConfirmReset = async (e: React.FormEvent) => {
-    e.preventDefault(); setLoading(true); setError(null);
-    if (newPassword !== confirmPassword) { setError("The passwords do not match."); setLoading(false); return; }
-    try {
-      const response = await fetch("/api/auth/password-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "confirm-reset", email: email.trim(), code: otpCode, password: newPassword }) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "The reset code could not be verified.");
-      setSuccess(false);
-      setError(null);
-      window.location.assign("/login?passwordReset=1");
-    } catch (err: any) {
-      setError(err?.message || "The reset code could not be verified.");
     } finally { setLoading(false); }
   };
 
@@ -96,25 +81,12 @@ export default function ForgotPasswordPage() {
             <h1 className="text-2xl font-bold uppercase tracking-tight text-[#0A0A0A] font-display">Reset Password</h1>
             <p className="text-xs text-[#6B7280] mt-1 uppercase tracking-widest font-bold">Secure identity verification.</p>
           </div>
-          {success && mode === "email" ? (
-            <form onSubmit={handleConfirmReset} className="space-y-5">
-              <div className="rounded-lg border border-[#16835B]/20 bg-[#16835B]/5 p-4 text-center">
-                <CheckCircle2 className="mx-auto mb-2 h-7 w-7 text-[#16835B]"/>
-                <p className="text-xs font-bold uppercase">Check your email</p>
-                <p className="mt-1 text-[11px] text-[#667085]">If the account is eligible, a six-digit reset code has been sent. The code expires in 10 minutes.</p>
-              </div>
-              <label className="block"><span className="mb-1 block text-[9px] font-bold uppercase text-[#667085]">Six-digit code</span><input required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={otpCode} onChange={e=>setOtpCode(e.target.value.replace(/\D/g,"").slice(0,6))} className="w-full border border-[#E4E4E4] p-3 text-center text-lg tracking-[0.4em]" placeholder="000000"/></label>
-              <label className="block"><span className="mb-1 block text-[9px] font-bold uppercase text-[#667085]">New password</span><input required type="password" minLength={10} value={newPassword} onChange={e=>setNewPassword(e.target.value)} className="w-full border border-[#E4E4E4] p-3 text-xs"/></label>
-              <label className="block"><span className="mb-1 block text-[9px] font-bold uppercase text-[#667085]">Confirm new password</span><input required type="password" minLength={10} value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} className="w-full border border-[#E4E4E4] p-3 text-xs"/></label>
-              <button type="submit" disabled={loading||otpCode.length!==6||!newPassword||!confirmPassword} className="w-full btn-institutional-primary py-4">{loading?"Verifying…":"Verify code and reset password"}</button>
-              <button type="button" disabled={loading} onClick={()=>{setSuccess(false);setOtpCode("");setNewPassword("");setConfirmPassword("");}} className="w-full py-2 text-xs font-bold text-[#667085]">Request another code</button>
-            </form>
-          ) : success ? (
+          {success ? (
             <div className="space-y-6">
               <div className="p-6 bg-[#16835B]/5 border border-[#16835B]/20 text-center space-y-3">
                 <CheckCircle2 className="w-8 h-8 text-[#16835B] mx-auto"/>
                 <p className="text-xs font-bold text-[#0A0A0A] uppercase tracking-wide">Check your email</p>
-                <p className="text-[11px] text-[#6B7280] leading-relaxed">If the details matched an eligible account, Varban has sent password-reset instructions to its registered email address.</p>
+                <p className="text-[11px] text-[#6B7280] leading-relaxed">If the details matched an eligible account, Supabase has sent password-reset instructions to its registered email address. Follow the secure link to choose a new password.</p>
               </div>
               <Link href="/login" className="w-full btn-institutional-primary py-4 flex items-center justify-center space-x-2"><ArrowLeft className="w-4 h-4"/><span>Return to Sign In</span></Link>
             </div>
@@ -127,7 +99,7 @@ export default function ForgotPasswordPage() {
             {mode === "email" ? (
               <form onSubmit={handleEmailReset} className="space-y-6">
                 <label className="block"><span className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] block mb-1.5">Registered Email</span><span className="relative block"><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full text-xs p-3 border border-[#E4E4E4] rounded-none focus:outline-none focus:border-[#0A0A0A] bg-white text-[#0A0A0A] pr-10" placeholder="trader@varbanmarkets.com"/><Mail className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]"/></span></label>
-                <p className="bg-[#F7F7F5] p-4 text-[10px] text-[#6B7280] leading-relaxed">A six-digit password-reset code will be sent to the registered email address. It expires after 10 minutes.</p>
+              <p className="bg-[#F7F7F5] p-4 text-[10px] text-[#6B7280] leading-relaxed">A secure password-reset link will be sent to the registered email address.</p>
                 <button type="submit" disabled={loading} className="w-full btn-institutional-primary py-4 shadow-sm">{loading ? <span className="flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin"/>Sending…</span> : "Send Recovery Link"}</button>
               </form>
             ) : (

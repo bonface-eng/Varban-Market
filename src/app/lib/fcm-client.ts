@@ -1,6 +1,6 @@
 'use client';
 
-import type { User } from "firebase/auth";
+type AuthenticatedAppUser = { uid: string; getIdToken: (forceRefresh?: boolean) => Promise<string> };
 import {
   collection,
   deleteDoc,
@@ -138,7 +138,7 @@ export async function ensureFcmServiceWorker(): Promise<ServiceWorkerRegistratio
 }
 
 export async function registerFcmPushNotifications(
-  user: User | null | undefined,
+  user: AuthenticatedAppUser | null | undefined,
   db: Firestore | null | undefined
 ): Promise<FcmRegistrationResult> {
   if (!user) {
@@ -325,7 +325,7 @@ export async function registerFcmPushNotifications(
 }
 
 export async function unregisterFcmPushDevice(
-  user: User,
+  user: AuthenticatedAppUser,
   db: Firestore | null | undefined,
   deviceId: string
 ): Promise<void> {
@@ -410,7 +410,7 @@ export async function showNativeNotification(params: {
 }
 
 export async function createPriceAlertClient(
-  user: User,
+  user: AuthenticatedAppUser,
   db: Firestore | null | undefined,
   input: CreatePriceAlertInput
 ): Promise<PriceAlertRecord> {
@@ -463,7 +463,7 @@ export async function createPriceAlertClient(
 }
 
 export async function updatePriceAlertClient(
-  user: User,
+  user: AuthenticatedAppUser,
   db: Firestore | null | undefined,
   alertId: string,
   patch: {
@@ -494,7 +494,7 @@ export async function updatePriceAlertClient(
 }
 
 export async function deletePriceAlertClient(
-  user: User,
+  user: AuthenticatedAppUser,
   db: Firestore | null | undefined,
   alertId: string
 ): Promise<void> {

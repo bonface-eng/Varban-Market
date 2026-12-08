@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAuth } from "firebase-admin/auth";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
-import { sendResendEmail, brandedEmail } from "@/app/lib/server/resend-email";
 import { getAdminFirestore } from "@/app/lib/server/firebase-admin";
+import { createAdminClient } from "@/lib/supabase/admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
@@ -18,8 +17,12 @@ export async function POST(req: NextRequest) {
       tx.set(resendRef, { lastSentAt: now, updatedAt: now });
     });
     if (!user.email) return NextResponse.json({ error: "An email address is required." }, { status: 400 });
-    const link = await getAuth().generateEmailVerificationLink(user.email, { url: `${process.env.NEXT_PUBLIC_APP_URL || "https://www.varbanmarkets.com"}/login?verified=1`, handleCodeInApp: false });
-    await sendResendEmail({ to: user.email, subject: "Confirm your Varban Markets email", html: brandedEmail("Confirm your email address", "Complete email verification to secure your Varban Markets account.", "Verify email address", link, "This verification link is single-use and expires. If it has expired, request a fresh email from the verification page.") });
+    const { error: resendError } = await createAdminClient().auth.resend({
+      type: "signup",
+      email: user.email,
+      options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin}/auth/callback?next=${encodeURIComponent("/sign-in-success")}` },
+    });
+    if (resendError) throw resendError;
     return NextResponse.json({ ok: true });
   } catch (error) {
     if (error instanceof AuthError) return NextResponse.json({ error: error.message }, { status: error.status });

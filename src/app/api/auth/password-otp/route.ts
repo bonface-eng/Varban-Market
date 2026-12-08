@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomInt } from "node:crypto";
-import { getAuth } from "firebase-admin/auth";
 import { getAdminFirestore } from "@/app/lib/server/firebase-admin";
 import type { DocumentReference } from "firebase-admin/firestore";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
 import { sendResendEmail, brandedEmail } from "@/app/lib/server/resend-email";
 import { evaluatePassword } from "@/app/lib/password-policy";
+import { createAdminClient } from "@/lib/supabase/admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
@@ -42,28 +42,15 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const action = body.action;
     const db = getAdminFirestore();
+    const supabase = createAdminClient();
     if (action === "request-reset") {
       const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
       if (!email || email.length > 254 || !email.includes("@")) return NextResponse.json({ ok: true });
-      try {
-        const record = await getAuth().getUserByEmail(email);
-        if (record.emailVerified && record.disabled !== true) await issue(record.uid, email, "reset");
-      } catch { /* Keep account enumeration private. */ }
-      return NextResponse.json({ ok: true, message: "If the account is eligible, a password reset code has been sent." });
+      await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin}/auth/callback?next=${encodeURIComponent("/auth/action?mode=recovery")}` }).catch(() => undefined);
+      return NextResponse.json({ ok: true, message: "If the account is eligible, a password reset email has been sent." });
     }
     if (action === "confirm-reset") {
-      const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-      const code = typeof body.code === "string" ? body.code.trim() : "";
-      const password = typeof body.password === "string" ? body.password : "";
-      const policy = evaluatePassword(password);
-      if (!email || !/^\d{6}$/.test(code) || !policy.valid) return NextResponse.json({ error: "Enter the six-digit code and a password that meets the security policy." }, { status: 400 });
-      const record = await getAuth().getUserByEmail(email);
-      const ref = db.doc(`emailOtpChallenges/${hash(record.uid + ":reset")}`);
-      const consumed = await consumeCode(ref, hash(pepper() + ":" + code));
-      if (!consumed) return NextResponse.json({ error: "The code is invalid or expired. Request a new code." }, { status: 400 });
-      await getAuth().updateUser(record.uid, { password });
-      await getAuth().revokeRefreshTokens(record.uid);
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({ error: "Password reset codes are no longer supported. Use the secure Supabase recovery link." }, { status: 410 });
     }
     if (action === "request-change" || action === "confirm-change") {
       const user = await verifyUser(req);
@@ -79,8 +66,9 @@ export async function POST(req: NextRequest) {
       if (!/^\d{6}$/.test(code) || !policy.valid) return NextResponse.json({ error: "Enter a valid six-digit code and password that meets the security policy." }, { status: 400 });
       const consumed = await consumeCode(ref, hash(pepper() + ":" + code));
       if (!consumed) return NextResponse.json({ error: "The code is invalid or expired. Request a new code." }, { status: 400 });
-      await getAuth().updateUser(user.uid, { password });
-      await getAuth().revokeRefreshTokens(user.uid);
+      const { error: updateError } = await supabase.auth.admin.updateUserById(user.uid, { password });
+      if (updateError) throw updateError;
+      await supabase.auth.admin.signOut(user.idToken, "global");
       return NextResponse.json({ ok: true });
     }
     return NextResponse.json({ error: "Unsupported password OTP action." }, { status: 400 });

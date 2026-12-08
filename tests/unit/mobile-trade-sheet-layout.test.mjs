@@ -74,8 +74,8 @@ test('sign-in success is not exposed as a workspace sidebar destination', () => 
   const chrome = read('../../src/components/layout/SiteChrome.tsx');
   assert.doesNotMatch(login, /Sign-in successful|role="dialog"/);
   assert.match(login, /router\.replace\("\/sign-in-success"\)/);
-  assert.match(success, /onAuthStateChanged/);
-  assert.match(success, /currentUser\.emailVerified/);
+  assert.match(success, /useUser/);
+  assert.match(success, /user\.emailVerified/);
   assert.doesNotMatch(sidebar, /href: "\/sign-in-success"/);
   assert.match(chrome, /pathname === "\/sign-in-success"/);
 });

@@ -9,6 +9,12 @@ export function getSupabasePublicConfig() {
     );
   }
 
+  let projectHost = "";
+  try { projectHost = new URL(url).hostname; } catch {}
+  if (projectHost !== "rduervwwhfdkkfnahsqq.supabase.co") {
+    throw new Error("Supabase configuration points to the wrong project. Use rduervwwhfdkkfnahsqq.");
+  }
+
   return { url, publishableKey };
 }
 
