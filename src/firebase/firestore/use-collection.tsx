@@ -15,14 +15,18 @@ export function useCollection<T = DocumentData>(q: Query<DocumentData> | null) {
 
   useEffect(() => {
     if (!q) {
+      setData([]);
+      setError(null);
       setLoading(false);
       return;
     }
 
     setLoading(true);
+    setError(null);
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
+        setError(null);
         const results = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),

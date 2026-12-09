@@ -70,7 +70,7 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
         const isActive = pathname === item.href || (item.href !== "/admin" && pathname?.startsWith(item.href + "/"));
         return <Link key={item.href} href={item.href} onClick={onLinkClick} title={item.description} aria-current={isActive ? "page" : undefined}
           className={cn("flex items-center rounded-lg py-2 text-[13px] font-medium transition-colors whitespace-nowrap group/item",
-            isMobile ? "mx-2.5 px-3" : expanded ? "mx-2.5 justify-start px-3" : "mx-1.5 justify-center px-0",
+            isMobile ? "mx-2.5 px-3" : expanded ? "mx-2.5 justify-start px-3" : "mx-1.5 justify-center px-0 group-hover/sidebar:mx-2.5 group-hover/sidebar:justify-start group-hover/sidebar:px-3 group-focus-within/sidebar:mx-2.5 group-focus-within/sidebar:justify-start group-focus-within/sidebar:px-3",
             isActive ? "bg-[#E7F7E8] text-[#248F29] font-semibold" : "text-[#263445] hover:bg-[#F2FAF3] hover:text-[#172B45]")}>
           <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#35B83A]" : "text-[#64748B] group-hover/item:text-[#172B45]")} />
           <div className={cn("min-w-0 overflow-hidden whitespace-nowrap", isMobile ? "ml-3 flex" : cn("transition-[max-width,opacity,margin] duration-200", expanded ? "ml-3 flex max-w-[190px] opacity-100" : "ml-0 flex max-w-0 opacity-0 group-hover/sidebar:ml-3 group-hover/sidebar:max-w-[190px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:ml-3 group-focus-within/sidebar:max-w-[190px] group-focus-within/sidebar:opacity-100"))}>
@@ -81,31 +81,44 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
     </section>
   ));
   return <aside className={cn(isMobile ? "flex h-full min-h-0 flex-col overflow-hidden bg-white" : "h-full w-full bg-white flex flex-col overflow-x-hidden overflow-y-auto no-scrollbar", className)}>
-    {showFullChrome && (
-      <div className="shrink-0 px-3 pt-4 pb-2">
-        <Link href="/admin" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
-          <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+    <div className="shrink-0 px-3 pt-4 pb-2">
+      {showFullChrome ? (
+        <>
+          <Link href="/admin" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
+            <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+          </Link>
+          <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#132C1B]/60">
+            <p className="text-xs font-medium text-[#4A5B6D] dark:text-[#CBD5E1]">Administrator</p>
+            <span className="mt-1.5 inline-flex items-center rounded-full bg-[#35B83A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+              AUTHORIZED
+            </span>
+          </div>
+        </>
+      ) : (
+        <Link
+          href="/admin"
+          onClick={onLinkClick}
+          title="Varban Admin"
+          className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#248F29] transition-colors hover:bg-[#E7F7E8] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#5CE064]"
+        >
+          AD
         </Link>
-        <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5">
-          <p className="text-xs font-medium text-[#4A5B6D]">Administrator</p>
-          <span className="mt-1.5 inline-flex items-center rounded-full bg-[#35B83A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-            AUTHORIZED
-          </span>
-        </div>
-      </div>
-    )}
+      )}
+    </div>
     <nav aria-label="Admin navigation" className={cn("min-h-0 flex-1 overscroll-contain", isMobile ? "overflow-y-auto overflow-x-hidden touch-pan-y [-webkit-overflow-scrolling:touch] pb-6" : "overflow-y-auto no-scrollbar")}>
       <div className="space-y-4 py-3">{renderItems()}</div>
     </nav>
-    <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3.5 py-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445]">
-          <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
-          <span>Online</span>
-        </span>
-        <Link href="/client/dashboard" onClick={onLinkClick} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#248F29] transition-colors hover:bg-[#E7F7E8]">
+    <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
+      <div className={cn("flex items-center gap-2", showFullChrome ? "justify-between" : "justify-center")}>
+        {showFullChrome && (
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
+            <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
+            <span>Online</span>
+          </span>
+        )}
+        <Link href="/client/dashboard" onClick={onLinkClick} title={t("workspace.traderMode")} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#248F29] transition-colors hover:bg-[#E7F7E8]">
           <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
-          <span className={cn("overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200", !isMobile && (expanded ? "max-w-[140px] opacity-100" : "max-w-0 opacity-0"))}>{t("workspace.traderMode")}</span>
+          <span className={cn("overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200", !isMobile && (expanded ? "max-w-[140px] opacity-100" : "max-w-0 opacity-0 group-hover/sidebar:max-w-[140px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:max-w-[140px] group-focus-within/sidebar:opacity-100"))}>{t("workspace.traderMode")}</span>
         </Link>
       </div>
     </div>

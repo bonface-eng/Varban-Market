@@ -10,6 +10,7 @@ import { Menu, X, ArrowUpRight, ChevronDown, Globe } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { LANGUAGE_LABELS, LocaleCode } from "@/app/lib/i18n-dictionary";
+import ThemeToggle from "@/components/ui/theme-toggle";
 /**
  * @fileOverview Public Landing Page Navigation.
  */
@@ -236,6 +237,7 @@ export default function Navbar() {
                </div>
             </div>
 
+            <ThemeToggle variant="icon" />
             <div className="flex items-center space-x-2.5">
               <Link 
                 href="/login" 
@@ -253,6 +255,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle variant="icon" className="h-9 w-9" />
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={t(isMobileMenuOpen ? "workspace.menu.closeNavigation" : "workspace.menu.openNavigation")} className="p-2 text-[#172B45] hover:bg-[#F0F8F2] transition-colors"
@@ -282,17 +285,23 @@ export default function Navbar() {
               </button>
             </div>
             <div className="flex-grow overflow-y-auto public-page-scrollbar overscroll-contain touch-pan-y p-6 space-y-8">
-              <div className="p-3.5 bg-[#F0F8F2] border border-[#DDE8DF] flex justify-between items-center rounded-xl">
-                 <span className="text-xs font-medium text-[#788596]">{t('workspace.menu.selectLanguage')}</span>
-                 <AppSelect 
-                    value={locale}
-                    onChange={(e) => setLocale(e.target.value as LocaleCode)}
-                    className="w-auto min-w-[130px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs font-semibold text-[#172B45] outline-none"
-                  >
-                    {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
-                      <option key={code} value={code}>{label}</option>
-                    ))}
-                  </AppSelect>
+              <div className="space-y-3">
+                <div className="p-3.5 bg-[#F0F8F2] border border-[#DDE8DF] flex justify-between items-center rounded-xl">
+                   <span className="text-xs font-medium text-[#788596]">{t('workspace.menu.selectLanguage')}</span>
+                   <AppSelect 
+                      value={locale}
+                      onChange={(e) => setLocale(e.target.value as LocaleCode)}
+                      className="w-auto min-w-[130px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs font-semibold text-[#172B45] outline-none"
+                    >
+                      {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
+                        <option key={code} value={code}>{label}</option>
+                      ))}
+                    </AppSelect>
+                </div>
+                <div className="p-3.5 bg-[#F0F8F2] border border-[#DDE8DF] flex justify-between items-center gap-3 rounded-xl">
+                  <span className="text-xs font-medium text-[#788596]">Theme</span>
+                  <ThemeToggle variant="segmented" className="w-[180px]" />
+                </div>
               </div>
 
               <nav className="flex flex-col space-y-5">

@@ -25,6 +25,7 @@ import { useMemo, useState } from "react";
 import { collection, query, limit } from "firebase/firestore";
 import MarketNewsFeed from "@/components/dashboard/MarketNewsFeed";
 import { Skeleton } from "@/components/ui/skeleton";
+import Reveal from "@/components/ui/reveal";
 import { cn } from "@/app/lib/utils";
 
 type EquityRangeDays = 7 | 30 | 90;
@@ -157,7 +158,7 @@ export default function UserDashboard() {
               {greetingPrefix}, {displayName}
             </h2>
             <p className="mt-1 text-[13px] text-[#788596]">
-              Here&apos;s how your accounts are doing today, {today}.
+              {today} summary.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
@@ -204,7 +205,7 @@ export default function UserDashboard() {
               <div>
                 <h3 className="text-[13px] font-semibold text-[#172B45]">Verify your identity</h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#64748B]">
-                  Deposits and trading accounts are open. An approved ID lets you withdraw from eligible live accounts ({verificationStatus}).
+                  Trading is active. Verify your ID to unlock live withdrawals ({verificationStatus}).
                 </p>
               </div>
             </div>
@@ -217,21 +218,23 @@ export default function UserDashboard() {
           </section>
         )}
 
-        <section aria-label="Account metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="Account metrics" className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
           {metrics.map((metric, idx) => (
-            <Card key={idx} className="flex min-h-[108px] flex-col justify-between rounded-xl border-[#DDE8DF] bg-white px-5 py-4 shadow-none">
-              <span className="text-xs font-medium text-[#788596]">{metric.title}</span>
-              {profileLoading || positionsLoading ? (
-                <Skeleton className="mt-2.5 h-7 w-28" />
-              ) : (
-                <div>
-                  <span className={cn("mt-2 block text-[21px] font-bold tracking-tight tabular-nums", metric.color)}>
-                    {metric.signed && metric.value > 0 ? "+" : metric.value < 0 ? "-" : ""}${formatNumber(Math.abs(metric.value || 0), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
-                  <span className="mt-1 block text-[11px] text-[#788596]">{metric.caption}</span>
-                </div>
-              )}
-            </Card>
+            <Reveal key={idx} delayMs={idx * 45}>
+              <Card className="flex min-h-[108px] flex-col justify-between rounded-xl border-[#DDE8DF] bg-white px-5 py-4 shadow-none transition-colors">
+                <span className="text-xs font-medium text-[#788596]">{metric.title}</span>
+                {profileLoading || positionsLoading ? (
+                  <Skeleton className="mt-2.5 h-7 w-28" />
+                ) : (
+                  <div>
+                    <span className={cn("mt-2 block text-[21px] font-bold tracking-tight tabular-nums", metric.color)}>
+                      {metric.signed && metric.value > 0 ? "+" : metric.value < 0 ? "-" : ""}${formatNumber(Math.abs(metric.value || 0), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                    <span className="mt-1 block text-[11px] text-[#788596]">{metric.caption}</span>
+                  </div>
+                )}
+              </Card>
+            </Reveal>
           ))}
         </section>
 
@@ -284,9 +287,9 @@ export default function UserDashboard() {
                 </div>
               ) : (
                 <div className="flex min-h-[210px] flex-col items-center justify-center px-4 py-10 text-center">
-                  <p className="text-sm font-semibold text-[#263445]">Not enough history yet</p>
+                  <p className="text-sm font-semibold text-[#263445]">No equity history yet</p>
                   <p className="mt-1 text-xs text-[#788596]">
-                    Complete trades in your {modeLabel.toLowerCase()} account to see its equity history.
+                    Complete trades in your {modeLabel.toLowerCase()} account to chart equity.
                   </p>
                 </div>
               )}

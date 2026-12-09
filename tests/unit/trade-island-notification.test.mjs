@@ -35,11 +35,12 @@ test("derived contract receipts include the stake and contract type", () => {
 });
 
 
-test("standard terminal headers do not mount notifications on desktop or mobile", () => {
+test("desktop terminal hides the notification bell while mobile terminal mounts the 4-item mobile header", () => {
   const desktop = readFileSync("src/app/client/terminal/page.tsx", "utf8");
   const mobile = readFileSync("src/components/terminal/MobileTerminal.tsx", "utf8");
   assert.doesNotMatch(desktop, /NotificationCenter/);
-  assert.doesNotMatch(mobile, /NotificationCenter/);
+  assert.match(mobile, /AccountModeSelector/);
+  assert.match(mobile, /NotificationCenter/);
 });
 
 test("pending standard orders use the directional trade island with a processing state", () => {

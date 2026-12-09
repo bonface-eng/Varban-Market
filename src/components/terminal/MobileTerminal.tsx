@@ -36,6 +36,9 @@ import ExecutionTicket from './ExecutionTicket';
 import TradeParametersDrawer from './TradeParametersDrawer';
 import DigitStats from './DigitStats';
 import ProfileDropdown from '@/components/layout/ProfileDropdown';
+import AccountModeSelector from '@/components/layout/AccountModeSelector';
+import MobileBottomNav from '@/components/layout/MobileBottomNav';
+import NotificationCenter from '@/components/notifications/NotificationCenter';
 import AuthedSidebar from '@/components/layout/AuthedSidebar';
 import { Card } from '@/components/ui/card';
 import { getTradingParams, fmtPrice } from '@/app/lib/trading-params';
@@ -67,7 +70,16 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
   const [activeView, setActiveView] = useState<MobileView>('CHART');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const { mode: accountMode, setMode: setAccountMode, demoBalance } = useAccountMode();
+  const {
+    mode: accountMode,
+    setMode: setAccountMode,
+    demoBalance,
+    realBalance,
+    balance,
+    currency,
+    profileLoading,
+    profileError,
+  } = useAccountMode();
   const [search, setSearch] = useState("");
   const [selectedCat, setSelectedCat] = useState("All");
 
@@ -95,32 +107,38 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
   return (
     <div className="fixed inset-0 flex w-full min-w-0 flex-col overflow-hidden bg-white text-[#172B45] z-[200]">
       <MobilePermissionAudit />
-      {/* 1. MOBILE TOP BAR */}
-      <header className="h-14 border-b border-[#DDE8DF] bg-white flex items-center justify-between px-4 shrink-0 z-50">
-        <div className="flex min-w-0 items-center space-x-3">
-          <button onClick={() => setIsMenuOpen(true)} aria-label="Open navigation" className="shrink-0 p-1">
-            <Menu className="w-6 h-6 text-[#172B45]" />
-          </button>
-          <Link href="/client/dashboard" aria-label="Varban Markets dashboard" className="flex min-w-0 items-center">
-            <Image src="/assets/logo2.png" alt="Varban Markets" width={88} height={22} className="h-[22px] w-auto max-w-[112px] object-contain" priority />
-          </Link>
-        </div>
+      {/* 1. SIMPLIFIED MOBILE TOP BAR */}
+      <header className="h-14 border-b border-[#DDE8DF] bg-white flex items-center justify-between gap-2 px-3 shrink-0 z-50 dark:border-[#1E3044] dark:bg-[#101B28]">
+        <AccountModeSelector
+          mode={accountMode}
+          currency={currency}
+          balance={balance}
+          realBalance={realBalance}
+          demoBalance={demoBalance}
+          loading={profileLoading}
+          error={profileError}
+          onSelectMode={setAccountMode}
+        />
 
-        <div className="flex items-center space-x-4">
-          <div className="text-right">
-            <span className="text-[7px] font-bold text-[#788596] uppercase block">{accountMode}</span>
-            <span className={cn("text-[10px] font-mono font-bold block leading-none", accountMode === 'REAL' ? "text-[#2D7D34]" : "text-[#2D7D34]")}>
-              ${formatNumber(activeBalance, { minimumFractionDigits: 2 })}
-            </span>
-          </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {user && <NotificationCenter />}
           <button
+            data-profile-trigger
+            aria-label="Account menu"
             onClick={() => setIsProfileOpen(!isProfileOpen)}
-            className="w-8 h-8 rounded-full bg-[#2D7D34] text-white flex items-center justify-center font-bold text-xs overflow-hidden"
+            className="w-8 h-8 rounded-full bg-[#35B83A] text-white flex items-center justify-center font-bold text-xs overflow-hidden"
           >
             <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
           </button>
         </div>
       </header>
+      {/* Compact terminal section switch */}
+      <div className="grid grid-cols-4 border-b border-[#DDE8DF] bg-[#F7FBF8] px-2 py-1.5 gap-1 shrink-0 dark:border-[#1E3044] dark:bg-[#152334]">
+        <button onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition-colors", activeView === 'MARKETS' ? "bg-[#E7F7E8] text-[#248F29]" : "text-[#788596]")}><Globe className="h-3.5 w-3.5" /><span>Markets</span></button>
+        <button onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition-colors", activeView === 'WATCHLIST' ? "bg-[#E7F7E8] text-[#248F29]" : "text-[#788596]")}><Star className="h-3.5 w-3.5" /><span>Watchlist</span></button>
+        <button onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition-colors", activeView === 'CHART' ? "bg-[#E7F7E8] text-[#248F29]" : "text-[#788596]")}><ArrowLeftRight className="h-3.5 w-3.5" /><span>Trade</span></button>
+        <button onClick={() => setActiveView('POSITIONS')} className={cn("flex min-w-0 items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition-colors", activeView === 'POSITIONS' ? "bg-[#E7F7E8] text-[#248F29]" : "text-[#788596]")}><History className="h-3.5 w-3.5" /><span>Positions</span></button>
+      </div>
       {positionMonitorStatus && <div role="status" className={cn("mx-3 mt-2 flex items-start gap-2 rounded-lg border px-3 py-2 text-[10px] font-semibold", positionMonitorTone)}>
         <span className="min-w-0 flex-1">{positionMonitorStatus}</span>
         <button type="button" aria-label="Dismiss position monitoring notice" onClick={onDismissPositionMonitor} className="shrink-0 rounded p-0.5 hover:bg-black/5"><X className="h-3.5 w-3.5" /></button>
@@ -281,12 +299,9 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
         )}
       </main>
 
-      {/* Four-item navigation. Watchlist stays inside the Forex terminal. */}
-      <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#DDE8DF] bg-white grid grid-cols-4 shrink-0 z-[100] shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
-        <button onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
-        <button onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
-        <button onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
-        <button onClick={() => setActiveView('POSITIONS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'POSITIONS' ? "text-[#173D66]" : "text-[#8995A5]")}><History className="h-5 w-5" /><span className="text-[9px] font-semibold">Positions</span></button>
+      {/* Fixed 5-item Mobile Bottom Navigation */}
+      <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#DDE8DF] bg-white shrink-0 z-[100] dark:border-[#1E3044] dark:bg-[#101B28]">
+        <MobileBottomNav embedded />
       </footer>
 
       {/* Shared trade parameters drawer */}
@@ -335,6 +350,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
         onSelectMode={setAccountMode}
+        onOpenWorkspaceNav={() => setIsMenuOpen(true)}
       />
     </div>
   );

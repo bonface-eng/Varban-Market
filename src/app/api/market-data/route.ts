@@ -105,7 +105,7 @@ async function fetchFinnhubQuote(symbol: string) {
     const url = new URL('https://finnhub.io/api/v1/quote');
     url.searchParams.set('symbol', finnhubSymbol(symbol));
     url.searchParams.set('token', FINNHUB_API_KEY!);
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
     if (!res.ok) { await logApiEvent({ integration: "Finnhub", operation: `quote:${symbol}`, message: `Provider returned HTTP ${res.status}.`, statusCode: res.status, keyName: "FINNHUB_API_KEY", keyConfigured: Boolean(FINNHUB_API_KEY), source: "external" }); return null; }
     const d = await res.json();
     const price = number(d.c);
@@ -160,7 +160,7 @@ async function fetchBinanceData(symbol: string, type: string, interval: string) 
   try {
     const cleanSymbol = symbol.replace('/', '').replace('USD', 'USDT');
     if (type === 'quote') {
-      const res = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(cleanSymbol)}`, { next: { revalidate: 3 } });
+      const res = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbol=${encodeURIComponent(cleanSymbol)}`, { next: { revalidate: 3 }, signal: AbortSignal.timeout(6000) });
       if (!res.ok) { await logApiEvent({ integration: "Binance Public", operation: `${type}:${symbol}`, message: `Provider returned HTTP ${res.status}.`, statusCode: res.status, source: "external" }); return null; }
       const d = await res.json();
       const price = number(d.lastPrice);
@@ -173,7 +173,7 @@ async function fetchBinanceData(symbol: string, type: string, interval: string) 
     }
     const binanceInterval = BINANCE_INTERVALS[interval];
     if (!binanceInterval) return null;
-    const res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(cleanSymbol)}&interval=${binanceInterval}&limit=300`, { cache: 'no-store' });
+    const res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(cleanSymbol)}&interval=${binanceInterval}&limit=300`, { cache: 'no-store', signal: AbortSignal.timeout(7000) });
     if (!res.ok) { await logApiEvent({ integration: "Binance Public", operation: `${type}:${symbol}`, message: `Provider returned HTTP ${res.status}.`, statusCode: res.status, source: "external" }); return null; }
     const rows = await res.json();
     const data = Array.isArray(rows) ? rows.map((k: any) => ({
@@ -282,7 +282,7 @@ async function fetchTwelveData(symbol: string, type: string, interval: string) {
       url.searchParams.set('order', 'ASC');
       url.searchParams.set('outputsize', '300');
     }
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(7000) });
     if (!res.ok) { await logApiEvent({ integration: "Twelve Data", operation: `${type}:${symbol}`, message: `Provider returned HTTP ${res.status}.`, statusCode: res.status, keyName: "TWELVE_DATA_API_KEY", keyConfigured: Boolean(TWELVE_DATA_KEY), source: "external" }); return null; }
     const d = await res.json();
     if (d.status === 'error' || d.code || d.message) return null;
@@ -358,7 +358,7 @@ async function fetchAlphaVantageData(symbol: string, type: string, interval: str
       }
     }
     url.searchParams.set('apikey', ALPHA_VANTAGE_KEY!);
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(7000) });
     if (!res.ok) { await logApiEvent({ integration: "Alpha Vantage", operation: `${type}:${symbol}`, message: `Provider returned HTTP ${res.status}.`, statusCode: res.status, keyName: "ALPHA_VANTAGE_API_KEY", keyConfigured: Boolean(ALPHA_VANTAGE_KEY), source: "external" }); return null; }
     const d = await res.json();
     if (d.Note || d.Information || d['Error Message']) {

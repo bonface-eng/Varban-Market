@@ -21,15 +21,17 @@ test('Forex and Derived terminals render independent in-place watchlists', () =>
   assert.doesNotMatch(derivedPanel, /forexWatchlist/);
 });
 
-test('mobile terminal navigation has four destinations and no blue active background', () => {
+test('mobile terminal switch keeps four terminal destinations above the five-tab global footer', () => {
   const forex = read('../../src/components/terminal/MobileTerminal.tsx');
   const derived = read('../../src/components/terminal/MobileDerivedTerminal.tsx');
   for (const source of [forex, derived]) {
+    const switcher = source.slice(source.indexOf('grid grid-cols-4'), source.indexOf('<main'));
+    assert.match(switcher, /grid-cols-4/);
+    assert.match(switcher, /Watchlist/);
+    assert.match(switcher, /Trade/);
+    assert.doesNotMatch(switcher, /bg-\[#0055FF\]|bg-\[#173D66\]/);
     const footer = source.slice(source.indexOf('<footer'), source.indexOf('</footer>') + 9);
-    assert.match(footer, /grid-cols-4/);
-    assert.match(footer, /Watchlist/);
-    assert.match(footer, /Trade/);
-    assert.doesNotMatch(footer, /bg-\[#0055FF\]|bg-\[#173D66\]/);
+    assert.match(footer, /<MobileBottomNav embedded \/>/);
   }
 });
 

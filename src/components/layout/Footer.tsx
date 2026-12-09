@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { useCompanyProfile } from "@/app/lib/use-company";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
+import ThemeToggle from "@/components/ui/theme-toggle";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -126,13 +127,16 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#DDE8DF] flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
+        <div className="mt-10 pt-6 border-t border-[#DDE8DF] flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-[#788596]">
             &copy; {currentYear} Varban Markets Ltd. All rights reserved.
           </p>
-          <div className="flex space-x-5 text-xs font-semibold text-[#248F29]">
-            <span>ISO/IEC 27001:2022 Verified</span>
-            <span>PCI-DSS Level 1 v4.0 Secure</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex space-x-5 text-xs font-semibold text-[#248F29]">
+              <span>ISO/IEC 27001:2022 Verified</span>
+              <span>PCI-DSS Level 1 v4.0 Secure</span>
+            </div>
+            <ThemeToggle variant="segmented" className="w-[180px]" />
           </div>
         </div>
       </div>

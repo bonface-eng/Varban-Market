@@ -21,8 +21,11 @@ import {
   LogOut, 
   ChevronRight,
   Activity,
-  Globe
+  Globe,
+  Menu,
+  SunMoon
 } from "lucide-react";
+import ThemeToggle from "@/components/ui/theme-toggle";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { marketingCopy as m } from "@/app/lib/marketing-copy";
 import { clientCopy as c } from "@/app/lib/client-copy";
@@ -42,6 +45,8 @@ interface ProfileDropdownProps {
   onSignOut?: () => void;
   /** Render in normal flow (inside a drawer) instead of floating under the header. */
   inline?: boolean;
+  /** Opens workspace navigation drawer on compact viewports when mobile header hides the menu trigger. */
+  onOpenWorkspaceNav?: () => void;
 }
 
 const SUPER_ADMIN_EMAILS = ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com'];
@@ -55,7 +60,8 @@ export default function ProfileDropdown({
   onClose,
   onSelectMode,
   onSignOut,
-  inline = false
+  inline = false,
+  onOpenWorkspaceNav
 }: ProfileDropdownProps) {
   const router = useRouter();
   const { formatNumber, t, locale, setLocale } = useTranslation();
@@ -253,23 +259,48 @@ export default function ProfileDropdown({
           <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
         </Link>
 
-        <div className="mx-2 my-2 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] px-4 py-3">
-          <label htmlFor="profile-language" className="mb-1.5 flex items-center gap-2 text-xs font-medium text-[#263445]">
-            <Globe className="h-3.5 w-3.5 text-[#35B83A]" />
-            {c(locale, "language")}
-          </label>
-          <AppSelect
-            id="profile-language"
-            value={locale}
-            onChange={(event) => setLocale(event.target.value as LocaleCode)}
-            className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3 py-2.5 text-base font-semibold text-[#172B45] outline-none focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15"
-            aria-label={t("workspace.menu.selectLanguage")}
-          >
-            {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
-              <option key={code} value={code}>{label}</option>
-            ))}
-          </AppSelect>
+        <div className="mx-2 my-2 space-y-3 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] px-4 py-3 dark:border-[#1E3044] dark:bg-[#0B121B]">
+          <div>
+            <span className="mb-1.5 flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
+              <SunMoon className="h-3.5 w-3.5 text-[#35B83A]" />
+              Theme
+            </span>
+            <ThemeToggle variant="segmented" />
+          </div>
+          <div>
+            <label htmlFor="profile-language" className="mb-1.5 flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
+              <Globe className="h-3.5 w-3.5 text-[#35B83A]" />
+              {c(locale, "language")}
+            </label>
+            <AppSelect
+              id="profile-language"
+              value={locale}
+              onChange={(event) => setLocale(event.target.value as LocaleCode)}
+              className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3 py-2.5 text-base font-semibold text-[#172B45] outline-none focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15"
+              aria-label={t("workspace.menu.selectLanguage")}
+            >
+              {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
+                <option key={code} value={code}>{label}</option>
+              ))}
+            </AppSelect>
+          </div>
         </div>
+
+        {onOpenWorkspaceNav && (
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenWorkspaceNav();
+            }}
+            className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#172B45] hover:bg-[#F2FAF3] transition-colors flex items-center justify-between group rounded-lg lg:hidden"
+          >
+            <span className="flex items-center gap-2.5">
+              <Menu className="w-4 h-4 text-[#35B83A]" /> All Workspace Sections
+            </span>
+            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+          </button>
+        )}
 
         <button
           onClick={handleLogout}

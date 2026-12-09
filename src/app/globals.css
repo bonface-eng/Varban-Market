@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-border: hsl(var(--border));
@@ -74,6 +75,42 @@
     --input: 131 20% 89%;
     --ring: 122 55% 46%;
     --radius: 0.75rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 214 42% 7%;
+    --foreground: 150 25% 94%;
+    --card: 214 38% 11%;
+    --card-foreground: 210 25% 92%;
+    --popover: 214 38% 11%;
+    --popover-foreground: 210 25% 92%;
+    --primary: 122 55% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 15%;
+    --secondary-foreground: 150 25% 92%;
+    --muted: 214 30% 16%;
+    --muted-foreground: 213 22% 65%;
+    --accent: 138 42% 16%;
+    --accent-foreground: 124 62% 66%;
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 28% 20%;
+    --input: 214 28% 20%;
+    --ring: 122 55% 46%;
+    color-scheme: dark;
+
+    --vm-primary: #EDF4F0;
+    --vm-primary-hover: #FFFFFF;
+    --vm-text: #CBD5E1;
+    --vm-accent: #35B83A;
+    --vm-accent-hover: #2CA331;
+    --vm-accent-soft: #132C1B;
+    --vm-accent-ink: #6FE375;
+    --vm-surface: #101B28;
+    --vm-surface-muted: #0B121B;
+    --vm-border: #1E3044;
+    --vm-text-muted: #8FA3B8;
   }
 
   * {
@@ -409,4 +446,116 @@ html, body { touch-action: auto; }
 }
 @media (max-width: 767px) {
   .public-page-viewport--full { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+/* Smooth scrolling & institutional light/dark theme coherence across all routes */
+html,
+.workspace-page-scroll,
+.public-page-viewport--full {
+  scroll-behavior: smooth;
+}
+
+.dark body {
+  background-color: #0B121B;
+  color: #EDF4F0;
+}
+
+.dark .bg-white:not([class*="dark:bg-"]) {
+  background-color: #101B28 !important;
+}
+.dark .bg-\[\#F0F8F2\]:not([class*="dark:bg-"]) {
+  background-color: #0B121B !important;
+}
+.dark .bg-\[\#F7FBF8\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F9FCFA\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F2FAF3\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F8FAFD\]:not([class*="dark:bg-"]) {
+  background-color: #152334 !important;
+}
+.dark .bg-\[\#E7F7E8\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#EAF7EB\]:not([class*="dark:bg-"]) {
+  background-color: #132C1B !important;
+}
+.dark .bg-\[\#EDF3EF\]:not([class*="dark:bg-"]) {
+  background-color: #1A2B3D !important;
+}
+
+.dark .border-\[\#DDE8DF\]:not([class*="dark:border-"]),
+.dark .border-\[\#D5E1D8\]:not([class*="dark:border-"]),
+.dark .border-\[\#EAF0F7\]:not([class*="dark:border-"]),
+.dark .border-\[\#E4EAF4\]:not([class*="dark:border-"]) {
+  border-color: #1E3044 !important;
+}
+.dark .divide-\[\#F0F8F2\] > :not([hidden]) ~ :not([hidden]),
+.dark .divide-\[\#DDE8DF\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1E3044 !important;
+}
+
+.dark .text-\[\#172B45\]:not([class*="dark:text-"]) {
+  color: #EDF4F0 !important;
+}
+.dark .text-\[\#263445\]:not([class*="dark:text-"]) {
+  color: #CBD5E1 !important;
+}
+.dark .text-\[\#788596\]:not([class*="dark:text-"]),
+.dark .text-\[\#526275\]:not([class*="dark:text-"]),
+.dark .text-\[\#64748B\]:not([class*="dark:text-"]) {
+  color: #8FA3B8 !important;
+}
+.dark .text-\[\#248F29\]:not([class*="dark:text-"]) {
+  color: #5CE064 !important;
+}
+
+.dark .hover\:bg-\[\#F0F8F2\]:hover:not([class*="dark:hover:bg-"]),
+.dark .hover\:bg-\[\#F2FAF3\]:hover:not([class*="dark:hover:bg-"]),
+.dark .hover\:bg-\[\#F7FBF8\]:hover:not([class*="dark:hover:bg-"]) {
+  background-color: #192A3D !important;
+}
+.dark .hover\:bg-\[\#E7F7E8\]:hover:not([class*="dark:hover:bg-"]) {
+  background-color: #183823 !important;
+}
+
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([class*="dark:bg-"]),
+.dark textarea:not([class*="dark:bg-"]),
+.dark select:not([class*="dark:bg-"]) {
+  background-color: #0E1824;
+  border-color: #24384E;
+  color: #EDF4F0;
+}
+
+.dark img[src*="logo2.png"] {
+  filter: brightness(0) invert(1);
+}
+
+/* Scroll reveal utility driven by IntersectionObserver in <Reveal /> */
+.vm-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.vm-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .workspace-page-scroll,
+  .public-page-viewport--full {
+    scroll-behavior: auto;
+  }
+  .vm-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

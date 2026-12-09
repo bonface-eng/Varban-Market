@@ -13,18 +13,64 @@ test("shared palette follows the Mile-inspired green, navy, white, and soft-gree
   assert.match(css, /--vm-border: #DDE8DF/);
 });
 
-test("authenticated shell keeps full-height sidebar status card and header controls beside the pale workspace", () => {
+test("authenticated shell keeps hover-expandable desktop sidebar, simplified mobile header, 5-tab bottom nav, and theme system", () => {
   const layout = read("src/components/layout/AuthedLayout.tsx");
   const sidebar = read("src/components/layout/AuthedSidebar.tsx");
-  assert.match(layout, /w-60 shrink-0 lg:block/);
-  assert.match(layout, /w-60 overflow-hidden border-r/);
+  const adminSidebar = read("src/components/layout/AdminSidebar.tsx");
+  const bottomNav = read("src/components/layout/MobileBottomNav.tsx");
+  const selector = read("src/components/layout/AccountModeSelector.tsx");
+  const profileDropdown = read("src/components/layout/ProfileDropdown.tsx");
+  const rootLayout = read("src/app/layout.tsx");
+  const css = read("src/app/globals.css");
+
+  assert.match(layout, /w-\[68px\]/);
+  assert.match(layout, /w-64/);
+  assert.match(layout, /onMouseEnter=\{\(\) => setIsSidebarHovered\(true\)\}/);
+  assert.match(layout, /onMouseLeave=\{\(\) => setIsSidebarHovered\(false\)\}/);
   assert.match(layout, /bg-\[#F0F8F2\]/);
   assert.match(layout, /href="\/client\/wallet\?tab=deposit"/);
+  assert.match(layout, /<AccountModeSelector/);
+  assert.match(layout, /<MobileBottomNav/);
+
   assert.match(sidebar, /aria-label="Workspace navigation"/);
   assert.match(sidebar, /aria-current=\{isActive \? "page" : undefined\}/);
   assert.match(sidebar, /bg-\[#E7F7E8\] text-\[#248F29\]/);
   assert.match(sidebar, /<span>Online<\/span>/);
   assert.match(sidebar, /href="\/help"/);
+  assert.match(adminSidebar, /group-hover\/sidebar:max-w-\[140px\]/);
+
+  for (const [label, href] of [
+    ["Home", "/client/dashboard"],
+    ["Charts", "/client/terminal"],
+    ["MT5 Bot", "/client/automations"],
+    ["News", "/client/news"],
+    ["Journal", "/client/history"],
+  ]) {
+    assert.ok(bottomNav.includes(label), `missing mobile nav label ${label}`);
+    assert.ok(bottomNav.includes(href), `missing mobile nav route ${href}`);
+  }
+  assert.match(bottomNav, /env\(safe-area-inset-bottom\)/);
+
+  assert.match(selector, /Real/);
+  assert.match(selector, /Demo/);
+  assert.match(selector, /Unavailable/);
+  assert.match(profileDropdown, /ThemeToggle/);
+  assert.match(rootLayout, /varban_theme/);
+  assert.match(rootLayout, /<ThemeProvider>/);
+  assert.match(css, /@custom-variant dark/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test("external API proxies enforce AbortSignal timeouts and hooks clear stale errors", () => {
+  const newsApi = read("src/app/api/news/route.ts");
+  const marketApi = read("src/app/api/market-data/route.ts");
+  const useDoc = read("src/firebase/firestore/use-doc.tsx");
+  const useCol = read("src/firebase/firestore/use-collection.tsx");
+
+  assert.match(newsApi, /AbortSignal\.timeout\(/);
+  assert.match(marketApi, /AbortSignal\.timeout\(/);
+  assert.match(useDoc, /setError\(null\)/);
+  assert.match(useCol, /setError\(null\)/);
 });
 
 test("dashboard actions, equity range controls, and quick actions navigate to existing workspace features", () => {

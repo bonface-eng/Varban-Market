@@ -16,7 +16,7 @@ const seeded = new Set<string>();
 export function useAccountMode() {
   const { user } = useUser();
   const db = useFirestore();
-  const { data: profile, loading: profileLoading } = useDoc<any>(db, user ? `users/${user.uid}` : null);
+  const { data: profile, loading: profileLoading, error: profileError } = useDoc<any>(db, user ? `users/${user.uid}` : null);
   const [mode, setModeState] = useState<AccountMode>('REAL');
   const [localDemoBalance, setLocalDemoBalance] = useState<number>(getPracticeBalance());
 
@@ -58,6 +58,7 @@ export function useAccountMode() {
   }, []);
 
   const isDemo = mode === 'DEMO';
+  const currency = String(profile?.currency || 'USD').trim().toUpperCase() || 'USD';
   
   // Balance Resolve: Prefer real-time profile data for both modes to ensure deductions are visible immediately.
   const realBalance = Number(profile?.balance) || 0;
@@ -69,10 +70,13 @@ export function useAccountMode() {
     db,
     profile,
     profileLoading,
+    profileError,
+    currency,
     mode,
     isDemo,
     setMode,
     demoBalance: docDemoBalance,
+    realBalance,
     balance: currentBalance,
     equity: isDemo ? docDemoBalance : (Number(profile?.equity) || realBalance),
   };

@@ -140,24 +140,35 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
       isMobile ? "flex h-full flex-col bg-white" : "flex h-full w-full flex-col overflow-x-hidden overflow-y-auto bg-white border-r border-[#DDE8DF] no-scrollbar",
       className
     )}>
-      {showFullChrome && (
-        <div className="shrink-0 px-3 pt-4 pb-2">
-          <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
-            <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+      <div className="shrink-0 px-3 pt-4 pb-2">
+        {showFullChrome ? (
+          <>
+            <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
+              <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+            </Link>
+            <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#132C1B]/60">
+              <p className="text-xs font-medium text-[#4A5B6D] dark:text-[#CBD5E1]">Client</p>
+              <span
+                className={cn(
+                  "mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white",
+                  isVerified ? "bg-[#35B83A]" : isPending ? "bg-[#F59E0B]" : "bg-[#F59E0B]"
+                )}
+              >
+                {isVerified ? "VERIFIED" : isPending ? "PENDING" : "UNVERIFIED"}
+              </span>
+            </div>
+          </>
+        ) : (
+          <Link
+            href="/client/dashboard"
+            onClick={onLinkClick}
+            title="Varban Markets"
+            className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#248F29] transition-colors hover:bg-[#E7F7E8] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#5CE064]"
+          >
+            VM
           </Link>
-          <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5">
-            <p className="text-xs font-medium text-[#4A5B6D]">Client</p>
-            <span
-              className={cn(
-                "mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white",
-                isVerified ? "bg-[#35B83A]" : isPending ? "bg-[#F59E0B]" : "bg-[#F59E0B]"
-              )}
-            >
-              {isVerified ? "VERIFIED" : isPending ? "PENDING" : "UNVERIFIED"}
-            </span>
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <nav aria-label="Workspace navigation" className="min-h-0 flex-1 space-y-5 overflow-y-auto py-3 no-scrollbar">
         {sections.map((section) => (
@@ -173,10 +184,10 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
         ))}
       </nav>
 
-      <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3.5 py-2.5">
+      <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
         {showFullChrome ? (
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445]">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
               <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
               <span>Online</span>
             </span>
@@ -194,12 +205,10 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
             href="/help"
             onClick={onLinkClick}
             title={t("nav.help")}
-            className="flex min-h-9 items-center justify-center gap-3 rounded-lg px-2 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45] group-hover/sidebar:justify-start group-focus-within/sidebar:justify-start"
+            className="flex min-h-9 items-center justify-center gap-2 rounded-lg px-2 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45]"
           >
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#35B83A]" aria-hidden="true" />
             <HelpCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span className="max-w-0 overflow-hidden opacity-0 transition-all group-hover/sidebar:max-w-[140px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:max-w-[140px] group-focus-within/sidebar:opacity-100">
-              {t("nav.help")}
-            </span>
           </Link>
         )}
       </div>

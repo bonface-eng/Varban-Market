@@ -27,6 +27,7 @@ import { WhatIsVarban, HowTradingWorks, FundingAndWithdrawals, VerificationSteps
 import { LandingFaq } from "@/components/marketing/LandingFaq";
 import { CompanyInfoBlock } from "@/components/marketing/CompanyInfoBlock";
 import { CertificatesSection } from "@/components/marketing/CertificatesSection";
+import Reveal from "@/components/ui/reveal";
 
 export default function HomePage() {
   const { t, locale } = useTranslation();
@@ -201,10 +202,10 @@ export default function HomePage() {
       </div>
 
       {/* Mobile App Showcase */}
-      <section className="bg-[#F0F8F2] py-20 px-4 border-t border-[#DDE8DF] overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-6">
-            <div className="lg:col-span-4 space-y-10 sm:space-y-16 order-2 lg:order-1 text-center lg:text-right">
+      <section className="bg-[#F0F8F2] py-16 lg:py-20 px-4 border-t border-[#DDE8DF] overflow-hidden">
+        <Reveal className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
+            <div className="lg:col-span-4 space-y-6 sm:space-y-12 order-2 lg:order-1 text-center lg:text-right">
               <div className="rounded-xl border border-[#DDE8DF] bg-white p-6 space-y-2">
                 <h3 className="text-lg font-bold text-[#172B45] tracking-tight">{t('landing.instantWithdrawals')}</h3>
                 <p className="text-xs sm:text-sm text-[#788596] leading-relaxed">
@@ -220,19 +221,19 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-4 flex justify-center order-1 lg:order-2">
-              <div className="relative w-[260px] h-[520px] sm:w-[320px] sm:h-[640px]">
+              <div className="relative w-[240px] h-[480px] sm:w-[320px] sm:h-[640px]">
                 <Image 
                   src={placeholderImages.mobile_showcase.url} 
                   alt={m(locale, "altMobileApp")} 
                   fill 
                   className="object-contain" 
                   priority
-                  sizes="(max-width: 768px) 260px, 320px"
+                  sizes="(max-width: 768px) 240px, 320px"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-4 space-y-10 sm:space-y-16 order-3 lg:order-3 text-center lg:text-left">
+            <div className="lg:col-span-4 space-y-6 sm:space-y-12 order-3 lg:order-3 text-center lg:text-left">
               <div className="rounded-xl border border-[#DDE8DF] bg-white p-6 space-y-2">
                 <h3 className="text-lg font-bold text-[#172B45] tracking-tight">{t('landing.ultraFastExecution')}</h3>
                 <p className="text-xs sm:text-sm text-[#788596] leading-relaxed">
@@ -247,12 +248,12 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Active Markets */}
-      <section className="py-20 bg-white border-t border-[#DDE8DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 lg:py-20 bg-white border-t border-[#DDE8DF]">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
             <div className="space-y-1.5">
               <span className="text-xs font-semibold text-[#248F29]">{t('landing.marketRegistryTitle')}</span>
@@ -315,18 +316,18 @@ export default function HomePage() {
             </div>
           </div>
           <p className="text-xs text-[#788596] mt-3">
-            Prices in this table are illustrative examples. Live prices and each instrument&apos;s stake limits are shown in the trading terminal.
+            Sample quotes only. Live prices and stake limits load in the trading terminal.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      {/* Information for new visitors (English-only copy) */}
-      <section className="py-20 bg-[#F0F8F2] border-t border-[#DDE8DF]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* Information for new visitors */}
+      <section className="py-16 lg:py-20 bg-[#F0F8F2] border-t border-[#DDE8DF]">
+        <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2.5">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B45] font-display">{m(locale, "knowPlatform")}</h2>
             <p className="text-sm text-[#788596] leading-relaxed max-w-2xl">
-              What Varban Markets offers, how a trade works, how money moves in and out, and what it costs, all in one place.
+              Instruments, execution, funding, and fees at a glance.
             </p>
             <InfoCtas className="pt-2" />
           </div>
@@ -339,12 +340,12 @@ export default function HomePage() {
           <RiskWarningBlock />
           <CompanyInfoBlock />
           <CertificatesSection showLinkToAll />
-        </div>
+        </Reveal>
       </section>
 
       {/* Intelligence Section */}
-      <section className="py-20 bg-white border-t border-[#DDE8DF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 lg:py-20 bg-white border-t border-[#DDE8DF]">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 space-y-3">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B45] font-display">{t('landing.marketIntelligence')}</h2>
             <p className="text-sm text-[#788596] max-w-xl mx-auto leading-relaxed">
@@ -374,13 +375,13 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Footer Banner */}
-      <section className="relative w-full bg-[#F0F8F2] border-t border-[#DDE8DF] py-16">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="bg-[#172B45] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-8 border border-[#263B59]">
+      <section className="relative w-full bg-[#F0F8F2] border-t border-[#DDE8DF] py-14 sm:py-16">
+        <Reveal className="max-w-6xl mx-auto px-4">
+          <div className="bg-[#172B45] text-white rounded-2xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 border border-[#263B59]">
             <div className="space-y-3 max-w-xl">
               <h2 className="text-2xl md:text-3xl font-bold tracking-tight leading-tight">
                 {t('landing.lowestSpreads')}
@@ -405,7 +406,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -4,14 +4,15 @@ import { readFile } from "node:fs/promises";
 
 const read = path => readFile(new URL(`../../${path}`, import.meta.url), "utf8");
 
-test("authenticated workspace header mounts the notification centre", async () => {
+test("authenticated workspace header mounts the account selector and notification centre", async () => {
   const layout = await read("src/components/layout/AuthedLayout.tsx");
-  assert.ok(layout.includes('accountMode === "REAL" ? t("workspace.menu.live") : t("workspace.menu.demo")'));
+  const selector = await read("src/components/layout/AccountModeSelector.tsx");
+  assert.match(layout, /<AccountModeSelector/);
+  assert.match(selector, /isReal \? 'Real' : 'Demo'/);
   assert.doesNotMatch(layout, /workspace\.menu\.balance/);
   assert.match(layout, /NotificationCenter/);
   assert.match(layout, /user && <NotificationCenter \/>/);
   assert.doesNotMatch(await read("src/components/layout/Navbar.tsx"), /NotificationCenter/);
-  assert.match(layout, /space-x-2 sm:space-x-4/);
 });
 
 test("notification centre provides All, Trading, Account and Wallet filters", async () => {
@@ -53,19 +54,21 @@ test("notification data contract documents server-owned system notices and legac
 });
 
 
-test("notification centre stays out of public navigation and dedicated terminal headers", async () => {
-  const paths = [
+test("notification centre stays out of public navigation and desktop terminal toolbars while appearing in mobile headers", async () => {
+  const noNotifPaths = [
     "src/components/layout/Navbar.tsx",
     "src/components/layout/AdminHeader.tsx",
     "src/app/client/terminal/page.tsx",
-    "src/components/terminal/MobileTerminal.tsx",
     "src/app/client/derived-terminal/page.tsx",
-    "src/components/terminal/MobileDerivedTerminal.tsx",
   ];
-  for (const filePath of paths) assert.doesNotMatch(await read(filePath), /NotificationCenter/);
+  for (const filePath of noNotifPaths) assert.doesNotMatch(await read(filePath), /NotificationCenter/);
+  for (const mobilePath of [
+    "src/components/terminal/MobileTerminal.tsx",
+    "src/components/terminal/MobileDerivedTerminal.tsx",
+  ]) assert.match(await read(mobilePath), /NotificationCenter/);
 });
 
-test("Derived disclosure is removed and mobile market selection uses the bottom Markets navigation", async () => {
+test("Derived disclosure is removed and mobile market selection stays accessible", async () => {
   const desktop = await read("src/app/client/derived-terminal/page.tsx");
   const mobile = await read("src/components/terminal/MobileDerivedTerminal.tsx");
   assert.match(desktop, /aria-label="Derived market toolbar"[\s\S]*aria-label="Derived market"/);
@@ -74,7 +77,7 @@ test("Derived disclosure is removed and mobile market selection uses the bottom 
   assert.match(mobile, /activeView === 'MARKETS'/);
   assert.match(mobile, /activeView === 'CHART'/);
   assert.doesNotMatch(desktop, /NotificationCenter/);
-  assert.doesNotMatch(mobile, /NotificationCenter/);
+  assert.match(mobile, /NotificationCenter/);
 });
 
 test("authenticated Forex routes use the shared workspace shell without duplicate public chrome", async () => {

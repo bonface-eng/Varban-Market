@@ -102,7 +102,7 @@ export function DataTable<TData extends RowData>({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
+      <div className="overflow-x-auto overflow-y-hidden rounded-xl border border-[#DDE8DF] bg-white">
         <Table>
           <TableHeader className="bg-[#F7FBF8]">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -143,7 +143,7 @@ export function DataTable<TData extends RowData>({
         </Table>
       </div>
 
-      <div className="flex items-center justify-between px-1 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-2">
         <div className="flex-1 text-xs text-[#788596]">
           {table.getFilteredSelectedRowModel().rows.length} of{" "}
           {table.getFilteredRowModel().rows.length} row(s) selected

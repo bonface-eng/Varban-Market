@@ -15,15 +15,19 @@ export function useDoc<T = DocumentData>(db: Firestore | null, path: string | nu
 
   useEffect(() => {
     if (!db || !path) {
+      setData(null);
+      setError(null);
       setLoading(false);
       return;
     }
 
     setLoading(true);
+    setError(null);
     const docRef = doc(db, path);
     const unsubscribe = onSnapshot(
       docRef,
       (snapshot) => {
+        setError(null);
         if (snapshot.exists()) {
           setData({ id: snapshot.id, ...snapshot.data() } as T);
         } else {

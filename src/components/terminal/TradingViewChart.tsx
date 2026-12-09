@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createChart, UTCTimestamp, CrosshairMode } from 'lightweight-charts';
 import { getTVSymbol } from '@/app/lib/tradingview-symbols';
 import { fetchHistoricalData, toChartTimestamp } from '@/app/lib/market-service';
+import { useTheme } from '@/app/lib/theme-context';
 import { Loader2, RefreshCw } from 'lucide-react';
 
 interface TradingViewChartProps {
@@ -43,16 +44,18 @@ function loadTradingView(): Promise<void> {
 function FallbackChart({ symbol, onRetry }: { symbol: string; onRetry: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'empty'>('loading');
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
 
   useEffect(() => {
     let cancelled = false;
     if (!host.current) return;
     const chart = createChart(host.current, {
       autoSize: true,
-      layout: { background: { color: '#FFFFFF' }, textColor: '#788596', fontSize: 11 },
-      grid: { vertLines: { color: '#F2F2F0' }, horzLines: { color: '#F2F2F0' } },
-      rightPriceScale: { borderColor: '#DDE8DF' },
-      timeScale: { borderColor: '#DDE8DF', timeVisible: true },
+      layout: { background: { color: isDark ? '#101B28' : '#FFFFFF' }, textColor: isDark ? '#8FA3B8' : '#788596', fontSize: 11 },
+      grid: { vertLines: { color: isDark ? '#1E3044' : '#F2F2F0' }, horzLines: { color: isDark ? '#1E3044' : '#F2F2F0' } },
+      rightPriceScale: { borderColor: isDark ? '#1E3044' : '#DDE8DF' },
+      timeScale: { borderColor: isDark ? '#1E3044' : '#DDE8DF', timeVisible: true },
       crosshair: { mode: CrosshairMode.Normal },
     });
     const series = chart.addCandlestickSeries({ upColor: '#2D7D34', downColor: '#C43D3D', borderVisible: false, wickUpColor: '#2D7D34', wickDownColor: '#C43D3D' });
@@ -69,7 +72,7 @@ function FallbackChart({ symbol, onRetry }: { symbol: string; onRetry: () => voi
     load();
     const id = setInterval(load, 30000);
     return () => { cancelled = true; clearInterval(id); chart.remove(); };
-  }, [symbol]);
+  }, [symbol, isDark]);
 
   return (
     <div className="relative w-full h-full bg-white">
@@ -97,6 +100,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({ symbol, refe
   const containerRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [attempt, setAttempt] = useState(0);
+  const { resolvedTheme } = useTheme();
   const retry = useCallback(() => { setPhase('loading'); setAttempt((n) => n + 1); }, []);
 
   useEffect(() => {
@@ -112,15 +116,16 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({ symbol, refe
         el.id = `tv_chart_${Math.random().toString(36).slice(2)}`;
         el.style.height = '100%';
         containerRef.current.appendChild(el);
+        const isDark = resolvedTheme === 'dark';
         new (window as any).TradingView.widget({
           autosize: true,
           symbol: getTVSymbol(symbol),
           interval: '5',
           timezone: 'Etc/UTC',
-          theme: 'light',
+          theme: isDark ? 'dark' : 'light',
           style: '1',
           locale: 'en',
-          toolbar_bg: '#f1f3f6',
+          toolbar_bg: isDark ? '#101B28' : '#f1f3f6',
           enable_publishing: false,
           hide_side_toolbar: false,
           allow_symbol_change: false,
@@ -143,7 +148,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({ symbol, refe
       clearTimeout(giveUp);
       if (containerRef.current) containerRef.current.innerHTML = '';
     };
-  }, [symbol, attempt]);
+  }, [symbol, attempt, resolvedTheme]);
 
   if (phase === 'failed') {
     return (

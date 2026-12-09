@@ -32,7 +32,8 @@ export async function GET(req: NextRequest) {
       const res = await fetch(currentsUrl.toString(), {
         method: 'GET',
         headers: { 'Authorization': `Bearer ${CURRENTS_API_KEY}` },
-        next: { revalidate: 600 } 
+        next: { revalidate: 600 },
+        signal: AbortSignal.timeout(8000),
       });
 
       if (res.ok) {
@@ -62,7 +63,8 @@ export async function GET(req: NextRequest) {
 
       const res = await fetch(freeNewsUrl.toString(), {
         headers: { 'x-api-key': FREE_NEWS_API_KEY },
-        next: { revalidate: 600 }
+        next: { revalidate: 600 },
+        signal: AbortSignal.timeout(8000),
       });
 
       if (res.ok) {

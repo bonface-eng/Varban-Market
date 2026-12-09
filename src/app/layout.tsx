@@ -7,6 +7,7 @@ import SiteChrome from "@/components/layout/SiteChrome";
 import PublicPageViewport from "@/components/layout/PublicPageViewport";
 import { FirebaseProvider } from "@/firebase";
 import { I18nProvider } from "@/app/lib/i18n-context";
+import { ThemeProvider } from "@/app/lib/theme-context";
 import { ToastProvider } from "@/components/ui/toast";
 import CookieConsent from "@/components/layout/CookieConsent";
 import ChatSupport from "@/components/ChatSupport";
@@ -110,17 +111,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <script
+          dangerouslySetInnerHTML={{
+            __html: "(function(){try{var k='varban_theme';var s=localStorage.getItem(k)||'system';var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||(s==='system'&&m);var r=document.documentElement;if(d){r.classList.add('dark');r.dataset.theme='dark';r.style.colorScheme='dark';}else{r.classList.remove('dark');r.dataset.theme='light';r.style.colorScheme='light';}}catch(e){}})();",
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className="h-dvh min-h-dvh flex flex-col bg-[#F0F8F2] overflow-hidden">
+      <body className="h-dvh min-h-dvh flex flex-col bg-[#F0F8F2] dark:bg-[#0B121B] overflow-hidden">
+        <ThemeProvider>
         <FirebaseProvider>
           <I18nProvider>
             <ToastProvider>
@@ -138,6 +145,7 @@ export default function RootLayout({
             </ToastProvider>
           </I18nProvider>
         </FirebaseProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

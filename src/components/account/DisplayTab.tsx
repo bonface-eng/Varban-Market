@@ -8,7 +8,8 @@ import AppSelect from '@/components/ui/app-select';
  */
 
 import React, { useState, useEffect } from 'react';
-import { DollarSign, Globe, Clock } from 'lucide-react';
+import { DollarSign, Globe, Clock, SunMoon } from 'lucide-react';
+import ThemeToggle from '@/components/ui/theme-toggle';
 import { Card } from '@/components/ui/card';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -123,7 +124,13 @@ export default function DisplayTab() {
                 onChange={(e) => setForm({...form, currency: e.target.value})}
                 className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
               >
-                <option value="USD">USD</option>\n                <option value="KES">KES</option>\n                <option value="GBP">GBP</option>\n                <option value="JPY">JPY</option>\n                <option value="AUD">AUD</option>\n                <option value="CAD">CAD</option>\n                <option value="CHF">CHF</option>
+                <option value="USD">USD</option>
+                <option value="KES">KES</option>
+                <option value="GBP">GBP</option>
+                <option value="JPY">JPY</option>
+                <option value="AUD">AUD</option>
+                <option value="CAD">CAD</option>
+                <option value="CHF">CHF</option>
                 <option value="EUR">EUR</option>
                 <option value="NGN">NGN</option>
                 <option value="GHS">GHS</option>
@@ -147,14 +154,15 @@ export default function DisplayTab() {
                 <option value="ENGLISH">ENGLISH</option>
                 <option value="FRENCH">FRANÇAIS</option>
                 <option value="SPANISH">ESPAÑOL</option>
-                <option value="PORTUGUESE">PORTUGUÊS</option>\n                <option value="CHINESE">简体中文</option>
+                <option value="PORTUGUESE">PORTUGUÊS</option>
+                <option value="CHINESE">简体中文</option>
               </AppSelect>
               
             </div>
           </div>
 
           {/* TIMEZONE SELECTOR */}
-          <div className="flex items-center justify-between py-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-6">
             <div className="flex items-center gap-4">
               <Clock className="w-4 h-4 text-[#788596]" />
               <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "timezone").toUpperCase()}</span>
@@ -171,6 +179,15 @@ export default function DisplayTab() {
               </AppSelect>
               
             </div>
+          </div>
+
+          {/* THEME SWITCHER */}
+          <div className="flex flex-wrap items-center justify-between gap-3 py-6">
+            <div className="flex items-center gap-4">
+              <SunMoon className="w-4 h-4 text-[#788596]" />
+              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">THEME</span>
+            </div>
+            <ThemeToggle variant="segmented" className="w-full sm:w-auto min-w-[210px]" />
           </div>
         </div>
 
