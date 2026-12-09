@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AlertTriangle, ArrowRight, ArrowUpRight, ArrowDownRight, X, ShieldCheck, Loader2 } from 'lucide-react';
 import {
   AlertDialog,
@@ -10,6 +10,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { cn } from '@/app/lib/utils';
+import { acquirePageScrollLock } from '@/app/lib/page-scroll-lock';
 
 export interface OrderConfirmationDetail {
   label: string;
@@ -48,6 +49,11 @@ export default function OrderConfirmationDialog({
   const accentColor = isBuy ? '#2D7D34' : '#C43D3D';
   const DirectionIcon = isBuy ? ArrowUpRight : ArrowDownRight;
 
+  useEffect(() => {
+    if (!open || presentation === 'sidebar') return;
+    return acquirePageScrollLock();
+  }, [open, presentation]);
+
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen && !isProcessing) onCancel();
   };
@@ -85,10 +91,10 @@ export default function OrderConfirmationDialog({
     <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogContent
         className={cn(
-          'fixed left-1/2 top-1/2 flex max-h-[min(88dvh,760px)] w-[calc(100vw-1.25rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-2xl border border-[#DDE8DF] bg-white p-0 text-[#172B45] shadow-[0_24px_80px_rgba(16,24,40,0.24)] animate-in fade-in zoom-in-95 duration-200 max-sm:left-1/2 max-sm:top-1/2 max-sm:bottom-auto max-sm:max-h-[min(88dvh,760px)] max-sm:w-[calc(100vw-2rem)] max-sm:max-w-[480px] max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:rounded-2xl max-sm:border max-sm:pb-0 max-sm:animate-in max-sm:zoom-in-95'
+          'fixed left-1/2 top-1/2 flex max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1rem)] w-[calc(100vw-1.25rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-2xl border border-[#DDE8DF] bg-white p-0 text-[#172B45] shadow-[0_24px_80px_rgba(16,24,40,0.24)] animate-in fade-in zoom-in-95 duration-200 dark:border-[#1E3044] dark:bg-[#101B28] dark:text-[#EDF4F0] max-sm:left-1/2 max-sm:top-1/2 max-sm:bottom-auto max-sm:w-[calc(100vw-2rem)] max-sm:max-w-[480px] max-sm:-translate-x-1/2 max-sm:-translate-y-1/2 max-sm:rounded-2xl'
         )}
       >
-        <div className="border-b border-[#E7EFE8] bg-white px-5 pb-4 pt-5 sm:px-6 sm:pt-6">
+        <div className="shrink-0 border-b border-[#E7EFE8] bg-white px-4 pb-3 pt-3 dark:border-[#1E3044] dark:bg-[#101B28] sm:px-6 sm:pb-4 sm:pt-5">
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center">
               <img src="/assets/logo2.png" alt="Varban Markets app" className="h-9 w-9 object-contain" />
@@ -97,7 +103,7 @@ export default function OrderConfirmationDialog({
               <button
                 type="button"
                 onClick={onCancel}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#788596] transition hover:bg-[#F0F8F2] hover:text-[#172B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D7D34]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#788596] transition hover:bg-[#F0F8F2] hover:text-[#172B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D7D34] dark:text-[#8FA3B8] dark:hover:bg-[#152334] dark:hover:text-[#EDF4F0]"
                 aria-label="Close confirmation"
               >
                 <X className="h-4 w-4" />
@@ -110,18 +116,18 @@ export default function OrderConfirmationDialog({
               <DirectionIcon className="h-5 w-5" style={{ color: accentColor }} />
             </div>
             <AlertDialogHeader className="space-y-1 text-left">
-              <AlertDialogTitle className="text-[17px] font-bold tracking-tight text-[#172B45]">
+              <AlertDialogTitle className="text-[17px] font-bold tracking-tight text-[#172B45] dark:text-[#EDF4F0]">
                 {isDerived ? 'Review contract' : 'Confirm order'}
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#788596]">
+              <AlertDialogDescription className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#788596] dark:text-[#8FA3B8]">
                 {isDerived ? 'Derived markets · Order authorization' : 'Standard markets · Order authorization'}
               </AlertDialogDescription>
             </AlertDialogHeader>
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
-          <section className="border border-[#E7EFE8] bg-[#F7FBF7] p-4 sm:p-5">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5">
+          <section className="border border-[#E7EFE8] bg-[#F7FBF7] p-3 dark:border-[#1E3044] dark:bg-[#0E1824] sm:p-5">
             <div className="mb-4 flex items-center justify-between gap-3">
               <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#788596]">Order summary</span>
               <span
@@ -134,12 +140,12 @@ export default function OrderConfirmationDialog({
               </span>
             </div>
 
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex min-w-0 flex-wrap items-end justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[17px] font-bold tracking-tight text-[#172B45]">{instrument}</p>
+                <p className="break-words text-[17px] font-bold tracking-tight text-[#172B45] dark:text-[#EDF4F0] [overflow-wrap:anywhere]">{instrument}</p>
                 <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#788596]">{orderType}</p>
               </div>
-              <p className="shrink-0 text-right font-mono text-[21px] font-bold tracking-tight text-[#172B45]">{amount}</p>
+              <p className="max-w-full break-words text-right font-mono text-[21px] font-bold tracking-tight text-[#172B45] dark:text-[#EDF4F0] [overflow-wrap:anywhere]">{amount}</p>
             </div>
           </section>
 
@@ -148,18 +154,18 @@ export default function OrderConfirmationDialog({
               <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.18em] text-[#788596]">Execution details</p>
               <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
                 {details.map((detail, index) => (
-                  <div key={`${detail.label}-${index}`} className="flex min-w-0 items-center justify-between gap-3 border-b border-[#F0F8F2] py-3">
-                    <span className="text-[10px] font-medium text-[#788596]">{detail.label}</span>
-                    <span className="min-w-0 text-right font-mono text-[11px] font-semibold text-[#172B45]">{detail.value}</span>
+                  <div key={`${detail.label}-${index}`} className="flex min-w-0 items-start justify-between gap-3 border-b border-[#F0F8F2] py-3 dark:border-[#1E3044]">
+                    <span className="text-[10px] font-medium text-[#788596] dark:text-[#8FA3B8]">{detail.label}</span>
+                    <span className="min-w-0 max-w-[62%] break-words text-right font-mono text-[11px] font-semibold text-[#172B45] dark:text-[#EDF4F0] [overflow-wrap:anywhere]">{detail.value}</span>
                   </div>
                 ))}
               </div>
             </section>
           )}
 
-          <div className="flex items-start gap-3 border border-[#FDE68A] bg-[#FFFBEB] p-3.5">
+          <div className="flex items-start gap-3 border border-[#FDE68A] bg-[#FFFBEB] p-3 dark:border-[#513C18] dark:bg-[#241D10]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
-            <p className="text-[10px] leading-[1.6] text-[#92400E]">
+            <p className="text-[10px] leading-[1.6] text-[#92400E] dark:text-[#F5C982]">
               {isDerived
                 ? 'Review the selected contract, stake, duration and quoted payout. Live orders remain subject to server-side validation and the applicable contract rules.'
                 : 'Review the instrument, direction, amount and risk settings. The final fill is subject to a fresh executable quote and your authorized slippage limit.'}
@@ -167,8 +173,8 @@ export default function OrderConfirmationDialog({
           </div>
         </div>
 
-        <div className="border-t border-[#E7EFE8] bg-[#F7FBF7] px-5 py-4 sm:px-6">
-          <div className="mb-4 flex items-center justify-center gap-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#788596]">
+        <div className="shrink-0 border-t border-[#E7EFE8] bg-[#F7FBF7] px-4 py-3 dark:border-[#1E3044] dark:bg-[#0E1824] sm:px-6 sm:py-4">
+          <div className="mb-3 flex items-center justify-center gap-2 text-center text-[9px] font-semibold uppercase tracking-[0.14em] text-[#788596] dark:text-[#8FA3B8] sm:mb-4">
             <ShieldCheck className="h-3.5 w-3.5 text-[#2D7D34]" />
             <span>Server-side risk controls apply</span>
           </div>

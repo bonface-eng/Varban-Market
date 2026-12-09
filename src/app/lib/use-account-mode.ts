@@ -20,6 +20,7 @@ export function useAccountMode() {
   const { data: profile, loading: profileLoading, error: firestoreError } = useDoc<any>(db, user ? `users/${user.uid}` : null);
   const [mode, setModeState] = useState<AccountMode>('REAL');
   const [serverDemoBalance, setServerDemoBalance] = useState<number | null>(null);
+  const [serverDemoBalanceUser, setServerDemoBalanceUser] = useState<string | null>(null);
   const [demoAccountNumber, setDemoAccountNumber] = useState<string>('');
   const [demoLoading, setDemoLoading] = useState(false);
   const [demoError, setDemoError] = useState<string | null>(null);
@@ -44,20 +45,28 @@ export function useAccountMode() {
   useEffect(() => {
     if (!user?.uid) {
       setServerDemoBalance(null);
+      setServerDemoBalanceUser(null);
       setDemoAccountNumber('');
       setDemoError(null);
       return;
     }
 
+    if (serverDemoBalanceUser !== user.uid) {
+      setServerDemoBalance(null);
+      setServerDemoBalanceUser(null);
+      setDemoAccountNumber('');
+    }
+
     if (typeof profile?.demoBalance === 'number' && Number.isFinite(profile.demoBalance)) {
       adoptRemoteBalance(profile.demoBalance);
       setServerDemoBalance(profile.demoBalance);
+      setServerDemoBalanceUser(user.uid);
       if (profile.demoAccountNumber) setDemoAccountNumber(String(profile.demoAccountNumber));
       setDemoError(null);
       if (provisionedUsers.has(user.uid)) return;
     }
 
-    if (provisionedUsers.has(user.uid) && serverDemoBalance !== null) return;
+    if (provisionedUsers.has(user.uid) && serverDemoBalanceUser === user.uid && serverDemoBalance !== null) return;
 
     let active = true;
     setDemoLoading(true);
@@ -72,6 +81,7 @@ export function useAccountMode() {
         const bal = Number(data.demoBalance);
         if (Number.isFinite(bal)) {
           setServerDemoBalance(bal);
+          setServerDemoBalanceUser(user.uid);
           setPracticeBalance(bal);
         }
         if (data.demoAccountNumber) {
@@ -80,7 +90,7 @@ export function useAccountMode() {
       })
       .catch((err) => {
         if (!active) return;
-        if (typeof profile?.demoBalance !== 'number') {
+        if (typeof profile?.demoBalance !== 'number' && serverDemoBalanceUser !== user.uid) {
           setDemoError(err instanceof Error ? err.message : 'Unable to load demo account balance.');
         }
       })
@@ -91,7 +101,7 @@ export function useAccountMode() {
     return () => {
       active = false;
     };
-  }, [user?.uid, profile?.demoBalance, profile?.demoAccountNumber]);
+  }, [user?.uid, profile?.demoBalance, profile?.demoAccountNumber, serverDemoBalanceUser]);
 
   const setMode = useCallback((m: AccountMode) => {
     setModeState(m);
@@ -106,10 +116,15 @@ export function useAccountMode() {
   const resolvedDemoBalance =
     typeof profile?.demoBalance === 'number' && Number.isFinite(profile.demoBalance)
       ? profile.demoBalance
-      : serverDemoBalance ?? 0;
+      : serverDemoBalanceUser === user?.uid ? serverDemoBalance ?? 0 : 0;
 
   const currentBalance = isDemo ? resolvedDemoBalance : realBalance;
-  const activeError = isDemo ? (demoError || (typeof profile?.demoBalance !== 'number' ? firestoreError : null)) : firestoreError;
+  // The Supabase-backed demo account endpoint can succeed even when the legacy
+  // Firestore profile read is denied. Only surface that Firestore failure when
+  // no authoritative demo balance was resolved from either source.
+  const hasDemoBalance = typeof profile?.demoBalance === 'number' && Number.isFinite(profile.demoBalance)
+    || serverDemoBalanceUser === user?.uid && serverDemoBalance !== null;
+  const activeError = isDemo ? (demoError || (!hasDemoBalance ? firestoreError : null)) : firestoreError;
 
   return {
     user,

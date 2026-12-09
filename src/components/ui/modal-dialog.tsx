@@ -3,6 +3,7 @@
 import React, { useEffect, useId } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/app/lib/utils';
+import { acquirePageScrollLock } from '@/app/lib/page-scroll-lock';
 
 interface ModalDialogProps {
   open: boolean;
@@ -29,8 +30,7 @@ export default function ModalDialog({
 
   useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releasePageScroll = acquirePageScrollLock();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !disableDismiss) {
@@ -40,7 +40,7 @@ export default function ModalDialog({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releasePageScroll();
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose, disableDismiss]);

@@ -8,6 +8,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import { getTVSymbol } from '@/app/lib/tradingview-symbols';
 import { runAutomationBacktest } from '@/app/lib/automations/backtest';
 import type { BacktestBar, BacktestResult } from '@/app/lib/automations/backtest';
+import { useAccountMode } from '@/app/lib/use-account-mode';
 
 type Props = { automations: Array<any> };
 const field = 'rounded-lg border border-[#DDE8DF] bg-white px-3 py-2.5 text-sm text-[#172B45]';
@@ -15,6 +16,7 @@ const field = 'rounded-lg border border-[#DDE8DF] bg-white px-3 py-2.5 text-sm t
 export default function AutomationBacktest({ automations }: Props) {
   const { user } = useUser();
   const db = useFirestore();
+  const { demoBalance, profileLoading } = useAccountMode();
   const candidates = useMemo(() => automations.filter(a => a.marketType === 'standard' && a.strategyId), [automations]);
   const [automationId, setAutomationId] = useState('');
   const selected = candidates.find(a => a.id === automationId) || candidates[0];
@@ -36,6 +38,8 @@ export default function AutomationBacktest({ automations }: Props) {
   const [result, setResult] = useState<BacktestResult | null>(null);
 
   const run = async () => {
+    if (profileLoading) { setError('Loading your persisted demo account balance. Try again in a moment.'); return; }
+    if (!Number.isFinite(demoBalance) || demoBalance <= 0) { setError('A funded demo account is required to run this backtest.'); return; }
     if (!selected) { setError('Create a Markets Terminal automation first.'); return; }
     if (![stake, maxStake, stopLoss, takeProfit, spread, slippage, fee, multiplier, maxSteps].every(Number.isFinite) || stake <= 0 || maxStake < stake || stopLoss < 0 || stopLoss > 50 || takeProfit < 0 || takeProfit > 50 || spread < 0 || spread > 50 || slippage < 0 || slippage > 50 || fee < 0 || fee > 50 || multiplier < 1 || multiplier > 5 || maxSteps < 0 || maxSteps > 10) { setError('Check stake, execution costs, stop/take-profit and martingale settings.'); return; }
     setLoading(true); setError(''); setResult(null);
@@ -49,6 +53,7 @@ export default function AutomationBacktest({ automations }: Props) {
       const simulation = runAutomationBacktest({
         strategyId: selected.strategyId, bars, stake, maxStake, stopLossPercent: stopLoss,
         takeProfitPercent: takeProfit, spreadPercent: spread, slippagePercent: slippage, feePercent: fee,
+        initialBalance: demoBalance,
         maxDailyLoss: Number(selected.maxDailyLoss ?? 50),
         martingaleEnabled: martingale, martingaleMultiplier: multiplier, maxMartingaleSteps: maxSteps,
       });
@@ -61,7 +66,7 @@ export default function AutomationBacktest({ automations }: Props) {
           strategyId: selected.strategyId, symbol: selected.symbol, provider: payload.provider || 'Unknown',
           tradingViewSymbol: getTVSymbol(selected.symbol), interval, barsCount: bars.length,
           result: { ...simulation, trades: simulation.trades.slice(-250), equity: simulation.equity.slice(-500) },
-          config: { stake, maxStake, stopLoss, takeProfit, spread, slippage, fee, maxDailyLoss: Number(selected.maxDailyLoss ?? 50), martingale, multiplier, maxSteps },
+          config: { initialBalance: demoBalance, stake, maxStake, stopLoss, takeProfit, spread, slippage, fee, maxDailyLoss: Number(selected.maxDailyLoss ?? 50), martingale, multiplier, maxSteps },
           createdAt: Date.now(),
         });
       }

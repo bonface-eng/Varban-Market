@@ -63,8 +63,8 @@ service cloud.firestore {
 
     function isAdmin() {
       return signedIn() && hasAdminPinSession() && (
-        (request.auth.token.email_verified == true &&
-          request.auth.token.email in ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com']) ||
+        (request.auth.token.get('supabase_email_verified', request.auth.token.get('email_verified', false)) == true &&
+          request.auth.token.get('supabase_email', request.auth.token.get('email', '')) in ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com']) ||
         (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status.role in ['Admin', 'admin', 'ADMIN'])
       );

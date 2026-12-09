@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { useUser, useFirestore } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { runAutomationBacktest, type BacktestBar, type BacktestResult } from '@/app/lib/automations/backtest';
+import { useAccountMode } from '@/app/lib/use-account-mode';
 
 type Props = { automations: any[]; records: any[] };
 const field = 'w-full rounded-lg border border-[#DDE8DF] bg-white px-3 py-2.5 text-sm text-[#172B45]';
@@ -35,6 +36,7 @@ function buildBars(records: any[], symbol: string, intervalSeconds: number): Bac
 export default function DerivedAutomationBacktest({ automations, records }: Props) {
   const { user } = useUser();
   const db = useFirestore();
+  const { demoBalance, profileLoading } = useAccountMode();
   const candidates = useMemo(() => automations.filter(item => item.marketType === 'derived' && item.strategyId), [automations]);
   const [automationId, setAutomationId] = useState('');
   const selected = candidates.find(item => item.id === automationId) || candidates[0];
@@ -54,6 +56,8 @@ export default function DerivedAutomationBacktest({ automations, records }: Prop
   const bars = useMemo(() => selected ? buildBars(records, selected.symbol, interval) : [], [records, selected?.symbol, interval]);
   const savedBacktests = useMemo(() => records.filter(row => row.recordType === 'backtest' && row.marketType === 'derived').sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).slice(0, 10), [records]);
   const run = async () => {
+    if (profileLoading) { setError('Loading your persisted demo account balance. Try again in a moment.'); return; }
+    if (!Number.isFinite(demoBalance) || demoBalance <= 0) { setError('A funded demo account is required to run this backtest.'); return; }
     if (!selected) { setError('Create a Derived Terminal automation first.'); return; }
     if (bars.length < 30) { setError(`Only ${bars.length} historical candles are available. Keep the Derived Terminal open to collect more real feed data, then try again.`); return; }
     if (![stake, maxStake, stopLoss, takeProfit, multiplier, maxSteps].every(Number.isFinite) || stake <= 0 || maxStake < stake || stopLoss < 0 || stopLoss > 50 || takeProfit < 0 || takeProfit > 50 || multiplier < 1 || multiplier > 5 || maxSteps < 0 || maxSteps > 10) {
@@ -63,6 +67,7 @@ export default function DerivedAutomationBacktest({ automations, records }: Prop
     try {
       const simulation = runAutomationBacktest({
         strategyId: selected.strategyId, bars, stake, maxStake,
+        initialBalance: demoBalance,
         stopLossPercent: stopLoss, takeProfitPercent: takeProfit,
         martingaleEnabled: martingale, martingaleMultiplier: multiplier, maxMartingaleSteps: maxSteps,
         maxDailyLoss: Number(selected.maxDailyLoss ?? 50),
@@ -82,7 +87,7 @@ export default function DerivedAutomationBacktest({ automations, records }: Prop
           dataEnd: simulation.data.lastTime,
           barsCount: bars.length,
           result: { ...simulation, trades: simulation.trades.slice(-250), equity: simulation.equity.slice(-500) },
-          config: { stake, maxStake, stopLoss, takeProfit, martingale, multiplier, maxSteps },
+          config: { initialBalance: demoBalance, stake, maxStake, stopLoss, takeProfit, martingale, multiplier, maxSteps },
           createdAt: Date.now(),
         });
         setSaved(true);
