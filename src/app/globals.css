@@ -2,25 +2,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-contrast);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #FFFFFF;
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--vm-accent-soft);
+  --color-accent-foreground: var(--primary);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
   
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -76,9 +76,24 @@
     --ring: 122 55% 46%;
     --radius: 0.75rem;
     color-scheme: light;
+    --bg: #F0F8F2;
+    --surface: #FFFFFF;
+    --surface-2: #F7FBF8;
+    --text: #172B45;
+    --text-muted: #526275;
+    --border: #DDE8DF;
+    --primary: #1B7C23;
+    --primary-hover: #155F1B;
+    --primary-contrast: #FFFFFF;
+    --success: #166534;
+    --danger: #B42318;
+    --danger-soft: #FEF2F2;
+    --warning: #8A4B12;
+    --warning-soft: #FFFBEB;
+    --shadow: 0 18px 52px rgba(16, 24, 40, 0.16);
   }
 
-  .dark {
+  :root[data-theme="dark"], .dark {
     --background: 214 42% 7%;
     --foreground: 150 25% 94%;
     --card: 214 38% 11%;
@@ -111,6 +126,21 @@
     --vm-surface-muted: #0B121B;
     --vm-border: #1E3044;
     --vm-text-muted: #8FA3B8;
+    --bg: #0B121B;
+    --surface: #101B28;
+    --surface-2: #152334;
+    --text: #EDF4F0;
+    --text-muted: #A8B8C9;
+    --border: #1E3044;
+    --primary: #5CE064;
+    --primary-hover: #75EA7C;
+    --primary-contrast: #0B121B;
+    --success: #6FE3A2;
+    --danger: #FDA29B;
+    --danger-soft: #351D25;
+    --warning: #F5C76A;
+    --warning-soft: #332A18;
+    --shadow: 0 18px 52px rgba(0, 0, 0, 0.38);
   }
 
   * {
@@ -198,17 +228,18 @@ html {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 body {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  height: 100dvh;
   min-height: 100dvh;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 img,
@@ -324,21 +355,21 @@ iframe {
 }
 
 
-/* Public document shell. The page content and footer scroll inside one
-   bounded viewport below the sticky navigation; the body never competes
-   with that surface for touch gestures. */
+/* Public pages keep a bounded scroll viewport on desktop; touch layouts can
+   fall back to document scrolling when the nested surface is unavailable. */
 html {
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
   -webkit-text-size-adjust: 100%;
 }
 body {
   position: relative;
   width: 100%;
-  height: 100dvh;
   min-height: 100dvh;
-  overflow: hidden;
-  touch-action: pan-y;
+  overflow-x: clip;
+  overflow-y: auto;
+  touch-action: auto;
 }
 
 .public-page-viewport {
@@ -456,18 +487,18 @@ html,
 }
 
 .dark body {
-  background-color: #0B121B;
-  color: #EDF4F0;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .dark .bg-white:not([class*="dark:bg-"]) {
-  background-color: #101B28 !important;
+  background-color: var(--surface) !important;
 }
 .dark .bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
-  background-color: #101B28 !important;
+  background-color: var(--surface) !important;
 }
 .dark .bg-\[\#F0F8F2\]:not([class*="dark:bg-"]) {
-  background-color: #0B121B !important;
+  background-color: var(--bg) !important;
 }
 .dark .bg-\[\#F7FBF8\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F7FBF7\]:not([class*="dark:bg-"]),
@@ -481,31 +512,31 @@ html,
 .dark .bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F1F5F9\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F0F0F0\]:not([class*="dark:bg-"]) {
-  background-color: #152334 !important;
+  background-color: var(--surface-2) !important;
 }
 .dark .bg-\[\#E7F7E8\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#EAF7EB\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#EAF3EC\]:not([class*="dark:bg-"]) {
-  background-color: #132C1B !important;
+  background-color: var(--vm-accent-soft) !important;
 }
 .dark .bg-\[\#EDF3EF\]:not([class*="dark:bg-"]) {
-  background-color: #1A2B3D !important;
+  background-color: var(--surface-2) !important;
 }
 .dark .bg-\[\#FDF2F3\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#FEF3F2\]:not([class*="dark:bg-"]) {
-  background-color: #351D25 !important;
+  background-color: var(--danger-soft) !important;
 }
 .dark .bg-\[\#FFFBEB\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#FFFAEB\]:not([class*="dark:bg-"]) {
-  background-color: #332A18 !important;
+  background-color: var(--warning-soft) !important;
 }
 
 .dark .border-\[\#DDE8DF\]:not([class*="dark:border-"]),
 .dark .border-\[\#D5E1D8\]:not([class*="dark:border-"]),
 .dark .border-\[\#EAF0F7\]:not([class*="dark:border-"]),
 .dark .border-\[\#E4EAF4\]:not([class*="dark:border-"]) {
-  border-color: #1E3044 !important;
+  border-color: var(--border) !important;
 }
 .dark .border-\[\#E7EFE8\]:not([class*="dark:border-"]),
 .dark .border-\[\#D9DDE2\]:not([class*="dark:border-"]),
@@ -515,39 +546,39 @@ html,
 .dark .border-\[\#E2E8F0\]:not([class*="dark:border-"]),
 .dark .border-\[\#F0F0F0\]:not([class*="dark:border-"]),
 .dark .border-\[\#F0F2F5\]:not([class*="dark:border-"]) {
-  border-color: #1E3044 !important;
+  border-color: var(--border) !important;
 }
 .dark .border-\[\#B9E5BC\]:not([class*="dark:border-"]),
 .dark .border-\[\#B9E2BD\]:not([class*="dark:border-"]),
 .dark .border-\[\#ABEFC6\]:not([class*="dark:border-"]) {
-  border-color: #285735 !important;
+  border-color: var(--success) !important;
 }
 .dark .border-\[\#F3D1D4\]:not([class*="dark:border-"]),
 .dark .border-\[\#FECACA\]:not([class*="dark:border-"]),
 .dark .border-\[\#FECDCA\]:not([class*="dark:border-"]),
 .dark .border-\[\#FDA29B\]:not([class*="dark:border-"]) {
-  border-color: #71313B !important;
+  border-color: var(--danger) !important;
 }
 .dark .border-\[\#FDE68A\]:not([class*="dark:border-"]),
 .dark .border-\[\#FEDF89\]:not([class*="dark:border-"]),
 .dark .border-\[\#F2D6A5\]:not([class*="dark:border-"]) {
-  border-color: #665126 !important;
+  border-color: var(--warning) !important;
 }
 .dark .divide-\[\#F0F8F2\] > :not([hidden]) ~ :not([hidden]),
 .dark .divide-\[\#DDE8DF\] > :not([hidden]) ~ :not([hidden]) {
-  border-color: #1E3044 !important;
+  border-color: var(--border) !important;
 }
 
 .dark .text-\[\#172B45\]:not([class*="dark:text-"]) {
-  color: #EDF4F0 !important;
+  color: var(--text) !important;
 }
 .dark .text-\[\#263445\]:not([class*="dark:text-"]) {
-  color: #CBD5E1 !important;
+  color: var(--text) !important;
 }
 .dark .text-\[\#788596\]:not([class*="dark:text-"]),
 .dark .text-\[\#526275\]:not([class*="dark:text-"]),
 .dark .text-\[\#64748B\]:not([class*="dark:text-"]) {
-  color: #8FA3B8 !important;
+  color: var(--text-muted) !important;
 }
 .dark .text-\[\#333333\]:not([class*="dark:text-"]),
 .dark .text-\[\#30343B\]:not([class*="dark:text-"]),
@@ -555,18 +586,18 @@ html,
 .dark .text-\[\#525252\]:not([class*="dark:text-"]),
 .dark .text-\[\#334155\]:not([class*="dark:text-"]),
 .dark .text-\[\#172B4D\]:not([class*="dark:text-"]) {
-  color: #E2E8F0 !important;
+  color: var(--text) !important;
 }
 .dark .text-\[\#777777\]:not([class*="dark:text-"]),
 .dark .text-\[\#9CA3AF\]:not([class*="dark:text-"]),
 .dark .text-\[\#94A3B8\]:not([class*="dark:text-"]) {
-  color: #8FA3B8 !important;
+  color: var(--text-muted) !important;
 }
 .dark .text-\[\#248F29\]:not([class*="dark:text-"]) {
-  color: #5CE064 !important;
+  color: var(--success) !important;
 }
 .dark .text-\[\#067647\]:not([class*="dark:text-"]) {
-  color: #6FE3A2 !important;
+  color: var(--success) !important;
 }
 .dark .text-\[\#854D0E\]:not([class*="dark:text-"]),
 .dark .text-\[\#B54708\]:not([class*="dark:text-"]),
@@ -576,40 +607,152 @@ html,
 .dark .text-\[\#70550F\]:not([class*="dark:text-"]),
 .dark .text-\[\#8a6d10\]:not([class*="dark:text-"]),
 .dark .text-\[\#9A7410\]:not([class*="dark:text-"]) {
-  color: #F5C76A !important;
+  color: var(--warning) !important;
 }
 .dark .text-\[\#991B1B\]:not([class*="dark:text-"]),
 .dark .text-\[\#B42318\]:not([class*="dark:text-"]) {
-  color: #FDA29B !important;
+  color: var(--danger) !important;
 }
 
 .dark .hover\:bg-\[\#F0F8F2\]:hover:not([class*="dark:hover:bg-"]),
 .dark .hover\:bg-\[\#F2FAF3\]:hover:not([class*="dark:hover:bg-"]),
 .dark .hover\:bg-\[\#F7FBF8\]:hover:not([class*="dark:hover:bg-"]) {
-  background-color: #192A3D !important;
+  background-color: var(--surface-2) !important;
 }
 .dark .hover\:bg-\[\#E7F7E8\]:hover:not([class*="dark:hover:bg-"]) {
-  background-color: #183823 !important;
+  background-color: var(--vm-accent-soft) !important;
 }
 .dark .hover\:bg-\[\#FFFFFF\]:hover:not([class*="dark:hover:bg-"]),
 .dark .hover\:bg-white:hover:not([class*="dark:hover:bg-"]) {
-  background-color: #192A3D !important;
+  background-color: var(--surface-2) !important;
 }
 
 .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([class*="dark:bg-"]),
 .dark textarea:not([class*="dark:bg-"]),
 .dark select:not([class*="dark:bg-"]) {
-  background-color: #0E1824;
-  border-color: #24384E;
-  color: #EDF4F0;
+  background-color: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 .dark img[src*="logo2.png"] {
   filter: brightness(0) invert(1);
 }
 
-/* Touch layouts should retain a document scroll surface when a route does not
-   provide its own bounded scroller. Desktop keeps the existing fixed shell. */
+/* Legacy brand utility colors resolve through accessible theme tokens too. */
+.bg-white, .bg-\[\#FFFFFF\] { background-color: var(--surface); }
+.bg-\[\#F0F8F2\] { background-color: var(--bg); }
+.bg-\[\#F7FBF8\], .bg-\[\#F7FBF7\], .bg-\[\#F9FCFA\] { background-color: var(--surface-2); }
+.bg-\[\#E7F7E8\], .bg-\[\#EAF7EB\], .bg-\[\#EAF3EC\] { background-color: var(--vm-accent-soft); }
+.bg-\[\#FDF2F3\], .bg-\[\#FEF2F2\], .bg-\[\#FEF3F2\] { background-color: var(--danger-soft); }
+.bg-\[\#FFFBEB\], .bg-\[\#FFFAEB\] { background-color: var(--warning-soft); }
+.border-\[\#DDE8DF\], .border-\[\#E7EFE8\] { border-color: var(--border); }
+.text-\[\#172B45\], .text-\[\#263445\] { color: var(--text); }
+.text-\[\#788596\], .text-\[\#526275\], .text-\[\#64748B\] { color: var(--text-muted); }
+.text-\[\#854D0E\], .text-\[\#B54708\], .text-\[\#B45309\] { color: var(--warning); }
+.text-\[\#B42318\], .text-\[\#991B1B\] { color: var(--danger); }
+.bg-\[\#35B83A\], .bg-\[\#248F29\] {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-contrast) !important;
+}
+.hover\:bg-\[\#2CA331\]:hover, .hover\:border-\[\#2CA331\]:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+.text-\[\#248F29\], .text-\[\#35B83A\], .hover\:text-\[\#248F29\]:hover {
+  color: var(--success) !important;
+}
+
+.vm-install-wrap {
+  position: fixed;
+  z-index: 1090;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(22rem, calc(100vw - 2rem));
+}
+.vm-install-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.vm-install-heading { display: flex; align-items: flex-start; gap: .75rem; }
+.vm-install-icon {
+  display: grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto;
+  place-items: center; border-radius: .75rem; background: var(--surface-2); color: var(--primary);
+}
+.vm-install-card h2 { margin: .05rem 0 .2rem; font-size: .875rem; font-weight: 700; color: var(--text); }
+.vm-install-card p { margin: 0; font-size: .75rem; line-height: 1.5; color: var(--text-muted); }
+.vm-install-close {
+  display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center;
+  border-radius: .5rem; color: var(--text-muted); background: transparent;
+}
+.vm-install-close:hover, .vm-install-secondary:hover { background: var(--surface-2); color: var(--text); }
+.vm-install-ios-step { display: flex; align-items: center; gap: .4rem; margin-top: .8rem !important; color: var(--primary) !important; font-weight: 600; }
+.vm-install-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .85rem; }
+.vm-install-primary, .vm-install-secondary {
+  min-height: 2.4rem; border-radius: .65rem; padding: .4rem .85rem; font-size: .75rem; font-weight: 700;
+}
+.vm-install-primary { background: var(--primary); color: var(--primary-contrast); }
+.vm-install-primary:hover { filter: brightness(.94); }
+.vm-install-secondary { color: var(--text-muted); }
+@media (max-width: 1024px) {
+  .vm-install-wrap { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+.market-hero-visual { position: relative; width: min(100%, 38rem); aspect-ratio: 1.22; margin-inline: auto; isolation: isolate; }
+.market-hero-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.market-hero-panel { fill: color-mix(in srgb, var(--surface) 96%, transparent); stroke: var(--border); stroke-width: 1.5; }
+.market-chart-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 7; opacity: .7; }
+.market-chart-line { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: left center; }
+.market-candle { transform-box: fill-box; transform-origin: center bottom; }
+.market-candle.up { fill: var(--success); }
+.market-candle.down { fill: var(--danger); }
+.market-hero-visual[data-active="true"] .market-chart-line { animation: market-chart-enter 1.1s cubic-bezier(.2,.75,.25,1) both; }
+.market-hero-visual[data-active="true"] .market-candle { animation: market-candle-enter .7s cubic-bezier(.2,.75,.25,1) both; }
+.market-hero-visual[data-active="true"] .market-candle:nth-of-type(2n) { animation-delay: .12s; }
+.market-hero-visual[data-active="true"] .market-candle:nth-of-type(3n) { animation-delay: .24s; }
+.market-hero-visual[data-active="true"] .market-ticker { animation: market-ticker-float 5s ease-in-out infinite; }
+.market-float-pair {
+  position: absolute; z-index: 1; display: block; padding: .5rem .75rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  box-shadow: var(--shadow); color: var(--text); font-size: .7rem; font-weight: 700;
+  transform-box: fill-box; transform-origin: center; opacity: 0;
+}
+.market-hero-visual[data-active="true"] .market-float-pair { animation: market-pair-drift 8s ease-in-out infinite; }
+.market-hero-visual[data-active="true"] .market-pair-gbp { animation-delay: -2s; }
+.market-hero-visual[data-active="true"] .market-pair-jpy { animation-delay: -4s; }
+.market-hero-visual[data-active="true"] .market-pair-kes { animation-delay: -6s; }
+.market-pair-eur { left: 1%; top: 15%; }
+.market-pair-gbp { right: 0; top: 25%; }
+.market-pair-jpy { left: 5%; bottom: 18%; }
+.market-pair-kes { right: 4%; bottom: 13%; }
+.market-network-node { transform-box: fill-box; transform-origin: center; }
+.market-hero-visual[data-active="true"] .market-network-node { animation: market-node-pulse 2.8s ease-in-out infinite alternate; }
+.market-hero-visual[data-active="true"] .market-network-node:nth-of-type(2) { animation-delay: .2s; }
+.market-hero-visual[data-active="true"] .market-network-node:nth-of-type(3) { animation-delay: .4s; }
+.market-hero-visual[data-active="true"] .market-network-node:nth-of-type(4) { animation-delay: .6s; }
+.market-hero-visual[data-active="true"] .market-network-node:nth-of-type(5) { animation-delay: .8s; }
+.market-hero-visual[data-active="true"] .market-network-node:nth-of-type(6) { animation-delay: 1s; }
+.market-feature-icon { transition: transform .25s ease, opacity .25s ease; }
+.group:hover .market-feature-icon, .group:focus-visible .market-feature-icon { transform: translateY(-3px); }
+@keyframes market-chart-enter { from { transform: scaleX(.04); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes market-candle-enter { from { transform: scaleY(.08); opacity: .2; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes market-ticker-float { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-5px); opacity: .85; } }
+@keyframes market-pair-drift { 0%, 100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(-9px); opacity: 1; } }
+@keyframes market-node-pulse { from { transform: scale(.8); opacity: .55; } to { transform: scale(1.25); opacity: 1; } }
+@media (max-width: 639px) { .market-hero-visual { max-width: 31rem; } .market-float-pair { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .market-hero-visual *, .market-float-pair, .market-feature-icon { animation: none !important; transition: none !important; }
+  .market-chart-line, .market-candle { transform: none !important; opacity: 1 !important; }
+  .market-float-pair { opacity: 1; }
+}
+
+/* Touch layouts retain a document scroll surface when a route does not
+   provide its own bounded scroller. */
 @media (max-width: 1024px) {
   html {
     height: auto;

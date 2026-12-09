@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "@deriv-com/smartcharts-champion/dist/smartcharts.css";
-import "../../node_modules/@deriv-com/quill-ui/dist/assets/base.css";
-import "../../node_modules/@deriv-com/quill-ui/dist/assets/base2.css";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PublicPageViewport from "@/components/layout/PublicPageViewport";
 import { FirebaseProvider } from "@/firebase";
@@ -13,6 +10,7 @@ import CookieConsent from "@/components/layout/CookieConsent";
 import ChatSupport from "@/components/ChatSupport";
 import RecaptchaBadgeControl from "@/components/layout/RecaptchaBadgeControl";
 import ClientStorageCleanup from "@/components/layout/ClientStorageCleanup";
+import PwaRuntime from "@/components/layout/PwaRuntime";
 
 export const metadata: Metadata = {
   title: {
@@ -30,6 +28,19 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://varbanmarkets.com'),
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Varban Markets',
+    statusBarStyle: 'black-translucent',
+  },
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: "Varban Markets | Trade Forex, Crypto and Commodities Online",
     description: "Access global derivatives and synthetic markets with millisecond-accurate execution and institutional-grade security.",
@@ -113,12 +124,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta id="vm-theme-color" name="theme-color" content="#F0F8F2" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link id="varban-fonts" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" />
         <script
           dangerouslySetInnerHTML={{
-            __html: "(function(){try{var k='varban_theme';var s=localStorage.getItem(k)||'system';var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||(s==='system'&&m);var r=document.documentElement;if(d){r.classList.add('dark');r.dataset.theme='dark';r.style.colorScheme='dark';}else{r.classList.remove('dark');r.dataset.theme='light';r.style.colorScheme='light';}}catch(e){}})();",
+            __html: "(function(){try{var k='varban_theme';var s=localStorage.getItem(k)||'system';var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||(s==='system'&&m);var r=document.documentElement;var c=d?'#0B121B':'#F0F8F2';r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';var meta=document.getElementById('vm-theme-color');if(meta)meta.content=c;}catch(e){}window.addEventListener('load',function(){var f=document.getElementById('varban-fonts');if(f)f.media='all';},{once:true});})();",
           }}
         />
         <script
@@ -126,13 +138,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className="h-dvh min-h-dvh flex flex-col bg-[#F0F8F2] dark:bg-[#0B121B] overflow-hidden">
+      <body className="min-h-dvh flex flex-col bg-background text-foreground">
         <ThemeProvider>
         <FirebaseProvider>
           <I18nProvider>
             <ToastProvider>
               <RecaptchaBadgeControl />
               <ClientStorageCleanup />
+              <PwaRuntime />
               <SiteChrome position="header" />
               <PublicPageViewport>
                 <main className="flex-grow flex-shrink-0 flex flex-col">

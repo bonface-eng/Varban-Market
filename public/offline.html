@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F0F8F2">
+    <title>You're offline | Varban Markets</title>
+    <script>
+      try {
+        const saved = localStorage.getItem('varban_theme') || 'system';
+        const dark = saved === 'dark' || (saved === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#0B121B' : '#F0F8F2';
+      } catch {}
+    </script>
+    <style>
+      :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; background: #f0f8f2; color: #172b45; }
+      body { min-height: 100dvh; margin: 0; display: grid; place-items: center; padding: 1.5rem; box-sizing: border-box; }
+      main { max-width: 28rem; padding: 2rem; border: 1px solid #dde8df; border-radius: 1rem; background: #fff; }
+      h1 { margin-top: 0; font-size: 1.5rem; } p { line-height: 1.6; color: #526275; }
+      a { display: inline-flex; padding: .7rem 1rem; border-radius: .6rem; background: #35b83a; color: #fff; text-decoration: none; font-weight: 700; }
+      :root[data-theme="dark"] { color-scheme: dark; background: #0b121b; color: #edf4f0; }
+      :root[data-theme="dark"] main { background: #101b28; border-color: #1e3044; }
+      :root[data-theme="dark"] p { color: #a8b8c9; }
+    </style>
+  </head>
+  <body><main><h1>You're offline</h1><p>Reconnect to the internet and try again. Your account and trading data are never saved for offline use.</p><a href="/">Try again</a></main></body>
+</html>

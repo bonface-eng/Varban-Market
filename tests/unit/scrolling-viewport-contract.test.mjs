@@ -21,8 +21,9 @@ test("global document supports dynamic mobile browser viewport sizing", () => {
   assert.match(css, /overflow-x:\s*(?:clip|hidden)/);
 });
 
-test("public pages scroll inside one bounded viewport beneath the navigation", () => {
-  assert.match(rootLayout, /<body className="[^"]*h-dvh[^"]*overflow-hidden/);
+test("public pages and the document retain a touch-scroll fallback", () => {
+  assert.match(rootLayout, /<body className="[^"]*min-h-dvh/);
+  assert.doesNotMatch(rootLayout, /<body[^>]*overflow-hidden/);
   assert.match(rootLayout, /<PublicPageViewport>[\s\S]*?<main[\s\S]*?<SiteChrome position="footer" \/>[\s\S]*?<\/PublicPageViewport>/);
   assert.match(publicViewport, /data-public-page-scroll/);
   assert.match(publicViewport, /isAlwaysWorkspaceRoute/);
@@ -30,8 +31,10 @@ test("public pages scroll inside one bounded viewport beneath the navigation", (
   assert.match(publicViewport, /isAuthRoute/);
   assert.match(navbar, /if \(isStrict\) return null;/);
   assert.doesNotMatch(navbar, /AUTH_PATHS|isAuthPage/);
-  assert.match(css, /html \{[\s\S]*?height:\s*100%[\s\S]*?overflow:\s*hidden/);
-  assert.match(css, /body \{[\s\S]*?height:\s*100dvh[\s\S]*?overflow:\s*hidden/);
+  assert.doesNotMatch(css, /html\s*\{[^}]*overflow:\s*hidden/);
+  assert.doesNotMatch(css, /body\s*\{[^}]*overflow:\s*hidden/);
+  assert.match(css, /body \{[\s\S]*?min-height:\s*100dvh[\s\S]*?overflow-y:\s*auto/);
+  assert.match(css, /@media \(max-width:\s*1024px\)[\s\S]*?\.public-page-viewport \{[\s\S]*?overflow:\s*visible/);
   assert.match(css, /\.public-page-viewport \{[\s\S]*?min-height:\s*0[\s\S]*?overflow-y:\s*auto/);
   assert.match(css, /\.public-page-viewport--full \{[\s\S]*?flex:\s*1 1 0%[\s\S]*?height:\s*auto/);
   assert.match(css, /\.public-page-viewport \{[\s\S]*?touch-action:\s*pan-y/);
