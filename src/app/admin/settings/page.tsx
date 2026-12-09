@@ -84,42 +84,42 @@ export default function PlatformSettings() {
       subtitle="Root authority configuration and global state management"
     >
       <div className="max-w-5xl mx-auto space-y-6 pb-20">
-        {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={notice.kind === "error" ? "border border-[#C43D3D]/30 bg-[#C43D3D]/5 p-3 text-xs text-[#C43D3D]" : "border border-[#16835B]/30 bg-[#16835B]/5 p-3 text-xs text-[#16835B]"}>{notice.text}</p>}
+        {notice && <p role={notice.kind === "error" ? "alert" : "status"} className={notice.kind === "error" ? "rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] p-3 text-xs text-[#DC2626]" : "rounded-xl border border-[#35B83A]/30 bg-[#E7F7E8] p-3 text-xs text-[#248F29]"}>{notice.text}</p>}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           {/* Column 1: Financial & Status */}
           <div className="lg:col-span-2 space-y-6">
-            <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 mb-6 flex items-center text-[#0A0A0A]">
-                <Activity className="w-3.5 h-3.5 mr-2 text-[#0055FF]" />
-                Operational Status
+            <Card className="bg-white border-[#DDE8DF] p-6">
+              <h3 className="text-sm font-semibold border-b border-[#DDE8DF] pb-3 mb-5 flex items-center text-[#172B45]">
+                <Activity className="w-4 h-4 mr-2 text-[#35B83A]" />
+                Operational status
               </h3>
-              <div className="flex justify-between items-center p-4 bg-[#F7F7F5] border border-[#E4E4E4]">
+              <div className="flex justify-between items-center rounded-xl p-4 bg-[#F7FBF8] border border-[#DDE8DF]">
                 <div>
-                  <span className="text-[10px] font-bold uppercase block text-[#0A0A0A]">Maintenance Mode</span>
-                  <p className="text-[9px] text-[#6B7280]">Disables all trading operations globally.</p>
+                  <span className="text-xs font-semibold block text-[#172B45]">Maintenance mode</span>
+                  <p className="text-xs text-[#788596] mt-0.5">Disables all trading operations globally.</p>
                 </div>
                 <input 
                   type="checkbox" 
                   checked={formData.maintenanceMode}
                   onChange={(e) => setFormData({...formData, maintenanceMode: e.target.checked})}
-                  className="w-5 h-5 accent-[#0055FF] cursor-pointer"
+                  className="w-5 h-5 accent-[#35B83A] cursor-pointer"
                 />
               </div>
             </Card>
 
-            <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 mb-6 flex items-center text-[#0A0A0A]">
-                <Database className="w-3.5 h-3.5 mr-2 text-[#16835B]" />
-                Market Data Node Configuration
+            <Card className="bg-white border-[#DDE8DF] p-6">
+              <h3 className="text-sm font-semibold border-b border-[#DDE8DF] pb-3 mb-5 flex items-center text-[#172B45]">
+                <Database className="w-4 h-4 mr-2 text-[#35B83A]" />
+                Market data node configuration
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div>
-                  <label className="text-[9px] font-bold text-[#6B7280] uppercase block mb-1.5">Primary Data Node (Active Feed)</label>
+                  <label className="text-xs font-semibold text-[#263445] block mb-1.5">Primary Data Node (Active Feed)</label>
                   <AppSelect 
                     value={formData.primaryMarketProvider}
                     onChange={(e) => setFormData({...formData, primaryMarketProvider: e.target.value})}
-                    className="w-full bg-[#F7F7F5] border border-[#E4E4E4] p-3 text-xs font-bold focus:outline-none focus:border-[#0055FF] appearance-none cursor-pointer"
+                    className="w-full rounded-lg bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-[#35B83A] appearance-none cursor-pointer"
                   >
                     <option value="Automatic">Automatic Failover (Intelligent)</option>
                     <option value="Coinbase">Coinbase CDP (High-Precision)</option>
@@ -129,45 +129,45 @@ export default function PlatformSettings() {
                   </AppSelect>
                 </div>
 
-                <div className="border-l-2 border-[#16835B] pl-4 space-y-2">
-                  <span className="text-[10px] font-bold uppercase text-[#16835B]">Provider credentials</span>
-                  <p className="text-[10px] leading-relaxed text-[#6B7280]">API keys and webhook secrets are managed only through Vercel environment variables. They are not stored in Firestore or sent to the browser. Configure TWELVE_DATA_API_KEY, FINNHUB_API_KEY and ALPHA_VANTAGE_API_KEY as server-only Vercel environment variables for optional market-data fallbacks. Biquote and Binance public feeds do not require keys.</p>
+                <div className="border-l-2 border-[#35B83A] pl-4 space-y-1.5">
+                  <span className="text-xs font-semibold text-[#248F29]">Provider credentials</span>
+                  <p className="text-xs leading-relaxed text-[#788596]">API keys and webhook secrets are managed only through Vercel environment variables. They are not stored in Firestore or sent to the browser. Configure TWELVE_DATA_API_KEY, FINNHUB_API_KEY and ALPHA_VANTAGE_API_KEY as server-only Vercel environment variables for optional market-data fallbacks. Biquote and Binance public feeds do not require keys.</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 mb-6 flex items-center text-[#0A0A0A]">
-                <DollarSign className="w-3.5 h-3.5 mr-2 text-[#16835B]" />
-                Financial Thresholds
+            <Card className="bg-white border-[#DDE8DF] p-6 shadow-sm">
+              <h3 className="text-sm font-semibold border-b border-[#DDE8DF] pb-3 mb-5 flex items-center text-[#172B45]">
+                <DollarSign className="w-4 h-4 mr-2 text-[#35B83A]" />
+                Financial thresholds
               </h3>
               <div className="space-y-4">
                 <div>
-                  <label className="text-[9px] font-bold text-[#6B7280] uppercase block mb-1.5">Standard Payout Rate (%)</label>
+                  <label className="text-xs font-semibold text-[#263445] block mb-1.5">Standard Payout Rate (%)</label>
                   <input 
                     type="number"
                     value={formData.payoutRate}
                     onChange={(e) => setFormData({...formData, payoutRate: Number(e.target.value)})}
-                    className="w-full bg-[#F7F7F5] border border-[#E4E4E4] p-3 text-xs font-mono focus:outline-none focus:border-[#0055FF]"
+                    className="w-full rounded-lg bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[#35B83A]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[9px] font-bold text-[#6B7280] uppercase block mb-1.5">Min Deposit (USD)</label>
+                    <label className="text-xs font-semibold text-[#263445] block mb-1.5">Min Deposit (USD)</label>
                     <input 
                       type="number"
                       value={formData.minDeposit}
                       onChange={(e) => setFormData({...formData, minDeposit: Number(e.target.value)})}
-                      className="w-full bg-[#F7F7F5] border border-[#E4E4E4] p-3 text-xs font-mono focus:outline-none focus:border-[#0055FF]"
+                      className="w-full rounded-lg bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[#35B83A]"
                     />
                   </div>
                   <div>
-                    <label className="text-[9px] font-bold text-[#6B7280] uppercase block mb-1.5">Max Deposit (USD)</label>
+                    <label className="text-xs font-semibold text-[#263445] block mb-1.5">Max Deposit (USD)</label>
                     <input 
                       type="number"
                       value={formData.maxDeposit}
                       onChange={(e) => setFormData({...formData, maxDeposit: Number(e.target.value)})}
-                      className="w-full bg-[#F7F7F5] border border-[#E4E4E4] p-3 text-xs font-mono focus:outline-none focus:border-[#0055FF]"
+                      className="w-full rounded-lg bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-2.5 text-xs font-mono focus:outline-none focus:border-[#35B83A]"
                     />
                   </div>
                 </div>
@@ -177,50 +177,50 @@ export default function PlatformSettings() {
 
           {/* Column 2: Authority & Domain */}
           <div className="space-y-6">
-            <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 mb-6 flex items-center text-[#0A0A0A]">
-                <Globe className="w-3.5 h-3.5 mr-2 text-[#6B7280]" />
-                Identity & Domain
+            <Card className="bg-white border-[#DDE8DF] p-6">
+              <h3 className="text-sm font-semibold border-b border-[#DDE8DF] pb-3 mb-5 flex items-center text-[#172B45]">
+                <Globe className="w-4 h-4 mr-2 text-[#788596]" />
+                Identity &amp; domain
               </h3>
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-4 border border-[#E4E4E4] bg-[#F7F7F5] p-4">
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-4">
                   <div>
-                    <span className="text-[10px] font-bold uppercase block text-[#0A0A0A]">Require phone OTP at registration</span>
-                    <p className="mt-1 text-[10px] leading-relaxed text-[#6B7280]">Optional by default. KYC document uploads and admin approval remain mandatory regardless of this setting.</p>
+                    <span className="text-xs font-semibold block text-[#172B45]">Require phone OTP at registration</span>
+                    <p className="mt-1 text-xs leading-relaxed text-[#788596]">Optional by default. KYC document uploads and admin approval remain mandatory regardless of this setting.</p>
                   </div>
-                  <input type="checkbox" aria-label="Require phone OTP at registration" checked={formData.phoneOtpRequired} onChange={(e) => setFormData({...formData, phoneOtpRequired: e.target.checked})} className="h-5 w-5 shrink-0 cursor-pointer accent-[#0A0A0A]" />
+                  <input type="checkbox" aria-label="Require phone OTP at registration" checked={formData.phoneOtpRequired} onChange={(e) => setFormData({...formData, phoneOtpRequired: e.target.checked})} className="h-5 w-5 shrink-0 cursor-pointer accent-[#35B83A]" />
                 </div>
                 <div>
-                  <label className="text-[9px] font-bold text-[#6B7280] uppercase block mb-1.5">Primary Support Domain</label>
+                  <label className="text-xs font-semibold text-[#263445] block mb-1.5">Primary Support Domain</label>
                   <input 
                     type="email"
                     value={formData.supportEmail}
                     onChange={(e) => setFormData({...formData, supportEmail: e.target.value})}
-                    className="w-full bg-[#F7F7F5] border border-[#E4E4E4] p-3 text-xs focus:outline-none focus:border-[#0A0A0A]"
+                    className="w-full rounded-lg bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-2.5 text-xs focus:outline-none focus:border-[#35B83A]"
                   />
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-white border border-[#0055FF] p-6 border-b-4 border-b-[#0055FF] shadow-sm">
-              <ShieldCheck className="w-8 h-8 text-[#0055FF] mb-4" />
-              <h4 className="text-xs font-bold uppercase tracking-wider mb-2 text-[#0A0A0A]">Authority Confirmation</h4>
-              <p className="text-[10px] text-[#6B7280] leading-relaxed mb-6">
+            <Card className="bg-white border border-[#DDE8DF] p-6 border-b-4 border-b-[#35B83A]">
+              <ShieldCheck className="w-7 h-7 text-[#35B83A] mb-3" />
+              <h4 className="text-sm font-semibold mb-2 text-[#172B45]">Authority confirmation</h4>
+              <p className="text-xs text-[#788596] leading-relaxed mb-5">
                 Modifying global platform parameters will propagate changes across all user sessions instantly. Ensure all metrics are verified against institutional liquidity boundaries.
               </p>
               <button 
                 onClick={handleSave}
                 disabled={loading || isSaving}
-                className="w-full py-4 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-all flex items-center justify-center space-x-2 shadow-sm"
+                className="w-full rounded-lg py-3 bg-[#35B83A] text-white text-sm font-semibold hover:bg-[#2CA331] transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
               >
-                <Save className="w-3.5 h-3.5" />
+                <Save className="w-4 h-4" />
                 <span>{isSaving ? "Saving…" : "Save Settings"}</span>
               </button>
             </Card>
 
-            <div className="flex items-start space-x-3 p-4 bg-[#0055FF]/5 border border-[#0055FF]/20">
-              <AlertTriangle className="w-4 h-4 text-[#0055FF] shrink-0 mt-0.5" />
-              <p className="text-[9px] text-[#6B7280] uppercase font-bold leading-relaxed">
+            <div className="flex items-start space-x-3 rounded-xl p-4 bg-[#E7F7E8] border border-[#35B83A]/20">
+              <AlertTriangle className="w-4 h-4 text-[#248F29] shrink-0 mt-0.5" />
+              <p className="text-xs text-[#263445] leading-relaxed">
                 Platform modifications are logged in the immutable audit ledger. Market feed changes may take up to 30 seconds to propagate.
               </p>
             </div>

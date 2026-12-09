@@ -34,28 +34,28 @@ export default function AdminConfirmDialog({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[700] flex items-center justify-center bg-[#0A0A0A]/60 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[700] flex items-center justify-center bg-[#172B45]/50 p-4 backdrop-blur-sm">
       <section
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="admin-confirm-title"
         aria-describedby="admin-confirm-description"
-        className="w-full max-w-md border border-[#D9DEE7] bg-white shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-[#DDE8DF] bg-white overflow-hidden"
       >
-        <div className="border-b border-[#E4E4E4] px-5 py-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#667085]">Administrator confirmation</p>
-          <h2 id="admin-confirm-title" className="mt-2 text-base font-semibold tracking-tight text-[#101828]">{title}</h2>
+        <div className="border-b border-[#DDE8DF] px-5 py-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#788596]">Administrator confirmation</p>
+          <h2 id="admin-confirm-title" className="mt-1.5 text-base font-semibold tracking-tight text-[#172B45]">{title}</h2>
         </div>
         <div className="px-5 py-5">
-          <p id="admin-confirm-description" className="whitespace-pre-line text-sm leading-6 text-[#475467]">{message}</p>
+          <p id="admin-confirm-description" className="whitespace-pre-line text-sm leading-6 text-[#263445]">{message}</p>
           {children && <div className="mt-4 space-y-3">{children}</div>}
         </div>
-        <div className="flex flex-col-reverse gap-2 border-t border-[#E4E4E4] bg-[#F8F9FB] px-5 py-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-[#DDE8DF] bg-[#F7FBF8] px-5 py-4 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="min-h-10 border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#344054] transition hover:bg-[#F2F4F7] disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-10 rounded-lg border border-[#DDE8DF] bg-white px-4 text-sm font-medium text-[#263445] transition hover:bg-[#F0F8F2] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -64,8 +64,8 @@ export default function AdminConfirmDialog({
             onClick={() => { void onConfirm(); }}
             disabled={busy || confirmDisabled}
             className={cn(
-              "inline-flex min-h-10 items-center justify-center gap-2 px-4 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60",
-              tone === "danger" ? "bg-[#B42318] hover:bg-[#912018]" : "bg-[#101828] hover:bg-[#344054]"
+              "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60",
+              tone === "danger" ? "bg-[#DC2626] hover:bg-[#B91C1C]" : "bg-[#35B83A] hover:bg-[#2CA331]"
             )}
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}

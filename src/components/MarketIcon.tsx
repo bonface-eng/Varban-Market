@@ -92,8 +92,8 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
 
   if (base === 'WTI' || base === 'OIL' || base === 'BRENT') {
     return (
-      <div className={cn(dimensions[size], "rounded-full bg-[#1A1A1A] flex items-center justify-center text-white shadow-sm border border-[#E4E4E4] shrink-0", className)}>
-        <Droplets className={cn(size === 'lg' ? 'w-6 h-6' : 'w-4 h-4', "text-[#0055FF] fill-[#0055FF]/20")} />
+      <div className={cn(dimensions[size], "rounded-full bg-[#1A1A1A] flex items-center justify-center text-white shadow-sm border border-[#DDE8DF] shrink-0", className)}>
+        <Droplets className={cn(size === 'lg' ? 'w-6 h-6' : 'w-4 h-4', "text-[#35B83A] fill-[#35B83A]/20")} />
       </div>
     );
   }
@@ -144,7 +144,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
   };
   if (cryptoSymbols.includes(base)) {
     return (
-      <div className={cn(dimensions[size], "rounded-full border border-[#E4E4E4] bg-white p-0.5 shadow-sm overflow-hidden flex items-center justify-center shrink-0", className)}>
+      <div className={cn(dimensions[size], "rounded-full border border-[#DDE8DF] bg-white p-0.5 shadow-sm overflow-hidden flex items-center justify-center shrink-0", className)}>
         <img 
           src={`https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/${officialCryptoSlugs[base]}.svg`}
           alt={base}
@@ -170,7 +170,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
 
   if (stockMap[base]) {
     return (
-      <div className={cn(dimensions[size], "rounded-full border border-[#E4E4E4] bg-white flex items-center justify-center p-1.5 shadow-sm shrink-0", className)}>
+      <div className={cn(dimensions[size], "rounded-full border border-[#DDE8DF] bg-white flex items-center justify-center p-1.5 shadow-sm shrink-0", className)}>
         <img 
           src={`https://cdn.simpleicons.org/${stockMap[base]}`}
           alt={base}
@@ -188,7 +188,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
         {/* Base Currency Flag (Top Left) */}
         <div className={cn(
           iconSizeClass, 
-          "absolute top-0 left-0 rounded-full border border-white shadow-sm overflow-hidden bg-[#F7F7F5] flex items-center justify-center z-20"
+          "absolute top-0 left-0 rounded-full border border-white shadow-sm overflow-hidden bg-[#F0F8F2] flex items-center justify-center z-20"
         )}>
           {!img1Error && getFlagCode(base) ? (
             <img
@@ -200,13 +200,13 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
               onError={() => setImg1Error(true)}
             />
           ) : (
-            <span className="text-[6px] font-bold text-[#6B7280]">{base.substring(0, 2)}</span>
+            <span className="text-[6px] font-bold text-[#788596]">{base.substring(0, 2)}</span>
           )}
         </div>
         {/* Quote Currency Flag (Bottom Right) */}
         <div className={cn(
           iconSizeClass, 
-          "absolute bottom-0 right-0 rounded-full border border-white shadow-sm overflow-hidden bg-[#F7F7F5] flex items-center justify-center z-10"
+          "absolute bottom-0 right-0 rounded-full border border-white shadow-sm overflow-hidden bg-[#F0F8F2] flex items-center justify-center z-10"
         )}>
           {!img2Error && getFlagCode(quote) ? (
             <img
@@ -218,7 +218,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
               onError={() => setImg2Error(true)}
             />
           ) : (
-            <span className="text-[6px] font-bold text-[#6B7280]">{quote.substring(0, 2)}</span>
+            <span className="text-[6px] font-bold text-[#788596]">{quote.substring(0, 2)}</span>
           )}
         </div>
       </div>
@@ -227,7 +227,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
 
   // FINAL FALLBACK
   return (
-    <div className={cn(dimensions[size], "rounded-full bg-[#0A0A0A] text-white flex items-center justify-center text-[8px] md:text-[10px] font-mono font-bold shadow-sm shrink-0 uppercase", className)}>
+    <div className={cn(dimensions[size], "rounded-full bg-[#172B45] text-white flex items-center justify-center text-[8px] md:text-[10px] font-mono font-bold shadow-sm shrink-0 uppercase", className)}>
       {base.substring(0, 2)}
     </div>
   );

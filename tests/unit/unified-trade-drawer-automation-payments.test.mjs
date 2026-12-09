@@ -27,7 +27,7 @@ test("Forex and Derived mobile terminals share the same full-height bottom trade
 test("admin mobile navigation has its own scrollable region and fixed footer", () => {
   assert.match(adminSidebar, /min-h-0 flex-1 overscroll-contain/);
   assert.match(adminSidebar, /overflow-y-auto overflow-x-hidden touch-pan-y/);
-  assert.match(adminSidebar, /shrink-0 border-t border-\[#E4E4E4\]/);
+  assert.match(adminSidebar, /shrink-0 border-t border-\[#DDE8DF\]/);
 });
 
 test("automation checkout offers wallet, verified M-Pesa top-up and manual-review USDT top-up", () => {

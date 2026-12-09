@@ -32,20 +32,20 @@ test('execution ticket keeps its action row outside the independently scrolling 
 });
 
 
-test('Forex and Derived execution actions are separated, borderless and have no blue bottom accents', () => {
+test('Forex and Derived execution actions are separated and borderless', () => {
   const forex = read('../../src/components/terminal/ExecutionTicket.tsx');
   const derived = read('../../src/components/terminal/DerivedTradeControls.tsx');
   assert.match(forex, /BUY/);
   assert.match(forex, /SELL/);
   assert.doesNotMatch(forex, /data-trade-action="true"/);
-  assert.match(forex, /border-0 bg-\[#F7F7F5\]/);
-  assert.doesNotMatch(forex, /after:bg-\[#0055FF\]/);
+  assert.match(forex, /border-0 bg-\[#F0F8F2\]/);
+  assert.doesNotMatch(forex, /after:bg-\[#2D7D34\]/);
   assert.match(derived, /data-trade-review="true"/);
   assert.doesNotMatch(derived, /data-trade-action="true"/);
   assert.match(derived, /border-0/);
-  assert.match(derived, /bg-\[#16835B\]/);
+  assert.match(derived, /bg-\[#2D7D34\]/);
   assert.match(derived, /bg-\[#C43D3D\]/);
-  assert.doesNotMatch(derived, /after:bg-\[#0055FF\]/);
+  assert.doesNotMatch(derived, /after:bg-\[#2D7D34\]/);
 });
 
 
@@ -111,6 +111,6 @@ test('shared mobile sheets and selfie capture use centered, width-constrained mo
   assert.match(bottomSheet, /items-center justify-center p-4/);
   assert.match(bottomSheet, /w-\[calc\(100vw-2rem\)\] max-w-2xl/);
   assert.match(drawer, /items-center justify-center overflow-hidden p-4/);
-  assert.match(liveness, /items-center justify-center bg-\[#0A0A0A\]\/80 p-4/);
+  assert.match(liveness, /items-center justify-center bg-\[#172B45\]\/80 p-4/);
   assert.match(liveness, /w-\[calc\(100vw-2rem\)\] max-w-md/);
 });

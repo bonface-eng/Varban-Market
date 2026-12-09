@@ -17,7 +17,7 @@ const QUESTIONS = [
   { id: 'family_nickname', label: 'What nickname did your family use for you?' },
 ];
 
-const panel = 'rounded-xl border border-[#E4E4E4] bg-white';
+const panel = 'rounded-xl border border-[#DDE8DF] bg-white';
 type Entry = { questionId: string; answer: string };
 
 export default function SecurityQuestionsPanel() {
@@ -86,28 +86,28 @@ export default function SecurityQuestionsPanel() {
   };
 
   return <section className={panel + ' overflow-hidden'}>
-    <div className="flex items-center gap-3 border-b border-[#E4E4E4] bg-[#F7F7F5] p-5">
-      <ShieldQuestion className="h-5 w-5 text-[#0A0A0A]" />
-      <div><h3 className="text-sm font-semibold text-[#0A0A0A]">Security questions</h3><p className="mt-1 text-xs text-[#6B7280]">Add an extra identity check for future account-recovery workflows.</p></div>
+    <div className="flex items-center gap-3 border-b border-[#DDE8DF] bg-[#F0F8F2] p-5">
+      <ShieldQuestion className="h-5 w-5 text-[#172B45]" />
+      <div><h3 className="text-sm font-semibold text-[#172B45]">Security questions</h3><p className="mt-1 text-xs text-[#788596]">Add an extra identity check for future account-recovery workflows.</p></div>
     </div>
     <div className="space-y-4 p-5">
-      {loading ? <div className="flex items-center gap-2 py-5 text-sm text-[#6B7280]"><Loader2 className="h-4 w-4 animate-spin"/>Checking your settings…</div> : <>
+      {loading ? <div className="flex items-center gap-2 py-5 text-sm text-[#788596]"><Loader2 className="h-4 w-4 animate-spin"/>Checking your settings…</div> : <>
         {configured && !editing ? <div className="space-y-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#16835B]"><CheckCircle2 className="h-4 w-4"/>Three questions are configured</div>
-          <ol className="list-decimal space-y-2 pl-5 text-xs text-[#6B7280]">{savedQuestions.map((id) => <li key={id}>{QUESTIONS.find(q => q.id === id)?.label || 'Saved question'} </li>)}</ol>
-          <p className="text-xs leading-5 text-[#6B7280]">Answers are never displayed again. Changing your questions replaces the existing set.</p>
-          <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setEditing(true)} className="rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-semibold text-white">Change questions</button><button type="button" onClick={remove} disabled={busy} className="rounded-lg border border-[#E4E4E4] px-4 py-2.5 text-xs font-semibold text-[#C43D3D] disabled:opacity-50">Remove questions</button></div>
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#35B83A]"><CheckCircle2 className="h-4 w-4"/>Three questions are configured</div>
+          <ol className="list-decimal space-y-2 pl-5 text-xs text-[#788596]">{savedQuestions.map((id) => <li key={id}>{QUESTIONS.find(q => q.id === id)?.label || 'Saved question'} </li>)}</ol>
+          <p className="text-xs leading-5 text-[#788596]">Answers are never displayed again. Changing your questions replaces the existing set.</p>
+          <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setEditing(true)} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white">Change questions</button><button type="button" onClick={remove} disabled={busy} className="rounded-lg border border-[#DDE8DF] px-4 py-2.5 text-xs font-semibold text-[#C43D3D] disabled:opacity-50">Remove questions</button></div>
         </div> : <form onSubmit={save} className="space-y-4">
-          <p className="text-xs leading-5 text-[#6B7280]">Choose three different questions and provide answers only you are likely to remember. Use answers that are not easy to find on social media. Answers are normalized and stored as salted one-way hashes.</p>
+          <p className="text-xs leading-5 text-[#788596]">Choose three different questions and provide answers only you are likely to remember. Use answers that are not easy to find on social media. Answers are normalized and stored as salted one-way hashes.</p>
           {entries.map((entry, index) => <div key={index} className="grid gap-2 sm:grid-cols-2">
-            <label className="space-y-1.5"><span className="text-[11px] font-semibold text-[#0A0A0A]">Question {index + 1}</span><AppSelect required value={entry.questionId} onChange={e => update(index, 'questionId', e.target.value)} className="w-full rounded-lg border border-[#E4E4E4] bg-white p-3 text-xs text-[#0A0A0A]"><option value="">Choose a question</option>{QUESTIONS.map(q => <option key={q.id} value={q.id} disabled={entries.some((item, i) => i !== index && item.questionId === q.id)}>{q.label}</option>)}</AppSelect></label>
-            <label className="space-y-1.5"><span className="text-[11px] font-semibold text-[#0A0A0A]">Your answer</span><input required minLength={3} maxLength={120} autoComplete="off" type="password" value={entry.answer} onChange={e => update(index, 'answer', e.target.value)} placeholder="Enter a memorable answer" className="w-full rounded-lg border border-[#E4E4E4] bg-white p-3 text-xs text-[#0A0A0A]"/></label>
+            <label className="space-y-1.5"><span className="text-[11px] font-semibold text-[#172B45]">Question {index + 1}</span><AppSelect required value={entry.questionId} onChange={e => update(index, 'questionId', e.target.value)} className="w-full rounded-lg border border-[#DDE8DF] bg-white p-3 text-xs text-[#172B45]"><option value="">Choose a question</option>{QUESTIONS.map(q => <option key={q.id} value={q.id} disabled={entries.some((item, i) => i !== index && item.questionId === q.id)}>{q.label}</option>)}</AppSelect></label>
+            <label className="space-y-1.5"><span className="text-[11px] font-semibold text-[#172B45]">Your answer</span><input required minLength={3} maxLength={120} autoComplete="off" type="password" value={entry.answer} onChange={e => update(index, 'answer', e.target.value)} placeholder="Enter a memorable answer" className="w-full rounded-lg border border-[#DDE8DF] bg-white p-3 text-xs text-[#172B45]"/></label>
           </div>)}
-          <div className="flex flex-wrap gap-2"><button type="submit" disabled={busy || entries.some(e => !e.questionId || e.answer.trim().length < 3)} className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{busy && <Loader2 className="h-3.5 w-3.5 animate-spin"/>}Save security questions</button>{configured && <button type="button" onClick={() => setEditing(false)} className="rounded-lg border border-[#E4E4E4] px-4 py-2.5 text-xs font-semibold text-[#0A0A0A]">Cancel</button>}</div>
+          <div className="flex flex-wrap gap-2"><button type="submit" disabled={busy || entries.some(e => !e.questionId || e.answer.trim().length < 3)} className="inline-flex items-center gap-2 rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{busy && <Loader2 className="h-3.5 w-3.5 animate-spin"/>}Save security questions</button>{configured && <button type="button" onClick={() => setEditing(false)} className="rounded-lg border border-[#DDE8DF] px-4 py-2.5 text-xs font-semibold text-[#172B45]">Cancel</button>}</div>
         </form>}
-        {notice && <p role="status" className="rounded-lg bg-[#EAF5F0] p-3 text-xs text-[#16835B]">{notice}</p>}
+        {notice && <p role="status" className="rounded-lg bg-[#EAF5F0] p-3 text-xs text-[#35B83A]">{notice}</p>}
         {error && <p role="alert" className="rounded-lg bg-[#FCEEEE] p-3 text-xs text-[#C43D3D]">{error}</p>}
-        <p className="rounded-lg border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-[11px] leading-5 text-[#6B7280]">Security questions add a recovery check but are weaker than passkeys or multi-factor authentication. They do not replace your password or verified email. Changing or removing them requires a recent sign-in; if asked, sign out and sign in again.</p>
+        <p className="rounded-lg border border-[#DDE8DF] bg-[#F0F8F2] p-3 text-[11px] leading-5 text-[#788596]">Security questions add a recovery check but are weaker than passkeys or multi-factor authentication. They do not replace your password or verified email. Changing or removing them requires a recent sign-in; if asked, sign out and sign in again.</p>
       </>}
     </div>
   </section>;

@@ -16,8 +16,8 @@ export default function VpsRedirect() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] flex items-center justify-center">
-      <div className="w-5 h-5 border-2 border-[#0055FF] border-t-transparent rounded-full animate-spin"></div>
+    <div className="min-h-screen bg-[#F0F8F2] flex items-center justify-center">
+      <div className="w-5 h-5 border-2 border-[#35B83A] border-t-transparent rounded-full animate-spin"></div>
     </div>
   );
 }

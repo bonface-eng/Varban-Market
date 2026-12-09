@@ -138,7 +138,7 @@ export default function AdminDepositQueue() {
             <AlertCircle className="w-5 h-5 text-[#C9A227] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-xs font-bold text-[#C9A227] uppercase tracking-widest">Deposit query failed</p>
-              <p className="text-[10px] text-[#6B7280] leading-relaxed">
+              <p className="text-[10px] text-[#788596] leading-relaxed">
                 Unable to load the deposit queue. Check admin permissions and indexes.
               </p>
             </div>
@@ -147,15 +147,15 @@ export default function AdminDepositQueue() {
 
         <div className="flex flex-wrap items-center gap-2">
           {["ALL", "PENDING", "SUCCESSFUL", "FAILED"].map(status => (
-            <button key={status} onClick={() => setStatusFilter(status)} className={cn("px-4 py-2 border text-[10px] font-bold uppercase tracking-widest", statusFilter === status ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-[#E4E4E4] bg-white text-[#6B7280]")}>
+            <button key={status} onClick={() => setStatusFilter(status)} className={cn("px-4 py-2 rounded-lg border text-xs font-semibold transition-colors", statusFilter === status ? "border-[#35B83A] bg-[#35B83A] text-white" : "border-[#DDE8DF] bg-white text-[#788596] hover:bg-[#F7FBF8]")}>
               {status}
             </button>
           ))}
         </div>
-        <Card className="bg-white border-[#E4E4E4] overflow-hidden shadow-sm">
+        <Card className="bg-white border-[#DDE8DF] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[950px]">
-              <thead className="bg-[#F7F7F5] border-b border-[#E4E4E4] text-[9px] font-bold uppercase text-[#6B7280] tracking-widest">
+              <thead className="bg-[#F7FBF8] border-b border-[#DDE8DF] text-xs font-semibold text-[#788596]">
                 <tr>
                   <th className="p-4">Entity & Network</th>
                   <th className="p-4">Amount (USD)</th>
@@ -165,38 +165,38 @@ export default function AdminDepositQueue() {
                   <th className="p-4 text-center">Decision</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E4] text-xs">
+              <tbody className="divide-y divide-[#DDE8DF] text-xs">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="p-20 text-center">
-                      <Loader2 className="w-8 h-8 text-[#0055FF] animate-spin mx-auto mb-2" />
-                      <span className="text-[10px] font-bold uppercase text-[#6B7280]">Querying Ledger...</span>
+                      <Loader2 className="w-8 h-8 text-[#35B83A] animate-spin mx-auto mb-2" />
+                      <span className="text-[10px] font-bold uppercase text-[#788596]">Querying Ledger...</span>
                     </td>
                   </tr>
                  ) : visibleDeposits.length === 0 ? (
-                  <tr><td colSpan={6} className="p-16 text-center text-[#6B7280] uppercase font-bold tracking-widest">No deposits in this status.</td></tr>
+                  <tr><td colSpan={6} className="p-16 text-center text-[#788596] uppercase font-bold tracking-widest">No deposits in this status.</td></tr>
                 ) : visibleDeposits.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#F7F7F5] transition-colors">
+                  <tr key={tx.id} className="hover:bg-[#F0F8F2] transition-colors">
                     <td className="p-4">
-                      <span className="font-bold block text-[#0A0A0A]">{tx.profiles?.full_name || `ID: ${(tx.user_id || "").slice(0, 8)}`}</span>
-                      <span className="text-[9px] text-[#6B7280] uppercase font-mono tracking-tighter">{tx.asset}{tx.meta_data?.network ? ` · ${tx.meta_data.network}` : ""}</span>
-                      {tx.meta_data?.amountUsdt != null && <span className="mt-1 block text-[10px] font-semibold text-[#027A48]">{Number(tx.meta_data.amountUsdt).toLocaleString("en-US", { maximumFractionDigits: 6 })} USDT · 1:1 USD reference</span>}
-                      {tx.meta_data?.destinationAddress && <span className="mt-1 block max-w-[220px] break-all text-[9px] text-[#667085]">To: {tx.meta_data.destinationAddress}</span>}
-                      {tx.meta_data?.tokenContract && <span className="mt-1 block max-w-[220px] break-all text-[9px] text-[#667085]">Contract: {tx.meta_data.tokenContract}</span>}
+                      <span className="font-bold block text-[#172B45]">{tx.profiles?.full_name || `ID: ${(tx.user_id || "").slice(0, 8)}`}</span>
+                      <span className="text-[9px] text-[#788596] uppercase font-mono tracking-tighter">{tx.asset}{tx.meta_data?.network ? ` · ${tx.meta_data.network}` : ""}</span>
+                      {tx.meta_data?.amountUsdt != null && <span className="mt-1 block text-[10px] font-semibold text-[#35B83A]">{Number(tx.meta_data.amountUsdt).toLocaleString("en-US", { maximumFractionDigits: 6 })} USDT · 1:1 USD reference</span>}
+                      {tx.meta_data?.destinationAddress && <span className="mt-1 block max-w-[220px] break-all text-[9px] text-[#788596]">To: {tx.meta_data.destinationAddress}</span>}
+                      {tx.meta_data?.tokenContract && <span className="mt-1 block max-w-[220px] break-all text-[9px] text-[#788596]">Contract: {tx.meta_data.tokenContract}</span>}
                     </td>
-                    <td className="p-4 font-mono font-bold text-[#16835B]">
+                    <td className="p-4 font-mono font-bold text-[#35B83A]">
                       ${formatNumber(tx.amount || 0, { minimumFractionDigits: 2 })}
                     </td>
-                    <td className="p-4"><span className={cn("inline-flex px-2 py-1 border text-[9px] font-bold uppercase", statusGroup(tx.status) === "SUCCESSFUL" ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : statusGroup(tx.status) === "FAILED" ? "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5" : "border-[#C9A227] text-[#9A7410] bg-[#C9A227]/5")}>{tx.status || "Pending"}</span></td>
+                    <td className="p-4"><span className={cn("inline-flex px-2 py-1 border text-[9px] font-bold uppercase", statusGroup(tx.status) === "SUCCESSFUL" ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : statusGroup(tx.status) === "FAILED" ? "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5" : "border-[#C9A227] text-[#9A7410] bg-[#C9A227]/5")}>{tx.status || "Pending"}</span></td>
                     <td className="p-4">
                       <div className="flex items-center space-x-2">
-                        <span className="text-[10px] font-mono text-[#6B7280] truncate max-w-[120px]">{tx.meta_data?.txHash || "NO_HASH"}</span>
-                        <a href={`https://tronscan.org/#/transaction/${tx.meta_data?.txHash}`} target="_blank" rel="noopener noreferrer" aria-label="Open transaction in TronScan" className="text-[#0055FF] hover:opacity-70">
+                        <span className="text-[10px] font-mono text-[#788596] truncate max-w-[120px]">{tx.meta_data?.txHash || "NO_HASH"}</span>
+                        <a href={`https://tronscan.org/#/transaction/${tx.meta_data?.txHash}`} target="_blank" rel="noopener noreferrer" aria-label="Open transaction in TronScan" className="text-[#35B83A] hover:opacity-70">
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
                     </td>
-                    <td className="p-4 text-[#6B7280] font-mono text-[10px]">
+                    <td className="p-4 text-[#788596] font-mono text-[10px]">
                       {tx.created_at ? formatDate(new Date(tx.created_at)) : '---'}
                     </td>
                     <td className="p-4 text-center">
@@ -210,12 +210,12 @@ export default function AdminDepositQueue() {
                           placeholder="Verified USDT"
                           value={verifiedAmounts[tx.id] || ""}
                           onChange={event => setVerifiedAmounts(current => ({ ...current, [tx.id]: event.target.value }))}
-                          className="mb-2 w-28 rounded border border-[#D0D5DD] px-2 py-1.5 text-[10px] font-mono"
+                          className="mb-2 w-28 rounded border border-[#DDE8DF] px-2 py-1.5 text-[10px] font-mono"
                         />}
                         <button 
                           onClick={() => reviewTransaction(tx, "approve")} 
                           disabled={!!isSyncing || (tx.type === "Crypto Deposit" && (!verifiedAmounts[tx.id] || Math.abs(Number(verifiedAmounts[tx.id]) - Number(tx.meta_data?.amountUsdt)) > 0.000001))}
-                          className="p-2.5 bg-[#16835B] text-white hover:bg-[#0A0A0A] transition-colors shadow-sm disabled:opacity-30"
+                          className="p-2.5 bg-[#35B83A] text-white hover:bg-[#172B45] transition-colors shadow-sm disabled:opacity-30"
                           title="Verify & Fund"
                         >
                           <CheckCircle2 className="w-4 h-4" />
@@ -223,7 +223,7 @@ export default function AdminDepositQueue() {
                         <button 
                           onClick={() => reviewTransaction(tx, "reject")} 
                           disabled={!!isSyncing}
-                          className="p-2.5 border border-[#E4E4E4] text-[#C43D3D] hover:bg-[#C43D3D] hover:text-white transition-colors disabled:opacity-30"
+                          className="p-2.5 border border-[#DDE8DF] text-[#C43D3D] hover:bg-[#C43D3D] hover:text-white transition-colors disabled:opacity-30"
                           title="Reject Transaction"
                         >
                           <XCircle className="w-4 h-4" />
@@ -238,10 +238,10 @@ export default function AdminDepositQueue() {
           </div>
         </Card>
 
-        <div className="flex justify-end"><button onClick={() => void loadDeposits(true)} disabled={!nextCursor || loadingMore} className="px-4 py-2 border border-[#E4E4E4] bg-white text-[10px] font-bold uppercase tracking-widest disabled:opacity-40">{loadingMore ? "Loading..." : nextCursor ? "Load more deposits" : "End of results"}</button></div>
-        <div className="p-4 bg-[#F7F7F5] border border-[#E4E4E4] flex items-start space-x-3">
-          <Database className="w-4 h-4 text-[#0055FF] shrink-0 mt-0.5" />
-          <p className="text-[9px] text-[#6B7280] uppercase font-bold leading-relaxed">
+        <div className="flex justify-end"><button onClick={() => void loadDeposits(true)} disabled={!nextCursor || loadingMore} className="px-4 py-2 border border-[#DDE8DF] bg-white text-[10px] font-bold uppercase tracking-widest disabled:opacity-40">{loadingMore ? "Loading..." : nextCursor ? "Load more deposits" : "End of results"}</button></div>
+        <div className="p-4 bg-[#F0F8F2] border border-[#DDE8DF] flex items-start space-x-3">
+          <Database className="w-4 h-4 text-[#35B83A] shrink-0 mt-0.5" />
+          <p className="text-[9px] text-[#788596] uppercase font-bold leading-relaxed">
             Crypto requires independent TRON transaction, destination and token-contract verification. M-Pesa requires matching Safaricom STK Query confirmation and receipt evidence.
           </p>
         </div>

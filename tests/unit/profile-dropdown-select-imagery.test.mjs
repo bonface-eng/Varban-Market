@@ -8,7 +8,7 @@ const read = path => readFile(resolve(process.cwd(), path), "utf8");
 test("profile menu uses the Varban logo, neutral header and account-provided identity", async () => {
   const source = await read("src/components/layout/ProfileDropdown.tsx");
   assert.match(source, /Image src="\/assets\/logo2\.png"/);
-  assert.match(source, /border-b border-\[#E4E7EC\] bg-white/);
+  assert.match(source, /border-b border-\[#DDE8DF\] bg-white/);
   assert.doesNotMatch(source, /bg-\[#071A36\]/);
   assert.doesNotMatch(source, /"Trader"|trader@varbanmarkets\.com/);
   assert.match(source, /displayName \|\| null/);

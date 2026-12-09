@@ -31,38 +31,38 @@ export default function PublicRiskDisclosurePage() {
   ];
 
   return (
-    <div className="bg-[#F7F7F5] min-h-screen py-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-[#E4E4E4] p-8 md:p-12 shadow-sm">
+    <div className="bg-[#F0F8F2] min-h-screen py-16">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 bg-white border border-[#DDE8DF] p-8 md:p-12 shadow-sm">
         
-        <div className="border-b border-[#E4E4E4] pb-6 mb-8">
+        <div className="border-b border-[#DDE8DF] pb-6 mb-8">
           <div className="text-[10px] font-bold text-[#C43D3D] uppercase tracking-widest mb-2">
             Regulatory Notice
           </div>
-          <h1 className="text-3xl font-bold uppercase tracking-tight text-[#0A0A0A]">Risk Warning</h1>
-          <p className="text-xs text-[#6B7280] mt-2 font-mono uppercase">
+          <h1 className="text-3xl font-bold uppercase tracking-tight text-[#172B45]">Risk Warning</h1>
+          <p className="text-xs text-[#788596] mt-2 font-mono uppercase">
             Effective: January 1, 2026. Seychelles Jurisdiction.
           </p>
         </div>
 
-        <div className="space-y-8 text-xs text-[#6B7280] leading-relaxed">
-          <div className="bg-[#F7F7F5] border-l-4 border-[#C43D3D] p-8">
+        <div className="space-y-8 text-xs text-[#788596] leading-relaxed">
+          <div className="bg-[#F0F8F2] border-l-4 border-[#C43D3D] p-8">
             <span className="font-bold text-[#C43D3D] uppercase block mb-3 text-[10px] tracking-[0.2em]">Mandatory Warning</span>
-            <p className="font-bold uppercase leading-relaxed text-[11px] text-[#0A0A0A]">
+            <p className="font-bold uppercase leading-relaxed text-[11px] text-[#172B45]">
               IMPORTANT: DO NOT TRADE WITH MONEY YOU CANNOT AFFORD TO LOSE. DERIVATIVE TRADING CARRIES A HIGH CHANCE OF LOSING ALL YOUR CAPITAL.
             </p>
           </div>
 
           <div className="space-y-6">
             {disclosurePoints.map((point, index) => (
-              <div key={index} className="space-y-2 border-l-2 border-[#0055FF] pl-4">
-                <h3 className="font-bold text-[#0A0A0A] uppercase tracking-wide text-[11px]">{point.title}</h3>
-                <p className="text-xs text-[#6B7280] leading-relaxed">{point.text}</p>
+              <div key={index} className="space-y-2 border-l-2 border-[#35B83A] pl-4">
+                <h3 className="font-bold text-[#172B45] uppercase tracking-wide text-[11px]">{point.title}</h3>
+                <p className="text-xs text-[#788596] leading-relaxed">{point.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-8 border-t border-[#E4E4E4] space-y-4">
-            <p className="text-[10px] uppercase font-bold text-[#0A0A0A]">
+          <div className="pt-8 border-t border-[#DDE8DF] space-y-4">
+            <p className="text-[10px] uppercase font-bold text-[#172B45]">
               Electronic Acceptance Notice
             </p>
             <p className="text-[11px] leading-relaxed">
@@ -71,10 +71,10 @@ export default function PublicRiskDisclosurePage() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row justify-between gap-4">
-            <Link href="/register" className="flex-1 px-8 py-3 bg-[#0055FF] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0A0A0A] transition-colors border border-[#0055FF] text-center">
+            <Link href="/register" className="flex-1 px-8 py-3 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#172B45] transition-colors border border-[#35B83A] text-center">
               Confirm & Continue
             </Link>
-            <Link href="/" className="flex-1 px-8 py-3 border border-[#E4E4E4] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F7F7F5] transition-colors text-center">
+            <Link href="/" className="flex-1 px-8 py-3 border border-[#DDE8DF] text-[#172B45] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F0F8F2] transition-colors text-center">
               Exit Website
             </Link>
           </div>

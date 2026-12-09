@@ -39,71 +39,61 @@ export default function MarketNewsFeed() {
   }, []);
 
   return (
-    <Card className="bg-white border-[#E4E4E4] overflow-hidden shadow-sm flex flex-col h-full">
-      <div className="p-4 border-b border-[#E4E4E4] bg-[#F7F7F5] flex justify-between items-center shrink-0">
+    <Card className="rounded-xl bg-white border-[#DDE8DF] overflow-hidden shadow-none flex flex-col">
+      <div className="px-5 py-4 border-b border-[#DDE8DF] bg-white flex justify-between items-center shrink-0">
         <div className="flex items-center space-x-2">
-          <Newspaper className="w-4 h-4 text-[#0055FF]" />
-          <h3 className="text-xs font-bold uppercase tracking-widest text-[#0A0A0A]">{copy(locale, 'newsLiveTitle')}</h3>
+          <Newspaper className="w-4 h-4 text-[#35B83A]" />
+          <h3 className="text-sm font-semibold text-[#172B45]">{copy(locale, 'newsLiveTitle')}</h3>
         </div>
+        <Link
+          href="/client/news"
+          className="text-xs font-semibold text-[#248F29] hover:underline flex items-center gap-1"
+        >
+          <span>{copy(locale, 'openNews')}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
       <div className="flex-grow overflow-y-auto no-scrollbar">
         {isLoading ? (
-          <div className="p-12 flex flex-col items-center justify-center space-y-3">
-            <Loader2 className="w-6 h-6 text-[#0055FF] animate-spin" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">{copy(locale, 'newsLoading')}</span>
+          <div className="p-10 flex flex-col items-center justify-center space-y-2.5">
+            <Loader2 className="w-5 h-5 text-[#35B83A] animate-spin" />
+            <span className="text-xs text-[#788596]">{copy(locale, 'newsLoading')}</span>
           </div>
         ) : error ? (
-          <div className="p-12 text-center text-[#6B7280] space-y-3">
-            <AlertTriangle className="w-8 h-8 text-[#C43D3D] mx-auto opacity-30" />
-            <p className="text-[10px] font-bold uppercase tracking-wider">{copy(locale, 'newsSyncInterrupted')}</p>
+          <div className="p-10 text-center text-[#788596] space-y-2">
+            <AlertTriangle className="w-6 h-6 text-[#DC2626] mx-auto opacity-50" />
+            <p className="text-xs">{copy(locale, 'newsSyncInterrupted')}</p>
           </div>
         ) : news.length === 0 ? (
-          <div className="p-12 text-center text-[#6B7280]">
-            <p className="text-[10px] font-bold uppercase tracking-wider">{copy(locale, 'newsNoRecords')}</p>
+          <div className="p-10 text-center text-[#788596]">
+            <p className="text-xs">{copy(locale, 'newsNoRecords')}</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#E4E4E4]">
+          <div className="divide-y divide-[#E7EFE8]">
             {news.map((item) => (
               <Link 
                 key={item.uuid} 
                 href={`/news/${item.uuid}`}
-                className="p-5 block hover:bg-[#F7F7F5] transition-colors group"
+                className="px-5 py-3.5 block hover:bg-[#F7FBF8] transition-colors group"
               >
-                <div className="flex justify-between items-start mb-2">
-                  <span className="text-[9px] text-[#6B7280] font-mono uppercase tracking-tighter font-bold">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-[11px] text-[#788596] font-medium">
                     {item.publisher}
                   </span>
-                  <div className="flex items-center space-x-1.5 text-[8px] text-[#6B7280] font-bold uppercase">
+                  <div className="flex items-center space-x-1 text-[11px] text-[#788596]">
                     <Clock className="w-3 h-3" />
                     <span>{new Date(item.published_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
                 </div>
 
-                <h4 className="text-[11px] font-bold text-[#0A0A0A] leading-tight mb-2 group-hover:text-[#0055FF] transition-colors">
+                <h4 className="text-xs font-semibold text-[#172B45] leading-snug group-hover:text-[#248F29] transition-colors line-clamp-2">
                   {item.title}
                 </h4>
-                
-                <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#F7F7F5]">
-                   <span className="text-[8px] font-mono text-[#E4E4E4] uppercase">ID: {item.uuid.substring(0,6).toUpperCase()}</span>
-                   <span className="text-[9px] font-bold uppercase text-[#0055FF] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                      {copy(locale, "newsReadMore")} <ArrowRight className="w-3 h-3" />
-                   </span>
-                </div>
               </Link>
             ))}
           </div>
         )}
-      </div>
-
-      <div className="p-3 border-t border-[#E4E4E4] bg-[#F7F7F5] text-center">
-        <Link 
-          href="/news"
-          className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] hover:text-[#0A0A0A] transition-colors flex items-center justify-center gap-1.5 mx-auto"
-        >
-          <span>{copy(locale, 'openNews')}</span>
-          <ArrowRight className="w-3 h-3" />
-        </Link>
       </div>
     </Card>
   );

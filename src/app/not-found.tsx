@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#F7F7F5] flex flex-col items-center justify-center p-6 text-[#0A0A0A]">
+    <div className="min-h-screen bg-[#F0F8F2] flex flex-col items-center justify-center p-6 text-[#172B45]">
       <div className="w-full max-w-2xl space-y-12 text-center animate-in fade-in zoom-in-95 duration-500">
         
         {/* Institutional Branding */}
@@ -39,52 +39,52 @@ export default function NotFound() {
             <span className="text-[200px] font-bold font-mono tracking-tighter">404</span>
           </div>
           
-          <div className="relative z-10 flex flex-col items-center space-y-6">
-            <div className="w-20 h-20 bg-white border border-[#E4E4E4] rounded-full flex items-center justify-center shadow-xl">
-              <ShieldAlert className="w-10 h-10 text-[#C43D3D]" />
+          <div className="relative z-10 flex flex-col items-center space-y-5">
+            <div className="w-16 h-16 bg-white border border-[#DDE8DF] rounded-2xl flex items-center justify-center">
+              <ShieldAlert className="w-8 h-8 text-[#DC2626]" />
             </div>
             
-            <div className="space-y-3">
-              <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-[0.4em] block">Error Code: NODE_NOT_FOUND</span>
-              <h1 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#0A0A0A] font-display leading-tight">
-                Resource unreachable.
+            <div className="space-y-2.5">
+              <span className="text-xs font-semibold text-[#788596] uppercase tracking-[0.2em] block">Error 404</span>
+              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[#172B45] font-display leading-tight">
+                Page not found
               </h1>
-              <p className="text-sm text-[#6B7280] leading-relaxed max-w-md mx-auto font-medium uppercase tracking-tight">
-                The requested node or page does not exist in the current domain registry. The handshake with the server was completed, but no document was returned.
+              <p className="text-sm text-[#788596] leading-relaxed max-w-md mx-auto">
+                The page you requested could not be found or may have moved. Use one of the links below to return to Varban Markets.
               </p>
             </div>
           </div>
         </div>
 
         {/* Recovery Actions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto pt-2">
           <Link href="/dashboard" className="flex-grow">
-            <button className="w-full py-4 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-all flex items-center justify-center gap-2 shadow-lg">
-              <LayoutDashboard className="w-3.5 h-3.5" />
+            <button className="w-full rounded-lg py-3 bg-[#35B83A] text-white text-sm font-semibold hover:bg-[#2CA331] transition-colors flex items-center justify-center gap-2">
+              <LayoutDashboard className="w-4 h-4" />
               Trader Dashboard
             </button>
           </Link>
           <Link href="/" className="flex-grow">
-            <button className="w-full py-4 bg-white border border-[#E4E4E4] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F7F7F5] transition-all flex items-center justify-center gap-2 shadow-sm">
-              <ArrowLeft className="w-3.5 h-3.5" />
+            <button className="w-full rounded-lg py-3 bg-white border border-[#DDE8DF] text-[#172B45] text-sm font-semibold hover:bg-[#F7FBF8] transition-colors flex items-center justify-center gap-2">
+              <ArrowLeft className="w-4 h-4" />
               Return Home
             </button>
           </Link>
         </div>
 
         {/* Supplementary Support Links */}
-        <div className="pt-8 border-t border-[#E4E4E4] max-w-lg mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-            <Link href="/help" className="group flex items-center gap-2 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#0055FF] transition-colors">
-              <HelpCircle className="w-4 h-4 opacity-50 group-hover:opacity-100" />
+        <div className="pt-8 border-t border-[#DDE8DF] max-w-lg mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Link href="/help" className="group flex items-center gap-2 text-xs font-semibold text-[#788596] hover:text-[#248F29] transition-colors">
+              <HelpCircle className="w-4 h-4" />
               <span>Help Center</span>
             </Link>
-            <Link href="/about/contact" className="group flex items-center gap-2 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#0055FF] transition-colors">
-              <Mail className="w-4 h-4 opacity-50 group-hover:opacity-100" />
+            <Link href="/about/contact" className="group flex items-center gap-2 text-xs font-semibold text-[#788596] hover:text-[#248F29] transition-colors">
+              <Mail className="w-4 h-4" />
               <span>Technical Desk</span>
             </Link>
-            <Link href="/markets" className="group flex items-center gap-2 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#0055FF] transition-colors">
-              <Search className="w-4 h-4 opacity-50 group-hover:opacity-100" />
+            <Link href="/markets" className="group flex items-center gap-2 text-xs font-semibold text-[#788596] hover:text-[#248F29] transition-colors">
+              <Search className="w-4 h-4" />
               <span>Market Registry</span>
             </Link>
           </div>
@@ -92,7 +92,7 @@ export default function NotFound() {
 
         {/* Institutional Watermark */}
         <div className="pt-12">
-          <p className="text-[8px] font-bold text-[#D1D5DB] uppercase tracking-[0.3em]">
+          <p className="text-[8px] font-bold text-[#DDE8DF] uppercase tracking-[0.3em]">
             Varban Institutional Node &bull; Seychelles &bull; London, United Kingdom
           </p>
         </div>

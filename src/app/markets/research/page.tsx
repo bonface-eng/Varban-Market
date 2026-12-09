@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MarketResearchPage() {
   return (
-    <Suspense fallback={<div className="min-h-[70vh] bg-[#F7F7F5]" aria-label="Loading market research" />}>
+    <Suspense fallback={<div className="min-h-[70vh] bg-[#F0F8F2]" aria-label="Loading market research" />}>
       <MarketResearchClient />
     </Suspense>
   );

@@ -161,6 +161,6 @@ export function toLedgerRows(open: DerivedContract[], history: DerivedContract[]
 export function toContractLines(open: DerivedContract[], symbol: string) {
   return open.filter(c => c.symbol === symbol).map(c => ({
     id: c.id, price: c.entryPrice, label: `${c.side.replace('_', ' ')} $${c.stake}`,
-    color: ['RISE', 'EVEN', 'MATCHES', 'OVER', 'RESET_CALL'].includes(c.side) ? '#16835B' : '#C43D3D',
+    color: ['RISE', 'EVEN', 'MATCHES', 'OVER', 'RESET_CALL'].includes(c.side) ? '#2D7D34' : '#C43D3D',
   }));
 }

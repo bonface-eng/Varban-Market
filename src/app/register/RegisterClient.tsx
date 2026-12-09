@@ -226,16 +226,16 @@ export default function RegisterClient() {
   };
 
   return (
-    <div className="relative flex min-h-full w-full min-w-0 flex-col overflow-x-clip bg-[#F7F7F5]">
+    <div className="relative flex min-h-full w-full min-w-0 flex-col overflow-x-clip bg-[#F0F8F2]">
       {success && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 bg-[#F7F7F5]/90 backdrop-blur-md animate-in fade-in duration-500">
-          <div className="bg-white border border-[#E4E4E4] w-full max-w-md shadow-2xl p-10 md:p-12 text-center space-y-6 animate-in zoom-in-95 duration-300 rounded-2xl border-b-4 border-b-[#0055FF]">
+        <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 bg-[#F0F8F2]/90 backdrop-blur-md animate-in fade-in duration-500">
+          <div className="bg-white border border-[#DDE8DF] w-full max-w-md shadow-2xl p-10 md:p-12 text-center space-y-6 animate-in zoom-in-95 duration-300 rounded-2xl border-b-4 border-b-[#35B83A]">
             <div className="flex justify-center">
-              <Loader2 className="w-12 h-12 text-[#0055FF] animate-spin stroke-[2px]" />
+              <Loader2 className="w-12 h-12 text-[#35B83A] animate-spin stroke-[2px]" />
             </div>
             <div className="space-y-1.5">
-              <h2 className="text-xl font-bold uppercase tracking-tight text-[#0A0A0A] font-display">{m(locale, "registerPreparing")}</h2>
-              <p className="text-[10px] text-[#6B7280] leading-relaxed uppercase tracking-[0.2em] font-bold">
+              <h2 className="text-xl font-bold uppercase tracking-tight text-[#172B45] font-display">{m(locale, "registerPreparing")}</h2>
+              <p className="text-[10px] text-[#788596] leading-relaxed uppercase tracking-[0.2em] font-bold">
                 We're setting up your workspace. This will only take a moment.
               </p>
             </div>
@@ -249,26 +249,25 @@ export default function RegisterClient() {
           showOtpStep ? "max-w-[480px]" : "max-w-2xl"
         )}>
           <div className="space-y-1 text-center">
-            
-            <h1 className="text-2xl font-bold tracking-tight text-[#122B49] sm:text-[28px]">
+            <h1 className="text-2xl font-bold tracking-tight text-[#172B45] sm:text-[26px]">
               {showOtpStep ? "Verify your phone" : showEmailStep ? "Verify your email" : "Create your account"}
             </h1>
-            <p className="mx-auto max-w-md text-sm leading-6 text-[#64748B]">
+            <p className="mx-auto max-w-md text-sm leading-6 text-[#788596]">
               {showOtpStep ? "Confirm your phone number to continue." : showEmailStep ? "Verify your email address to activate account access." : "Set up your trading profile in a few simple steps."}
             </p>
           </div>
 
           {/* Registration is intentionally form-only: no promotional artwork panel. */}
           <div>
-            <div className="relative w-full min-w-0 rounded-2xl border border-[#E5EAF0] bg-white p-4 shadow-[0_18px_55px_rgba(15,35,60,0.06)] space-y-5 sm:p-7 sm:space-y-6">
+            <div className="relative w-full min-w-0 rounded-2xl border border-[#DDE8DF] bg-white p-4 shadow-[0_12px_36px_rgba(23,43,69,0.06)] space-y-5 sm:p-7 sm:space-y-6">
               <div className="mb-1 flex justify-end">
-                <Link href="/login" className="text-xs font-semibold text-[#1D5D91] hover:underline">Already registered? Sign in</Link>
+                <Link href="/login" className="text-xs font-semibold text-[#248F29] hover:underline">Already registered? Sign in</Link>
               </div>
               {policyError && !error && (
-                <div role="alert" className="p-3 border border-[#C43D3D]/20 bg-[#C43D3D]/5 text-xs text-[#C43D3D]">{policyError} Registration is paused until the requirements can be checked.</div>
+                <div role="alert" className="rounded-xl p-3.5 border border-[#F3D1D4] bg-[#FDF2F3] text-xs text-[#DC2626]">{policyError} Registration is paused until the requirements can be checked.</div>
               )}
               {error && (
-                <div className="p-4 bg-[#C43D3D]/5 border border-[#C43D3D]/20 text-[11px] font-bold text-[#C43D3D] uppercase text-left flex items-start gap-3 animate-in fade-in duration-300">
+                <div className="rounded-xl p-3.5 bg-[#FDF2F3] border border-[#F3D1D4] text-xs font-medium text-[#DC2626] text-left flex items-start gap-2.5 animate-in fade-in duration-200">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{error}</span>
                 </div>
@@ -277,14 +276,14 @@ export default function RegisterClient() {
               {!showOtpStep && !showEmailStep && (
                 <section aria-label="Account type" className="space-y-3">
                   <div>
-                    <h2 className="text-sm font-semibold text-[#122B49]">Choose account type</h2>
-                    <p className="mt-1 text-xs text-[#64748B]">Select how you will use the trading platform.</p>
+                    <h2 className="text-sm font-semibold text-[#172B45]">Choose account type</h2>
+                    <p className="mt-1 text-xs text-[#788596]">Select how you will use the trading platform.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <button type="button" onClick={() => setAccountType("personal")} aria-pressed={accountType === "personal"} className={cn("min-h-14 rounded-lg border px-3 py-3 text-left transition-colors", accountType === "personal" ? "border-[#173F6B] bg-[#F1F6FB] text-[#122B49]" : "border-[#D9E0E8] bg-white text-[#64748B]")}>
+                    <button type="button" onClick={() => setAccountType("personal")} aria-pressed={accountType === "personal"} className={cn("min-h-14 rounded-xl border px-3.5 py-3 text-left transition-colors", accountType === "personal" ? "border-[#35B83A] bg-[#E7F7E8]/75 text-[#172B45]" : "border-[#DDE8DF] bg-white text-[#788596] hover:bg-[#F7FBF8]")}>
                       <span className="block text-sm font-semibold">Personal</span><span className="mt-0.5 block text-[11px]">Individual trader</span>
                     </button>
-                    <button type="button" onClick={() => setAccountType("corporate")} aria-pressed={accountType === "corporate"} className={cn("min-h-14 rounded-lg border px-3 py-3 text-left transition-colors", accountType === "corporate" ? "border-[#173F6B] bg-[#F1F6FB] text-[#122B49]" : "border-[#D9E0E8] bg-white text-[#64748B]")}>
+                    <button type="button" onClick={() => setAccountType("corporate")} aria-pressed={accountType === "corporate"} className={cn("min-h-14 rounded-xl border px-3.5 py-3 text-left transition-colors", accountType === "corporate" ? "border-[#35B83A] bg-[#E7F7E8]/75 text-[#172B45]" : "border-[#DDE8DF] bg-white text-[#788596] hover:bg-[#F7FBF8]")}>
                       <span className="block text-sm font-semibold">Corporate</span><span className="mt-0.5 block text-[11px]">Company or institution</span>
                     </button>
                   </div>
@@ -293,18 +292,18 @@ export default function RegisterClient() {
 
               {!showOtpStep && !showEmailStep && (
                 <div className="space-y-3">
-                  <label className="flex items-start gap-3 rounded-lg border border-[#E5EAF0] bg-[#F8FAFC] p-3 text-xs leading-5 text-[#475467]">
-                    <input type="checkbox" checked={formData.isNotUSCitizen} onChange={event => setFormData(previous => ({ ...previous, isNotUSCitizen: event.target.checked }))} className="mt-1 h-4 w-4 shrink-0 accent-[#0055FF]" />
+                  <label className="flex items-start gap-3 rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-3 text-xs leading-5 text-[#263445]">
+                    <input type="checkbox" checked={formData.isNotUSCitizen} onChange={event => setFormData(previous => ({ ...previous, isNotUSCitizen: event.target.checked }))} className="mt-1 h-4 w-4 shrink-0 accent-[#35B83A]" />
                     <span>I confirm I am not a resident of the US or other restricted jurisdictions.</span>
                   </label>
                   <RegistrationTermsConsent onChange={setTermsAccepted} showReminder={signupAttempted && !termsAccepted} />
-                  {signupAttempted && !formData.isNotUSCitizen && <p id="jurisdiction-consent-hint" role="alert" className="text-[11px] text-[#A15C00]">Confirm the jurisdiction declaration only if it is accurate for you.</p>}
+                  {signupAttempted && !formData.isNotUSCitizen && <p id="jurisdiction-consent-hint" role="alert" className="text-[11px] text-[#B45309]">Confirm the jurisdiction declaration only if it is accurate for you.</p>}
                 </div>
               )}
 
               {!showOtpStep && !showEmailStep && !showManualForm ? (
                 <section aria-label="Registration methods" className="flex w-full min-w-0 flex-col gap-4 py-3 sm:gap-5">
-                  <button type="button" onClick={handleGoogleRegister} disabled={googleLoading || policyLoading || !!policyError} className="flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-lg border border-[#D9E0E8] bg-white px-4 py-3 text-sm font-semibold text-[#26384D] transition-colors hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-60">
+                  <button type="button" onClick={handleGoogleRegister} disabled={googleLoading || policyLoading || !!policyError} className="flex min-h-11 w-full shrink-0 items-center justify-center gap-3 rounded-lg border border-[#DDE8DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#172B45] transition-colors hover:border-[#B9E2BD] hover:bg-[#F7FBF8] disabled:cursor-not-allowed disabled:opacity-60">
                     {googleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
                       <>
                         <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -317,70 +316,70 @@ export default function RegisterClient() {
                       </>
                     )}
                   </button>
-                  <button type="button" onClick={() => setShowManualForm(true)} className="flex min-h-12 w-full shrink-0 items-center justify-center rounded-lg bg-[#173F6B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#102D50]">
+                  <button type="button" onClick={() => setShowManualForm(true)} className="flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg bg-[#35B83A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2CA331]">
                     Register with email
                   </button>
-                  <p className="text-center text-xs text-[#64748B]">Choose an option to continue. Email registration lets you enter your details manually.</p>
+                  <p className="text-center text-xs text-[#788596]">Choose an option to continue. Email registration lets you enter your details manually.</p>
                 </section>
               ) : !showOtpStep && !showEmailStep ? (
                 <>
-                  <button type="button" onClick={() => setShowManualForm(false)} className="text-xs font-semibold text-[#1D5D91] hover:underline">← Back to registration options</button>
+                  <button type="button" onClick={() => setShowManualForm(false)} className="text-xs font-semibold text-[#248F29] hover:underline">â† Back to registration options</button>
                   <form onSubmit={handleRegister} className="space-y-5">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                       {/* Column 1: Personal Details */}
                       <div className="space-y-4">
                         {accountType === "corporate" && (
                           <div className="space-y-1.5">
-                            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">Company or institution name</label>
-                            <input type="text" required value={companyName} onChange={event => setCompanyName(event.target.value)} autoComplete="organization" placeholder="Registered organisation name" className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#122B49] outline-none focus:border-[#1D5D91] focus:bg-white" />
+                            <label className="block text-xs font-semibold text-[#263445]">Company or institution name</label>
+                            <input type="text" required value={companyName} onChange={event => setCompanyName(event.target.value)} autoComplete="organization" placeholder="Registered organisation name" className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none focus:border-[#35B83A]" />
                           </div>
                         )}
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{t("auth.firstName")}</label>
+                            <label className="text-xs font-semibold text-[#263445] block">{t("auth.firstName")}</label>
                             <input
                               type="text"
                               required
                               value={formData.firstName}
                               onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                              className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#122B49] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#1D5D91] focus:bg-white"
+                              className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#35B83A]"
                               placeholder="John"
                             />
                           </div>
                           <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{t("auth.lastName")}</label>
+                            <label className="text-xs font-semibold text-[#263445] block">{t("auth.lastName")}</label>
                             <input
                               type="text"
                               required
                               value={formData.lastName}
                               onChange={(e) => setFormData({...formData, lastName: e.target.value})}
-                              className="w-full p-3 bg-[#F7F7F5] border border-[#E4E4E4] text-sm outline-none focus:border-[#0A0A0A] transition-all rounded-xl"
+                              className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#35B83A]"
                               placeholder="Doe"
                             />
                           </div>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{t("auth.email")}</label>
+                          <label className="text-xs font-semibold text-[#263445] block">{t("auth.email")}</label>
                           <input
                             type="email"
                             required
                             value={formData.email}
                             onChange={(e) => setFormData({...formData, email: e.target.value})}
-                            className="w-full p-3 bg-[#F7F7F5] border border-[#E4E4E4] text-sm outline-none focus:border-[#0A0A0A] transition-all rounded-xl"
+                            className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#35B83A]"
                             placeholder="trader@domain.com"
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{m(locale, "phoneNumber")}</label>
+                          <label className="text-xs font-semibold text-[#263445] block">{m(locale, "phoneNumber")}</label>
                           <div className="flex gap-2">
                             <div className="relative w-32 shrink-0">
                               <AppSelect
                                 aria-label="Country calling code"
                                 value={formData.dialCode}
                                 onChange={(e) => setFormData({...formData, dialCode: e.target.value})}
-                                className="w-full h-full min-h-12 px-2.5 bg-white border border-[#E4E4E4] text-sm outline-none rounded-xl"
+                                className="w-full h-full min-h-11 px-2.5 bg-white border border-[#DDE8DF] text-sm outline-none rounded-lg"
                               >
-                                {COUNTRIES.map(c => <option key={c.code} value={c.dial_code}>{c.flag} {c.dial_code} · {c.name}</option>)}
+                                {COUNTRIES.map(c => <option key={c.code} value={c.dial_code}>{c.flag} {c.dial_code} Â· {c.name}</option>)}
                               </AppSelect>
                             </div>
                             <input
@@ -389,7 +388,7 @@ export default function RegisterClient() {
                               required
                               value={formData.phone}
                               onChange={(e) => setFormData({...formData, phone: e.target.value.replace(/\D/g, '')})}
-                              className="min-h-12 flex-grow rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#122B49] outline-none transition-colors focus:border-[#1D5D91] focus:bg-white"
+                              className="min-h-11 flex-grow rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors focus:border-[#35B83A]"
                               placeholder="700000000"
                             />
                           </div>
@@ -397,29 +396,28 @@ export default function RegisterClient() {
                       </div>
 
                       {/* Column 2: Security & Region */}
-                      <div className="space-y-6">
+                      <div className="space-y-4">
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{m(locale, "country")}</label>
+                          <label className="text-xs font-semibold text-[#263445] block">{m(locale, "country")}</label>
                           <div className="relative group">
                             <AppSelect 
                               value={formData.country}
                               onChange={(e) => setFormData({...formData, country: e.target.value})}
-                              className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#122B49] outline-none transition-colors focus:border-[#1D5D91] focus:bg-white"
+                              className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors focus:border-[#35B83A]"
                             >
                               {COUNTRIES.map(c => <option key={c.code} value={c.name}>{c.name}</option>)}
                             </AppSelect>
-                            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280] pointer-events-none" />
                           </div>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{m(locale, "createPassword")}</label>
+                          <label className="text-xs font-semibold text-[#263445] block">{m(locale, "createPassword")}</label>
                           <div className="relative">
                             <input
                               type={showPassword ? "text" : "password"}
                               value={formData.password}
                               autoComplete="new-password"
                               onChange={(e) => setFormData({...formData, password: e.target.value})}
-                              className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 pr-12 text-sm text-[#122B49] outline-none transition-colors focus:border-[#1D5D91] focus:bg-white"
+                              className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 pr-12 text-sm text-[#172B45] outline-none transition-colors focus:border-[#35B83A]"
                               required
                             />
                             <button
@@ -427,22 +425,22 @@ export default function RegisterClient() {
                               onClick={() => setShowPassword(!showPassword)}
                               aria-label={showPassword ? "Hide password" : "Show password"}
                               title={showPassword ? "Hide password" : "Show password"}
-                              className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#344054] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:outline-[#0055FF]"
+                              className="absolute right-1 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F0F8F2]"
                             >
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
                           </div>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider block">{m(locale, "confirmPassword")}</label>
+                          <label className="text-xs font-semibold text-[#263445] block">{m(locale, "confirmPassword")}</label>
                           <div className="relative">
                             <input
                               type={showConfirmPassword ? "text" : "password"}
                               value={formData.confirmPassword}
                               onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
                               className={cn(
-                                "w-full p-3 pr-12 bg-white border text-sm outline-none transition-all rounded-xl",
-                                formData.confirmPassword && !passwordsMatch ? "border-[#C43D3D] bg-[#C43D3D]/5" : "border-[#E4E4E4] focus:border-[#0A0A0A]"
+                                "min-h-11 w-full px-3.5 py-2.5 pr-12 bg-white border text-sm outline-none transition-colors rounded-lg",
+                                formData.confirmPassword && !passwordsMatch ? "border-[#DC2626] bg-[#FDF2F3]" : "border-[#DDE8DF] focus:border-[#35B83A]"
                               )}
                               autoComplete="new-password"
                               required
@@ -452,123 +450,110 @@ export default function RegisterClient() {
                               aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
                               title={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"}
                               onClick={() => setShowConfirmPassword(value => !value)}
-                              className="absolute right-1 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#344054] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:outline-[#0055FF]"
+                              className="absolute right-1 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F0F8F2]"
                             >
-                              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                              {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="h-4 w-4" />}
                             </button>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center border-t border-[#F7F7F5] pt-5">
-                      <div className="md:col-span-7">
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
-                          {passwordPolicy.checks.map((c) => (
-                            <li key={c.id} className={cn("flex items-center gap-2 text-[10px] font-bold uppercase tracking-tight", c.met ? "text-[#16835B]" : "text-[#6B7280]")}>
-                              {c.met ? <CheckIcon className="w-3.5 h-3.5" /> : <CircleIcon className="w-2.5 h-2.5 opacity-30" />}
-                              <span>{c.label}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
+                    <div className="border-t border-[#E7EFE8] pt-4">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+                        {passwordPolicy.checks.map((c) => (
+                          <li key={c.id} className={cn("flex items-center gap-2 text-xs font-medium", c.met ? "text-[#248F29]" : "text-[#788596]")}>
+                            {c.met ? <CheckIcon className="w-3.5 h-3.5 text-[#35B83A]" /> : <CircleIcon className="w-2.5 h-2.5 opacity-30" />}
+                            <span>{c.label}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <div className="pt-4">
+                    <div className="pt-2">
                       <button
                         type="submit"
                         disabled={loading || policyLoading || !!policyError}
-                        className={cn(
-                          "flex min-h-12 w-full items-center justify-center rounded-lg bg-[#173F6B] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#102D50] disabled:cursor-not-allowed disabled:opacity-60",
-                          canSubmit ? "bg-[#0A0A0A] text-white hover:bg-[#0055FF]" : "bg-[#0A0A0A] text-white hover:bg-[#0055FF]"
-                        )}
+                        className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#35B83A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2CA331] disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {loading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : "Create account"}
                       </button>
                     </div>
                   </form>
-
-                  <div className="flex items-center gap-4 max-w-sm mx-auto">
-                    <div className="flex-grow h-px bg-[#E4E4E4]"></div>
-                    <span className="text-[9px] font-bold text-[#6B7280] uppercase">OR</span>
-                    <div className="flex-grow h-px bg-[#E4E4E4]"></div>
-                  </div>
-
                 </>
               ) : showOtpStep ? (
                 <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-300 max-w-sm mx-auto">
-                  <div className="p-6 bg-[#0055FF]/5 border border-[#0055FF]/20 text-center space-y-4 rounded-2xl">
-                    <Smartphone className="w-10 h-10 text-[#0055FF] mx-auto" />
+                  <div className="p-6 bg-[#35B83A]/5 border border-[#35B83A]/20 text-center space-y-4 rounded-2xl">
+                    <Smartphone className="w-10 h-10 text-[#35B83A] mx-auto" />
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold uppercase text-[#0A0A0A]">{m(locale, "verificationRequired")}</h3>
-                      <p className="text-[10px] text-[#6B7280] font-bold uppercase">Token transmitted to {formData.dialCode} {formData.phone}</p>
+                      <h3 className="text-sm font-bold uppercase text-[#172B45]">{m(locale, "verificationRequired")}</h3>
+                      <p className="text-[10px] text-[#788596] font-bold uppercase">Token transmitted to {formData.dialCode} {formData.phone}</p>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold uppercase text-[#6B7280] tracking-widest">Enter 6-Digit Code</label>
+                      <label className="text-[10px] font-bold uppercase text-[#788596] tracking-widest">Enter 6-Digit Code</label>
                       <input 
                         type="text"
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                        className="w-full p-4 border-2 border-[#0A0A0A] text-2xl font-mono font-bold tracking-[0.5em] text-center outline-none bg-[#F7F7F5] rounded-xl"
+                        className="w-full p-4 border-2 border-[#172B45] text-2xl font-mono font-bold tracking-[0.5em] text-center outline-none bg-[#F0F8F2] rounded-xl"
                         placeholder="000000"
                       />
                     </div>
 
-                  <p className="text-xs text-[#6B7280]">Phone verification is required by the current registration policy. Supabase phone verification is not yet configured for this project. Contact support to complete registration.</p>
+                  <p className="text-xs text-[#788596]">Phone verification is required by the current registration policy. Supabase phone verification is not yet configured for this project. Contact support to complete registration.</p>
 
                     <div className="flex justify-between items-center px-1">
-                      <span className="text-[9px] font-bold uppercase text-[#6B7280] flex items-center gap-1">
+                      <span className="text-[9px] font-bold uppercase text-[#788596] flex items-center gap-1">
                         <Clock className="w-3 h-3" /> Expires in 10m
                       </span>
                       <button 
                         disabled={resendTimer > 0 || otpLoading}
                         onClick={() => setError("Phone verification is not yet configured for this Supabase project.")}
-                        className="text-[9px] font-bold uppercase text-[#0055FF] hover:underline disabled:text-[#6B7280]"
+                        className="text-[9px] font-bold uppercase text-[#35B83A] hover:underline disabled:text-[#788596]"
                       >
                         {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend SMS"}
                       </button>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#F7F7F5] border border-[#E4E4E4] rounded-xl">
-                    <p className="text-[10px] text-[#6B7280] leading-relaxed uppercase font-bold text-center">
+                  <div className="p-4 bg-[#F0F8F2] border border-[#DDE8DF] rounded-xl">
+                    <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold text-center">
                       SMS verification is required to activate the institutional settlement engine.
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="mx-auto max-w-md space-y-6 py-4 text-center animate-in fade-in slide-in-from-right-4 duration-300">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#0055FF]/20 bg-[#0055FF]/5">
-                    <CheckCircle2 className="h-8 w-8 text-[#0055FF]" />
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#35B83A]/20 bg-[#35B83A]/5">
+                    <CheckCircle2 className="h-8 w-8 text-[#35B83A]" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold uppercase tracking-tight text-[#0A0A0A]">Check your inbox</h3>
-                    <p className="text-sm leading-relaxed text-[#6B7280]">We sent a verification link to <strong className="text-[#0A0A0A]">{formData.email}</strong>. Open the email and follow the link to verify your address before signing in.</p>
+                    <h3 className="text-lg font-bold uppercase tracking-tight text-[#172B45]">Check your inbox</h3>
+                    <p className="text-sm leading-relaxed text-[#788596]">We sent a verification link to <strong className="text-[#172B45]">{formData.email}</strong>. Open the email and follow the link to verify your address before signing in.</p>
                   </div>
-                  <div className="rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-4 text-left">
-                    <p className="text-xs font-semibold text-[#0A0A0A]">Next steps</p>
-                    <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-[#6B7280]">
+                  <div className="rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] p-4 text-left">
+                    <p className="text-xs font-semibold text-[#172B45]">Next steps</p>
+                    <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-[#788596]">
                       <li>Open the verification email.</li>
                       <li>Select Verify Email Address.</li>
                       <li>Return here and sign in to continue.</li>
                     </ol>
                   </div>
                   {error && <p role="alert" className="text-sm text-[#C43D3D]">{error}</p>}
-                  <button type="button" onClick={resendSignupEmail} disabled={resendTimer > 0 || !formData.email} className="w-full rounded-xl border border-[#E4E4E4] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:border-[#0055FF] disabled:cursor-not-allowed disabled:opacity-50">
+                  <button type="button" onClick={resendSignupEmail} disabled={resendTimer > 0 || !formData.email} className="w-full rounded-xl border border-[#DDE8DF] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#172B45] hover:border-[#35B83A] disabled:cursor-not-allowed disabled:opacity-50">
                     {resendTimer > 0 ? "Resend available in " + resendTimer + "s" : "Resend verification email"}
                   </button>
-                  <Link href="/login" className="inline-flex min-h-11 items-center justify-center text-xs font-bold uppercase tracking-wider text-[#0055FF] underline underline-offset-4">Continue to sign in</Link>
+                  <Link href="/login" className="inline-flex min-h-11 items-center justify-center text-xs font-bold uppercase tracking-wider text-[#35B83A] underline underline-offset-4">Continue to sign in</Link>
                 </div>
               )}
             </div>
           </div>
 
           <div className="text-center">
-            <Link href={"/login?next=" + encodeURIComponent(requestedDestination())} className="text-[10px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#0A0A0A] underline decoration-2 underline-offset-4">
+            <Link href={"/login?next=" + encodeURIComponent(requestedDestination())} className="text-[10px] font-bold text-[#788596] uppercase tracking-widest hover:text-[#172B45] underline decoration-2 underline-offset-4">
               Already have an account? Sign in
             </Link>
           </div>

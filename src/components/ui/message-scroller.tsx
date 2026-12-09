@@ -137,7 +137,7 @@ export const MessageScrollerButton = () => {
   return (
     <button
       onClick={scrollToBottom}
-      className="absolute bottom-4 right-4 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#0A0A0A] text-white shadow-lg transition-all hover:bg-[#0055FF] animate-in fade-in zoom-in duration-200"
+      className="absolute bottom-4 right-4 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#172B45] text-white shadow-lg transition-all hover:bg-[#35B83A] animate-in fade-in zoom-in duration-200"
     >
       <ChevronDown className="h-4 w-4" />
     </button>

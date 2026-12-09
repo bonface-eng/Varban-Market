@@ -120,7 +120,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className="h-dvh min-h-dvh flex flex-col bg-[#F7F7F5] overflow-hidden">
+      <body className="h-dvh min-h-dvh flex flex-col bg-[#F0F8F2] overflow-hidden">
         <FirebaseProvider>
           <I18nProvider>
             <ToastProvider>

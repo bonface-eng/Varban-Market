@@ -56,13 +56,13 @@ export default function ExchangeMarkets() {
   const [activeFilter, setActiveFilter] = useState('Trending');
 
   return (
-    <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm space-y-6 rounded-2xl">
+    <Card className="bg-white border-[#DDE8DF] p-6 space-y-5 rounded-xl">
       {/* Search Bar */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
         <input 
           placeholder={c(locale, "searchPairs")}
-          className="w-full pl-10 pr-4 py-3 bg-[#F7F7F5] border border-[#E4E4E4] rounded-xl text-sm outline-none focus:border-[#0055FF] transition-all"
+          className="w-full pl-9 pr-4 py-2.5 bg-[#F7FBF8] border border-[#DDE8DF] rounded-lg text-xs outline-none focus:bg-white focus:border-[#35B83A] transition-colors"
         />
       </div>
 
@@ -73,10 +73,10 @@ export default function ExchangeMarkets() {
             key={filter}
             onClick={() => setActiveFilter(filter)}
             className={cn(
-              "px-5 py-2 text-[10px] font-bold uppercase tracking-widest border transition-all rounded-full",
+              "px-4 py-1.5 text-xs font-semibold border transition-colors rounded-lg",
               activeFilter === filter 
-                ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" 
-                : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5]"
+                ? "bg-[#E7F7E8] text-[#248F29] border-[#B9E5BC]" 
+                : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8]"
             )}
           >
             {filter}
@@ -85,28 +85,28 @@ export default function ExchangeMarkets() {
       </div>
 
       {/* Table Headers */}
-      <div className="grid grid-cols-12 px-2 text-[9px] font-bold uppercase tracking-widest text-[#9CA3AF] border-b border-[#F7F7F5] pb-3">
+      <div className="grid grid-cols-12 px-2 text-[11px] font-semibold text-[#788596] border-b border-[#E7EFE8] pb-2.5">
         <div className="col-span-5">{c(locale, "coin")}</div>
         <div className="col-span-4 text-center">24H chart</div>
         <div className="col-span-3 text-right">24H price</div>
       </div>
 
       {/* Markets List */}
-      <div className="divide-y divide-[#F7F7F5]">
+      <div className="divide-y divide-[#E7EFE8]">
         {MARKETS_DATA.map((item) => {
           const isUp = item.change.startsWith('+');
           const isNeutral = item.change === '+0.00%';
-          const color = isNeutral ? '#9CA3AF' : isUp ? '#16835B' : '#C43D3D';
+          const color = isNeutral ? '#9CA3AF' : isUp ? '#35B83A' : '#DC2626';
 
           return (
-            <div key={item.symbol} className="grid grid-cols-12 py-4 px-2 items-center hover:bg-[#F7F7F5] transition-colors cursor-pointer group rounded-xl">
+            <div key={item.symbol} className="grid grid-cols-12 py-3.5 px-2 items-center hover:bg-[#F7FBF8] transition-colors cursor-pointer group rounded-lg">
               <div className="col-span-5 flex items-center gap-3">
                 <MarketIcon symbol={item.symbol} size="sm" />
                 <div className="min-w-0">
-                  <span className="text-xs font-bold text-[#0A0A0A] block uppercase group-hover:text-[#0055FF] transition-colors truncate">
+                  <span className="text-xs font-semibold text-[#172B45] block group-hover:text-[#248F29] transition-colors truncate">
                     {item.symbol}
                   </span>
-                  <span className="text-[9px] font-bold text-[#6B7280] uppercase tracking-tighter">
+                  <span className="text-[11px] text-[#788596]">
                     Vol {item.vol}
                   </span>
                 </div>
@@ -117,10 +117,10 @@ export default function ExchangeMarkets() {
               </div>
 
               <div className="col-span-3 text-right">
-                <div className="text-xs font-mono font-bold text-[#0A0A0A]">{item.price}</div>
+                <div className="text-xs font-mono font-bold text-[#172B45]">{item.price}</div>
                 <div className={cn(
                   "text-[10px] font-bold flex items-center justify-end gap-1",
-                  isNeutral ? "text-[#9CA3AF]" : isUp ? "text-[#16835B]" : "text-[#C43D3D]"
+                  isNeutral ? "text-[#9CA3AF]" : isUp ? "text-[#35B83A]" : "text-[#C43D3D]"
                 )}>
                   {item.change}
                 </div>

@@ -45,10 +45,10 @@ export default function BottomSheet({ open, title, onClose, children, header }: 
 
   return (
     <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 lg:hidden" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-[#0A0A0A]/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#172B45]/40" onClick={onClose} />
       <div
         ref={sheet}
-        className="relative flex h-[min(88dvh,760px)] max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-2rem)] w-[calc(100vw-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E4E4E4] bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-200 overscroll-contain"
+        className="relative flex h-[min(88dvh,760px)] max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-2rem)] w-[calc(100vw-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DDE8DF] bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-200 overscroll-contain"
       >
         <div
           className="shrink-0 touch-none"
@@ -56,10 +56,10 @@ export default function BottomSheet({ open, title, onClose, children, header }: 
           onTouchMove={move}
           onTouchEnd={end}
         >
-          <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-[#D1D5DB]" />
+          <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-[#DDE8DF]" />
           <div className="flex items-center justify-between px-4 pt-2 pb-3">
-            <h2 className="text-base font-bold text-[#0A0A0A]">{title}</h2>
-            <button onClick={onClose} aria-label="Close" className="p-2 -mr-2 text-[#6B7280] hover:text-[#0A0A0A]"><X className="w-5 h-5" /></button>
+            <h2 className="text-base font-bold text-[#172B45]">{title}</h2>
+            <button onClick={onClose} aria-label="Close" className="p-2 -mr-2 text-[#788596] hover:text-[#172B45]"><X className="w-5 h-5" /></button>
           </div>
         </div>
         {header}

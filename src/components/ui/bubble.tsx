@@ -10,13 +10,13 @@ const bubbleVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#0055FF] text-white border-[#0055FF]",
-        secondary: "bg-[#F7F7F5] text-[#0A0A0A] border-[#E4E4E4]",
-        muted: "bg-[#F3F4F6] text-[#6B7280] border-[#F3F4F6]",
-        tinted: "bg-[#0055FF]/5 text-[#0055FF] border-[#0055FF]/10",
-        outline: "bg-white text-[#0A0A0A] border-[#E4E4E4]",
-        ghost: "bg-transparent text-[#0A0A0A] border-transparent p-0 max-w-none",
-        destructive: "bg-[#C43D3D]/5 text-[#C43D3D] border-[#C43D3D]/20",
+        default: "bg-[#35B83A] text-white border-[#35B83A]",
+        secondary: "bg-[#F0F8F2] text-[#172B45] border-[#DDE8DF]",
+        muted: "bg-[#F3F7F4] text-[#788596] border-[#E7EFE8]",
+        tinted: "bg-[#E7F7E8] text-[#248F29] border-[#CBE8CE]",
+        outline: "bg-white text-[#172B45] border-[#DDE8DF]",
+        ghost: "bg-transparent text-[#172B45] border-transparent p-0 max-w-none",
+        destructive: "bg-[#FDF2F3] text-[#DC2626] border-[#F3D1D4]",
       },
       align: {
         start: "justify-start",
@@ -51,8 +51,8 @@ const BubbleContent = React.forwardRef<
     <Comp
       ref={ref}
       className={cn(
-        "max-w-[85%] px-4 py-3 text-[11px] leading-relaxed border shadow-sm rounded-none",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055FF]",
+        "max-w-[85%] px-4 py-3 text-xs leading-relaxed border rounded-xl",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]",
         className
       )}
       {...props}
@@ -71,7 +71,7 @@ const BubbleReactions = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "absolute flex items-center gap-1 bg-white border border-[#E4E4E4] p-1 shadow-md z-10",
+      "absolute flex items-center gap-1 bg-white border border-[#DDE8DF] p-1 shadow-md z-10",
       side === "top" ? "-top-3" : "-bottom-3",
       align === "start" ? "left-2" : "right-2",
       className

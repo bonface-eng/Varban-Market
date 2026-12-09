@@ -40,8 +40,8 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
     return (
       <AuthedLayout ownHeading title="Intelligence Analysis" subtitle="Synchronizing Report...">
         <div className="flex flex-col items-center justify-center py-32 space-y-4">
-          <Loader2 className="w-8 h-8 text-[#0055FF] animate-spin" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">
+          <Loader2 className="w-8 h-8 text-[#35B83A] animate-spin" />
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#788596]">
             Accessing Persisted Ledger...
           </span>
         </div>
@@ -53,14 +53,14 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
     return (
       <AuthedLayout ownHeading title="Analysis Failed" subtitle="Document Registry Error">
         <Card className="max-w-2xl mx-auto p-12 text-center border-dashed border-2 bg-white">
-          <ShieldCheck className="w-12 h-12 text-[#E4E4E4] mx-auto mb-4 opacity-20" />
-          <h2 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">Record Not Found</h2>
-          <p className="text-xs text-[#6B7280] mt-2 leading-relaxed">
+          <ShieldCheck className="w-12 h-12 text-[#DDE8DF] mx-auto mb-4 opacity-20" />
+          <h2 className="text-sm font-bold uppercase tracking-widest text-[#172B45]">Record Not Found</h2>
+          <p className="text-xs text-[#788596] mt-2 leading-relaxed">
             The requested intelligence token does not exist in the current session domain. The record may have expired or was purged during system maintenance.
           </p>
           <button 
             onClick={() => router.push('/news')}
-            className="mt-6 text-[10px] font-bold text-[#0055FF] uppercase tracking-widest underline"
+            className="mt-6 text-[10px] font-bold text-[#35B83A] uppercase tracking-widest underline"
           >
             Return to News Hub
           </button>
@@ -80,14 +80,14 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
         <div className="flex justify-between items-center">
           <Link 
             href="/news" 
-            className="inline-flex items-center space-x-2 text-[10px] font-bold uppercase tracking-widest text-[#6B7280] hover:text-[#0A0A0A] transition-colors"
+            className="inline-flex items-center space-x-2 text-[10px] font-bold uppercase tracking-widest text-[#788596] hover:text-[#172B45] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Hub</span>
           </Link>
           
           <div className="flex items-center space-x-4">
-            <button className="text-[10px] font-bold uppercase tracking-widest text-[#6B7280] hover:text-[#0055FF] flex items-center gap-1.5">
+            <button className="text-[10px] font-bold uppercase tracking-widest text-[#788596] hover:text-[#35B83A] flex items-center gap-1.5">
               <Share2 className="w-3.5 h-3.5" />
               <span>Share Token</span>
             </button>
@@ -98,42 +98,42 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             {(article.category || ['General']).map((cat: string) => (
-              <span key={cat} className="px-2 py-0.5 bg-[#0055FF]/5 border border-[#0055FF]/20 text-[8px] font-bold uppercase text-[#0055FF] tracking-widest">
+              <span key={cat} className="px-2 py-0.5 bg-[#35B83A]/5 border border-[#35B83A]/20 text-[8px] font-bold uppercase text-[#35B83A] tracking-widest">
                 {cat.replace('_', ' ')}
               </span>
             ))}
           </div>
           
-          <h1 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#0A0A0A] leading-[1.1] font-display">
+          <h1 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#172B45] leading-[1.1] font-display">
             {article.title}
           </h1>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-6 border-b border-[#E4E4E4] pb-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-6 border-b border-[#DDE8DF] pb-8">
             <div className="flex items-center space-x-8">
               <div className="space-y-1.5">
-                <span className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.15em] block">Institutional Source</span>
+                <span className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.15em] block">Institutional Source</span>
                 <div className="flex items-center gap-2">
-                   <div className="w-6 h-6 bg-[#0A0A0A] text-white flex items-center justify-center font-bold text-[10px]">
+                   <div className="w-6 h-6 bg-[#172B45] text-white flex items-center justify-center font-bold text-[10px]">
                       {article.publisher.charAt(0)}
                    </div>
-                   <span className="text-xs font-bold text-[#0A0A0A]">{article.publisher}</span>
+                   <span className="text-xs font-bold text-[#172B45]">{article.publisher}</span>
                 </div>
               </div>
               <div className="space-y-1.5">
-                <span className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.15em] block">Date Published</span>
-                <div className="flex items-center gap-2 text-[#0A0A0A]">
-                  <Calendar className="w-3.5 h-3.5 text-[#6B7280]" />
+                <span className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.15em] block">Date Published</span>
+                <div className="flex items-center gap-2 text-[#172B45]">
+                  <Calendar className="w-3.5 h-3.5 text-[#788596]" />
                   <span className="text-xs font-mono font-bold">
                     {new Date(article.published_at).toLocaleDateString()}
                   </span>
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 bg-[#F7F7F5] p-3 border border-[#E4E4E4]">
-               <Globe className="w-5 h-5 text-[#0055FF]" />
+            <div className="flex items-center gap-3 bg-[#F0F8F2] p-3 border border-[#DDE8DF]">
+               <Globe className="w-5 h-5 text-[#35B83A]" />
                <div className="text-right">
-                  <span className="text-[8px] font-bold text-[#6B7280] uppercase tracking-widest block">Data Domain</span>
-                  <span className="text-[9px] font-mono font-bold text-[#0A0A0A]">SECURE GLOBAL RELAY</span>
+                  <span className="text-[8px] font-bold text-[#788596] uppercase tracking-widest block">Data Domain</span>
+                  <span className="text-[9px] font-mono font-bold text-[#172B45]">SECURE GLOBAL RELAY</span>
                </div>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-8 space-y-8">
             {article.image && article.image !== 'None' && (
-              <div className="relative aspect-video bg-[#F7F7F5] border border-[#E4E4E4] overflow-hidden shadow-sm group">
+              <div className="relative aspect-video bg-[#F0F8F2] border border-[#DDE8DF] overflow-hidden shadow-sm group">
                 <img 
                   src={article.image} 
                   alt={article.title}
@@ -157,23 +157,23 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
                 {article.description || "The requested summary for this market intelligence report is currently being synchronized. Access the full authoritative source below for immediate analysis."}
               </p>
               
-              <div className="mt-12 p-8 bg-white border-2 border-[#0A0A0A] space-y-6 relative">
-                <div className="absolute -top-3 left-6 px-3 bg-[#0A0A0A] text-white text-[9px] font-bold uppercase tracking-[0.2em]">
+              <div className="mt-12 p-8 bg-white border-2 border-[#172B45] space-y-6 relative">
+                <div className="absolute -top-3 left-6 px-3 bg-[#172B45] text-white text-[9px] font-bold uppercase tracking-[0.2em]">
                   Audit Trace
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[10px] text-[#6B7280] font-mono">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[10px] text-[#788596] font-mono">
                   <div className="space-y-1">
-                    <span className="block uppercase font-bold text-[#0A0A0A]">Intelligence Token</span>
+                    <span className="block uppercase font-bold text-[#172B45]">Intelligence Token</span>
                     <span className="break-all">{article.uuid}</span>
                   </div>
                   <div className="space-y-1">
-                    <span className="block uppercase font-bold text-[#0A0A0A]">Sync Timestamp</span>
+                    <span className="block uppercase font-bold text-[#172B45]">Sync Timestamp</span>
                     <span>{article.syncedAt || 'Real-time Synchronized'}</span>
                   </div>
                 </div>
-                <div className="pt-4 border-t border-[#E4E4E4] flex items-center gap-2">
-                   <ShieldCheck className="w-4 h-4 text-[#16835B]" />
-                   <span className="text-[9px] font-bold uppercase text-[#16835B]">Validated for high-precision trading</span>
+                <div className="pt-4 border-t border-[#DDE8DF] flex items-center gap-2">
+                   <ShieldCheck className="w-4 h-4 text-[#35B83A]" />
+                   <span className="text-[9px] font-bold uppercase text-[#35B83A]">Validated for high-precision trading</span>
                 </div>
               </div>
             </div>
@@ -181,18 +181,18 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
 
           {/* Sidebar Tools */}
           <div className="lg:col-span-4 space-y-6">
-            <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm space-y-6 border-t-4 border-t-[#0055FF]">
-              <div className="flex items-center space-x-2 text-[#0A0A0A]">
-                <BarChart2 className="w-4 h-4 text-[#0055FF]" />
+            <Card className="bg-white border-[#DDE8DF] p-6 shadow-sm space-y-6 border-t-4 border-t-[#35B83A]">
+              <div className="flex items-center space-x-2 text-[#172B45]">
+                <BarChart2 className="w-4 h-4 text-[#35B83A]" />
                 <h3 className="text-xs font-bold uppercase tracking-widest">Trade Context</h3>
               </div>
-              <p className="text-[11px] text-[#6B7280] leading-relaxed">
+              <p className="text-[11px] text-[#788596] leading-relaxed">
                 Significant headlines can trigger immediate volatility in synthetic and derivative sectors. Open the terminal to execute trades based on this report.
               </p>
-              <div className="pt-4 border-t border-[#F7F7F5]">
+              <div className="pt-4 border-t border-[#F0F8F2]">
                 <Link 
                   href="/terminal"
-                  className="w-full py-4 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-all flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-4 bg-[#172B45] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#35B83A] transition-all flex items-center justify-center gap-2 shadow-md"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Execute Analysis</span>
@@ -200,24 +200,24 @@ export default function NewsReportPage({ params }: { params: Promise<{ id: strin
               </div>
             </Card>
 
-            <Card className="bg-[#F7F7F5] border-[#E4E4E4] p-6 space-y-4 shadow-sm">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A]">Authoritative Proof</h3>
-              <p className="text-[10px] text-[#6B7280] leading-relaxed">
+            <Card className="bg-[#F0F8F2] border-[#DDE8DF] p-6 space-y-4 shadow-sm">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">Authoritative Proof</h3>
+              <p className="text-[10px] text-[#788596] leading-relaxed">
                 Review the complete documentation and raw evidence at the official publisher domain.
               </p>
               <Link 
                 href={article.url || '#'} 
                 target="_blank"
-                className="w-full flex items-center justify-center gap-2 py-3 border border-[#E4E4E4] bg-white text-[9px] font-bold text-[#0A0A0A] uppercase tracking-widest hover:bg-[#F7F7F5] transition-all"
+                className="w-full flex items-center justify-center gap-2 py-3 border border-[#DDE8DF] bg-white text-[9px] font-bold text-[#172B45] uppercase tracking-widest hover:bg-[#F0F8F2] transition-all"
               >
                 <span>External Source</span>
                 <ExternalLink className="w-3 h-3" />
               </Link>
             </Card>
 
-            <div className="p-4 bg-[#F7F7F5] border border-[#E4E4E4] flex items-start gap-3">
-               <ShieldCheck className="w-4 h-4 text-[#16835B] shrink-0" />
-               <p className="text-[9px] text-[#6B7280] uppercase font-bold leading-relaxed">
+            <div className="p-4 bg-[#F0F8F2] border border-[#DDE8DF] flex items-start gap-3">
+               <ShieldCheck className="w-4 h-4 text-[#35B83A] shrink-0" />
+               <p className="text-[9px] text-[#788596] uppercase font-bold leading-relaxed">
                   Deterministic Data Node verified. Report origin strictly audited for financial market relevance.
                </p>
             </div>

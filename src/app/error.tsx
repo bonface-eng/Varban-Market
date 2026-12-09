@@ -20,7 +20,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-[#F7F7F5]">
+    <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-[#F0F8F2]">
       <ErrorNode error={error} reset={reset} context="Root" />
     </div>
   );

@@ -81,10 +81,10 @@ export default function AdminKycApprovalsPage() {
 
   const getStatusBadge = (status?: string) => {
     switch (status) {
-      case "Pending": return "border-[#C9A227] text-[#C9A227] bg-[#C9A227]/5";
-      case "Verified": return "border-[#16835B] text-[#16835B] bg-[#16835B]/5";
-      case "Rejected": return "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5";
-      default: return "border-[#6B7280] text-[#6B7280] bg-[#F7F7F5]";
+      case "Pending": return "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]";
+      case "Verified": return "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]";
+      case "Rejected": return "border-[#F3D1D4] text-[#DC2626] bg-[#FDF2F3]";
+      default: return "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]";
     }
   };
 
@@ -92,16 +92,16 @@ export default function AdminKycApprovalsPage() {
     <AuthedLayout title="KYC Approvals" subtitle="Institutional Identity Verification Desk">
       <div className={cn("grid gap-6 items-start", inspectUser ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]" : "grid-cols-1")}>
       <div className="space-y-6 min-w-0">
-        {loadError && <div role="alert" className="border border-[#C43D3D]/30 bg-[#C43D3D]/5 p-3 text-xs text-[#C43D3D]">KYC queue unavailable: {loadError}</div>}
-        <Card className="p-4 bg-white border-[#E4E4E4] flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex gap-2 w-full md:w-auto">
+        {loadError && <div role="alert" className="rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] p-3 text-xs text-[#DC2626]">KYC queue unavailable: {loadError}</div>}
+        <Card className="p-4 bg-white border-[#DDE8DF] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2 w-full md:w-auto">
             {['All', 'Pending', 'Verified', 'Rejected'].map(f => (
               <button 
                 key={f} 
                 onClick={() => setActiveFilter(f)} 
                 className={cn(
-                  "flex-1 md:flex-none px-4 py-2 text-[10px] font-bold uppercase tracking-wider border transition-all", 
-                  activeFilter === f ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" : "text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5]"
+                  "flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold border transition-colors", 
+                  activeFilter === f ? "bg-[#35B83A] text-white border-[#35B83A]" : "text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8] hover:text-[#172B45]"
                 )}
               >
                 {f}
@@ -109,54 +109,54 @@ export default function AdminKycApprovalsPage() {
             ))}
           </div>
           <div className="relative max-w-sm w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
             <input 
               value={searchQuery} 
               onChange={e => setSearchQuery(e.target.value)} 
               placeholder="Filter entities..." 
-              className="w-full pl-10 pr-4 py-2 bg-[#F7F7F5] border border-[#E4E4E4] text-xs focus:outline-none focus:border-[#0A0A0A]" 
+              className="w-full rounded-lg pl-9 pr-4 py-2 bg-[#F7FBF8] border border-[#DDE8DF] text-xs text-[#172B45] focus:outline-none focus:border-[#35B83A]" 
             />
           </div>
         </Card>
 
-        <Card className="bg-white border-[#E4E4E4] overflow-hidden shadow-sm">
+        <Card className="bg-white border-[#DDE8DF] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead className="bg-[#F7F7F5] border-b border-[#E4E4E4] text-[9px] font-bold uppercase text-[#6B7280] tracking-widest">
+              <thead className="bg-[#F7FBF8] border-b border-[#DDE8DF] text-xs font-semibold text-[#788596]">
                 <tr>
-                  <th className="p-4">Entity Profile</th>
-                  <th className="p-4">Contact Domain</th>
-                  <th className="p-4 text-center">Audit Status</th>
+                  <th className="p-4">Entity profile</th>
+                  <th className="p-4">Contact email</th>
+                  <th className="p-4 text-center">Audit status</th>
                   <th className="p-4 text-center">Decision</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E4] text-xs">
+              <tbody className="divide-y divide-[#E7EFE8] text-xs">
                 {loading ? (
                   <tr>
                     <td colSpan={4} className="p-20 text-center">
-                      <Loader2 className="w-8 h-8 text-[#0055FF] animate-spin mx-auto mb-2" />
-                      <span className="text-[10px] font-bold uppercase text-[#6B7280]">Syncing Document Registry...</span>
+                      <Loader2 className="w-7 h-7 text-[#35B83A] animate-spin mx-auto mb-2" />
+                      <span className="text-xs font-medium text-[#788596]">Loading verification requests...</span>
                     </td>
                   </tr>
                 ) : filteredUsers.length === 0 ? (
-                  <tr><td colSpan={4} className="p-16 text-center text-[#6B7280] uppercase font-bold tracking-widest">No pending audits in current sector.</td></tr>
+                  <tr><td colSpan={4} className="p-16 text-center text-[#788596] text-sm">No verification requests match this filter.</td></tr>
                 ) : filteredUsers.map(u => (
-                  <tr key={u.id} className="hover:bg-[#F7F7F5] transition-colors">
+                  <tr key={u.id} className="hover:bg-[#F7FBF8] transition-colors">
                     <td className="p-4">
-                      <span className="font-bold block text-[#0A0A0A]">{u.full_name || "Unnamed Entity"}</span>
-                      {u.incomplete > 0 && <span className="text-[9px] font-bold uppercase text-[#C43D3D]">Profile incomplete</span>}
-                      <span className="text-[9px] text-[#6B7280] font-mono">{u.id.slice(0, 12).toUpperCase()}</span>
+                      <span className="font-semibold block text-[#172B45]">{u.full_name || "Unnamed Entity"}</span>
+                      {u.incomplete > 0 && <span className="text-[11px] font-medium text-[#DC2626] block">Profile incomplete</span>}
+                      <span className="text-[11px] text-[#788596] font-mono">{u.id.slice(0, 12).toUpperCase()}</span>
                     </td>
-                    <td className="p-4 font-mono text-[#6B7280] lowercase">{u.email}</td>
+                    <td className="p-4 font-mono text-[#788596] lowercase">{u.email}</td>
                     <td className="p-4 text-center">
-                      <span className={cn("px-2 py-0.5 border text-[9px] font-bold uppercase tracking-wider", getStatusBadge(u.verification_status))}>
+                      <span className={cn("inline-flex rounded-full px-2.5 py-0.5 border text-[11px] font-semibold", getStatusBadge(u.verification_status))}>
                         {u.verification_status || "Not Verified"}
                       </span>
                     </td>
                     <td className="p-4 text-center">
                       <button 
                         onClick={() => setInspectUser(u)} 
-                        className="text-[9px] font-bold uppercase tracking-widest text-[#0055FF] underline decoration-2 underline-offset-4"
+                        className="rounded-lg bg-[#E7F7E8] hover:bg-[#35B83A] hover:text-white px-3 py-1.5 text-xs font-semibold text-[#248F29] transition-colors"
                       >
                         Review Evidence
                       </button>

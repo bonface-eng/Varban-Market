@@ -14,7 +14,7 @@ import AdminSidebar from "./AdminSidebar";
 import ProfileDropdown from "./ProfileDropdown";
 import ProfileAvatar from "@/components/layout/ProfileAvatar";
 import LoadingOverlay from "@/components/shared/LoadingOverlay";
-import { Menu, Clock as ClockIcon } from "lucide-react";
+import { Menu, Clock as ClockIcon, ChevronDown, ArrowDownToLine } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useUser, useFirestore } from "@/firebase";
@@ -35,7 +35,6 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
 
   const { profile, profileLoading, mode: accountMode, setMode: setAccountMode, demoBalance, balance } = useAccountMode();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isDesktopSidebarExpanded, setIsDesktopSidebarExpanded] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
   const [currentTime, setCurrentTime] = useState("");
@@ -78,38 +77,55 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
 
   if (profileLoading) return <LoadingOverlay />;
 
+  const rawAccountId = String(profile?.accountId || profile?.account?.id || (user?.uid ? `VM${user.uid.slice(0, 8).toUpperCase()}` : "")).trim();
+  const shortAccountId = rawAccountId.length > 12 ? rawAccountId.slice(0, 12).toUpperCase() : rawAccountId;
+
   return (
-    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#0A0A0A]">
+    <div className="relative flex h-[100dvh] min-h-0 overflow-hidden bg-white text-[#172B45]">
       <DeviceSessionTracker user={user} />
       {!isAdminPath && <MobilePermissionAudit />}
 
-      <header className="h-16 border-b border-[#E4E4E4] bg-white flex items-center justify-between px-4 md:px-6 shrink-0 z-[200] shadow-sm relative">
-        <div className="flex items-center space-x-4">
-          <button
-            type="button"
-            aria-label={t("workspace.menu.openNavigation")}
-            aria-expanded={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="p-1.5 lg:hidden"
+      {!isAIWorkspace && (
+        <>
+          <div className="hidden w-60 shrink-0 lg:block" aria-hidden="true" />
+          <div
+            className="absolute inset-y-0 left-0 z-[300] hidden h-full w-60 overflow-hidden border-r border-[#DDE8DF] bg-white lg:block"
           >
-            <Menu className="w-5 h-5" />
-          </button>
-          <Link href="/client/dashboard" className="flex items-center gap-4">
-            <Image src="/assets/logo2.png" alt="Varban Markets" width={95} height={22} className="w-auto h-5 object-contain" priority />
-            <div className="h-6 w-px bg-[#E4E4E4] hidden md:block"></div>
-          </Link>
-          <div className="hidden md:block">
-            <h1 className="text-[10px] font-bold uppercase tracking-widest">{title}</h1>
-            {subtitle && <p className="text-[8px] text-[#6B7280] uppercase tracking-wider">{subtitle}</p>}
+            {isAdminPath ? (
+              <AdminSidebar expanded className="h-full w-full" />
+            ) : (
+              <AuthedSidebar expanded className="h-full w-full" />
+            )}
           </div>
-        </div>
+        </>
+      )}
 
-        <div className="flex items-center space-x-2 sm:space-x-4">
-          <div className="hidden lg:flex items-center bg-[#F7F7F5] border border-[#E4E4E4] p-1.5 px-4 space-x-4 rounded-xl">
-            <div className="relative flex items-center justify-center min-w-[100px]">
-              <ClockIcon className="w-3.5 h-3.5 text-[#0055FF] mr-2" />
-              <div className="relative flex items-center justify-center">
-                <span className="text-sm font-mono font-bold text-[#0A0A0A] tracking-tighter mr-1">{currentTime}</span>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between border-b border-[#DDE8DF] bg-white px-3 shadow-none sm:px-5 lg:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              aria-label={t("workspace.menu.openNavigation")}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="rounded-lg p-1.5 text-[#263445] transition hover:bg-[#F0F8F2] lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <Link href="/client/dashboard" className={cn("flex shrink-0 items-center gap-3", !isAIWorkspace && "lg:hidden")}>
+              <Image src="/assets/logo2.png" alt="Varban Markets" width={96} height={22} className="h-5 w-auto object-contain" priority />
+              <span className="hidden h-5 w-px bg-[#DDE8DF] sm:block" aria-hidden="true" />
+            </Link>
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-semibold tracking-tight text-[#172B45] sm:text-[17px]">{title}</h1>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <div className="hidden xl:flex items-center rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] px-3 py-1 space-x-3">
+              <div className="flex items-center gap-1.5">
+                <ClockIcon className="h-3.5 w-3.5 text-[#35B83A]" />
+                <span className="font-mono text-xs font-semibold text-[#172B45] tabular-nums">{currentTime}</span>
                 <AppSelect
                   value={activeTimezone}
                   onChange={async (e) => {
@@ -120,7 +136,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
                       }, { merge: true });
                     }
                   }}
-                  className="min-w-[112px] rounded-md border border-[#E4E7EC] bg-white px-2 py-1 text-[10px] font-semibold text-[#344054]"
+                  className="min-h-7 w-auto min-w-[96px] rounded-md border border-[#DDE8DF] bg-white px-2 py-0.5 text-[11px] font-medium text-[#263445]"
                 >
                   <option value="UTC-8">UTC -08:00 (PT)</option>
                   <option value="UTC-5">UTC -05:00 (ET)</option>
@@ -129,27 +145,22 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
                   <option value="UTC+8">UTC +08:00 (HKT)</option>
                 </AppSelect>
               </div>
-            </div>
 
-            <div className="w-px h-4 bg-[#E4E4E4]"></div>
+              <div className="h-4 w-px bg-[#DDE8DF]" />
 
-            <div className="relative flex items-center justify-center min-w-[70px]">
-              <div className="w-4 h-3 overflow-hidden rounded-sm mr-2 shrink-0 border border-black/5">
-                <img
-                  src={`https://flagcdn.io/w40/${LANGUAGE_FLAGS[locale]}.png`}
-                  alt={locale}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="relative flex items-center justify-center">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A] mr-1">
-                  {LANGUAGE_INITIALS[locale]}
-                </span>
+              <div className="flex items-center gap-1.5">
+                <div className="h-3 w-4 shrink-0 overflow-hidden rounded-xs border border-black/10">
+                  <img
+                    src={`https://flagcdn.com/w40/${LANGUAGE_FLAGS[locale]}.png`}
+                    alt={locale}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <AppSelect
                   value={locale}
                   aria-label={t("workspace.menu.selectLanguage")}
                   onChange={(e) => setLocale(e.target.value as LocaleCode)}
-                  className="w-[92px] border-0 bg-transparent px-1 py-1 text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A]"
+                  className="min-h-7 w-[86px] border-0 bg-transparent px-1 py-0.5 text-[11px] font-semibold text-[#172B45]"
                 >
                   {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
                     <option key={code} value={code}>{label}</option>
@@ -157,67 +168,58 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
                 </AppSelect>
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-col text-right">
-            <span className="text-[8px] font-bold text-[#6B7280] uppercase">{accountMode === "REAL" ? t("workspace.menu.live") : t("workspace.menu.demo")}</span>
-            <span className={cn("text-[11px] font-mono font-bold", accountMode === 'REAL' ? "text-[#16835B]" : "text-[#0055FF]")}>
-              ${formatNumber(balance, { minimumFractionDigits: 2 })}
-            </span>
-          </div>
-
-          {user && <NotificationCenter />}
-          <button
-            data-profile-trigger
-            aria-label="Account menu"
-            onClick={() => setIsProfileDropdownOpen(v => !v)}
-            className="h-10 w-10 rounded-full border-2 border-white bg-[#0B2A52] text-white flex items-center justify-center font-bold text-xs shadow-[0_0_0_1px_#D7E2F0] overflow-hidden"
-          >
-            <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
-          </button>
-
-          <ProfileDropdown
-            user={user}
-            profile={profile}
-            accountMode={accountMode}
-            demoBalance={demoBalance}
-            isOpen={isProfileDropdownOpen}
-            onClose={() => setIsProfileDropdownOpen(false)}
-            onSelectMode={setAccountMode}
-          />
-        </div>
-      </header>
-
-      <div className="flex min-h-0 flex-1 overflow-hidden relative">
-        {!isAIWorkspace && (
-          <>
-            <div className="hidden lg:block w-16 shrink-0" aria-hidden="true" />
-            <div
-              onMouseEnter={() => setIsDesktopSidebarExpanded(true)}
-              onMouseLeave={() => setIsDesktopSidebarExpanded(false)}
-              onFocusCapture={() => setIsDesktopSidebarExpanded(true)}
-              onBlurCapture={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                  setIsDesktopSidebarExpanded(false);
-                }
-              }}
-              className={cn(
-                "absolute inset-y-0 left-0 z-[300] hidden lg:block h-full overflow-hidden border-r border-[#E4E4E4] bg-white shadow-none transition-[width,box-shadow] duration-300 ease-out",
-                isDesktopSidebarExpanded
-                  ? "w-64 shadow-[12px_0_32px_rgba(10,10,10,0.12)]"
-                  : "w-16"
-              )}
+            <button
+              type="button"
+              onClick={() => setIsProfileDropdownOpen(v => !v)}
+              aria-label={`${t("workspace.menu.accountContext")}: ${accountMode === "REAL" ? t("workspace.menu.live") : t("workspace.menu.demo")}, $${formatNumber(balance, { minimumFractionDigits: 2 })}. ${t("workspace.menu.accountMenu")}`}
+              aria-expanded={isProfileDropdownOpen}
+              className="flex min-w-0 items-center gap-2.5 rounded-xl border border-[#DDE8DF] bg-white px-2.5 py-1.5 text-left transition hover:border-[#B9E2BD] hover:bg-[#F7FBF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A] sm:gap-3 sm:px-3.5"
             >
-              {isAdminPath ? (
-                <AdminSidebar expanded={isDesktopSidebarExpanded} className="h-full w-full" />
-              ) : (
-                <AuthedSidebar expanded={isDesktopSidebarExpanded} className="h-full w-full" />
-              )}
-            </div>
-          </>
-        )}
+              <span className="hidden h-7 items-center justify-center rounded-md bg-[#F0F8F2] px-2 text-[10px] font-semibold text-[#64748B] sm:flex">USD</span>
+              <span className="min-w-0">
+                <span className="block truncate text-[11px] font-medium leading-tight text-[#788596]">
+                  {accountMode === "REAL" ? t("workspace.menu.live") : t("workspace.menu.demo")}
+                  {shortAccountId ? ` · ${shortAccountId}` : ""}
+                </span>
+                <span className="mt-0.5 block truncate text-[13px] font-bold leading-tight text-[#172B45] tabular-nums">
+                  ${formatNumber(balance, { minimumFractionDigits: 2 })}
+                </span>
+              </span>
+              <ChevronDown aria-hidden="true" className="hidden h-3.5 w-3.5 shrink-0 text-[#788596] sm:block" />
+            </button>
 
-        <main ref={workspaceScrollRef} data-workspace-scroll className={cn("min-h-0 min-w-0 flex-1 bg-[#F7F7F5]", isAIWorkspace ? "overflow-hidden p-0" : "workspace-page-scroll overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-8")}>
+            <Link
+              href="/client/wallet?tab=deposit"
+              className="hidden h-10 items-center justify-center gap-1.5 rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white transition hover:bg-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A] focus-visible:ring-offset-2 sm:inline-flex"
+            >
+              <ArrowDownToLine aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{t("nav.deposit")}</span>
+            </Link>
+
+            {user && <NotificationCenter />}
+            <button
+              data-profile-trigger
+              aria-label="Account menu"
+              onClick={() => setIsProfileDropdownOpen(v => !v)}
+              className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#35B83A] text-xs font-semibold text-white shadow-none transition hover:bg-[#2CA331] hover:ring-2 hover:ring-[#35B83A]/25"
+            >
+              <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
+            </button>
+
+            <ProfileDropdown
+              user={user}
+              profile={profile}
+              accountMode={accountMode}
+              demoBalance={demoBalance}
+              isOpen={isProfileDropdownOpen}
+              onClose={() => setIsProfileDropdownOpen(false)}
+              onSelectMode={setAccountMode}
+            />
+          </div>
+        </header>
+
+        <main ref={workspaceScrollRef} data-workspace-scroll className={cn("min-h-0 min-w-0 flex-1 bg-[#F0F8F2]", isAIWorkspace ? "overflow-hidden p-0" : "workspace-page-scroll overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6 xl:p-7")}>
           <div data-workspace-content className={isAIWorkspace ? "h-full min-h-0 w-full max-w-none" : "mx-auto min-h-full w-full max-w-7xl"}>
             {children}
           </div>
@@ -226,8 +228,8 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
 
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[400] lg:hidden">
-          <div className="absolute inset-0 bg-[#0A0A0A]/60 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)}></div>
-          <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white animate-in slide-in-from-left duration-300">
+          <div className="absolute inset-0 bg-[#172B45]/50 backdrop-blur-[2px]" onClick={() => setIsMobileMenuOpen(false)}></div>
+          <div className="absolute left-0 top-0 bottom-0 w-[272px] border-r border-[#DDE8DF] bg-white animate-in slide-in-from-left duration-200">
             {isAdminPath ? (
               <AdminSidebar isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
             ) : (

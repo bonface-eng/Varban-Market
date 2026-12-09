@@ -33,16 +33,16 @@ export default function AdaptiveLayout({ children, title, subtitle, ownHeading =
   }
 
   if (ownHeading) {
-    return <div className="bg-[#F7F7F5] flex-grow text-[#0A0A0A]">{children}</div>;
+    return <div className="bg-[#F0F8F2] flex-grow text-[#172B45]">{children}</div>;
   }
 
   return (
-    <div className="bg-[#F7F7F5] flex-grow text-[#0A0A0A]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-        <header className="border-b border-[#E4E4E4] pb-6 mb-8">
-          <h1 className="text-2xl md:text-4xl font-bold uppercase tracking-tight">{title}</h1>
+    <div className="bg-[#F0F8F2] flex-grow text-[#172B45]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <header className="border-b border-[#DDE8DF] pb-5 mb-7">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#172B45]">{title}</h1>
           {subtitle && (
-            <p className="text-xs text-[#6B7280] mt-3 leading-relaxed max-w-3xl uppercase tracking-tight font-bold">{subtitle}</p>
+            <p className="text-sm text-[#788596] mt-2 leading-relaxed max-w-3xl">{subtitle}</p>
           )}
         </header>
         {children}

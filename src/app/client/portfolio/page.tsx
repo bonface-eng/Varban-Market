@@ -60,14 +60,14 @@ export default function PortfolioPage() {
   return (
     <AuthedLayout title={t("pages.portfolioTitle")}>
 
-      <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, index) => (
-          <Card key={index} className="bg-white border-[#E4E4E4] p-4 shadow-sm">
+          <Card key={index} className="bg-white border-[#DDE8DF] p-5">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280]">{stat.label}</span>
-              <stat.icon className="h-3.5 w-3.5 text-[#0055FF]" />
+              <span className="text-xs font-medium text-[#788596]">{stat.label}</span>
+              <stat.icon className="h-4 w-4 text-[#35B83A]" />
             </div>
-            <div className="text-xl font-mono font-bold">
+            <div className="text-xl font-bold text-[#172B45] tabular-nums">
               {profileLoading || positionsLoading ? <Skeleton className="h-7 w-28" /> :
                 typeof stat.value === "number" ? `${stat.prefix}${formatNumber(stat.value, { minimumFractionDigits: 2 })}` : stat.value}
             </div>
@@ -75,46 +75,46 @@ export default function PortfolioPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <Card className="border-[#E4E4E4] bg-white p-6 shadow-sm">
-          <div className="mb-5 border-b border-[#E4E4E4] pb-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider">{t("pages.assetAllocation")}</h3>
-            <p className="mt-1 text-xs text-[#6B7280]">{c(locale, "assetDistributionDesc")}</p>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <Card className="border-[#DDE8DF] bg-white p-5">
+          <div className="mb-5 border-b border-[#DDE8DF] pb-4">
+            <h3 className="text-sm font-semibold text-[#172B45]">{t("pages.assetAllocation")}</h3>
+            <p className="mt-0.5 text-xs text-[#788596]">{c(locale, "assetDistributionDesc")}</p>
           </div>
           {positionsLoading ? <div className="space-y-4">{[1, 2, 3].map(item => <Skeleton key={item} className="h-8 w-full" />)}</div>
-            : allocations.length === 0 ? <div className="flex h-48 items-center justify-center text-center text-xs text-[#6B7280]">{c(locale, "noContracts")}</div>
+            : allocations.length === 0 ? <div className="flex h-48 items-center justify-center text-center text-xs text-[#788596]">{c(locale, "noContracts")}</div>
             : <div className="space-y-5">
               {allocations.map(item => (
                 <div key={item.instrument}>
                   <div className="mb-2 flex items-center justify-between gap-3 text-xs">
-                    <span className="font-semibold text-[#344054]">{item.instrument}</span>
-                    <span className="shrink-0 font-mono text-[#667085]">${formatNumber(item.value, { minimumFractionDigits: 2 })} · {formatNumber(item.share, { maximumFractionDigits: 1 })}%</span>
+                    <span className="font-semibold text-[#263445]">{item.instrument}</span>
+                    <span className="shrink-0 font-mono text-[#788596]">${formatNumber(item.value, { minimumFractionDigits: 2 })} · {formatNumber(item.share, { maximumFractionDigits: 1 })}%</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-[#F2F4F7]">
-                    <div className="h-full rounded-full bg-[#0055FF]" style={{ width: `${Math.min(100, item.share)}%` }} />
+                  <div className="h-2 overflow-hidden rounded-full bg-[#F0F8F2]">
+                    <div className="h-full rounded-full bg-[#35B83A]" style={{ width: `${Math.min(100, item.share)}%` }} />
                   </div>
                 </div>
               ))}
-              <div className="border-t border-[#E4E4E4] pt-3 text-xs text-[#667085]">{t("pages.totalStake")}: <strong className="font-mono text-[#101828]">${formatNumber(openRisk, { minimumFractionDigits: 2 })}</strong></div>
+              <div className="border-t border-[#DDE8DF] pt-3 text-xs text-[#788596]">{t("pages.totalStake")}: <strong className="font-mono text-[#172B45]">${formatNumber(openRisk, { minimumFractionDigits: 2 })}</strong></div>
             </div>}
         </Card>
 
-        <Card className="border-[#E4E4E4] bg-white p-6 shadow-sm">
-          <div className="mb-5 border-b border-[#E4E4E4] pb-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider">{t("pages.performanceCurve")}</h3>
-            <p className="mt-1 text-xs text-[#6B7280]">{c(locale, "growthProgressDesc")}</p>
+        <Card className="border-[#DDE8DF] bg-white p-5">
+          <div className="mb-5 border-b border-[#DDE8DF] pb-4">
+            <h3 className="text-sm font-semibold text-[#172B45]">{t("pages.performanceCurve")}</h3>
+            <p className="mt-0.5 text-xs text-[#788596]">{c(locale, "growthProgressDesc")}</p>
           </div>
           {positionsLoading ? <Skeleton className="h-48 w-full" />
-            : performance.length < 2 ? <div className="flex h-48 items-center justify-center text-center text-xs text-[#6B7280]">{c(locale, "archiveEmpty")}</div>
+            : performance.length < 2 ? <div className="flex h-48 items-center justify-center text-center text-xs text-[#788596]">{c(locale, "archiveEmpty")}</div>
             : <div className="h-48 w-full">
               <svg viewBox="0 0 600 200" role="img" aria-label={c(locale, "growthProgress")} className="h-full w-full overflow-visible">
-                <line x1="12" y1="184" x2="588" y2="184" stroke="#E4E7EC" strokeWidth="1" />
-                <line x1="12" y1="100" x2="588" y2="100" stroke="#EEF0F3" strokeWidth="1" strokeDasharray="4 4" />
-                <polyline points={chartPoints} fill="none" stroke="#0055FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                <line x1="12" y1="184" x2="588" y2="184" stroke="#DDE8DF" strokeWidth="1" />
+                <line x1="12" y1="100" x2="588" y2="100" stroke="#E7EFE8" strokeWidth="1" strokeDasharray="4 4" />
+                <polyline points={chartPoints} fill="none" stroke="#35B83A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <div className="mt-2 flex items-center justify-between text-[10px] text-[#667085]">
+              <div className="mt-2 flex items-center justify-between text-xs text-[#788596]">
                 <span>{c(locale, "historyTitle")}</span>
-                <span className="font-mono font-semibold text-[#101828]">{performance[performance.length - 1] < 0 ? "-" : "+"}${formatNumber(Math.abs(performance[performance.length - 1]), { minimumFractionDigits: 2 })}</span>
+                <span className="font-mono font-semibold text-[#172B45]">{performance[performance.length - 1] < 0 ? "-" : "+"}${formatNumber(Math.abs(performance[performance.length - 1]), { minimumFractionDigits: 2 })}</span>
               </div>
             </div>}
         </Card>

@@ -18,17 +18,17 @@ export default function RegistrationTermsConsent({ onChange, showReminder = fals
   };
 
   return (
-    <section className="space-y-2.5 border-t border-[#E4E4E4] pt-4" aria-label="Legal terms acceptance">
+    <section className="space-y-2.5 border-t border-[#DDE8DF] pt-4" aria-label="Legal terms acceptance">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A]">Legal agreement</p>
-        <Link href="/terms" className="text-[11px] font-semibold text-[#0055FF] underline underline-offset-2 hover:text-[#003DB8]">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">Legal agreement</p>
+        <Link href="/terms" className="text-[11px] font-semibold text-[#35B83A] underline underline-offset-2 hover:text-[#003DB8]">
           View legal documents
         </Link>
       </div>
-      <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#E4E4E4] bg-white p-3 transition-colors hover:border-[#AEB9CC]">
+      <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#DDE8DF] bg-white p-3 transition-colors hover:border-[#AEB9CC]">
         <input type="checkbox" checked={checked} onChange={event => handleChange(event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#0055FF]" aria-label="I agree to the legal documents" />
-        <span className="text-[11px] leading-snug text-[#344054]">
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#35B83A]" aria-label="I agree to the legal documents" />
+        <span className="text-[11px] leading-snug text-[#263445]">
           I have read and agree to the Terms of Service and the applicable legal policies.
         </span>
       </label>

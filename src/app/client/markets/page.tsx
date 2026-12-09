@@ -30,16 +30,16 @@ export default function ClientMarketsPage() {
             <Link
               key={tool.href}
               href={tool.href}
-              className="group flex items-center justify-between gap-4 p-4 bg-white border border-[#E4E4E4] hover:border-[#0055FF] transition-colors"
+              className="group flex items-center justify-between gap-4 p-4 bg-white border border-[#DDE8DF] hover:border-[#35B83A] transition-colors"
             >
               <div className="flex items-center gap-3">
-                <tool.icon className="w-4 h-4 text-[#0055FF]" />
+                <tool.icon className="w-4 h-4 text-[#35B83A]" />
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A] block">{tool.label}</span>
-                  <span className="text-[9px] font-bold uppercase tracking-tight text-[#6B7280]">{tool.text}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] block">{tool.label}</span>
+                  <span className="text-[9px] font-bold uppercase tracking-tight text-[#788596]">{tool.text}</span>
                 </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#6B7280] group-hover:text-[#0055FF] transition-colors" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#788596] group-hover:text-[#35B83A] transition-colors" />
             </Link>
           ))}
         </div>

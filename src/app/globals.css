@@ -25,51 +25,55 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --color-brand-black: #0A0A0A;
-  --color-brand-charcoal: #141414;
-  --color-brand-border: #E4E4E4;
-  --color-brand-muted: #6B7280;
-  --color-brand-green: #16835B;
-  --color-brand-red: #C43D3D;
-  --color-brand-blue: #0055FF;
+  --color-brand-black: #172B45;
+  --color-brand-charcoal: #263445;
+  --color-brand-border: #DDE8DF;
+  --color-brand-muted: #788596;
+  --color-brand-green: #35B83A;
+  --color-brand-red: #DC2626;
+  --color-brand-accent: #35B83A;
   --color-brand-white: #FFFFFF;
-  --color-brand-offwhite: #F7F7F5;
+  --color-brand-offwhite: #F0F8F2;
 
   /* Varban institutional UI tokens */
-  --vm-primary: #0A0A0A;
-  --vm-primary-hover: #141414;
-  --vm-accent: #0055FF;
-  --vm-accent-hover: #0044CC;
+  --vm-primary: #172B45;
+  --vm-primary-hover: #263445;
+  --vm-text: #263445;
+  --vm-accent: #35B83A;
+  --vm-accent-hover: #2CA331;
+  --vm-accent-soft: #E7F7E8;
+  --vm-accent-ink: #248F29;
   --vm-surface: #FFFFFF;
-  --vm-surface-muted: #F7F7F5;
-  --vm-border: #E4E4E4;
-  --vm-text-muted: #6B7280;
-  --vm-success: #16835B;
-  --vm-danger: #C43D3D;
+  --vm-surface-muted: #F0F8F2;
+  --vm-border: #DDE8DF;
+  --vm-text-muted: #788596;
+  --vm-success: #35B83A;
+  --vm-warning: #F59E0B;
+  --vm-danger: #DC2626;
 }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 135 33% 96%;
+    --foreground: 214 50% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 213 29% 21%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 45.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --radius: 1rem;
+    --popover-foreground: 213 29% 21%;
+    --primary: 122 55% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 135 33% 96%;
+    --secondary-foreground: 214 50% 18%;
+    --muted: 135 28% 95%;
+    --muted-foreground: 214 14% 53%;
+    --accent: 124 56% 94%;
+    --accent-foreground: 123 60% 35%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 131 20% 89%;
+    --input: 131 20% 89%;
+    --ring: 122 55% 46%;
+    --radius: 0.75rem;
   }
 
   * {
@@ -99,11 +103,11 @@
 
 @layer components {
   .btn-institutional-primary {
-    @apply inline-flex items-center justify-center bg-[#0A0A0A] text-white font-bold text-[10px] uppercase tracking-widest px-6 py-3.5 transition-all border border-[#0A0A0A] hover:bg-[#0055FF] hover:border-[#0055FF] rounded-xl disabled:opacity-40;
+    @apply inline-flex items-center justify-center bg-[#35B83A] text-white font-semibold text-xs px-5 py-2.5 transition-colors border border-[#35B83A] hover:bg-[#2CA331] hover:border-[#2CA331] rounded-lg disabled:opacity-40;
   }
   
   .btn-institutional-secondary {
-    @apply inline-flex items-center justify-center bg-white text-[#0A0A0A] font-bold text-[10px] uppercase tracking-widest px-6 py-3.5 transition-all border border-[#E4E4E4] hover:bg-[#F7F7F5] rounded-xl disabled:opacity-40;
+    @apply inline-flex items-center justify-center bg-white text-[#172B45] font-semibold text-xs px-5 py-2.5 transition-colors border border-[#DDE8DF] hover:bg-[#F0F8F2] rounded-lg disabled:opacity-40;
   }
 }
 
@@ -116,14 +120,14 @@ button, input, textarea, select { border-radius: 0.75rem; }
 /* Unified institutional controls. Directional trade controls are explicitly excluded. */
 @layer components {
   .btn-institutional-primary {
-    background-color: var(--vm-primary);
-    border-color: var(--vm-primary);
+    background-color: var(--vm-accent);
+    border-color: var(--vm-accent);
     color: #FFFFFF;
   }
   .btn-institutional-primary:hover:not(:disabled),
   .btn-institutional-primary:focus-visible {
-    background-color: var(--vm-primary-hover);
-    border-color: var(--vm-primary-hover);
+    background-color: var(--vm-accent-hover);
+    border-color: var(--vm-accent-hover);
     color: #FFFFFF;
   }
   .btn-institutional-secondary:hover:not(:disabled),

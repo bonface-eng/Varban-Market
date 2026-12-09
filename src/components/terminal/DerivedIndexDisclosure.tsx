@@ -11,11 +11,11 @@ export default function DerivedIndexDisclosure({ symbol, source }: DerivedIndexD
   if (!isVolatilityIndex) return null;
 
   return (
-    <details className="border-y border-[#E4E7EC] bg-[#F8FAFC] px-3 py-2 text-[#475467]">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-[10px] font-semibold text-[#344054]">
-        <Info className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+    <details className="border-y border-[#DDE8DF] bg-[#F7FBF7] px-3 py-2 text-[#263445]">
+      <summary className="flex cursor-pointer list-none items-center gap-2 text-[10px] font-semibold text-[#263445]">
+        <Info className="h-3.5 w-3.5 shrink-0 text-[#788596]" />
         Volatility index information and third-party rights
-        <span className="ml-auto text-[9px] font-normal text-[#667085]">Read disclosure</span>
+        <span className="ml-auto text-[9px] font-normal text-[#788596]">Read disclosure</span>
       </summary>
       <div className="space-y-2 py-2 text-[10px] leading-5">
         <p>{symbol} is a synthetic volatility instrument offered within the Varban Markets platform. It is not the Cboe Volatility Index (VIX), is not calculated using the Cboe VIX methodology, and must not be represented as a Cboe index or benchmark.</p>

@@ -27,8 +27,8 @@ import {
 import { cn } from "@/app/lib/utils";
 import { authFetch } from "@/app/lib/auth-fetch";
 
-const labelCls = "text-[9px] font-bold uppercase tracking-widest text-[#6B7280] block mb-1.5";
-const inputCls = "w-full text-xs px-3 py-2.5 bg-[#F7F7F5] border border-[#E4E4E4] rounded-none focus:outline-none focus:border-[#0A0A0A]";
+const labelCls = "text-xs font-semibold text-[#263445] block mb-1.5";
+const inputCls = "w-full text-sm px-3 py-2 bg-[#F7FBF8] border border-[#DDE8DF] rounded-lg focus:outline-none focus:border-[#35B83A]";
 
 type Notice = { kind: "ok" | "error"; text: string } | null;
 
@@ -44,8 +44,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function OfficeFields({ title, value, onChange }: { title: string; value: Office; onChange: (o: Office) => void }) {
   const set = (k: keyof Office) => (e: React.ChangeEvent<HTMLInputElement>) => onChange({ ...value, [k]: e.target.value });
   return (
-    <div className="space-y-3 p-4 border border-[#E4E4E4] bg-white">
-      <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A]">{title}</h4>
+    <div className="space-y-3 p-4 border border-[#DDE8DF] bg-white">
+      <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">{title}</h4>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Country"><input className={inputCls} value={value.country} onChange={set("country")} /></Field>
         <Field label="City"><input className={inputCls} value={value.city} onChange={set("city")} /></Field>
@@ -213,7 +213,7 @@ export default function AdminCertificatesPage() {
 
   const noticeBox = (n: Notice) =>
     n && (
-      <p role="status" className={cn("text-[10px] font-bold uppercase tracking-tight p-3 border", n.kind === "ok" ? "text-[#16835B] border-[#16835B] bg-[#16835B]/5" : "text-[#C43D3D] border-[#C43D3D] bg-[#FCF1F1]")}>
+      <p role="status" className={cn("text-[10px] font-bold uppercase tracking-tight p-3 border", n.kind === "ok" ? "text-[#35B83A] border-[#35B83A] bg-[#35B83A]/5" : "text-[#C43D3D] border-[#C43D3D] bg-[#FCF1F1]")}>
         {n.text}
       </p>
     );
@@ -222,11 +222,11 @@ export default function AdminCertificatesPage() {
     <AuthedLayout title="Certificates & Company" subtitle="Publish company details and regulatory certificates to the public site">
       <div className="max-w-5xl mx-auto space-y-6 pb-20">
         {/* COMPANY PROFILE */}
-        <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm space-y-6">
-          <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 flex items-center text-[#0A0A0A]">
-            <Building2 className="w-3.5 h-3.5 mr-2 text-[#0055FF]" /> Company profile
+        <Card className="bg-white border-[#DDE8DF] p-6 shadow-sm space-y-6">
+          <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#DDE8DF] pb-3 flex items-center text-[#172B45]">
+            <Building2 className="w-3.5 h-3.5 mr-2 text-[#35B83A]" /> Company profile
           </h3>
-          <p className="text-[11px] text-[#6B7280] leading-relaxed">
+          <p className="text-[11px] text-[#788596] leading-relaxed">
             Registration and regulator lines appear on the public site only when filled in. Enter exactly what appears on your official
             documents, and leave a field empty if it does not apply.
           </p>
@@ -245,16 +245,16 @@ export default function AdminCertificatesPage() {
           <button
             onClick={saveCompany}
             disabled={savingCompany || !db}
-            className="inline-flex items-center gap-2 bg-[#0A0A0A] text-white px-6 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#35B83A] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2CA331] transition-colors disabled:opacity-50"
           >
             {savingCompany ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />} Publish company profile
           </button>
         </Card>
 
         {/* UPLOAD */}
-        <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm space-y-6">
-          <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 flex items-center text-[#0A0A0A]">
-            <Upload className="w-3.5 h-3.5 mr-2 text-[#16835B]" /> Upload a certificate
+        <Card className="bg-white border-[#DDE8DF] p-6 space-y-6">
+          <h3 className="text-sm font-semibold border-b border-[#DDE8DF] pb-3 flex items-center text-[#172B45]">
+            <Upload className="w-4 h-4 mr-2 text-[#35B83A]" /> Upload a certificate
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Title *"><input className={inputCls} placeholder="Certificate of Incorporation" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
@@ -263,66 +263,66 @@ export default function AdminCertificatesPage() {
             <Field label="Reference number"><input className={inputCls} value={form.referenceNumber} onChange={(e) => setForm({ ...form, referenceNumber: e.target.value })} /></Field>
             <Field label="Issue date"><input type="date" className={inputCls} value={form.issuedAt} onChange={(e) => setForm({ ...form, issuedAt: e.target.value })} /></Field>
             <Field label="File (PDF, PNG, JPG, WebP · max 10 MB) *">
-              <input type="file" accept=".pdf,image/png,image/jpeg,image/webp" className={cn(inputCls, "file:mr-3 file:border-0 file:bg-[#0A0A0A] file:text-white file:text-[10px] file:font-bold file:uppercase file:px-3 file:py-1.5")} onChange={(e) => onPickFile(e.target.files?.[0] || null)} />
+              <input type="file" accept=".pdf,image/png,image/jpeg,image/webp" className={cn(inputCls, "file:mr-3 file:rounded-md file:border-0 file:bg-[#172B45] file:text-white file:text-xs file:font-semibold file:px-3 file:py-1")} onChange={(e) => onPickFile(e.target.files?.[0] || null)} />
             </Field>
           </div>
           {noticeBox(certNotice)}
           <button
             onClick={uploadCertificate}
             disabled={uploading || !file || !db || !user}
-            className="inline-flex items-center gap-2 bg-[#0055FF] text-white px-6 py-3 text-[10px] font-bold uppercase tracking-widest hover:bg-[#0044cc] transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#35B83A] text-white px-5 py-2.5 text-xs font-semibold hover:bg-[#2CA331] transition-colors disabled:opacity-50"
           >
             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />} Upload as draft
           </button>
         </Card>
 
         {/* LIST */}
-        <Card className="bg-white border-[#E4E4E4] p-6 shadow-sm space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#E4E4E4] pb-3 flex items-center text-[#0A0A0A]">
-            <FileCheck className="w-3.5 h-3.5 mr-2 text-[#0055FF]" /> Certificates ({certificates.length})
+        <Card className="bg-white border-[#DDE8DF] p-6 shadow-sm space-y-4">
+          <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#DDE8DF] pb-3 flex items-center text-[#172B45]">
+            <FileCheck className="w-3.5 h-3.5 mr-2 text-[#35B83A]" /> Certificates ({certificates.length})
           </h3>
-          {certLoading && <p className="text-[11px] text-[#6B7280]">Loading…</p>}
+          {certLoading && <p className="text-[11px] text-[#788596]">Loading…</p>}
           {!certLoading && certificates.length === 0 && (
-            <p className="text-[11px] text-[#6B7280]">No certificates uploaded yet.</p>
+            <p className="text-[11px] text-[#788596]">No certificates uploaded yet.</p>
           )}
           <ul className="space-y-3">
             {certificates.map((c) => (
-              <li key={c.id} className="p-4 border border-[#E4E4E4] bg-[#F7F7F5] flex flex-col md:flex-row md:items-center gap-4 justify-between">
+              <li key={c.id} className="p-4 border border-[#DDE8DF] bg-[#F0F8F2] flex flex-col md:flex-row md:items-center gap-4 justify-between">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-[#0A0A0A]">{c.title}</span>
-                    <span className={cn("text-[8px] font-bold uppercase px-2 py-0.5 border", c.visible ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : "border-[#6B7280] text-[#6B7280] bg-white")}>
+                    <span className="text-xs font-bold text-[#172B45]">{c.title}</span>
+                    <span className={cn("text-[8px] font-bold uppercase px-2 py-0.5 border", c.visible ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-[#788596] text-[#788596] bg-white")}>
                       {c.visible ? "Published" : "Draft"}
                     </span>
                   </div>
-                  <p className="text-[10px] text-[#6B7280] mt-1">
+                  <p className="text-[10px] text-[#788596] mt-1">
                     {[c.issuer, c.jurisdiction, c.referenceNumber && `Ref ${c.referenceNumber}`, c.issuedAt].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <label className="flex items-center gap-1 text-[9px] font-bold uppercase text-[#6B7280]">
+                  <label className="flex items-center gap-1 text-[9px] font-bold uppercase text-[#788596]">
                     Order
                     <input
                       type="number"
                       defaultValue={c.order ?? 0}
                       onBlur={(e) => setOrder(c, parseInt(e.target.value, 10))}
-                      className="w-14 text-xs px-2 py-1.5 bg-white border border-[#E4E4E4] rounded-none"
+                      className="w-16 text-xs px-2 py-1.5 bg-white border border-[#DDE8DF] rounded-lg"
                     />
                   </label>
-                  <a href={certificateFileUrl(c.storageKey)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-3 py-2 text-[9px] font-bold uppercase border border-[#E4E4E4] bg-white hover:border-[#0A0A0A]">
-                    <ExternalLink className="w-3 h-3" /> View
+                  <a href={certificateFileUrl(c.storageKey)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-[#DDE8DF] bg-white hover:bg-[#F7FBF8]">
+                    <ExternalLink className="w-3.5 h-3.5" /> View
                   </a>
-                  <button onClick={() => toggleVisible(c)} className="inline-flex items-center gap-1 px-3 py-2 text-[9px] font-bold uppercase border border-[#E4E4E4] bg-white hover:border-[#0A0A0A]">
-                    {c.visible ? <><EyeOff className="w-3 h-3" /> Hide</> : <><Eye className="w-3 h-3" /> Publish</>}
+                  <button onClick={() => toggleVisible(c)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-[#DDE8DF] bg-white hover:bg-[#F7FBF8]">
+                    {c.visible ? <><EyeOff className="w-3.5 h-3.5" /> Hide</> : <><Eye className="w-3.5 h-3.5" /> Publish</>}
                   </button>
                   {confirmDeleteId === c.id ? (
                     <>
-                      <button onClick={() => removeCertificate(c)} className="px-3 py-2 text-[9px] font-bold uppercase bg-[#C43D3D] text-white">Confirm delete</button>
-                      <button onClick={() => setConfirmDeleteId(null)} className="px-3 py-2 text-[9px] font-bold uppercase border border-[#E4E4E4] bg-white">Cancel</button>
+                      <button onClick={() => removeCertificate(c)} className="px-3 py-2 rounded-lg text-xs font-semibold bg-[#DC2626] text-white hover:bg-[#B91C1C]">Confirm delete</button>
+                      <button onClick={() => setConfirmDeleteId(null)} className="px-3 py-2 rounded-lg text-xs font-semibold border border-[#DDE8DF] bg-white">Cancel</button>
                     </>
                   ) : (
-                    <button onClick={() => setConfirmDeleteId(c.id)} className="inline-flex items-center gap-1 px-3 py-2 text-[9px] font-bold uppercase border border-[#E4E4E4] bg-white text-[#C43D3D] hover:border-[#C43D3D]">
-                      <Trash2 className="w-3 h-3" /> Delete
+                    <button onClick={() => setConfirmDeleteId(c.id)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-[#F3D1D4] bg-[#FDF2F3] text-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors">
+                      <Trash2 className="w-3.5 h-3.5" /> Delete
                     </button>
                   )}
                 </div>

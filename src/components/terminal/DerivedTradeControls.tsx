@@ -310,39 +310,39 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
   const selectedActionSide = pendingSide && availableSides.includes(pendingSide) ? pendingSide : availableSides[0];
 
   return (
-    <div className={cn("relative flex h-full min-h-0 w-full max-w-full min-w-0 flex-col overflow-hidden", isDark ? "bg-[#0A0A0A] text-white" : "bg-white text-[#0A0A0A]") }>
+    <div className={cn("relative flex h-full min-h-0 w-full max-w-full min-w-0 flex-col overflow-hidden", isDark ? "bg-[#172B45] text-white" : "bg-white text-[#172B45]") }>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain touch-pan-y p-3 pb-4 space-y-4 [scrollbar-width:thin]">
         
         {/* TRADE TYPE */}
         {showTypeSelector && <div className="space-y-2">
-          <label htmlFor="derived-trade-type" className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.2em] block">Trade type</label>
+          <label htmlFor="derived-trade-type" className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">Trade type</label>
           <div className="relative">
             <AppSelect
               id="derived-trade-type"
               value={activeType}
               disabled={accountMode === "REAL" && (catalogueLoading || availableTypes.length === 0)}
               onChange={event => { setActiveType(event.target.value as ContractType); setPendingSide(null); }}
-              className="w-full min-w-0 appearance-none rounded-xl border border-[#D0D5DD] bg-[#F7F7F5] px-3 py-2.5 pr-10 text-sm font-semibold text-[#101828] outline-none transition focus:border-[#0055FF] focus:ring-2 focus:ring-[#0055FF]/15"
+              className="w-full min-w-0 appearance-none rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] px-3 py-2.5 pr-10 text-sm font-semibold text-[#172B45] outline-none transition focus:border-[#2D7D34] focus:ring-2 focus:ring-[#2D7D34]/15"
             >
               {availableTypes.map(type => (
                 <option key={type.id} value={type.id}>{type.label}</option>
               ))}
             </AppSelect>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#667085]">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#788596]">
               <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
           </div>
-          <p className="text-[10px] leading-4 text-[#667085]">Choose the contract type to update the available trade options and quote.</p>
+          <p className="text-[10px] leading-4 text-[#788596]">Choose the contract type to update the available trade options and quote.</p>
         </div>}
 
         {/* DIGIT SELECTOR (Matches/Differs, Over/Under) */}
         {activeRules.needsDigit && (
           <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="flex items-center gap-2 mb-1">
-              <Hash className="w-3 h-3 text-[#0055FF]" />
-              <label className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.2em] block">{c(locale, "targetDigit")}</label>
+              <Hash className="w-3 h-3 text-[#2D7D34]" />
+              <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">{c(locale, "targetDigit")}</label>
             </div>
             <div className="grid grid-cols-5 gap-1">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => (
@@ -352,8 +352,8 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
                   className={cn(
                     "py-2.5 font-mono font-bold border transition-all rounded-lg text-xs",
                     selectedDigit === d 
-                      ? "bg-[#0055FF] border-[#0055FF] text-white shadow-md" 
-                      : "bg-[#F7F7F5] border-[#E4E4E4] text-[#0A0A0A] hover:border-[#0055FF]/50"
+                      ? "bg-[#2D7D34] border-[#2D7D34] text-white shadow-md" 
+                      : "bg-[#F0F8F2] border-[#DDE8DF] text-[#172B45] hover:border-[#2D7D34]/50"
                   )}
                 >
                   {d}
@@ -365,15 +365,15 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
 
         {/* DURATION */}
         <div className="space-y-2">
-          <label className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.2em] block">{c(locale, "duration")}</label>
-          <div className="flex gap-1 p-1 bg-[#F7F7F5] border border-[#E4E4E4] rounded-lg">
+          <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">{c(locale, "duration")}</label>
+          <div className="flex gap-1 p-1 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg">
             {availableUnits.map(u => (
               <button 
                 key={u.id} 
                 onClick={() => { setUnit(u.id); setDuration(u.min); }} 
                 className={cn(
                   'flex-1 py-1.5 text-[8px] font-bold uppercase rounded-md transition-all', 
-                  unit === u.id ? 'bg-white text-[#0055FF] shadow-sm' : 'text-[#6B7280]'
+                  unit === u.id ? 'bg-white text-[#2D7D34] shadow-sm' : 'text-[#788596]'
                 )}
               >
                 {u.label}
@@ -381,71 +381,71 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => setDuration(d => Math.max(durationRange.min, d - 1))} className="p-3 bg-[#F7F7F5] border border-[#E4E4E4] rounded-lg hover:bg-[#F0F0F0]"><Minus className="w-3.5 h-3.5" /></button>
-            <div className="flex-grow p-3 bg-[#F7F7F5] border border-[#E4E4E4] text-center font-mono font-bold text-sm rounded-lg">
+            <button onClick={() => setDuration(d => Math.max(durationRange.min, d - 1))} className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg hover:bg-[#F0F0F0]"><Minus className="w-3.5 h-3.5" /></button>
+            <div className="flex-grow p-3 bg-[#F0F8F2] border border-[#DDE8DF] text-center font-mono font-bold text-sm rounded-lg">
               {duration} {durationRange.label}
             </div>
-            <button onClick={() => setDuration(d => Math.min(durationRange.max, d + 1))} className="p-3 bg-[#F7F7F5] border border-[#E4E4E4] rounded-lg hover:bg-[#F0F0F0]"><Plus className="w-3.5 h-3.5" /></button>
+            <button onClick={() => setDuration(d => Math.min(durationRange.max, d + 1))} className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg hover:bg-[#F0F0F0]"><Plus className="w-3.5 h-3.5" /></button>
           </div>
         </div>
 
         {/* STAKE */}
         <div className="space-y-2">
           <div className="flex justify-between items-baseline">
-            <label className="text-[9px] font-bold text-[#6B7280] uppercase tracking-[0.2em]">{c(locale, "stakeUsd")}</label>
-            <span className="text-[8px] font-bold text-[#6B7280] uppercase opacity-50">BAL: ${formatNumber(balance)}</span>
+            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em]">{c(locale, "stakeUsd")}</label>
+            <span className="text-[8px] font-bold text-[#788596] uppercase opacity-50">BAL: ${formatNumber(balance)}</span>
           </div>
           <input 
             type="number" 
             value={stake} 
             onChange={e => setStake(Number(e.target.value))} 
-            className="w-full min-w-0 rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 text-center font-mono text-lg font-bold outline-none focus:border-[#0055FF]"
+            className="w-full min-w-0 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] p-3 text-center font-mono text-lg font-bold outline-none focus:border-[#2D7D34]"
           />
         </div>
 
         {/* LIVE PRICE + SERVER QUOTE */}
-        <div className="w-full min-w-0 rounded-xl border border-[#E4E4E4] bg-[#F7F7F5] p-3 space-y-2.5">
+        <div className="w-full min-w-0 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[8px] font-bold uppercase tracking-widest text-[#667085]">Derived price feed</p>
-              <p className="mt-1 font-mono text-base font-bold text-[#101828]">
+              <p className="text-[8px] font-bold uppercase tracking-widest text-[#788596]">Derived price feed</p>
+              <p className="mt-1 font-mono text-base font-bold text-[#172B45]">
                 {livePrice !== null && Number.isFinite(livePrice) ? livePrice.toFixed(2) : 'Waiting for tick'}
               </p>
             </div>
-            <span className={cn("rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wide", livePrice !== null && Number.isFinite(livePrice) ? "border-[#ABEFC6] bg-[#ECFDF3] text-[#027A48]" : "border-[#E4E7EC] bg-white text-[#667085]")}>
+            <span className={cn("rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wide", livePrice !== null && Number.isFinite(livePrice) ? "border-[#ABEFC6] bg-[#EAF7EB] text-[#2D7D34]" : "border-[#DDE8DF] bg-white text-[#788596]")}>
               {livePrice !== null && Number.isFinite(livePrice) ? "Engine connected" : "No live price"}
             </span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#6B7280]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
             <span>{accountMode === 'REAL' ? 'Provider quote' : 'House edge · server quote'}</span>
             <span>{isQuoteLoading ? '…' : accountMode === 'REAL' ? 'DERIV' : houseEdgePercent.toFixed(2) + '%'}</span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#6B7280]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
             <span>Gross multiplier</span>
-            <span className="font-mono text-[#101828]">{isQuoteLoading || !quote ? '…' : multiplier.toFixed(2) + '×'}</span>
+            <span className="font-mono text-[#172B45]">{isQuoteLoading || !quote ? '…' : multiplier.toFixed(2) + '×'}</span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#6B7280]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
             <span>{c(locale, "potentialProfit")}</span>
-            <span className="text-[#16835B]">{isQuoteLoading || !quote ? '…' : '+' + formatNumber(potentialProfit)}</span>
+            <span className="text-[#2D7D34]">{isQuoteLoading || !quote ? '…' : '+' + formatNumber(potentialProfit)}</span>
           </div>
-          <div className="flex justify-between items-baseline border-t border-[#E4E4E4] pt-2">
-            <span className="text-[10px] font-bold uppercase text-[#101828]">{c(locale, "totalPayout")}</span>
-            <span className="text-lg font-mono font-bold text-[#101828]">{isQuoteLoading || !quote ? '…' : '$' + formatNumber(potentialPayout)}</span>
+          <div className="flex justify-between items-baseline border-t border-[#DDE8DF] pt-2">
+            <span className="text-[10px] font-bold uppercase text-[#172B45]">{c(locale, "totalPayout")}</span>
+            <span className="text-lg font-mono font-bold text-[#172B45]">{isQuoteLoading || !quote ? '…' : '$' + formatNumber(potentialPayout)}</span>
           </div>
         </div>
 
         {/* Readiness Checklist */}
-        {problem && <p role="status" className="text-[10px] leading-4 text-[#667085]">{problem.message || problem.label}</p>}
+        {problem && <p role="status" className="text-[10px] leading-4 text-[#788596]">{problem.message || problem.label}</p>}
 
         {message && (
-          <div className={cn('p-3 text-[9px] font-bold uppercase border flex items-center gap-2 rounded-lg', message.kind === 'error' ? 'bg-[#C43D3D]/10 border-[#C43D3D] text-[#C43D3D]' : 'bg-[#16835B]/10 border-[#16835B] text-[#16835B]')}>
+          <div className={cn('p-3 text-[9px] font-bold uppercase border flex items-center gap-2 rounded-lg', message.kind === 'error' ? 'bg-[#C43D3D]/10 border-[#C43D3D] text-[#C43D3D]' : 'bg-[#2D7D34]/10 border-[#2D7D34] text-[#2D7D34]')}>
             <AlertCircle className="w-3 h-3 shrink-0" />
             <span>{message.text}</span>
           </div>
         )}
       </div>
 
-      <div className="shrink-0 border-t border-[#E4E4E4] bg-white">
+      <div className="shrink-0 border-t border-[#DDE8DF] bg-white">
         {accountMode === 'REAL' && !live.ready && (
           <div className="max-h-[24dvh] overflow-y-auto overscroll-y-contain touch-pan-y px-3 pt-2 [scrollbar-width:thin]">
             <LiveAccessPanel market="derived" status={live.status} loading={live.loading} error={live.error} onOptIn={live.setOptIn} />
@@ -459,7 +459,7 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
             onClick={() => selectedActionSide && handleFire(selectedActionSide)}
             className={cn(
               "w-full min-h-11 rounded-xl border-0 py-3 text-white text-xs font-bold uppercase tracking-wider transition-all disabled:cursor-not-allowed disabled:opacity-50",
-              selectedActionSide && isGreen(selectedActionSide) ? "bg-[#16835B] hover:bg-[#147a54]" : "bg-[#C43D3D] hover:bg-[#a13232]"
+              selectedActionSide && isGreen(selectedActionSide) ? "bg-[#2D7D34] hover:bg-[#147a54]" : "bg-[#C43D3D] hover:bg-[#a13232]"
             )}
           >
             Review {selectedActionSide?.replaceAll('_', ' ') || 'contract'}

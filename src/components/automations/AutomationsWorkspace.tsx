@@ -68,8 +68,8 @@ const DEFAULT_SETTINGS = {
   updatedAt: Date.now(),
 };
 
-const fieldClass = 'w-full rounded-lg border border-[#D8DDE5] bg-white px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#0055FF] focus:ring-2 focus:ring-[#0055FF]/10';
-const labelClass = 'mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#667085]';
+const fieldClass = 'w-full rounded-lg border border-[#D8DDE5] bg-white px-3 py-2.5 text-sm text-[#172B45] outline-none focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/10';
+const labelClass = 'mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]';
 
 export default function AutomationsWorkspace() {
   const { locale } = useTranslation();
@@ -440,10 +440,10 @@ export default function AutomationsWorkspace() {
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-[#E4E7EC] bg-[#F9FAFB] px-4 py-2.5 text-[11px] text-[#475467]"><span>Real wallet balance: <strong className="tabular-nums text-[#101828]">USD {walletBalance.toFixed(2)}</strong></span><span>All {AUTOMATION_TEMPLATES.length} strategies unlocked</span></div>
-          <div className="flex flex-wrap gap-1 border-t border-[#E4E7EC] bg-white p-2">
+          <div className="flex items-center justify-between gap-3 border-t border-[#DDE8DF] bg-[#F7FBF7] px-4 py-2.5 text-[11px] text-[#263445]"><span>Real wallet balance: <strong className="tabular-nums text-[#172B45]">USD {walletBalance.toFixed(2)}</strong></span><span>All {AUTOMATION_TEMPLATES.length} strategies unlocked</span></div>
+          <div className="flex flex-wrap gap-1 border-t border-[#DDE8DF] bg-white p-2">
             {tabs.map(item => (
-              <button key={item.id} type="button" onClick={() => { setTab(item.id); setNotice(''); setError(''); }} className={cn('rounded-lg px-4 py-2.5 text-xs font-semibold transition', tab === item.id ? 'bg-[#111827] text-white' : 'text-[#667085] hover:bg-[#F2F4F7] hover:text-[#101828]')}>
+              <button key={item.id} type="button" onClick={() => { setTab(item.id); setNotice(''); setError(''); }} className={cn('rounded-lg px-4 py-2.5 text-xs font-semibold transition', tab === item.id ? 'bg-[#172B45] text-white' : 'text-[#788596] hover:bg-[#F0F8F2] hover:text-[#172B45]')}>
                 {item.label}
                 {item.id === 'manage' && <span className="ml-2 rounded-full bg-white/15 px-1.5 py-0.5 text-[10px]">{automations.length}</span>}
               </button>
@@ -458,56 +458,56 @@ export default function AutomationsWorkspace() {
           <div className="space-y-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-[#101828]">{tx("Strategy library")}</h2>
-                <p className="mt-1 text-xs text-[#667085]">{tx("24 configurable templates. Live signals use the active terminal feed; historical tests use the configured OHLC provider.")}</p>
+                <h2 className="text-lg font-semibold text-[#172B45]">{tx("Strategy library")}</h2>
+                <p className="mt-1 text-xs text-[#788596]">{tx("24 configurable templates. Live signals use the active terminal feed; historical tests use the configured OHLC provider.")}</p>
               </div>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder={tx("Search strategies…")} className="w-full rounded-lg border border-[#D8DDE5] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#0055FF] lg:max-w-xs" />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder={tx("Search strategies…")} className="w-full rounded-lg border border-[#D8DDE5] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#35B83A] lg:max-w-xs" />
             </div>
             <div className="flex flex-wrap gap-2">
-              {categories.map(item => <button key={item} type="button" onClick={() => setCategory(item)} className={cn('rounded-full border px-3 py-2 text-[11px] font-semibold', category === item ? 'border-[#111827] bg-[#111827] text-white' : 'border-[#E4E7EC] bg-white text-[#667085] hover:border-[#98A2B3]')}>{item}</button>)}
-              <AppSelect value={marketFilter} onChange={e => setMarketFilter(e.target.value as any)} className="rounded-full border border-[#E4E7EC] bg-white px-3 py-2 text-[11px] font-semibold text-[#475467]">
+              {categories.map(item => <button key={item} type="button" onClick={() => setCategory(item)} className={cn('rounded-full border px-3 py-2 text-[11px] font-semibold', category === item ? 'border-[#172B45] bg-[#172B45] text-white' : 'border-[#DDE8DF] bg-white text-[#788596] hover:border-[#788596]')}>{item}</button>)}
+              <AppSelect value={marketFilter} onChange={e => setMarketFilter(e.target.value as any)} className="rounded-full border border-[#DDE8DF] bg-white px-3 py-2 text-[11px] font-semibold text-[#263445]">
                 <option value="all">{tx("All terminals")}</option><option value="standard">{tx("Markets Terminal")}</option><option value="derived">{tx("Derived Terminal")}</option>
               </AppSelect>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {filteredTemplates.map(template => (
-                <Card key={template.id} className="flex flex-col rounded-xl border-[#E4E7EC] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#B7C8E8] hover:shadow-md">
+                <Card key={template.id} className="flex flex-col rounded-xl border-[#DDE8DF] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#B7C8E8] hover:shadow-md">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-[#F2F4F7] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#475467]">{template.category}</span>
-                    <span className={cn('text-[10px] font-semibold', template.complexity === 'Low' ? 'text-[#16835B]' : template.complexity === 'High' ? 'text-[#B54708]' : 'text-[#667085]')}>{template.complexity} complexity</span>
+                    <span className="rounded-full bg-[#F0F8F2] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#263445]">{template.category}</span>
+                    <span className={cn('text-[10px] font-semibold', template.complexity === 'Low' ? 'text-[#35B83A]' : template.complexity === 'High' ? 'text-[#B54708]' : 'text-[#788596]')}>{template.complexity} complexity</span>
                   </div>
-                  <h3 className="mt-4 text-sm font-semibold text-[#101828]">{template.name}</h3>
-                  <p className="mt-2 min-h-[60px] text-xs leading-5 text-[#667085]">{template.description}</p>
+                  <h3 className="mt-4 text-sm font-semibold text-[#172B45]">{template.name}</h3>
+                  <p className="mt-2 min-h-[60px] text-xs leading-5 text-[#788596]">{template.description}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
-                    {template.markets.map(market => <span key={market} className="rounded-md border border-[#E4E7EC] px-2 py-1 text-[9px] font-medium text-[#475467]">{market === 'standard' ? tx("Markets Terminal") : tx("Derived Terminal")}</span>)}
+                    {template.markets.map(market => <span key={market} className="rounded-md border border-[#DDE8DF] px-2 py-1 text-[9px] font-medium text-[#263445]">{market === 'standard' ? tx("Markets Terminal") : tx("Derived Terminal")}</span>)}
                   </div>
-                  <button type="button" onClick={() => openCreate(template)} className="mt-5 min-h-10 w-full rounded-lg bg-[#111827] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#293548]">{tx("Configure automation")}</button>
+                  <button type="button" onClick={() => openCreate(template)} className="mt-5 min-h-10 w-full rounded-lg bg-[#172B45] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#293548]">{tx("Configure automation")}</button>
                 </Card>
               ))}
             </div>
-            {filteredTemplates.length === 0 && <div className="rounded-xl border border-dashed border-[#D0D5DD] bg-white p-12 text-center text-sm text-[#667085]">{tx("No strategies match these filters.")}</div>}
+            {filteredTemplates.length === 0 && <div className="rounded-xl border border-dashed border-[#DDE8DF] bg-white p-12 text-center text-sm text-[#788596]">{tx("No strategies match these filters.")}</div>}
           </div>
         )}
 
         {tab === 'manage' && (
           <section className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <div><h2 className="text-lg font-semibold text-[#101828]">{tx("Your automations")}</h2><p className="mt-1 text-xs text-[#667085]">{tx("Edit rules, pause execution or create a separate copy.")}</p></div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#667085]">{tx("Background mode can run across client pages when enabled in Settings")}</p>
+              <div><h2 className="text-lg font-semibold text-[#172B45]">{tx("Your automations")}</h2><p className="mt-1 text-xs text-[#788596]">{tx("Edit rules, pause execution or create a separate copy.")}</p></div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#788596]">{tx("Background mode can run across client pages when enabled in Settings")}</p>
             </div>
-            {loading ? <p className="py-10 text-center text-sm text-[#667085]">{tx("Loading automations…")}</p> : automations.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D0D5DD] bg-white p-12 text-center"><h3 className="text-sm font-semibold text-[#101828]">{tx("No automations configured")}</h3><p className="mt-2 text-xs text-[#667085]">{tx("Choose a strategy from the marketplace to create your first automation.")}</p><button onClick={() => setTab('discover')} className="mt-4 rounded-lg bg-[#111827] px-4 py-2.5 text-xs font-semibold text-white">{tx("Browse strategies")}</button></div>
+            {loading ? <p className="py-10 text-center text-sm text-[#788596]">{tx("Loading automations…")}</p> : automations.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-[#DDE8DF] bg-white p-12 text-center"><h3 className="text-sm font-semibold text-[#172B45]">{tx("No automations configured")}</h3><p className="mt-2 text-xs text-[#788596]">{tx("Choose a strategy from the marketplace to create your first automation.")}</p><button onClick={() => setTab('discover')} className="mt-4 rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white">{tx("Browse strategies")}</button></div>
             ) : automations.map(automation => (
-              <div key={automation.id} className="grid gap-4 rounded-xl border border-[#E4E7EC] bg-white p-5 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center">
+              <div key={automation.id} className="grid gap-4 rounded-xl border border-[#DDE8DF] bg-white p-5 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-semibold text-[#101828]">{automation.name}</h3><span className={cn('rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider', automation.enabled ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-[#F2F4F7] text-[#667085]')}>{automation.enabled ? (settings.enabled ? tx("Enabled") : 'Master paused') : 'Paused'}</span><span className="text-[10px] text-[#667085]">{automation.lastStatus ? `Latest status: ${automation.lastStatus}` : 'No runs yet'}</span></div>
-                  <p className="mt-1 text-xs text-[#667085]">{automation.symbol} · {automation.marketType === 'derived' ? tx("Derived Terminal") : tx("Markets Terminal")} · Base stake ${automation.stake} · Next stake ${Number(automation.nextStake || automation.stake || 0).toFixed(2)} · Max {automation.maxDailyRuns} runs/day</p><p className="mt-1 text-[10px] text-[#667085]">Daily loss ${Number(automation.dailyLossAmount || 0).toFixed(2)} / ${Number(automation.maxDailyLoss || 50).toFixed(2)} · Martingale {automation.martingaleEnabled ? `step ${Number(automation.martingaleStep || 0)} of ${Number(automation.maxMartingaleSteps || 3)}` : 'off'}</p>
+                  <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-semibold text-[#172B45]">{automation.name}</h3><span className={cn('rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider', automation.enabled ? 'bg-[#EAF7EB] text-[#35B83A]' : 'bg-[#F0F8F2] text-[#788596]')}>{automation.enabled ? (settings.enabled ? tx("Enabled") : 'Master paused') : 'Paused'}</span><span className="text-[10px] text-[#788596]">{automation.lastStatus ? `Latest status: ${automation.lastStatus}` : 'No runs yet'}</span></div>
+                  <p className="mt-1 text-xs text-[#788596]">{automation.symbol} · {automation.marketType === 'derived' ? tx("Derived Terminal") : tx("Markets Terminal")} · Base stake ${automation.stake} · Next stake ${Number(automation.nextStake || automation.stake || 0).toFixed(2)} · Max {automation.maxDailyRuns} runs/day</p><p className="mt-1 text-[10px] text-[#788596]">Daily loss ${Number(automation.dailyLossAmount || 0).toFixed(2)} / ${Number(automation.maxDailyLoss || 50).toFixed(2)} · Martingale {automation.martingaleEnabled ? `step ${Number(automation.martingaleStep || 0)} of ${Number(automation.maxMartingaleSteps || 3)}` : 'off'}</p>
                   {automation.lastError && <p className="mt-2 text-[11px] text-[#B42318]">{automation.lastError}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button onClick={() => toggleAutomation(automation)} className={cn('rounded-lg px-3 py-2 text-[11px] font-semibold', automation.enabled ? 'border border-[#D0D5DD] text-[#344054]' : 'bg-[#111827] text-white')}>{automation.enabled ? tx("Pause") : tx("Enable")}</button>
-                  <button onClick={() => openEdit(automation)} className="rounded-lg border border-[#D0D5DD] px-3 py-2 text-[11px] font-semibold text-[#344054]">{tx("Edit")}</button>
-                  <button onClick={() => duplicateAutomation(automation)} className="rounded-lg border border-[#D0D5DD] px-3 py-2 text-[11px] font-semibold text-[#344054]">{tx("Duplicate")}</button>
+                  <button onClick={() => toggleAutomation(automation)} className={cn('rounded-lg px-3 py-2 text-[11px] font-semibold', automation.enabled ? 'border border-[#DDE8DF] text-[#263445]' : 'bg-[#172B45] text-white')}>{automation.enabled ? tx("Pause") : tx("Enable")}</button>
+                  <button onClick={() => openEdit(automation)} className="rounded-lg border border-[#DDE8DF] px-3 py-2 text-[11px] font-semibold text-[#263445]">{tx("Edit")}</button>
+                  <button onClick={() => duplicateAutomation(automation)} className="rounded-lg border border-[#DDE8DF] px-3 py-2 text-[11px] font-semibold text-[#263445]">{tx("Duplicate")}</button>
                   <button onClick={() => removeAutomation(automation)} className="rounded-lg border border-[#F0CACA] px-3 py-2 text-[11px] font-semibold text-[#B42318]">{tx("Delete")}</button>
                 </div>
               </div>
@@ -516,10 +516,10 @@ export default function AutomationsWorkspace() {
         )}
 
         {tab === 'history' && (
-          <section className="overflow-hidden rounded-xl border border-[#E4E7EC] bg-white shadow-sm">
-            <div className="border-b border-[#E4E7EC] p-3"><h2 className="text-lg font-semibold text-[#101828]">{tx("Execution history")}</h2><p className="mt-1 text-xs text-[#667085]">{tx("Every automation signal and demo order attempt is recorded here.")}</p></div>
-            {runs.length === 0 ? <p className="p-12 text-center text-sm text-[#667085]">{tx("No execution records yet. Signals will appear when an enabled automation meets its conditions.")}</p> : (
-              <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-[#F9FAFB] text-[10px] uppercase tracking-wider text-[#667085]"><tr>{['Time','Automation','Market','Signal','Stake','Status','Details'].map(label => <th key={label} className="px-4 py-3 font-semibold">{label}</th>)}</tr></thead><tbody>{runs.slice(0,100).map(run => <tr key={run.id} className="border-t border-[#F0F2F5]"><td className="px-4 py-3 text-[#667085]">{run.createdAt ? new Date(run.createdAt).toLocaleString() : '—'}</td><td className="px-4 py-3 font-semibold text-[#101828]">{run.automationName}</td><td className="px-4 py-3 text-[#475467]">{run.symbol} · {run.marketType}</td><td className="px-4 py-3 font-semibold">{run.signal}</td><td className="px-4 py-3 tabular-nums">{run.stake}</td><td className="px-4 py-3"><span className={cn('rounded-full px-2 py-1 text-[9px] font-bold uppercase', run.status === 'success' ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-[#FEF3F2] text-[#B42318]')}>{run.status}</span></td><td className="max-w-[260px] px-4 py-3 text-[#667085]">{run.message || '—'}</td></tr>)}</tbody></table></div>
+          <section className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white shadow-sm">
+            <div className="border-b border-[#DDE8DF] p-3"><h2 className="text-lg font-semibold text-[#172B45]">{tx("Execution history")}</h2><p className="mt-1 text-xs text-[#788596]">{tx("Every automation signal and demo order attempt is recorded here.")}</p></div>
+            {runs.length === 0 ? <p className="p-12 text-center text-sm text-[#788596]">{tx("No execution records yet. Signals will appear when an enabled automation meets its conditions.")}</p> : (
+              <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs"><thead className="bg-[#F7FBF7] text-[10px] uppercase tracking-wider text-[#788596]"><tr>{['Time','Automation','Market','Signal','Stake','Status','Details'].map(label => <th key={label} className="px-4 py-3 font-semibold">{label}</th>)}</tr></thead><tbody>{runs.slice(0,100).map(run => <tr key={run.id} className="border-t border-[#F0F2F5]"><td className="px-4 py-3 text-[#788596]">{run.createdAt ? new Date(run.createdAt).toLocaleString() : '—'}</td><td className="px-4 py-3 font-semibold text-[#172B45]">{run.automationName}</td><td className="px-4 py-3 text-[#263445]">{run.symbol} · {run.marketType}</td><td className="px-4 py-3 font-semibold">{run.signal}</td><td className="px-4 py-3 tabular-nums">{run.stake}</td><td className="px-4 py-3"><span className={cn('rounded-full px-2 py-1 text-[9px] font-bold uppercase', run.status === 'success' ? 'bg-[#EAF7EB] text-[#35B83A]' : 'bg-[#FEF3F2] text-[#B42318]')}>{run.status}</span></td><td className="max-w-[260px] px-4 py-3 text-[#788596]">{run.message || '—'}</td></tr>)}</tbody></table></div>
             )}
           </section>
         )}
@@ -527,23 +527,23 @@ export default function AutomationsWorkspace() {
         {tab === 'backtest' && <div className="space-y-6"><AutomationBacktest automations={automations} /><DerivedAutomationBacktest automations={automations} records={records} /></div>}
 
         {tab === 'settings' && (
-          <section className="max-w-3xl space-y-5 rounded-xl border border-[#E4E7EC] bg-white p-6 shadow-sm">
-            <div><h2 className="text-lg font-semibold text-[#101828]">{tx("Automation settings")}</h2><p className="mt-1 text-xs leading-5 text-[#667085]">{tx("These limits apply to the demo automation runner on both trading terminals.")}</p><p className="mt-2 text-xs font-semibold text-[#344054]">Account-wide attempts today: {globalRunsToday} / {Number(settings.maxDailyRuns || 10)} · Daily loss: $ {Number(settings.dailyLossAmount || 0).toFixed(2)} / $ {Number(settings.maxDailyLoss || 250).toFixed(2)}</p></div>
-            <label className="flex items-start justify-between gap-4 rounded-lg border border-[#E4E7EC] p-4"><span><span className="block text-sm font-semibold text-[#101828]">{tx("Automation engine")}</span><span className="mt-1 block text-xs text-[#667085]">{tx("Master switch for all your enabled automations.")}</span></span><input type="checkbox" checked={Boolean(settings.enabled)} onChange={e => setSettings((s: any) => ({ ...s, enabled: e.target.checked }))} className="mt-1 h-4 w-4 accent-[#111827]" /></label>
-            <label className="flex items-start justify-between gap-4 rounded-lg border border-[#E4E7EC] p-4"><span><span className="block text-sm font-semibold text-[#101828]">{tx("Run while navigating")}</span><span className="mt-1 block text-xs leading-5 text-[#667085]">{tx("Keep demo automations evaluating prices while you visit other client pages. This requires this browser session to remain open; it is not a server-side 24/7 worker.")}</span></span><input type="checkbox" checked={Boolean(settings.backgroundEnabled)} onChange={e => setSettings((s: any) => ({ ...s, backgroundEnabled: e.target.checked }))} className="mt-1 h-4 w-4 accent-[#111827]" /></label>
+          <section className="max-w-3xl space-y-5 rounded-xl border border-[#DDE8DF] bg-white p-6 shadow-sm">
+            <div><h2 className="text-lg font-semibold text-[#172B45]">{tx("Automation settings")}</h2><p className="mt-1 text-xs leading-5 text-[#788596]">{tx("These limits apply to the demo automation runner on both trading terminals.")}</p><p className="mt-2 text-xs font-semibold text-[#263445]">Account-wide attempts today: {globalRunsToday} / {Number(settings.maxDailyRuns || 10)} · Daily loss: $ {Number(settings.dailyLossAmount || 0).toFixed(2)} / $ {Number(settings.maxDailyLoss || 250).toFixed(2)}</p></div>
+            <label className="flex items-start justify-between gap-4 rounded-lg border border-[#DDE8DF] p-4"><span><span className="block text-sm font-semibold text-[#172B45]">{tx("Automation engine")}</span><span className="mt-1 block text-xs text-[#788596]">{tx("Master switch for all your enabled automations.")}</span></span><input type="checkbox" checked={Boolean(settings.enabled)} onChange={e => setSettings((s: any) => ({ ...s, enabled: e.target.checked }))} className="mt-1 h-4 w-4 accent-[#172B45]" /></label>
+            <label className="flex items-start justify-between gap-4 rounded-lg border border-[#DDE8DF] p-4"><span><span className="block text-sm font-semibold text-[#172B45]">{tx("Run while navigating")}</span><span className="mt-1 block text-xs leading-5 text-[#788596]">{tx("Keep demo automations evaluating prices while you visit other client pages. This requires this browser session to remain open; it is not a server-side 24/7 worker.")}</span></span><input type="checkbox" checked={Boolean(settings.backgroundEnabled)} onChange={e => setSettings((s: any) => ({ ...s, backgroundEnabled: e.target.checked }))} className="mt-1 h-4 w-4 accent-[#172B45]" /></label>
             <div className="grid gap-4 sm:grid-cols-3">
               <label><span className={labelClass}>{tx("Maximum stake (USD)")}</span><input type="number" min="1" max="5000" value={settings.maxStake} onChange={e => setSettings((s: any) => ({ ...s, maxStake: Number(e.target.value) }))} className={fieldClass} /></label>
               <label><span className={labelClass}>{tx("Maximum runs / day")}</span><input type="number" min="1" max="100" value={settings.maxDailyRuns} onChange={e => setSettings((s: any) => ({ ...s, maxDailyRuns: Number(e.target.value) }))} className={fieldClass} /></label>
               <label><span className={labelClass}>{tx("Maximum daily loss (USD)")}</span><input type="number" min="0" max="5000" value={settings.maxDailyLoss} onChange={e => setSettings((s: any) => ({ ...s, maxDailyLoss: Number(e.target.value) }))} className={fieldClass} /></label>
               <label><span className={labelClass}>{tx("Cooldown (seconds)")}</span><input type="number" min="10" max="86400" value={settings.cooldownSeconds} onChange={e => setSettings((s: any) => ({ ...s, cooldownSeconds: Number(e.target.value) }))} className={fieldClass} /></label>
             </div>
-            <div className="space-y-3 rounded-lg bg-[#F8FAFC] p-4">
-              <label className="flex items-center justify-between gap-4 text-xs text-[#344054]"><span>{tx("Notify when an automation submits a demo order")}</span><input type="checkbox" checked={Boolean(settings.notifyOnRun)} onChange={e => setSettings((s: any) => ({ ...s, notifyOnRun: e.target.checked }))} className="h-4 w-4 accent-[#111827]" /></label>
-              <label className="flex items-center justify-between gap-4 text-xs text-[#344054]"><span>{tx("Notify when an execution fails")}</span><input type="checkbox" checked={Boolean(settings.notifyOnFailure)} onChange={e => setSettings((s: any) => ({ ...s, notifyOnFailure: e.target.checked }))} className="h-4 w-4 accent-[#111827]" /></label>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E7EC] pt-3"><span className="text-[10px] text-[#667085]">Browser notifications: {notificationPermission}</span><button type="button" onClick={async () => { if (!('Notification' in window)) { setError('This browser does not support notifications.'); return; } const permission = await Notification.requestPermission(); setNotificationPermission(permission); }} className="rounded-md border border-[#D0D5DD] px-3 py-2 text-[10px] font-semibold text-[#344054]">{tx("Enable browser notifications")}</button></div>
-              <p className="text-[10px] leading-5 text-[#667085]">{tx("Automations execute across both Live and Demo accounts based on your active terminal mode.")}</p>
+            <div className="space-y-3 rounded-lg bg-[#F7FBF7] p-4">
+              <label className="flex items-center justify-between gap-4 text-xs text-[#263445]"><span>{tx("Notify when an automation submits a demo order")}</span><input type="checkbox" checked={Boolean(settings.notifyOnRun)} onChange={e => setSettings((s: any) => ({ ...s, notifyOnRun: e.target.checked }))} className="h-4 w-4 accent-[#172B45]" /></label>
+              <label className="flex items-center justify-between gap-4 text-xs text-[#263445]"><span>{tx("Notify when an execution fails")}</span><input type="checkbox" checked={Boolean(settings.notifyOnFailure)} onChange={e => setSettings((s: any) => ({ ...s, notifyOnFailure: e.target.checked }))} className="h-4 w-4 accent-[#172B45]" /></label>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDE8DF] pt-3"><span className="text-[10px] text-[#788596]">Browser notifications: {notificationPermission}</span><button type="button" onClick={async () => { if (!('Notification' in window)) { setError('This browser does not support notifications.'); return; } const permission = await Notification.requestPermission(); setNotificationPermission(permission); }} className="rounded-md border border-[#DDE8DF] px-3 py-2 text-[10px] font-semibold text-[#263445]">{tx("Enable browser notifications")}</button></div>
+              <p className="text-[10px] leading-5 text-[#788596]">{tx("Automations execute across both Live and Demo accounts based on your active terminal mode.")}</p>
             </div>
-            <button onClick={saveSettings} disabled={saving} className="min-h-11 rounded-lg bg-[#111827] px-6 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save settings'}</button>
+            <button onClick={saveSettings} disabled={saving} className="min-h-11 rounded-lg bg-[#172B45] px-6 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save settings'}</button>
           </section>
         )}
       </div>
@@ -552,25 +552,25 @@ export default function AutomationsWorkspace() {
         const selected = AUTOMATION_TEMPLATES.find(item => item.id === selectedPurchaseTemplate);
         const price = Number(automationPrices[selectedPurchaseTemplate]?.priceUsd || 0);
         return (
-          <div className="fixed inset-0 z-[700] flex items-end justify-center bg-[#101828]/60 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="automation-payment-title">
+          <div className="fixed inset-0 z-[700] flex items-end justify-center bg-[#172B45]/60 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="automation-payment-title">
             <button type="button" aria-label="Close payment options" className="absolute inset-0" onClick={() => setSelectedPurchaseTemplate(null)} />
-            <section className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-[#E4E7EC] bg-white shadow-2xl sm:rounded-2xl">
-              <div className="flex items-start justify-between border-b border-[#E4E7EC] p-5">
-                <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#0055FF]">Secure checkout</p><h2 id="automation-payment-title" className="mt-1 text-lg font-semibold text-[#101828]">Choose payment method</h2><p className="mt-1 text-xs text-[#667085]">{selected?.name || 'Automation strategy'} · USD {price.toFixed(2)}</p></div>
-                <button type="button" onClick={() => setSelectedPurchaseTemplate(null)} className="rounded-lg border border-[#D0D5DD] px-3 py-2 text-xs font-semibold text-[#475467]">Close</button>
+            <section className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-[#DDE8DF] bg-white shadow-2xl sm:rounded-2xl">
+              <div className="flex items-start justify-between border-b border-[#DDE8DF] p-5">
+                <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#35B83A]">Secure checkout</p><h2 id="automation-payment-title" className="mt-1 text-lg font-semibold text-[#172B45]">Choose payment method</h2><p className="mt-1 text-xs text-[#788596]">{selected?.name || 'Automation strategy'} · USD {price.toFixed(2)}</p></div>
+                <button type="button" onClick={() => setSelectedPurchaseTemplate(null)} className="rounded-lg border border-[#DDE8DF] px-3 py-2 text-xs font-semibold text-[#263445]">Close</button>
               </div>
               <div className="space-y-3 p-5">
-                <button type="button" onClick={() => { const id = selectedPurchaseTemplate; setSelectedPurchaseTemplate(null); void purchaseAutomation(id); }} disabled={purchasingTemplate === selectedPurchaseTemplate || walletBalance < price} className="flex min-h-16 w-full items-center justify-between rounded-xl border border-[#D0D5DD] p-4 text-left hover:border-[#101828] disabled:cursor-not-allowed disabled:opacity-50">
-                  <span><span className="block text-sm font-semibold text-[#101828]">Varban wallet balance</span><span className="mt-1 block text-[11px] text-[#667085]">Available USD {walletBalance.toFixed(2)} · charged only after server-side confirmation</span></span>
-                  <span className="text-xs font-bold text-[#101828]">{purchasingTemplate === selectedPurchaseTemplate ? 'Processing…' : walletBalance >= price ? 'Pay now' : 'Insufficient'}</span>
+                <button type="button" onClick={() => { const id = selectedPurchaseTemplate; setSelectedPurchaseTemplate(null); void purchaseAutomation(id); }} disabled={purchasingTemplate === selectedPurchaseTemplate || walletBalance < price} className="flex min-h-16 w-full items-center justify-between rounded-xl border border-[#DDE8DF] p-4 text-left hover:border-[#172B45] disabled:cursor-not-allowed disabled:opacity-50">
+                  <span><span className="block text-sm font-semibold text-[#172B45]">Varban wallet balance</span><span className="mt-1 block text-[11px] text-[#788596]">Available USD {walletBalance.toFixed(2)} · charged only after server-side confirmation</span></span>
+                  <span className="text-xs font-bold text-[#172B45]">{purchasingTemplate === selectedPurchaseTemplate ? 'Processing…' : walletBalance >= price ? 'Pay now' : 'Insufficient'}</span>
                 </button>
-                <Link href="/client/wallet?tab=deposit&method=mpesa" onClick={() => setSelectedPurchaseTemplate(null)} className="flex min-h-16 items-center justify-between rounded-xl border border-[#D0D5DD] p-4 hover:border-[#16835B]">
-                  <span><span className="block text-sm font-semibold text-[#101828]">M-PESA</span><span className="mt-1 block text-[11px] text-[#667085]">Top up your wallet with a Safaricom STK prompt, then complete purchase.</span></span><span className="text-xs font-bold text-[#16835B]">Continue</span>
+                <Link href="/client/wallet?tab=deposit&method=mpesa" onClick={() => setSelectedPurchaseTemplate(null)} className="flex min-h-16 items-center justify-between rounded-xl border border-[#DDE8DF] p-4 hover:border-[#35B83A]">
+                  <span><span className="block text-sm font-semibold text-[#172B45]">M-PESA</span><span className="mt-1 block text-[11px] text-[#788596]">Top up your wallet with a Safaricom STK prompt, then complete purchase.</span></span><span className="text-xs font-bold text-[#35B83A]">Continue</span>
                 </Link>
-                <Link href="/client/wallet?tab=deposit&method=crypto" onClick={() => setSelectedPurchaseTemplate(null)} className="flex min-h-16 items-center justify-between rounded-xl border border-[#D0D5DD] p-4 hover:border-[#16835B]">
-                  <span><span className="block text-sm font-semibold text-[#101828]">USDT · TRC20 (TRON)</span><span className="mt-1 block text-[11px] text-[#667085]">Submit a blockchain transaction for manual verification, then purchase from your credited wallet.</span></span><span className="text-xs font-bold text-[#16835B]">Continue</span>
+                <Link href="/client/wallet?tab=deposit&method=crypto" onClick={() => setSelectedPurchaseTemplate(null)} className="flex min-h-16 items-center justify-between rounded-xl border border-[#DDE8DF] p-4 hover:border-[#35B83A]">
+                  <span><span className="block text-sm font-semibold text-[#172B45]">USDT · TRC20 (TRON)</span><span className="mt-1 block text-[11px] text-[#788596]">Submit a blockchain transaction for manual verification, then purchase from your credited wallet.</span></span><span className="text-xs font-bold text-[#35B83A]">Continue</span>
                 </Link>
-                <p className="rounded-lg bg-[#F8FAFC] p-3 text-[10px] leading-5 text-[#667085]">External payments are not used to unlock strategies directly. M-Pesa must be confirmed by Safaricom; USDT deposits must be verified by an administrator and credited to your wallet first. This prevents unverified payment claims from granting paid access.</p>
+                <p className="rounded-lg bg-[#F7FBF7] p-3 text-[10px] leading-5 text-[#788596]">External payments are not used to unlock strategies directly. M-Pesa must be confirmed by Safaricom; USDT deposits must be verified by an administrator and credited to your wallet first. This prevents unverified payment claims from granting paid access.</p>
               </div>
             </section>
           </div>
@@ -578,9 +578,9 @@ export default function AutomationsWorkspace() {
       })()}
 
       {editorTemplate && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center overflow-y-auto bg-[#101828]/60 p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="automation-editor-title" className="my-2 max-h-[calc(100dvh-1.5rem)] w-full max-w-xl overflow-y-auto rounded-xl border border-[#E4E7EC] bg-white shadow-2xl">
-            <div className="flex items-start justify-between border-b border-[#E4E7EC] p-5"><div><p className="text-[10px] font-bold uppercase tracking-wider text-[#0055FF]">{tx("Automation configuration")}</p><h2 id="automation-editor-title" className="mt-1 text-lg font-semibold text-[#101828]">{editing ? 'Edit automation' : editorTemplate.name}</h2><p className="mt-1 text-xs text-[#667085]">{editorTemplate.description}</p></div><button onClick={() => { setEditorTemplate(null); setEditing(null); }} className="rounded-lg border border-[#D0D5DD] px-3 py-2 text-xs font-semibold text-[#475467]">{tx("Close")}</button></div>
+        <div className="fixed inset-0 z-[500] flex items-center justify-center overflow-y-auto bg-[#172B45]/60 p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="automation-editor-title" className="my-2 max-h-[calc(100dvh-1.5rem)] w-full max-w-xl overflow-y-auto rounded-xl border border-[#DDE8DF] bg-white shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#DDE8DF] p-5"><div><p className="text-[10px] font-bold uppercase tracking-wider text-[#35B83A]">{tx("Automation configuration")}</p><h2 id="automation-editor-title" className="mt-1 text-lg font-semibold text-[#172B45]">{editing ? 'Edit automation' : editorTemplate.name}</h2><p className="mt-1 text-xs text-[#788596]">{editorTemplate.description}</p></div><button onClick={() => { setEditorTemplate(null); setEditing(null); }} className="rounded-lg border border-[#DDE8DF] px-3 py-2 text-xs font-semibold text-[#263445]">{tx("Close")}</button></div>
             <div className="grid gap-3 p-3 sm:grid-cols-2">
               <label className="sm:col-span-2"><span className={labelClass}>{tx("Automation name")}</span><input value={form.name} onChange={e => setForm(s => ({ ...s, name: e.target.value }))} className={fieldClass} maxLength={60} /></label>
               <label><span className={labelClass}>{tx("Trading terminal")}</span><AppSelect value={form.marketType} onChange={e => { const marketType = e.target.value as AutomationMarket; const first = AVAILABLE_INSTRUMENTS.find(item => marketType === 'derived' ? item.category === 'Synthetic Indices' : item.category !== 'Synthetic Indices'); setForm(s => ({ ...s, marketType, symbol: first?.symbol || s.symbol, stake: marketType === 'derived' ? 1 : 10 })); }} className={fieldClass}><option value="standard" disabled={!editorTemplate.markets.includes('standard')}>{tx("Markets Terminal")}</option><option value="derived" disabled={!editorTemplate.markets.includes('derived')}>{tx("Derived Terminal")}</option></AppSelect></label>
@@ -591,12 +591,12 @@ export default function AutomationsWorkspace() {
               <label><span className={labelClass}>{tx("Cooldown seconds")}</span><input type="number" min="10" max="86400" value={form.cooldownSeconds} onChange={e => setForm(s => ({ ...s, cooldownSeconds: Number(e.target.value) }))} className={fieldClass} /></label>
               {form.marketType === 'standard' && <><label><span className={labelClass}>{tx("Stop loss (%)")}</span><input type="number" min="0" max="50" step="0.1" value={form.stopLossPercent} onChange={e => setForm(s => ({ ...s, stopLossPercent: Number(e.target.value) }))} className={fieldClass} /></label><label><span className={labelClass}>{tx("Take profit (%)")}</span><input type="number" min="0" max="50" step="0.1" value={form.takeProfitPercent} onChange={e => setForm(s => ({ ...s, takeProfitPercent: Number(e.target.value) }))} className={fieldClass} /></label></>}
               <label><span className={labelClass}>{tx("Maximum daily loss (USD)")}</span><input type="number" min="0" max="5000" value={form.maxDailyLoss} onChange={e => setForm(s => ({ ...s, maxDailyLoss: Number(e.target.value) }))} className={fieldClass} /></label>
-              <label className="flex items-center gap-2 rounded-lg border border-[#E4E7EC] p-3 text-xs font-semibold text-[#344054]"><input type="checkbox" checked={form.martingaleEnabled} onChange={e => setForm(s => ({ ...s, martingaleEnabled: e.target.checked }))} /> Enable live demo martingale (OFF by default)</label>
+              <label className="flex items-center gap-2 rounded-lg border border-[#DDE8DF] p-3 text-xs font-semibold text-[#263445]"><input type="checkbox" checked={form.martingaleEnabled} onChange={e => setForm(s => ({ ...s, martingaleEnabled: e.target.checked }))} /> Enable live demo martingale (OFF by default)</label>
               {form.martingaleEnabled && <><label><span className={labelClass}>{tx("Loss multiplier")}</span><input type="number" min="1" max="5" step="0.1" value={form.martingaleMultiplier} onChange={e => setForm(s => ({ ...s, martingaleMultiplier: Number(e.target.value) }))} className={fieldClass} /></label><label><span className={labelClass}>{tx("Maximum martingale steps")}</span><input type="number" min="0" max="10" value={form.maxMartingaleSteps} onChange={e => setForm(s => ({ ...s, maxMartingaleSteps: Number(e.target.value) }))} className={fieldClass} /></label><div className="sm:col-span-2 rounded-lg bg-[#FFFAEB] p-3 text-[11px] text-[#8A4B12]">After a losing settled demo position, the next stake can rise by the selected multiplier. It is capped by the automation/global/instrument maximum stake, available demo balance and daily loss limit. A win or manual pause resets progression.</div></>}
               <label><span className={labelClass}>{tx("Signal evaluation interval")}</span><AppSelect value={form.timeframe} onChange={e => setForm(s => ({ ...s, timeframe: e.target.value }))} className={fieldClass}><option value="tick">{tx("Every price update")}</option><option value="1m">{tx("1 minute")}</option><option value="5m">{tx("5 minutes")}</option><option value="15m">{tx("15 minutes")}</option></AppSelect></label>
               <div className="sm:col-span-2 rounded-lg border border-[#F2D6A5] bg-[#FFFAEB] p-3 text-[11px] leading-5 text-[#8A4B12]">With background mode OFF, prices are evaluated on the matching terminal page. With it ON, the client-wide runner continues across client pages while this browser session stays open. DEMO only; closing the browser stops it. Standard Markets Terminal orders attach the configured stop loss and take profit. Derived contracts settle by duration and do not support these price exits.</div>
             </div>
-            <div className="flex justify-end gap-2 border-t border-[#E4E7EC] p-5"><button onClick={() => { setEditorTemplate(null); setEditing(null); }} className="rounded-lg border border-[#D0D5DD] px-4 py-2.5 text-xs font-semibold text-[#344054]">{tx("Cancel")}</button><button onClick={saveAutomation} disabled={saving} className="rounded-lg bg-[#111827] px-5 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : editing ? tx("Save changes") : tx("Add automation")}</button></div>
+            <div className="flex justify-end gap-2 border-t border-[#DDE8DF] p-5"><button onClick={() => { setEditorTemplate(null); setEditing(null); }} className="rounded-lg border border-[#DDE8DF] px-4 py-2.5 text-xs font-semibold text-[#263445]">{tx("Cancel")}</button><button onClick={saveAutomation} disabled={saving} className="rounded-lg bg-[#172B45] px-5 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : editing ? tx("Save changes") : tx("Add automation")}</button></div>
           </div>
         </div>
       )}

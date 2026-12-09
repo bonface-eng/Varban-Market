@@ -117,35 +117,35 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-full w-full items-center justify-center overflow-x-clip bg-[#F4F6F9] px-3 py-6 sm:px-4 sm:py-10">
-      <section className="relative my-auto w-full min-w-0 max-w-md overflow-visible rounded-2xl border border-[#E5EAF0] bg-white px-4 py-6 shadow-[0_18px_55px_rgba(15,35,60,0.08)] sm:px-8 sm:py-8">
-        <div className="mb-7 flex justify-end">
-          <Link href="/" className="inline-flex min-h-10 items-center gap-1.5 text-[10px] font-semibold text-[#64748B] transition-colors hover:text-[#1D5D91]">
+    <main className="flex min-h-full w-full items-center justify-center overflow-x-clip bg-[#F0F8F2] px-3 py-6 sm:px-4 sm:py-10">
+      <section className="relative my-auto w-full min-w-0 max-w-md overflow-visible rounded-2xl border border-[#DDE8DF] bg-white px-4 py-6 shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:px-8 sm:py-8">
+        <div className="mb-6 flex justify-end">
+          <Link href="/" className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[#788596] transition-colors hover:text-[#248F29]">
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{t('auth.backToHome')}</span>
           </Link>
         </div>
 
         <div className="mb-6 space-y-1.5">
-          <p className="text-[10px] font-bold tracking-[0.16em] text-[#64748B]">WELCOME BACK</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#122B49] sm:text-[28px]">Sign in to your account</h1>
-          <p className="text-sm leading-6 text-[#64748B]">Access your trading workspace and manage your account.</p>
+          <p className="text-xs font-semibold text-[#248F29]">Welcome back</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[#172B45] sm:text-[26px]">Sign in to your account</h1>
+          <p className="text-sm leading-6 text-[#788596]">Access your trading workspace and manage your account.</p>
         </div>
 
         {mfaResolver && (
-          <form onSubmit={handleMfaSignIn} className="mb-5 space-y-3 rounded-xl border border-[#D8E2ED] bg-[#F7FAFD] p-4">
+          <form onSubmit={handleMfaSignIn} className="mb-5 space-y-3 rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#122B49]">Authenticator verification</h2>
-              <p className="mt-1 text-xs leading-5 text-[#64748B]">Enter the current six-digit code from your authenticator app to complete sign-in.</p>
+              <h2 className="text-sm font-semibold text-[#172B45]">Authenticator verification</h2>
+              <p className="mt-1 text-xs leading-5 text-[#788596]">Enter the current six-digit code from your authenticator app to complete sign-in.</p>
             </div>
-            <input aria-label="Authenticator code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={mfaCode} onChange={event => setMfaCode(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" className="min-h-12 w-full rounded-lg border border-[#D5DEE8] bg-white px-4 py-3 text-center font-mono text-lg tracking-[0.4em] text-[#122B49]" />
-            <button type="submit" disabled={loading || mfaCode.length !== 6} className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#173F6B] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#102D50] disabled:opacity-50">{loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify and sign in"}</button>
-            <button type="button" onClick={() => { setMfaResolver(null); setMfaCode(""); setError(null); }} className="min-h-10 text-xs font-semibold text-[#475467] underline underline-offset-4">Cancel and return to password sign-in</button>
+            <input aria-label="Authenticator code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={mfaCode} onChange={event => setMfaCode(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-4 py-2.5 text-center font-mono text-lg tracking-[0.4em] text-[#172B45] focus:border-[#35B83A] focus:outline-none" />
+            <button type="submit" disabled={loading || mfaCode.length !== 6} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#35B83A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#2CA331] disabled:opacity-50">{loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify and sign in"}</button>
+            <button type="button" onClick={() => { setMfaResolver(null); setMfaCode(""); setError(null); }} className="min-h-9 text-xs font-semibold text-[#263445] underline underline-offset-4">Cancel and return to password sign-in</button>
           </form>
         )}
 
         {error && (
-          <div role="alert" className="mb-5 flex items-start gap-3 rounded-lg border border-[#C43D3D]/20 bg-[#C43D3D]/5 p-3 text-sm text-[#A83232]">
+          <div role="alert" className="mb-5 flex items-start gap-3 rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] p-3.5 text-xs text-[#DC2626]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="leading-5">{error}</span>
           </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading || loading}
-            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-lg border border-[#D9E0E8] bg-white px-4 py-3 text-sm font-semibold text-[#26384D] transition-colors hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-11 w-full items-center justify-center gap-3 rounded-lg border border-[#DDE8DF] bg-white px-4 py-2.5 text-sm font-semibold text-[#172B45] transition-colors hover:border-[#B9E2BD] hover:bg-[#F7FBF8] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {googleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (
               <>
@@ -172,14 +172,14 @@ export default function LoginPage() {
           </button>
 
           <div className="flex items-center gap-3" aria-hidden="true">
-            <div className="h-px flex-1 bg-[#E5EAF0]" />
-            <span className="text-[10px] font-semibold tracking-[0.12em] text-[#94A3B8]">OR</span>
-            <div className="h-px flex-1 bg-[#E5EAF0]" />
+            <div className="h-px flex-1 bg-[#E7EFE8]" />
+            <span className="text-[11px] font-medium text-[#788596]">or</span>
+            <div className="h-px flex-1 bg-[#E7EFE8]" />
           </div>
 
           <form onSubmit={handleSignIn} className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="login-email" className="block text-xs font-semibold text-[#334155]">{t('auth.email')}</label>
+              <label htmlFor="login-email" className="block text-xs font-semibold text-[#263445]">{t('auth.email')}</label>
               <input
                 id="login-email"
                 type="email"
@@ -189,14 +189,14 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="name@example.com"
-                className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 text-sm text-[#122B49] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#1D5D91] focus:bg-white"
+                className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 text-sm text-[#172B45] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-3">
-                <label htmlFor="login-password" className="block text-xs font-semibold text-[#334155]">{t('auth.password')}</label>
-                <Link href="/forgot-password" title={t("auth.forgot")} className="min-h-8 inline-flex items-center text-xs font-semibold text-[#1D5D91] hover:underline">{t('auth.forgot')}</Link>
+                <label htmlFor="login-password" className="block text-xs font-semibold text-[#263445]">{t('auth.password')}</label>
+                <Link href="/forgot-password" title={t("auth.forgot")} className="min-h-8 inline-flex items-center text-xs font-semibold text-[#248F29] hover:underline">{t('auth.forgot')}</Link>
               </div>
               <div className="relative">
                 <input
@@ -207,14 +207,14 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  className="min-h-12 w-full rounded-lg border border-[#D9E0E8] bg-[#F8FAFC] px-3.5 py-3 pr-12 text-sm text-[#122B49] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#1D5D91] focus:bg-white"
+                  className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white px-3.5 py-2.5 pr-12 text-sm text-[#172B45] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   title={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#475569] transition-colors hover:bg-[#EAF0F6]"
+                  className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F0F8F2]"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -224,17 +224,17 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || googleLoading}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#173F6B] px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#102D50] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2CA331] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>{t('auth.signIn')} <span aria-hidden="true">→</span></>}
             </button>
           </form>
         </div>
 
-        <div className="mt-6 border-t border-[#E8EDF3] pt-5 text-center">
-          <p className="text-sm text-[#64748B]">
+        <div className="mt-6 border-t border-[#E7EFE8] pt-5 text-center">
+          <p className="text-sm text-[#788596]">
             {t('auth.newToPlatform')}{" "}
-            <Link href={"/register?next=" + encodeURIComponent(requestedDestination())} className="font-semibold text-[#1D5D91] underline decoration-[#1D5D91]/40 underline-offset-4 hover:decoration-[#1D5D91]">{t('auth.createAccount')}</Link>
+            <Link href={"/register?next=" + encodeURIComponent(requestedDestination())} className="font-semibold text-[#248F29] hover:underline">{t('auth.createAccount')}</Link>
           </p>
         </div>
       </section>

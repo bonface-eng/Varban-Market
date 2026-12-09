@@ -49,13 +49,13 @@ function FallbackChart({ symbol, onRetry }: { symbol: string; onRetry: () => voi
     if (!host.current) return;
     const chart = createChart(host.current, {
       autoSize: true,
-      layout: { background: { color: '#FFFFFF' }, textColor: '#6B7280', fontSize: 11 },
+      layout: { background: { color: '#FFFFFF' }, textColor: '#788596', fontSize: 11 },
       grid: { vertLines: { color: '#F2F2F0' }, horzLines: { color: '#F2F2F0' } },
-      rightPriceScale: { borderColor: '#E4E4E4' },
-      timeScale: { borderColor: '#E4E4E4', timeVisible: true },
+      rightPriceScale: { borderColor: '#DDE8DF' },
+      timeScale: { borderColor: '#DDE8DF', timeVisible: true },
       crosshair: { mode: CrosshairMode.Normal },
     });
-    const series = chart.addCandlestickSeries({ upColor: '#16835B', downColor: '#C43D3D', borderVisible: false, wickUpColor: '#16835B', wickDownColor: '#C43D3D' });
+    const series = chart.addCandlestickSeries({ upColor: '#2D7D34', downColor: '#C43D3D', borderVisible: false, wickUpColor: '#2D7D34', wickDownColor: '#C43D3D' });
     const load = async () => {
       const bars = await fetchHistoricalData(symbol, '5m');
       if (cancelled) return;
@@ -74,18 +74,18 @@ function FallbackChart({ symbol, onRetry }: { symbol: string; onRetry: () => voi
   return (
     <div className="relative w-full h-full bg-white">
       <div ref={host} className="absolute inset-0" />
-      <div className="absolute top-2 left-2 right-2 z-10 flex flex-wrap items-center gap-2 text-xs bg-[#F7F7F5]/95 border border-[#E4E4E4] px-3 py-2">
-        <span className="text-[#6B7280] flex-1 min-w-[180px]">The full chart could not load, so this is a simpler one.</span>
-        <button onClick={onRetry} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0055FF] text-white font-bold hover:bg-[#0044cc]">
+      <div className="absolute top-2 left-2 right-2 z-10 flex flex-wrap items-center gap-2 text-xs bg-[#F0F8F2]/95 border border-[#DDE8DF] px-3 py-2">
+        <span className="text-[#788596] flex-1 min-w-[180px]">The full chart could not load, so this is a simpler one.</span>
+        <button onClick={onRetry} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2D7D34] text-white font-bold hover:bg-[#24662A]">
           <RefreshCw className="w-3.5 h-3.5" /> Try full chart again
         </button>
       </div>
       {state !== 'ready' && (
         <div className="absolute inset-0 flex items-center justify-center bg-white/90 px-6 text-center">
           {state === 'loading' ? (
-            <div className="flex flex-col items-center gap-2"><Loader2 className="w-6 h-6 text-[#0055FF] animate-spin" /><p className="text-sm text-[#6B7280]">Loading prices…</p></div>
+            <div className="flex flex-col items-center gap-2"><Loader2 className="w-6 h-6 text-[#2D7D34] animate-spin" /><p className="text-sm text-[#788596]">Loading prices…</p></div>
           ) : (
-            <p className="text-sm text-[#6B7280] max-w-xs">We could not get chart data for {symbol} right now. Check your connection and try again.</p>
+            <p className="text-sm text-[#788596] max-w-xs">We could not get chart data for {symbol} right now. Check your connection and try again.</p>
           )}
         </div>
       )}
@@ -147,27 +147,27 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({ symbol, refe
 
   if (phase === 'failed') {
     return (
-      <div className="w-full h-full bg-white overflow-hidden border border-[#E4E4E4]">
+      <div className="w-full h-full bg-white overflow-hidden border border-[#DDE8DF]">
         <FallbackChart symbol={symbol} onRetry={retry} />
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-white overflow-hidden border border-[#E4E4E4] shadow-sm relative">
+    <div className="w-full h-full flex flex-col bg-white overflow-hidden border border-[#DDE8DF] shadow-sm relative">
       {phase === 'loading' && (
         <div className="absolute inset-0 z-50 bg-white flex flex-col items-center justify-center gap-3">
-          <Loader2 className="w-7 h-7 text-[#0055FF] animate-spin" />
+          <Loader2 className="w-7 h-7 text-[#2D7D34] animate-spin" />
           <div className="text-center space-y-1">
-            <p className="text-sm font-bold text-[#0A0A0A]">Loading the chart…</p>
-            <p className="text-xs text-[#6B7280]">{symbol}</p>
+            <p className="text-sm font-bold text-[#172B45]">Loading the chart…</p>
+            <p className="text-xs text-[#788596]">{symbol}</p>
           </div>
         </div>
       )}
       {Number.isFinite(referencePrice) && Number(referencePrice) > 0 && (
-        <div className="absolute right-3 top-3 z-[60] rounded-lg border border-[#D0D5DD] bg-white/95 px-3 py-2 shadow-sm pointer-events-none">
-          <span className="block text-[9px] font-bold uppercase tracking-wider text-[#6B7280]">Varban reference · Mid</span>
-          <span className="block font-mono text-sm font-bold text-[#0A0A0A]">{Number(referencePrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 5 })}</span>
+        <div className="absolute right-3 top-3 z-[60] rounded-lg border border-[#DDE8DF] bg-white/95 px-3 py-2 shadow-sm pointer-events-none">
+          <span className="block text-[9px] font-bold uppercase tracking-wider text-[#788596]">Varban reference · Mid</span>
+          <span className="block font-mono text-sm font-bold text-[#172B45]">{Number(referencePrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 5 })}</span>
         </div>
       )}
       <div ref={containerRef} className="flex-1 w-full" />

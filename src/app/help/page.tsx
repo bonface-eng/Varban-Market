@@ -71,41 +71,41 @@ export default function HelpPage() {
   const categories = ["All topics", ...Array.from(new Set(FAQS.map(f => f[0])))];
 
   const content = (
-    <div className="min-h-screen bg-[#F7F7F5] px-4 py-10 sm:py-14">
+    <div className="min-h-screen bg-[#F0F8F2] px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-6xl space-y-10">
-        <header className="flex flex-col gap-5 border-b border-[#E4E4E4] pb-7 md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-5 border-b border-[#DDE8DF] pb-7 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#0055FF]">{user ? "Your help center" : "Public help center"}</span>
-            <h1 className="text-3xl font-bold tracking-tight text-[#0A0A0A]">{t("help.title")}</h1>
-            <p className="mt-3 text-sm leading-6 text-[#667085]">Practical instructions for the Trading Terminal, Derived Hub, account, wallet, security and the rest of the platform.</p>
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-[#248F29]">{user ? "Your help center" : "Public help center"}</span>
+            <h1 className="text-3xl font-bold tracking-tight text-[#172B45]">{t("help.title")}</h1>
+            <p className="mt-3 text-sm leading-6 text-[#788596]">Practical instructions for the Trading Terminal, Derived Hub, account, wallet, security and the rest of the platform.</p>
           </div>
           <label className="relative w-full md:max-w-sm">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
-            <input value={query} onChange={e => setQuery(e.target.value)} type="search" placeholder="Search guides and questions" className="min-h-12 w-full rounded-xl border border-[#E5E7EB] bg-white py-3 pl-10 pr-4 text-sm text-[#111827] outline-none transition focus:border-[#9CA3AF] focus:ring-2 focus:ring-[#111827]/5" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#788596]" />
+            <input value={query} onChange={e => setQuery(e.target.value)} type="search" placeholder="Search guides and questions" className="min-h-11 w-full rounded-lg border border-[#DDE8DF] bg-white py-2.5 pl-10 pr-4 text-sm text-[#172B45] outline-none transition focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15" />
           </label>
         </header>
 
         <section className="space-y-4">
-          <div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-[#374151]" /><h2 className="text-sm font-semibold text-[#111827]">Step-by-step guides</h2></div>
+          <div className="flex items-center gap-2"><BookOpen className="h-4 w-4 text-[#35B83A]" /><h2 className="text-sm font-semibold text-[#172B45]">Step-by-step guides</h2></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredGuides.map(guide => <Link key={guide.slug} href={`/help/${guide.slug}`} className="group rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition hover:border-[#9CA3AF] hover:shadow-md"><h3 className="text-sm font-semibold text-[#111827]">{guide.title}</h3><p className="mt-2 text-sm leading-6 text-[#6B7280]">{guide.desc}</p><span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#374151]">Read guide <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" /></span></Link>)}
+            {filteredGuides.map(guide => <Link key={guide.slug} href={`/help/${guide.slug}`} className="group rounded-xl border border-[#DDE8DF] bg-white p-5 transition hover:border-[#35B83A]/50"><h3 className="text-sm font-semibold text-[#172B45]">{guide.title}</h3><p className="mt-2 text-sm leading-6 text-[#788596]">{guide.desc}</p><span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#248F29]">Read guide <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" /></span></Link>)}
           </div>
-          {filteredGuides.length === 0 && <p className="rounded-xl border border-[#E5E7EB] bg-white p-5 text-sm text-[#6B7280]">No guide matches that search.</p>}
+          {filteredGuides.length === 0 && <p className="rounded-xl border border-[#DDE8DF] bg-white p-5 text-sm text-[#788596]">No guide matches that search.</p>}
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
-          <div className="border-b border-[#E5E7EB] p-5 sm:p-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-semibold text-[#111827]">Frequently asked questions</h2><p className="mt-1 text-sm text-[#6B7280]">{FAQS.length} answers across the main app functions</p></div><AppSelect value={category} onChange={e => setCategory(e.target.value)} className="min-h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#374151]">{categories.map(item => <option key={item}>{item}</option>)}</AppSelect></div>
+        <section className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
+          <div className="border-b border-[#DDE8DF] p-5 sm:p-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-semibold text-[#172B45]">Frequently asked questions</h2><p className="mt-1 text-sm text-[#788596]">{FAQS.length} answers across the main app functions</p></div><AppSelect value={category} onChange={e => setCategory(e.target.value)} className="min-h-10 rounded-lg border border-[#DDE8DF] bg-white px-3 text-sm text-[#263445]">{categories.map(item => <option key={item}>{item}</option>)}</AppSelect></div>
           </div>
-          <div className="divide-y divide-[#E5E7EB]">
-            {filteredFaqs.map(({ faq, index }) => <div key={index}><button type="button" onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#F9FAFB] sm:px-6"><span className="min-w-0"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">{faq[0]}</span><span className="text-sm font-medium text-[#111827]">{faq[1]}</span></span>{activeFaq === index ? <ChevronUp className="h-4 w-4 shrink-0 text-[#6B7280]" /> : <ChevronDown className="h-4 w-4 shrink-0 text-[#6B7280]" />}</button>{activeFaq === index && <div className="px-5 pb-5 sm:px-6"><p className="max-w-4xl rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4 text-sm leading-6 text-[#4B5563]">{faq[2]}</p></div>}</div>)}
-            {filteredFaqs.length === 0 && <p className="p-6 text-sm text-[#6B7280]">No questions match. Try another search or choose All topics.</p>}
+          <div className="divide-y divide-[#E7EFE8]">
+            {filteredFaqs.map(({ faq, index }) => <div key={index}><button type="button" onClick={() => setActiveFaq(activeFaq === index ? null : index)} aria-expanded={activeFaq === index} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#F7FBF8] sm:px-6"><span className="min-w-0"><span className="mb-1 block text-[11px] font-semibold text-[#248F29]">{faq[0]}</span><span className="text-sm font-medium text-[#172B45]">{faq[1]}</span></span>{activeFaq === index ? <ChevronUp className="h-4 w-4 shrink-0 text-[#788596]" /> : <ChevronDown className="h-4 w-4 shrink-0 text-[#788596]" />}</button>{activeFaq === index && <div className="px-5 pb-5 sm:px-6"><p className="max-w-4xl rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-4 text-sm leading-6 text-[#788596]">{faq[2]}</p></div>}</div>)}
+            {filteredFaqs.length === 0 && <p className="p-6 text-sm text-[#788596]">No questions match. Try another search or choose All topics.</p>}
           </div>
         </section>
 
-        <section className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-          <div><h2 className="text-base font-semibold text-[#111827]">Still need help?</h2><p className="mt-1 max-w-xl text-sm leading-6 text-[#6B7280]">Contact support with the page, time, account mode and a non-sensitive reference so the team can investigate.</p></div>
-          <Link href="/contact" className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#111827] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#273449]")}>Contact support <MessageCircle className="h-4 w-4" /></Link>
+        <section className="flex flex-col gap-4 rounded-xl border border-[#DDE8DF] bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div><h2 className="text-base font-semibold text-[#172B45]">Still need help?</h2><p className="mt-1 max-w-xl text-sm leading-6 text-[#788596]">Contact support with the page, time, account mode and a non-sensitive reference so the team can investigate.</p></div>
+          <Link href="/contact" className={cn("inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2CA331]")}>Contact support <MessageCircle className="h-4 w-4" /></Link>
         </section>
       </div>
     </div>

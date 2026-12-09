@@ -371,26 +371,26 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
   }
 
   const buyOn = side === 'BUY';
-  const sideColor = buyOn ? '#16835B' : '#C43D3D';
+  const sideColor = buyOn ? '#2D7D34' : '#C43D3D';
   const tag = mode === 'DURATION'
     ? `${duration} contract`
     : `${orderType === 'MARKET' ? 'Market' : orderType === 'LIMIT' ? 'Limit' : 'Stop'} · 1:${leverage}`;
   const extras = [useSL && Number.isFinite(sl) ? `SL ${fmtPrice(sl, d)}` : '', useTP && Number.isFinite(tp) ? `TP ${fmtPrice(tp, d)}` : ''].filter(Boolean).join(' · ');
 
   const chip = (on: boolean) =>
-    cn('py-2.5 text-xs font-bold border transition-colors rounded-xl', on ? 'bg-[#0055FF] text-white border-[#0055FF]' : 'bg-white text-[#6B7280] border-[#E4E4E4] hover:border-[#0055FF]/50');
-  const field = 'w-full p-3 bg-[#F7F7F5] border border-[#E4E4E4] font-mono text-lg font-bold focus:border-[#0055FF] outline-none text-[#0A0A0A] rounded-xl';
+    cn('py-2.5 text-xs font-bold border transition-colors rounded-xl', on ? 'bg-[#2D7D34] text-white border-[#2D7D34]' : 'bg-white text-[#788596] border-[#DDE8DF] hover:border-[#2D7D34]/50');
+  const field = 'w-full p-3 bg-[#F0F8F2] border border-[#DDE8DF] font-mono text-lg font-bold focus:border-[#2D7D34] outline-none text-[#172B45] rounded-xl';
 
   const PriceBox = ({ on, setOn, value, setValue, label, hint, est }: { on: boolean; setOn: (v: boolean) => void; value: string; setValue: (v: string) => void; label: string; hint: string; est: number }) => (
     <div className="space-y-2">
       <button type="button" onClick={() => setOn(!on)} className="flex items-center gap-2.5" aria-pressed={on}>
-        <span className={cn('w-4 h-4 border flex items-center justify-center rounded-sm', on ? 'bg-[#0055FF] border-[#0055FF]' : 'border-[#C4C4C4]')}>{on && <Check className="w-3 h-3 text-white" />}</span>
-        <span className="text-xs font-bold text-[#0A0A0A]">{label}</span>
+        <span className={cn('w-4 h-4 border flex items-center justify-center rounded-sm', on ? 'bg-[#2D7D34] border-[#2D7D34]' : 'border-[#C4C4C4]')}>{on && <Check className="w-3 h-3 text-white" />}</span>
+        <span className="text-xs font-bold text-[#172B45]">{label}</span>
       </button>
       {on && (
         <div className="pl-6 space-y-1">
           <input type="number" inputMode="decimal" step="any" placeholder={hint} value={value} onChange={(e) => setValue(e.target.value)} className={field} />
-          {Number.isFinite(est) && <p className={cn('text-[11px] font-bold', est >= 0 ? 'text-[#16835B]' : 'text-[#C43D3D]')}>About {usd(est)} if it is reached</p>}
+          {Number.isFinite(est) && <p className={cn('text-[11px] font-bold', est >= 0 ? 'text-[#2D7D34]' : 'text-[#C43D3D]')}>About {usd(est)} if it is reached</p>}
         </div>
       )}
     </div>
@@ -398,14 +398,14 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
 
   return (
     <div className="relative flex h-full min-h-0 w-full min-w-0 max-w-full flex-col overflow-hidden bg-white select-none">
-      <p className="px-4 py-1.5 text-[11px] text-[#6B7280] bg-[#F7F7F5] border-b border-[#E4E4E4] flex justify-between">
+      <p className="px-4 py-1.5 text-[11px] text-[#788596] bg-[#F0F8F2] border-b border-[#DDE8DF] flex justify-between">
         <span>Spread {p ? `${fmtPrice(p.spread, d)} (${p.spreadPct}%)` : '—'}</span>
         <span>Leverage up to 1:{p?.leverage ?? '—'}</span>
       </p>
 
       <div className="grid grid-cols-2 gap-3 px-3 py-3 shrink-0">
         {([['SPOT', 'Spot market'], ['DURATION', 'Timed contract']] as [TradingMode, string][]).map(([m, label]) => (
-          <button key={m} type="button" onClick={() => setMode(m)} className={cn('relative rounded-xl border-0 bg-[#F7F7F5] py-3 text-xs font-bold transition-colors', mode === m ? 'bg-[#EEF3FF] text-[#0055FF] shadow-sm ' : 'text-[#6B7280] hover:bg-[#F0F2F5]')}>
+          <button key={m} type="button" onClick={() => setMode(m)} className={cn('relative rounded-xl border-0 bg-[#F0F8F2] py-3 text-xs font-bold transition-colors', mode === m ? 'bg-[#EEF3FF] text-[#2D7D34] shadow-sm ' : 'text-[#788596] hover:bg-[#F0F2F5]')}>
             {label}
           </button>
         ))}
@@ -415,26 +415,26 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
         {mode === 'SPOT' ? (
           <>
             <div className="space-y-2">
-              <label className="text-xs font-bold text-[#0A0A0A]">{c(locale, "orderType")}</label>
+              <label className="text-xs font-bold text-[#172B45]">{c(locale, "orderType")}</label>
               <div className="grid grid-cols-3 gap-1">
                 {(['MARKET', 'LIMIT', 'STOP'] as OrderType[]).map((t) => (
                   <button key={t} type="button" onClick={() => setOrderType(t)} className={chip(orderType === t)}>{t === 'MARKET' ? c(locale, 'marketOrder') : t === 'LIMIT' ? c(locale, 'limitOrder') : c(locale, 'stopOrder')}</button>
                 ))}
               </div>
-              <p className="text-[11px] text-[#6B7280]">
+              <p className="text-[11px] text-[#788596]">
                 {orderType === 'MARKET' ? 'Trades straight away at the current price.' : orderType === 'LIMIT' ? 'Waits for a better price than now.' : 'Waits for the price to move through your level.'}
               </p>
             </div>
             {orderType !== 'MARKET' && (
               <div className="space-y-1">
-                <label className="text-xs font-bold text-[#0A0A0A]" htmlFor="pending-price">{orderType === 'LIMIT' ? c(locale, 'limitPrice') : c(locale, 'stopPrice')}</label>
+                <label className="text-xs font-bold text-[#172B45]" htmlFor="pending-price">{orderType === 'LIMIT' ? c(locale, 'limitPrice') : c(locale, 'stopPrice')}</label>
                 <input id="pending-price" type="number" inputMode="decimal" step="any" value={pendingPrice} onChange={(e) => setPendingPrice(e.target.value)} placeholder={p ? fmtPrice(p.mid, d) : ''} className={field} />
               </div>
             )}
           </>
         ) : (
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#0A0A0A]">{c(locale, "howLong")}</label>
+            <label className="text-xs font-bold text-[#172B45]">{c(locale, "howLong")}</label>
             <div className="grid grid-cols-5 gap-1">
               {['1m', '5m', '15m', '30m', '1h'].map((t) => (
                 <button key={t} type="button" onClick={() => setDuration(t)} className={chip(duration === t)}>{t}</button>
@@ -445,16 +445,16 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
 
         <div className="space-y-2">
           <div className="flex items-end justify-between">
-            <label className="text-xs font-bold text-[#0A0A0A]" htmlFor="order-amount">{c(locale, "amountUsd")}</label>
-            <span className="text-[11px] text-[#6B7280]">Available {usd(balance)}</span>
+            <label className="text-xs font-bold text-[#172B45]" htmlFor="order-amount">{c(locale, "amountUsd")}</label>
+            <span className="text-[11px] text-[#788596]">Available {usd(balance)}</span>
           </div>
           <input id="order-amount" type="number" inputMode="decimal" min={isAdmin ? 0.1 : instrument.minStake} value={Number.isFinite(amount) ? amount : ''} onChange={(e) => setAmount(Number(e.target.value))} className={cn(field, 'text-2xl')} />
           <div className="grid grid-cols-4 gap-1.5">
             {[10, 25, 50, 100].map((pct) => (
-              <button key={pct} type="button" onClick={() => setAmount(Math.max(0, Math.floor((balance * pct) / 100)))} className="py-2 border border-[#E4E4E4] text-[11px] font-bold text-[#6B7280] hover:border-[#0055FF] hover:text-[#0055FF] rounded-xl">{pct}%</button>
+              <button key={pct} type="button" onClick={() => setAmount(Math.max(0, Math.floor((balance * pct) / 100)))} className="py-2 border border-[#DDE8DF] text-[11px] font-bold text-[#788596] hover:border-[#2D7D34] hover:text-[#2D7D34] rounded-xl">{pct}%</button>
             ))}
           </div>
-          <p className="text-[11px] text-[#6B7280]">{balance > 0 && Number.isFinite(amount) ? c(locale, 'amountRangeNote', { min: usd(isAdmin ? 0.1 : instrument.minStake), max: usd(instrument.maxStake), share: ((amount / balance) * 100).toFixed(1) }) : c(locale, 'amountRangeSimple', { min: usd(isAdmin ? 0.1 : instrument.minStake), max: usd(instrument.maxStake) })}</p>
+          <p className="text-[11px] text-[#788596]">{balance > 0 && Number.isFinite(amount) ? c(locale, 'amountRangeNote', { min: usd(isAdmin ? 0.1 : instrument.minStake), max: usd(instrument.maxStake), share: ((amount / balance) * 100).toFixed(1) }) : c(locale, 'amountRangeSimple', { min: usd(isAdmin ? 0.1 : instrument.minStake), max: usd(instrument.maxStake) })}</p>
         </div>
 
         {mode === 'SPOT' && (
@@ -464,29 +464,29 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
           </div>
         )}
 
-        <div className="p-3 bg-[#F7F7F5] border border-[#E4E4E4] text-xs space-y-1.5 rounded-xl">
+        <div className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] text-xs space-y-1.5 rounded-xl">
           {mode === 'SPOT' ? (
             <>
-              <div className="flex justify-between"><span className="text-[#6B7280]">{c(locale, "entryPrice")}</span><span className="font-bold font-mono">{Number.isFinite(fillPrice) ? fmtPrice(fillPrice, d) : '—'}</span></div>
-              <div className="flex justify-between"><span className="text-[#6B7280]">{c(locale, "youPutIn")}</span><span className="font-bold">{usd(amount || 0)}</span></div>
-              <div className="flex justify-between"><span className="text-[#6B7280]">Position size (1:{leverage})</span><span className="font-bold">{usd(positionSize || 0)}</span></div>
+              <div className="flex justify-between"><span className="text-[#788596]">{c(locale, "entryPrice")}</span><span className="font-bold font-mono">{Number.isFinite(fillPrice) ? fmtPrice(fillPrice, d) : '—'}</span></div>
+              <div className="flex justify-between"><span className="text-[#788596]">{c(locale, "youPutIn")}</span><span className="font-bold">{usd(amount || 0)}</span></div>
+              <div className="flex justify-between"><span className="text-[#788596]">Position size (1:{leverage})</span><span className="font-bold">{usd(positionSize || 0)}</span></div>
             </>
           ) : (
             <>
-              <div className="flex justify-between"><span className="text-[#6B7280]">{c(locale, "paysIfRight")}</span><span className="font-bold text-[#16835B]">85%</span></div>
-              <div className="flex justify-between"><span className="text-[#6B7280]">{c(locale, "youGetBack")}</span><span className="font-bold font-mono">{usd((amount || 0) * 1.85)}</span></div>
+              <div className="flex justify-between"><span className="text-[#788596]">{c(locale, "paysIfRight")}</span><span className="font-bold text-[#2D7D34]">85%</span></div>
+              <div className="flex justify-between"><span className="text-[#788596]">{c(locale, "youGetBack")}</span><span className="font-bold font-mono">{usd((amount || 0) * 1.85)}</span></div>
             </>
           )}
-          <p className="text-[10px] text-[#6B7280] pt-1">{c(locale, "estimateNotice")}</p>
+          <p className="text-[10px] text-[#788596] pt-1">{c(locale, "estimateNotice")}</p>
         </div>
 
         {/* Trade Readiness Checklist */}
-        {problem && <p role="status" className="text-[10px] leading-4 text-[#667085]">{problem.message || problem.label}</p>}
+        {problem && <p role="status" className="text-[10px] leading-4 text-[#788596]">{problem.message || problem.label}</p>}
 
         {sendError && <p role="alert" className="p-3 text-xs font-bold bg-[#C43D3D]/5 border border-[#C43D3D]/30 text-[#C43D3D] rounded-xl">{sendError}</p>}
       </div>
 
-      <div className="shrink-0 border-t border-[#E4E4E4] bg-white">
+      <div className="shrink-0 border-t border-[#DDE8DF] bg-white">
         {accountMode === 'REAL' && !live.ready && (
           <div className="max-h-[24dvh] overflow-y-auto overscroll-y-contain touch-pan-y px-3 pt-2 [scrollbar-width:thin]">
             <LiveAccessPanel market="standard" status={live.status} loading={live.loading} error={live.error} onOptIn={live.setOptIn} />
@@ -499,7 +499,7 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
                 type="button"
                 onClick={() => execute('SELL')}
                 disabled={!canExecuteSide('SELL')}
-                className={cn('min-w-0 rounded-xl bg-[#C43D3D] px-2 py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center', !canExecuteSide('SELL') && 'bg-[#D1D5DB] cursor-not-allowed')}
+                className={cn('min-w-0 rounded-xl bg-[#C43D3D] px-2 py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center', !canExecuteSide('SELL') && 'bg-[#DDE8DF] cursor-not-allowed')}
               >
                 {isSubmitting && side === 'SELL' ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                   <>
@@ -513,7 +513,7 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
                 type="button"
                 onClick={() => execute('BUY')}
                 disabled={!canExecuteSide('BUY')}
-                className={cn('min-w-0 rounded-xl bg-[#16835B] px-2 py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center', !canExecuteSide('BUY') && 'bg-[#D1D5DB] cursor-not-allowed')}
+                className={cn('min-w-0 rounded-xl bg-[#2D7D34] px-2 py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center', !canExecuteSide('BUY') && 'bg-[#DDE8DF] cursor-not-allowed')}
               >
                 {isSubmitting && side === 'BUY' ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                   <>
@@ -530,7 +530,7 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
               onClick={() => execute(side)}
               disabled={!!problem || isSubmitting}
               style={problem ? undefined : { backgroundColor: sideColor }}
-              className={cn('w-full py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center rounded-xl shadow-lg', (problem || isSubmitting) && 'bg-[#D1D5DB] cursor-not-allowed shadow-none')}
+              className={cn('w-full py-3 text-white transition-opacity active:scale-[0.99] flex flex-col items-center justify-center rounded-xl shadow-lg', (problem || isSubmitting) && 'bg-[#DDE8DF] cursor-not-allowed shadow-none')}
             >
               {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                 <>
@@ -542,7 +542,7 @@ export default function ExecutionTicket({ instrument, livePrice, marketStatus, b
               )}
             </button>
           )}
-          {showDualSideButtons && extras && <p className="mt-2 text-center text-[10px] text-[#6B7280]">{extras}</p>}
+          {showDualSideButtons && extras && <p className="mt-2 text-center text-[10px] text-[#788596]">{extras}</p>}
         </div>
       </div>
       <OrderConfirmationDialog

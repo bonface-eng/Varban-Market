@@ -57,7 +57,7 @@ test("mobile account menu is a full-height responsive drawer with internal scrol
   assert.match(drawer, /overflow-y-auto overscroll-contain/);
   assert.ok(drawer.includes('Image src="/assets/logo2.png"'));
   assert.match(drawer, /alt="Varban Markets"/);
-  assert.ok(drawer.includes("border-b border-[#E4E7EC] bg-white"));
+  assert.ok(drawer.includes("border-b border-[#DDE8DF] bg-white"));
   assert.equal(drawer.includes("trader@varbanmarkets.com"), false);
   assert.equal(drawer.includes('"Trader"'), false);
 });

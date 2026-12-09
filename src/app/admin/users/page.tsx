@@ -99,13 +99,13 @@ export default function UserManagement() {
       cell: info => (
         <div className="flex flex-col">
           <span className="font-bold">{info.getValue() || "Unnamed Entity"}</span>
-          <span className="text-[9px] text-[#6B7280] font-mono">{info.row.original.id.slice(0, 12).toUpperCase()}</span>
+          <span className="text-[9px] text-[#788596] font-mono">{info.row.original.id.slice(0, 12).toUpperCase()}</span>
         </div>
       ),
     }),
     columnHelper.accessor("email", {
       header: "Contact Domain",
-      cell: info => <span className="font-mono text-[#6B7280]">{info.getValue()}</span>,
+      cell: info => <span className="font-mono text-[#788596]">{info.getValue()}</span>,
     }),
     columnHelper.accessor("verification_status", {
       header: "KYC Status",
@@ -114,8 +114,8 @@ export default function UserManagement() {
         return (
           <div className="text-center">
             <span className={cn(
-              "px-2 py-0.5 border text-[9px] font-bold uppercase tracking-wider",
-              v === 'Verified' ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : "border-[#C9A227] text-[#C9A227] bg-[#C9A227]/5"
+              "inline-flex rounded-full px-2.5 py-0.5 border text-[11px] font-semibold",
+              v === 'Verified' ? "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]" : "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]"
             )}>
               {v || "Not Verified"}
             </span>
@@ -131,22 +131,22 @@ export default function UserManagement() {
           disabled={isProcessing === info.row.original.id}
           aria-label={`Change ${info.row.original.full_name || "client"} role from ${info.getValue()}`}
           className={cn(
-            "px-3 py-1 border text-[9px] font-bold uppercase transition-all flex items-center gap-1.5 mx-auto shadow-sm",
-            info.getValue() === 'Admin' ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5]"
+            "px-3 py-1 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 mx-auto",
+            info.getValue() === 'Admin' ? "bg-[#172B45] text-white border-[#172B45]" : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8] hover:text-[#172B45]"
           )}
         >
-          <UserCog className="w-3 h-3" />
+          <UserCog className="w-3.5 h-3.5" />
           <span>{isProcessing === info.row.original.id ? "Saving…" : info.getValue() || "Trader"}</span>
         </button>
       ),
     }),
     columnHelper.accessor("real_balance", {
       header: () => <div className="text-right">REAL Balance (USD)</div>,
-      cell: info => <div className="text-right font-mono font-bold text-[#0A0A0A]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
+      cell: info => <div className="text-right font-mono font-bold text-[#172B45]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
     }),
     columnHelper.accessor("demo_balance", {
       header: () => <div className="text-right">DEMO Balance (USD)</div>,
-      cell: info => <div className="text-right font-mono font-bold text-[#6B7280]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
+      cell: info => <div className="text-right font-mono font-bold text-[#788596]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
     }),
     columnHelper.display({
       id: "actions",
@@ -154,7 +154,7 @@ export default function UserManagement() {
       cell: info => (
         <Link
           href="/admin/kyc-approvals"
-          className="text-[9px] font-bold uppercase tracking-widest text-[#0055FF] underline decoration-2 underline-offset-4 hover:text-[#0A0A0A] transition-colors"
+          className="text-xs font-semibold text-[#248F29] underline underline-offset-4 hover:text-[#172B45] transition-colors"
         >
           Review submission
         </Link>
@@ -182,12 +182,12 @@ export default function UserManagement() {
           onClose={() => setDialog({ ...dialog, status: null })} 
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E4E4E4] bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#DDE8DF] bg-white px-4 py-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">Client account balances</p>
-            <p className="text-[10px] text-[#6B7280]">REAL funds and DEMO practice funds are shown separately. DEMO balances are not withdrawable.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#172B45]">Client account balances</p>
+            <p className="text-[10px] text-[#788596]">REAL funds and DEMO practice funds are shown separately. DEMO balances are not withdrawable.</p>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">{loading ? "Loading accounts…" : `${data.length} accounts loaded`}</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#788596]">{loading ? "Loading accounts…" : `${data.length} accounts loaded`}</span>
         </div>
         <DataTable 
           columns={columns as any} 

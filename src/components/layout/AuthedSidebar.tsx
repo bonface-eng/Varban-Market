@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
   LayoutDashboard, Monitor, Globe, Briefcase, Target, 
-  FileText, Clock, Star, Wallet, User, Bell, ShieldAlert,
-  Share2, Newspaper, HelpCircle, Mail, Cpu,
-  BarChart4, Calendar, Layers, Zap, ArrowLeftRight, RefreshCcw,
+  FileText, Clock, Star, Wallet, User, ShieldAlert,
+  Share2, Newspaper, HelpCircle, Cpu,
+  BarChart4, Calendar, Layers, RefreshCcw,
   Server
 } from "lucide-react";
 import DerivedMarketsIcon from "@/components/icons/DerivedMarketsIcon";
@@ -36,6 +37,10 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
     const email = user.email.toLowerCase();
     return SUPER_ADMIN_EMAILS.includes(email) || String(profile?.status?.role || '').trim().toLowerCase() === 'admin';
   }, [user, profile]);
+
+  const verificationStatus = String(profile?.status?.verificationStatus || "Not Verified").trim();
+  const isVerified = verificationStatus.toLowerCase() === "verified";
+  const isPending = verificationStatus.toLowerCase().includes("pending");
 
   const sections = [
     {
@@ -73,7 +78,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
     {
       title: t('workspace.sections.account'),
       items: [
-        { label: t('workspace.client.accountHub'), href: "/client/account", icon: User, description: t('workspace.accountHubDesc') },
+        { label: t('workspace.client.accountHub'), href: "/client/account", icon: User, description: t('workspace.accountHubDesc'), showAlertDot: !isVerified },
         { label: t('workspace.client.referral'), href: "/client/referral", icon: Share2, description: t('workspace.referralDesc') },
       ]
     }
@@ -88,6 +93,8 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
     });
   }
 
+  const showFullChrome = isMobile || expanded;
+
   const renderItem = (item: any) => {
     const isActive = pathname === item.href || (item.href !== '/client/dashboard' && item.href !== '/client/markets' && pathname?.startsWith(item.href));
     
@@ -96,24 +103,33 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
         key={item.href}
         href={item.href}
         onClick={onLinkClick}
+        title={item.description}
+        aria-current={isActive ? "page" : undefined}
         className={cn(
-          isMobile
-            ? "flex items-center px-5 py-3 text-[10px] font-bold uppercase tracking-widest transition-all border-l-2 whitespace-nowrap group/item"
-            : cn("flex items-center py-3 text-[10px] font-bold uppercase tracking-widest transition-all border-l-2 whitespace-nowrap group/item", expanded ? "justify-start px-5" : "justify-center px-0"),
+          showFullChrome
+            ? "mx-2.5 flex items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors whitespace-nowrap group/item"
+            : "mx-1.5 flex items-center justify-center rounded-lg px-0 py-2.5 text-[13px] font-medium transition-colors whitespace-nowrap group/item group-hover/sidebar:mx-2.5 group-hover/sidebar:justify-start group-hover/sidebar:px-3 group-focus-within/sidebar:mx-2.5 group-focus-within/sidebar:justify-start group-focus-within/sidebar:px-3",
           isActive 
-            ? "text-[#0055FF] bg-[#0055FF]/5 border-[#0055FF]" 
-            : "text-[#6B7280] hover:text-[#0A0A0A] hover:bg-[#F7F7F5] border-transparent"
+            ? "bg-[#E7F7E8] text-[#248F29] font-semibold" 
+            : "text-[#263445] hover:bg-[#F2FAF3] hover:text-[#172B45]"
         )}
       >
-        <item.icon className={cn("w-4 h-4 shrink-0 transition-colors", isActive ? "text-[#0055FF]" : "text-[#6B7280]")} />
+        <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#35B83A]" : "text-[#64748B] group-hover/item:text-[#172B45]")} />
         <div className={cn(
-          "min-w-0 flex-1 flex-col overflow-hidden whitespace-nowrap",
-          isMobile ? "ml-6 flex" : cn("transition-[max-width,opacity,margin] duration-200", expanded ? "ml-6 flex max-w-[190px] opacity-100" : "ml-0 flex max-w-0 opacity-0 group-hover/sidebar:ml-6 group-hover/sidebar:max-w-[190px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:ml-6 group-focus-within/sidebar:max-w-[190px] group-focus-within/sidebar:opacity-100")
+          "min-w-0 flex-1 items-center justify-between overflow-hidden whitespace-nowrap",
+          isMobile
+            ? "ml-3 flex"
+            : cn(
+                "transition-[max-width,opacity,margin] duration-200",
+                expanded
+                  ? "ml-3 flex max-w-[190px] opacity-100"
+                  : "ml-0 flex max-w-0 opacity-0 group-hover/sidebar:ml-3 group-hover/sidebar:max-w-[190px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:ml-3 group-focus-within/sidebar:max-w-[190px] group-focus-within/sidebar:opacity-100"
+              )
         )}>
-          <span>{item.label}</span>
-          <span className="mt-0.5 max-w-[180px] text-[9px] font-medium normal-case leading-snug tracking-normal text-[#98A2B3] opacity-0 transition-opacity duration-200 group-hover/item:opacity-100">
-            {item.description}
-          </span>
+          <span className="truncate">{item.label}</span>
+          {item.showAlertDot && (
+            <span className="ml-2 h-2 w-2 shrink-0 rounded-full bg-[#DC2626]" aria-label="Verification required" />
+          )}
         </div>
       </Link>
     );
@@ -121,14 +137,33 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
 
   return (
     <aside className={cn(
-      isMobile ? "flex flex-col h-full bg-white" : "h-full w-full bg-white border-r border-[#E4E4E4] flex flex-col overflow-x-hidden overflow-y-auto no-scrollbar",
+      isMobile ? "flex h-full flex-col bg-white" : "flex h-full w-full flex-col overflow-x-hidden overflow-y-auto bg-white border-r border-[#DDE8DF] no-scrollbar",
       className
     )}>
-      <nav className="flex-grow py-6 space-y-6 overflow-y-auto no-scrollbar">
+      {showFullChrome && (
+        <div className="shrink-0 px-3 pt-4 pb-2">
+          <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
+            <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+          </Link>
+          <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5">
+            <p className="text-xs font-medium text-[#4A5B6D]">Client</p>
+            <span
+              className={cn(
+                "mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white",
+                isVerified ? "bg-[#35B83A]" : isPending ? "bg-[#F59E0B]" : "bg-[#F59E0B]"
+              )}
+            >
+              {isVerified ? "VERIFIED" : isPending ? "PENDING" : "UNVERIFIED"}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <nav aria-label="Workspace navigation" className="min-h-0 flex-1 space-y-5 overflow-y-auto py-3 no-scrollbar">
         {sections.map((section) => (
-          <div key={section.title} className="space-y-1">
+          <div key={section.title} className="space-y-0.5">
             <h3 className={cn(
-              "mb-2 overflow-hidden whitespace-nowrap px-6 text-[9px] font-bold uppercase tracking-[0.2em] text-[#D1D5DB]",
+              "mb-1.5 overflow-hidden whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]",
               !isMobile && (expanded ? "block opacity-100" : "hidden opacity-0 group-hover/sidebar:block group-hover/sidebar:opacity-100 group-focus-within/sidebar:block group-focus-within/sidebar:opacity-100")
             )}>
               {section.title}
@@ -138,7 +173,36 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
         ))}
       </nav>
 
-
+      <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3.5 py-2.5">
+        {showFullChrome ? (
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445]">
+              <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
+              <span>Online</span>
+            </span>
+            <Link
+              href="/help"
+              onClick={onLinkClick}
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]"
+            >
+              <HelpCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              <span>{t("nav.help")}</span>
+            </Link>
+          </div>
+        ) : (
+          <Link
+            href="/help"
+            onClick={onLinkClick}
+            title={t("nav.help")}
+            className="flex min-h-9 items-center justify-center gap-3 rounded-lg px-2 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45] group-hover/sidebar:justify-start group-focus-within/sidebar:justify-start"
+          >
+            <HelpCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span className="max-w-0 overflow-hidden opacity-0 transition-all group-hover/sidebar:max-w-[140px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:max-w-[140px] group-focus-within/sidebar:opacity-100">
+              {t("nav.help")}
+            </span>
+          </Link>
+        )}
+      </div>
     </aside>
   );
 }

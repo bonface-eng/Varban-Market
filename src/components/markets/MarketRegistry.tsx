@@ -135,14 +135,14 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
 
   return (
     <>
-    <div className="space-y-8">
+    <div className="space-y-6">
       {errorStatus && (
-        <div className="p-3 bg-[#FCF1F1] border border-[#C43D3D] text-[10px] uppercase font-bold text-[#C43D3D]">
+        <div className="rounded-lg p-3 bg-[#FDF2F3] border border-[#F3D1D4] text-xs font-semibold text-[#DC2626]">
           {errorStatus}
         </div>
       )}
 
-      <Card className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#E4E4E4] bg-white shadow-sm">
+      <Card className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#DDE8DF] bg-white">
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <Button
@@ -150,7 +150,7 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
               variant={selectedCategory === cat.id ? "default" : "outline"}
               size="sm"
               onClick={() => setSelectedCategory(cat.id)}
-              className="text-[9px] px-4"
+              className="text-xs px-3.5"
             >
               {cat.label}
             </Button>
@@ -158,29 +158,29 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="absolute inset-y-0 left-3 flex items-center pointer-events-none w-3.5 h-3.5 text-[#6B7280]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none w-4 h-4 text-[#788596]" />
           <input
             type="text"
             placeholder={c(locale, "marketSearchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-xs pl-9 pr-3 py-2.5 bg-[#F7F7F5] border border-[#E4E4E4] rounded-xl focus:outline-none focus:border-[#0A0A0A]"
+            className="w-full text-sm pl-9 pr-3 py-2 bg-[#F7FBF8] border border-[#DDE8DF] rounded-lg text-[#172B45] placeholder:text-[#788596] focus:outline-none focus:border-[#35B83A]"
           />
         </div>
       </Card>
 
-      <Card className="border-[#E4E4E4] overflow-hidden shadow-sm">
+      <Card className="border-[#DDE8DF] overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-[#F7F7F5]">
+            <TableHeader className="bg-[#F7FBF8]">
               <TableRow>
                 <TableHead className="w-12 text-center">{c(locale, "fav")}</TableHead>
-                <TableHead className="text-[10px] font-bold uppercase tracking-wider">{c(locale, "instrument")}</TableHead>
-                <TableHead className="text-[10px] font-bold uppercase tracking-wider">{c(locale, "sector")}</TableHead>
-                <TableHead className="text-right text-[10px] font-bold uppercase tracking-wider">{c(locale, "livePrice")}</TableHead>
-                <TableHead className="text-right text-[10px] font-bold uppercase tracking-wider">{c(locale, "change24h")}</TableHead>
-                <TableHead className="text-center text-[10px] font-bold uppercase tracking-wider">{c(locale, "nodeStatus")}</TableHead>
-                <TableHead className="text-center text-[10px] font-bold uppercase tracking-wider">{c(locale, "execution")}</TableHead>
+                <TableHead className="text-xs font-semibold text-[#788596]">{c(locale, "instrument")}</TableHead>
+                <TableHead className="text-xs font-semibold text-[#788596]">{c(locale, "sector")}</TableHead>
+                <TableHead className="text-right text-xs font-semibold text-[#788596]">{c(locale, "livePrice")}</TableHead>
+                <TableHead className="text-right text-xs font-semibold text-[#788596]">{c(locale, "change24h")}</TableHead>
+                <TableHead className="text-center text-xs font-semibold text-[#788596]">{c(locale, "nodeStatus")}</TableHead>
+                <TableHead className="text-center text-xs font-semibold text-[#788596]">{c(locale, "execution")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className="bg-white">
@@ -194,47 +194,47 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
                 const starred = isInWatchlist(inst.symbol);
 
                 return (
-                  <TableRow key={inst.symbol} className="hover:bg-[#F7F7F5] transition-colors group">
+                  <TableRow key={inst.symbol} className="hover:bg-[#F7FBF8] transition-colors group">
                     <TableCell className="text-center">
                       <button 
                         onClick={() => toggleWatchlist(inst)}
                         disabled={!user}
-                        className={`transition-all transform active:scale-90 ${!user ? 'opacity-20' : starred ? 'text-[#0055FF]' : 'text-[#E4E4E4] hover:text-[#0055FF]'}`}
+                        className={`transition-all transform active:scale-90 ${!user ? 'opacity-20' : starred ? 'text-[#35B83A]' : 'text-[#DDE8DF] hover:text-[#35B83A]'}`}
                       >
-                        <Star className={`w-4 h-4 ${starred ? 'fill-[#0055FF]' : ''}`} />
+                        <Star className={`w-4 h-4 ${starred ? 'fill-[#35B83A]' : ''}`} />
                       </button>
                     </TableCell>
                     <TableCell>
-                      <div className="flex items-center space-x-4">
+                      <div className="flex items-center space-x-3.5">
                         <MarketIcon symbol={inst.symbol} size="md" />
                         <div className="flex flex-col">
-                          <span className="font-mono font-bold text-xs text-[#0A0A0A]">{inst.symbol}</span>
-                          <span className="text-[9px] text-[#6B7280] uppercase tracking-tighter font-bold">{inst.name}</span>
+                          <span className="font-mono font-semibold text-xs text-[#172B45]">{inst.symbol}</span>
+                          <span className="text-xs text-[#788596]">{inst.name}</span>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-[#6B7280] text-[9px] font-bold uppercase tracking-[0.1em]">
+                    <TableCell className="text-[#788596] text-xs font-medium">
                       {inst.category === "Forex" ? c(locale, "forexCategory") : inst.category === "Equities" ? c(locale, "equitiesCategory") : inst.category === "Crypto" ? c(locale, "cryptoCategory") : c(locale, "commoditiesCategory")}
                     </TableCell>
-                    <TableCell className="text-right font-mono font-bold text-sm text-[#0A0A0A]">
+                    <TableCell className="text-right font-mono font-semibold text-sm text-[#172B45]">
                       {price > 0 && (status === "Open" || status === "Closed") ? formatNumber(price, { minimumFractionDigits: 2, maximumFractionDigits: 5 }) : status === "Unavailable" ? "Feed unavailable" : status === "Loading" ? "Loading…" : status === "Stale" ? "Quote delayed" : "—"}
                     </TableCell>
-                    <TableCell className={`text-right font-mono font-bold text-xs ${isPositive ? "text-[#16835B]" : "text-[#C43D3D]"}`}>
+                    <TableCell className={`text-right font-mono font-semibold text-xs ${isPositive ? "text-[#248F29]" : "text-[#DC2626]"}`}>
                       {status === "Open" && percent !== undefined ? (isPositive ? "+" : "") + formatNumber(percent, { minimumFractionDigits: 2 }) + "%" : isReferenceOnly ? "Reference only" : status === "Closed" ? "Market closed" : status === "Unavailable" ? "No quote" : status === "Loading" ? "Loading…" : "—"}
                     </TableCell>
                     <TableCell className="text-center">
                       <span className={cn(
-                        "text-[8px] font-bold uppercase px-2 py-0.5 border rounded-lg",
-                        status === 'Open' ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : status === 'Stale' ? "border-[#B54708] text-[#B54708] bg-[#FFFAEB]" : "border-[#6B7280] text-[#6B7280] bg-[#F7F7F5]"
+                        "text-[11px] font-semibold px-2.5 py-0.5 border rounded-full",
+                        status === 'Open' ? "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]" : status === 'Stale' ? "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]" : "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]"
                       )}>
                         {isReferenceOnly ? "Reference only" : status}
                       </span>
                     </TableCell>
                     <TableCell className="text-center">
-                      {inst.executionEnabled === false ? <span className="text-[9px] font-bold uppercase tracking-wider text-[#6B7280]">Reference only</span> : <Button asChild size="sm" variant="brand" className="h-8 px-5">
+                      {inst.executionEnabled === false ? <span className="text-xs font-medium text-[#788596]">Reference only</span> : <Button asChild size="sm" variant="brand" className="h-8 px-4">
                         <Link href={user || variant === "client" ? `/client/terminal?symbol=${encodeURIComponent(inst.symbol)}` : '/login'}>
-                          <span className="text-[9px] font-bold uppercase tracking-widest">{c(locale, "tradeTerminal")}</span>
-                          <Sliders className="ml-2 w-3 h-3" />
+                          <span className="text-xs font-semibold">{c(locale, "tradeTerminal")}</span>
+                          <Sliders className="ml-1.5 w-3.5 h-3.5" />
                         </Link>
                       </Button>}
                     </TableCell>

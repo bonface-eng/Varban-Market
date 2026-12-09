@@ -93,13 +93,13 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
   };
 
   return (
-    <div className="fixed inset-0 flex w-full min-w-0 flex-col overflow-hidden bg-white text-[#0A0A0A] z-[200]">
+    <div className="fixed inset-0 flex w-full min-w-0 flex-col overflow-hidden bg-white text-[#172B45] z-[200]">
       <MobilePermissionAudit />
       {/* 1. MOBILE TOP BAR */}
-      <header className="h-14 border-b border-[#E4E4E4] bg-white flex items-center justify-between px-4 shrink-0 z-50">
+      <header className="h-14 border-b border-[#DDE8DF] bg-white flex items-center justify-between px-4 shrink-0 z-50">
         <div className="flex min-w-0 items-center space-x-3">
           <button onClick={() => setIsMenuOpen(true)} aria-label="Open navigation" className="shrink-0 p-1">
-            <Menu className="w-6 h-6 text-[#0A0A0A]" />
+            <Menu className="w-6 h-6 text-[#172B45]" />
           </button>
           <Link href="/client/dashboard" aria-label="Varban Markets dashboard" className="flex min-w-0 items-center">
             <Image src="/assets/logo2.png" alt="Varban Markets" width={88} height={22} className="h-[22px] w-auto max-w-[112px] object-contain" priority />
@@ -108,14 +108,14 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
 
         <div className="flex items-center space-x-4">
           <div className="text-right">
-            <span className="text-[7px] font-bold text-[#6B7280] uppercase block">{accountMode}</span>
-            <span className={cn("text-[10px] font-mono font-bold block leading-none", accountMode === 'REAL' ? "text-[#16835B]" : "text-[#0055FF]")}>
+            <span className="text-[7px] font-bold text-[#788596] uppercase block">{accountMode}</span>
+            <span className={cn("text-[10px] font-mono font-bold block leading-none", accountMode === 'REAL' ? "text-[#2D7D34]" : "text-[#2D7D34]")}>
               ${formatNumber(activeBalance, { minimumFractionDigits: 2 })}
             </span>
           </div>
           <button
             onClick={() => setIsProfileOpen(!isProfileOpen)}
-            className="w-8 h-8 rounded-full bg-[#0055FF] text-white flex items-center justify-center font-bold text-xs overflow-hidden"
+            className="w-8 h-8 rounded-full bg-[#2D7D34] text-white flex items-center justify-center font-bold text-xs overflow-hidden"
           >
             <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
           </button>
@@ -127,18 +127,18 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
       </div>}
 
       {/* 2. MAIN VIEW AREA */}
-      <main className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-[#F7F7F5] overscroll-contain">
+      <main className="relative min-h-0 min-w-0 flex-1 overflow-hidden bg-[#F0F8F2] overscroll-contain">
         {/* Markets View */}
         {activeView === 'MARKETS' && (
-          <div className="h-full flex flex-col bg-[#F7F7F5] animate-in fade-in duration-300">
-            <div className="p-4 bg-white border-b border-[#E4E4E4] space-y-4">
+          <div className="h-full flex flex-col bg-[#F0F8F2] animate-in fade-in duration-300">
+            <div className="p-4 bg-white border-b border-[#DDE8DF] space-y-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
                 <input
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder={c(locale, "searchRegistry")}
-                  className="w-full pl-10 pr-4 py-2.5 bg-[#F7F7F5] border border-[#E4E4E4] text-sm focus:outline-none rounded-xl"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#F0F8F2] border border-[#DDE8DF] text-sm focus:outline-none rounded-xl"
                 />
               </div>
               <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
@@ -148,7 +148,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
                     onClick={() => setSelectedCat(cat)}
                     className={cn(
                       "px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest border transition-all whitespace-nowrap rounded-lg",
-                      selectedCat === cat ? "bg-[#0055FF] text-white border-[#0055FF]" : "bg-white text-[#6B7280] border-[#E4E4E4]"
+                      selectedCat === cat ? "bg-[#2D7D34] text-white border-[#2D7D34]" : "bg-white text-[#788596] border-[#DDE8DF]"
                     )}
                   >
                     {cat}
@@ -156,7 +156,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
                 ))}
               </div>
             </div>
-            <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#E4E4E4]">
+            <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#DDE8DF]">
               {filteredInstruments.map(inst => (
                 <button
                   key={inst.symbol}
@@ -167,7 +167,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
                     <MarketIcon symbol={inst.symbol} size="sm" />
                     <div className="text-left">
                       <span className="text-xs font-mono font-bold block uppercase">{inst.symbol}</span>
-                      <span className="text-[9px] text-[#6B7280] uppercase block">{inst.name}</span>
+                      <span className="text-[9px] text-[#788596] uppercase block">{inst.name}</span>
                     </div>
                   </div>
                   <div className="text-right">
@@ -176,7 +176,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
                     </span>
                     <span className={cn(
                       "text-[9px] font-bold",
-                      (livePrices[inst.symbol]?.percent || 0) >= 0 ? "text-[#16835B]" : "text-[#C43D3D]"
+                      (livePrices[inst.symbol]?.percent || 0) >= 0 ? "text-[#2D7D34]" : "text-[#C43D3D]"
                     )}>
                       {livePrices[inst.symbol]?.status === "Open" && livePrices[inst.symbol]?.percent !== undefined ? (livePrices[inst.symbol].percent >= 0 ? '+' : '') + livePrices[inst.symbol].percent + '%' : "—"}
                     </span>
@@ -195,8 +195,8 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
             <div className="min-h-0 flex-1 overflow-hidden">
               <TradingViewChart symbol={activeInst.symbol} />
             </div>
-            <div className="grid grid-cols-2 gap-2 border-t border-[#E4E4E4] bg-white p-3 shrink-0">
-              <button type="button" onClick={() => openExecution('BUY')} className="min-h-12 rounded-xl bg-[#16835B] px-3 py-2 text-white flex flex-col items-center justify-center">
+            <div className="grid grid-cols-2 gap-2 border-t border-[#DDE8DF] bg-white p-3 shrink-0">
+              <button type="button" onClick={() => openExecution('BUY')} className="min-h-12 rounded-xl bg-[#2D7D34] px-3 py-2 text-white flex flex-col items-center justify-center">
                 <span className="text-xs font-bold uppercase tracking-wider">BUY</span>
                 <span className="text-[10px] font-mono">{tp ? fmtPrice(tp.ask, tp.decimals) : '—'}</span>
               </button>
@@ -210,22 +210,22 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
 
         {/* Positions View */}
         {activeView === 'POSITIONS' && (
-          <div className="h-full flex flex-col bg-[#F7F7F5] animate-in fade-in duration-300">
-            <div className="p-6 bg-white border-b border-[#E4E4E4] flex justify-between items-center">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-[#0A0A0A]">{c(locale, "liveExposure")}</h2>
-              <span className="text-[10px] font-bold text-[#6B7280] uppercase bg-[#F7F7F5] px-2.5 py-1 border border-[#E4E4E4] rounded-lg">
+          <div className="h-full flex flex-col bg-[#F0F8F2] animate-in fade-in duration-300">
+            <div className="p-6 bg-white border-b border-[#DDE8DF] flex justify-between items-center">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-[#172B45]">{c(locale, "liveExposure")}</h2>
+              <span className="text-[10px] font-bold text-[#788596] uppercase bg-[#F0F8F2] px-2.5 py-1 border border-[#DDE8DF] rounded-lg">
                 {positions.length + orders.length} Active
               </span>
             </div>
             <div className="flex-grow overflow-y-auto no-scrollbar p-4 space-y-3 overscroll-contain">
               {positions.length === 0 ? (
                 <div className="py-20 text-center space-y-4 opacity-30 grayscale">
-                   <History className="w-12 h-12 mx-auto text-[#6B7280]" />
+                   <History className="w-12 h-12 mx-auto text-[#788596]" />
                    <p className="text-[10px] font-bold uppercase tracking-[0.2em]">{c(locale, "registryClear")}</p>
                 </div>
               ) : (
                 positions.map(pos => (
-                  <Card key={pos.id} className="p-4 bg-white border-[#E4E4E4] space-y-4 shadow-sm rounded-xl">
+                  <Card key={pos.id} className="p-4 bg-white border-[#DDE8DF] space-y-4 shadow-sm rounded-xl">
                     <div className="flex justify-between items-start">
                       <div className="flex items-center gap-2">
                         <MarketIcon symbol={pos.instrument} size="sm" />
@@ -233,45 +233,45 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
                           <span className="text-xs font-mono font-bold block">{pos.instrument}</span>
                           <span className={cn(
                             "text-[8px] font-bold uppercase",
-                            pos.vector === 'BUY' ? "text-[#16835B]" : "text-[#C43D3D]"
+                            pos.vector === 'BUY' ? "text-[#2D7D34]" : "text-[#C43D3D]"
                           )}>{pos.vector} CONTRACT</span>
                         </div>
                       </div>
-                      <span className="text-[9px] font-mono text-[#6B7280] uppercase">ID: {pos.id.slice(0,8)}</span>
+                      <span className="text-[9px] font-mono text-[#788596] uppercase">ID: {pos.id.slice(0,8)}</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 border-t border-[#F7F7F5] pt-4">
+                    <div className="grid grid-cols-2 gap-4 border-t border-[#F0F8F2] pt-4">
                       <div>
-                        <span className="text-[8px] font-bold text-[#6B7280] uppercase block">{c(locale, "entry")}</span>
+                        <span className="text-[8px] font-bold text-[#788596] uppercase block">{c(locale, "entry")}</span>
                         <span className="text-[10px] font-mono font-bold">${pos.entryPrice.toLocaleString()}</span>
                         {(pos.sl || pos.tp) && (
-                          <span className="text-[9px] text-[#6B7280] block mt-1">{pos.sl ? `SL ${pos.sl}` : ''}{pos.sl && pos.tp ? ' · ' : ''}{pos.tp ? `TP ${pos.tp}` : ''}</span>
+                          <span className="text-[9px] text-[#788596] block mt-1">{pos.sl ? `SL ${pos.sl}` : ''}{pos.sl && pos.tp ? ' · ' : ''}{pos.tp ? `TP ${pos.tp}` : ''}</span>
                         )}
                       </div>
                       <div className="text-right">
-                        <span className="text-[8px] font-bold text-[#6B7280] uppercase block">{c(locale, "historyStake")}</span>
-                        <span className="text-[10px] font-mono font-bold text-[#0A0A0A]">${pos.stake.toFixed(2)}</span>
+                        <span className="text-[8px] font-bold text-[#788596] uppercase block">{c(locale, "historyStake")}</span>
+                        <span className="text-[10px] font-mono font-bold text-[#172B45]">${pos.stake.toFixed(2)}</span>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between border-t border-[#F7F7F5] pt-3">
-                      <span className={cn("text-xs font-mono font-bold", (pos.floating ?? 0) >= 0 ? "text-[#16835B]" : "text-[#C43D3D]")}>
+                    <div className="flex items-center justify-between border-t border-[#F0F8F2] pt-3">
+                      <span className={cn("text-xs font-mono font-bold", (pos.floating ?? 0) >= 0 ? "text-[#2D7D34]" : "text-[#C43D3D]")}>
                         {(pos.floating ?? 0) >= 0 ? '+' : '-'}${Math.abs(pos.floating ?? 0).toFixed(2)}
                       </span>
-                      {pos.remaining && <span className="text-[10px] text-[#6B7280]">Ends in {pos.remaining}</span>}
-                      <button onClick={() => onClosePosition?.(pos.id)} className="px-3 py-1.5 border border-[#E4E4E4] text-[10px] font-bold uppercase text-[#C43D3D] rounded-lg">
+                      {pos.remaining && <span className="text-[10px] text-[#788596]">Ends in {pos.remaining}</span>}
+                      <button onClick={() => onClosePosition?.(pos.id)} className="px-3 py-1.5 border border-[#DDE8DF] text-[10px] font-bold uppercase text-[#C43D3D] rounded-lg">
                         {c(locale, "close")}
                       </button>
                     </div>
                   </Card>
                 ))
               )}
-              {orders.length > 0 && <h3 className="pt-2 text-[10px] font-bold uppercase tracking-widest text-[#6B7280]">{c(locale, "waitingOrders")}</h3>}
+              {orders.length > 0 && <h3 className="pt-2 text-[10px] font-bold uppercase tracking-widest text-[#788596]">{c(locale, "waitingOrders")}</h3>}
               {orders.map(o => (
-                <Card key={o.id} className="p-4 bg-white border-[#E4E4E4] flex items-center justify-between shadow-sm rounded-xl">
+                <Card key={o.id} className="p-4 bg-white border-[#DDE8DF] flex items-center justify-between shadow-sm rounded-xl">
                   <div>
                     <span className="text-xs font-mono font-bold block">{o.instrument}</span>
-                    <span className="text-[10px] text-[#6B7280]">{o.orderType} {o.vector} at {(o.limitPrice ?? o.entryPrice).toLocaleString()}</span>
+                    <span className="text-[10px] text-[#788596]">{o.orderType} {o.vector} at {(o.limitPrice ?? o.entryPrice).toLocaleString()}</span>
                   </div>
-                  <button onClick={() => onCancelOrder?.(o.id)} className="px-3 py-1.5 border border-[#E4E4E4] text-[10px] font-bold uppercase text-[#C43D3D] rounded-lg">
+                  <button onClick={() => onCancelOrder?.(o.id)} className="px-3 py-1.5 border border-[#DDE8DF] text-[10px] font-bold uppercase text-[#C43D3D] rounded-lg">
                     {c(locale, "cancelAction")}
                   </button>
                 </Card>
@@ -282,7 +282,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
       </main>
 
       {/* Four-item navigation. Watchlist stays inside the Forex terminal. */}
-      <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#E4E4E4] bg-white grid grid-cols-4 shrink-0 z-[100] shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
+      <footer className="box-border h-[calc(4rem+env(safe-area-inset-bottom))] pb-[env(safe-area-inset-bottom)] border-t border-[#DDE8DF] bg-white grid grid-cols-4 shrink-0 z-[100] shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
         <button onClick={() => setActiveView('MARKETS')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'MARKETS' || activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><Globe className="h-5 w-5" /><span className="text-[9px] font-semibold">Markets</span></button>
         <button onClick={() => setActiveView('WATCHLIST')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'WATCHLIST' ? "text-[#173D66]" : "text-[#8995A5]")}><Star className="h-5 w-5" /><span className="text-[9px] font-semibold">Watchlist</span></button>
         <button onClick={() => setActiveView('CHART')} className={cn("flex min-w-0 flex-col items-center justify-center gap-1", activeView === 'CHART' ? "text-[#173D66]" : "text-[#8995A5]")}><ArrowLeftRight className="h-5 w-5" /><span className="text-[9px] font-semibold">Trade</span></button>
@@ -320,7 +320,7 @@ export default function MobileTerminal({ activeInst, onSelect, livePrices, posit
       {/* 5. SIDEBAR MENU */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-[1000]">
-          <div className="absolute inset-0 bg-[#0A0A0A]/60 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)}></div>
+          <div className="absolute inset-0 bg-[#172B45]/60 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)}></div>
           <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white animate-in slide-in-from-left duration-300">
             <AuthedSidebar isMobile onLinkClick={() => setIsMenuOpen(false)} />
           </div>

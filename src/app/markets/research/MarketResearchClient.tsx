@@ -50,7 +50,7 @@ function TradingViewWidget({ title, script, options, height = 360, className = "
   }, [script, optionsJson]);
 
   return (
-    <section className={`min-w-0 overflow-hidden border border-[#E4E4E4] bg-white ${className}`}>
+    <section className={`min-w-0 overflow-hidden border border-[#DDE8DF] bg-white ${className}`}>
       <div className="flex min-h-12 items-center justify-between border-b border-[#EEEEEC] px-4 sm:px-5">
         <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#202020]">{title}</h2>
         <span className="text-[9px] font-semibold uppercase tracking-wider text-[#929292]">TradingView</span>
@@ -136,11 +136,11 @@ export default function MarketResearchClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] pb-16 text-[#111111]">
-      <div className="border-b border-[#E4E4E4] bg-white">
+    <div className="min-h-screen bg-[#F0F8F2] pb-16 text-[#111111]">
+      <div className="border-b border-[#DDE8DF] bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-3 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-center justify-between gap-4">
-            <Link href="/markets" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#666666] hover:text-[#0055FF]">
+            <Link href="/markets" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#666666] hover:text-[#35B83A]">
               <ArrowLeft className="h-3.5 w-3.5" /> Market registry
             </Link>
             <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#929292]">Market intelligence</span>
@@ -158,7 +158,7 @@ export default function MarketResearchClient() {
       <main className="mx-auto max-w-[1440px] space-y-5 px-4 py-7 sm:px-6 lg:px-8">
         <header className="flex flex-col justify-between gap-5 border-b border-[#DDDDDA] pb-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#0055FF]">Instrument research</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#35B83A]">Instrument research</p>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Market overview</h1>
             <p className="max-w-2xl text-sm leading-6 text-[#666666]">
               Follow price action, company information, financial fundamentals, technical ratings and symbol-specific news in one workspace.
@@ -177,7 +177,7 @@ export default function MarketResearchClient() {
                 aria-describedby="tv-symbol-help"
               />
             </div>
-            <button type="submit" className="min-h-11 bg-[#0A0A0A] px-5 text-[10px] font-bold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#0055FF]">
+            <button type="submit" className="min-h-11 bg-[#172B45] px-5 text-[10px] font-bold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#35B83A]">
               Load symbol
             </button>
           </form>
@@ -233,7 +233,7 @@ export default function MarketResearchClient() {
 
         <footer className="flex flex-col justify-between gap-3 border-t border-[#DDDDDA] pt-5 text-[10px] leading-5 text-[#777777] sm:flex-row sm:items-center">
           <p>Charts, market data, company information and analysis widgets are supplied by TradingView and may be delayed or unavailable for some instruments.</p>
-          <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-wider text-[#555555] hover:text-[#0055FF]">
+          <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 font-bold uppercase tracking-wider text-[#555555] hover:text-[#35B83A]">
             TradingView data <ExternalLink className="h-3 w-3" />
           </a>
         </footer>

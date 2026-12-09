@@ -21,48 +21,47 @@ interface ErrorNodeProps {
 export default function ErrorNode({ error, reset, context = "System" }: ErrorNodeProps) {
   const { locale } = useTranslation();
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-6 bg-[#F7F7F5]">
-      <Card className="max-w-xl w-full bg-white border-[#E4E4E4] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-        <div className="p-8 md:p-12 text-center space-y-8">
+    <div className="min-h-screen w-full flex items-center justify-center p-6 bg-[#F0F8F2]">
+      <Card className="max-w-xl w-full bg-white border-[#DDE8DF] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+        <div className="p-8 md:p-10 text-center space-y-6">
           {/* Status Indicator */}
           <div className="relative flex justify-center">
-            <div className="w-20 h-20 bg-white border border-[#E4E4E4] rounded-full flex items-center justify-center shadow-xl">
-              <ShieldAlert className="w-10 h-10 text-[#C43D3D]" />
+            <div className="w-16 h-16 bg-[#FDF2F3] border border-[#F3D1D4] rounded-full flex items-center justify-center">
+              <ShieldAlert className="w-8 h-8 text-[#DC2626]" />
             </div>
-            <div className="absolute top-0 right-[40%] w-3 h-3 bg-[#C43D3D] rounded-full animate-pulse border-2 border-white"></div>
           </div>
 
-          <div className="space-y-3">
-            <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-[0.4em] block">
+          <div className="space-y-2">
+            <span className="text-xs font-medium text-[#788596] block">
               {m(locale, "errorConnection")}: {context}
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#0A0A0A] font-display">
+            <h2 className="text-2xl font-bold tracking-tight text-[#172B45] font-display">
               {m(locale, "errorTitle")}
             </h2>
-            <p className="text-xs text-[#6B7280] leading-relaxed max-w-sm mx-auto font-medium uppercase tracking-tight">
+            <p className="text-sm text-[#788596] leading-relaxed max-w-sm mx-auto">
               {m(locale, "errorBody")}
             </p>
           </div>
 
           {/* Trace ID */}
           {error.digest && (
-            <div className="p-3 bg-[#F7F7F5] border border-[#E4E4E4] inline-block">
-              <span className="text-[9px] font-mono text-[#6B7280] uppercase tracking-widest block mb-1">{m(locale, "auditCode")}</span>
-              <code className="text-[10px] font-mono font-bold text-[#0A0A0A] uppercase">{error.digest}</code>
+            <div className="px-3.5 py-2.5 rounded-lg bg-[#F0F8F2] border border-[#DDE8DF] inline-block">
+              <span className="text-[10px] font-medium text-[#788596] block mb-0.5">{m(locale, "auditCode")}</span>
+              <code className="text-xs font-mono font-semibold text-[#172B45]">{error.digest}</code>
             </div>
           )}
 
           {/* Actions */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <button 
               onClick={() => reset()}
-              className="w-full py-4 bg-[#0A0A0A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0055FF] transition-all flex items-center justify-center gap-2 shadow-lg"
+              className="w-full h-11 rounded-lg bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Try again
             </button>
             <Link href="/client/dashboard" className="w-full">
-              <button className="w-full py-4 bg-white border border-[#E4E4E4] text-[#0A0A0A] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F7F7F5] transition-all flex items-center justify-center gap-2 shadow-sm">
+              <button className="w-full h-11 rounded-lg bg-white border border-[#DDE8DF] text-[#172B45] text-xs font-semibold hover:bg-[#F0F8F2] transition-colors flex items-center justify-center gap-2">
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 Back to Dashboard
               </button>
@@ -70,12 +69,12 @@ export default function ErrorNode({ error, reset, context = "System" }: ErrorNod
           </div>
         </div>
 
-        <div className="bg-[#F7F7F5] border-t border-[#E4E4E4] p-4 flex justify-between items-center px-8">
-          <Link href="/about/contact" className="text-[9px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#0055FF] flex items-center gap-1.5">
+        <div className="bg-[#F7FBF8] border-t border-[#DDE8DF] py-3.5 px-6 flex justify-between items-center">
+          <Link href="/about/contact" className="text-xs font-medium text-[#788596] hover:text-[#248F29] flex items-center gap-1.5">
             <Mail className="w-3.5 h-3.5" />
             <span>{m(locale, "contactSupportAction")}</span>
           </Link>
-          <span className="text-[8px] font-bold text-[#D1D5DB] uppercase tracking-[0.2em]">
+          <span className="text-[11px] font-medium text-[#788596]">
             {m(locale, "safetySystem")}
           </span>
         </div>

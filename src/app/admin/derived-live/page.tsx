@@ -137,26 +137,26 @@ export default function DerivedManagementPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-[#667085]">REAL-MONEY RELEASE GATE</p>
-            <p className="mt-1 text-sm text-[#475467]">Enter each official document reference number, complete independent approvals, then request a two-administrator release. No document files are uploaded or stored by this workflow.</p>
+            <p className="text-xs font-semibold text-[#788596]">REAL-MONEY RELEASE GATE</p>
+            <p className="mt-1 text-sm text-[#263445]">Enter each official document reference number, complete independent approvals, then request a two-administrator release. No document files are uploaded or stored by this workflow.</p>
           </div>
-          <button onClick={() => void refresh()} disabled={busy} className="inline-flex items-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054]"><RefreshCw className="h-4 w-4"/>Refresh status</button>
+          <button onClick={() => void refresh()} disabled={busy} className="inline-flex items-center gap-2 rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs font-semibold text-[#263445]"><RefreshCw className="h-4 w-4"/>Refresh status</button>
         </div>
 
-        {message && <div role="status" className="rounded-lg border border-[#D0D5DD] bg-white p-3 text-sm text-[#344054]">{message}</div>}
+        {message && <div role="status" className="rounded-lg border border-[#DDE8DF] bg-white p-3 text-sm text-[#263445]">{message}</div>}
 
 
 
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-white p-5">
-          <div className="mb-2 flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-[#475467]"/><h2 className="font-semibold text-[#101828]">Assigned release administrators</h2></div>
-          <p className="mb-4 text-sm text-[#667085]">Assign the two named administrator accounts that control the final Derived live release. Admin 1 can request activation; Admin 2 must independently confirm it. Both accounts must sign in with verified email addresses and have administrator access plus a valid admin PIN session.</p>
+        <section className="rounded-xl border border-[#DDE8DF] bg-white p-5">
+          <div className="mb-2 flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-[#263445]"/><h2 className="font-semibold text-[#172B45]">Assigned release administrators</h2></div>
+          <p className="mb-4 text-sm text-[#788596]">Assign the two named administrator accounts that control the final Derived live release. Admin 1 can request activation; Admin 2 must independently confirm it. Both accounts must sign in with verified email addresses and have administrator access plus a valid admin PIN session.</p>
           <div className="grid gap-3 md:grid-cols-2">
-            <label className="text-xs font-medium text-[#344054]">Admin 1 · Release requester
-              <input type="email" autoComplete="off" value={requesterEmail} onChange={e => setRequesterEmail(e.target.value.trim().toLowerCase())} placeholder="requester@company.com" className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5"/>
+            <label className="text-xs font-medium text-[#263445]">Admin 1 · Release requester
+              <input type="email" autoComplete="off" value={requesterEmail} onChange={e => setRequesterEmail(e.target.value.trim().toLowerCase())} placeholder="requester@company.com" className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5"/>
             </label>
-            <label className="text-xs font-medium text-[#344054]">Admin 2 · Final approver
-              <input type="email" autoComplete="off" value={approverEmail} onChange={e => setApproverEmail(e.target.value.trim().toLowerCase())} placeholder="approver@company.com" className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5"/>
+            <label className="text-xs font-medium text-[#263445]">Admin 2 · Final approver
+              <input type="email" autoComplete="off" value={approverEmail} onChange={e => setApproverEmail(e.target.value.trim().toLowerCase())} placeholder="approver@company.com" className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5"/>
             </label>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -170,18 +170,18 @@ export default function DerivedManagementPage() {
               } catch (error) {
                 setMessage(error instanceof Error ? error.message : "Could not save release administrator emails.");
               } finally { setSavingReleaseAdmins(false); }
-            }} className="rounded-lg bg-[#101828] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{savingReleaseAdmins ? "Saving…" : "Save administrator emails"}</button>
-            <span className="text-xs text-[#667085]">{releaseAdminsConfigured ? "Two release administrators configured" : "Activation remains blocked until both emails are assigned"}</span>
+            }} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">{savingReleaseAdmins ? "Saving…" : "Save administrator emails"}</button>
+            <span className="text-xs text-[#788596]">{releaseAdminsConfigured ? "Two release administrators configured" : "Activation remains blocked until both emails are assigned"}</span>
           </div>
-          <p className="mt-3 text-xs text-[#667085]">For security, assignments cannot be changed while live trading is enabled or an activation request is pending. After initial setup, only one of the currently assigned administrators can change the pair.</p>
+          <p className="mt-3 text-xs text-[#788596]">For security, assignments cannot be changed while live trading is enabled or an activation request is pending. After initial setup, only one of the currently assigned administrators can change the pair.</p>
         </section>
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#667085]">Platform live-trading master switch</p>
+        <section className="rounded-xl border border-[#DDE8DF] bg-white p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#788596]">Platform live-trading master switch</p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-lg font-semibold text-[#101828]">{readiness?.masterSwitch?.enabled ? "Live trading is enabled" : "Live trading is disabled"}</p>
-              <p className="mt-1 max-w-2xl text-xs text-[#667085]">Activation requires all eight approvals, current treasury reconciliation, healthy durable workers, valid model evidence and confirmation by a second administrator. Disable is immediate.</p>
+              <p className="text-lg font-semibold text-[#172B45]">{readiness?.masterSwitch?.enabled ? "Live trading is enabled" : "Live trading is disabled"}</p>
+              <p className="mt-1 max-w-2xl text-xs text-[#788596]">Activation requires all eight approvals, current treasury reconciliation, healthy durable workers, valid model evidence and confirmation by a second administrator. Disable is immediate.</p>
               {!readiness?.preflightAllowed && <p className="mt-2 text-xs font-semibold text-[#B54708]">Not ready: {readiness?.preflightBlockedReason || "Readiness is still being checked."}</p>}
               {readiness?.masterSwitch?.requestPending && <p className="mt-2 text-xs font-semibold text-[#B54708]">Awaiting a different administrator's confirmation.</p>}
             </div>
@@ -189,9 +189,9 @@ export default function DerivedManagementPage() {
               {readiness?.masterSwitch?.enabled ? (
                 <button disabled={busy} onClick={() => void controlAction("disable")} className="rounded-lg bg-[#B42318] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Disable live trading</button>
               ) : readiness?.masterSwitch?.requestPending ? (
-                <button disabled={busy} onClick={() => void controlAction("approve-enable")} className="rounded-lg bg-[#101828] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Confirm enable (second admin)</button>
+                <button disabled={busy} onClick={() => void controlAction("approve-enable")} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Confirm enable (second admin)</button>
               ) : (
-                <button disabled={busy || !readiness?.preflightAllowed} onClick={() => void controlAction("request-enable")} className="rounded-lg bg-[#101828] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Request live activation</button>
+                <button disabled={busy || !readiness?.preflightAllowed} onClick={() => void controlAction("request-enable")} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Request live activation</button>
               )}
             </div>
           </div>
@@ -203,68 +203,68 @@ export default function DerivedManagementPage() {
             ["Treasury", readiness?.treasury?.status || "UNKNOWN"],
             ["Statistical model", readiness?.modelValidation?.status || "UNKNOWN"],
             ["Live execution", readiness?.deploymentFlags?.liveExecution ? "FLAG ON" : "DISABLED"],
-          ].map(([label, value]) => <div key={label} className="rounded-xl border border-[#E4E7EC] bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#667085]">{label}</p><p className="mt-2 text-lg font-semibold text-[#101828]">{value}</p></div>)}
+          ].map(([label, value]) => <div key={label} className="rounded-xl border border-[#DDE8DF] bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#788596]">{label}</p><p className="mt-2 text-lg font-semibold text-[#172B45]">{value}</p></div>)}
         </section>
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-white p-5">
-          <div className="mb-4 flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-[#475467]"/><h2 className="font-semibold text-[#101828]">Eight-domain compliance document references</h2></div>
-          <p className="mb-4 text-sm text-[#667085]">Enter the official reference number printed on each management document. Do not upload or attach files. Each domain is submitted separately and must be approved by a different assigned reviewer.</p>
-          <label className="mb-4 block text-xs font-medium text-[#344054]">Document approval expiry
-            <input type="datetime-local" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} className="mt-1 w-full max-w-md rounded-lg border border-[#D0D5DD] p-2.5"/>
+        <section className="rounded-xl border border-[#DDE8DF] bg-white p-5">
+          <div className="mb-4 flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-[#263445]"/><h2 className="font-semibold text-[#172B45]">Eight-domain compliance document references</h2></div>
+          <p className="mb-4 text-sm text-[#788596]">Enter the official reference number printed on each management document. Do not upload or attach files. Each domain is submitted separately and must be approved by a different assigned reviewer.</p>
+          <label className="mb-4 block text-xs font-medium text-[#263445]">Document approval expiry
+            <input type="datetime-local" value={expiresAt} onChange={e => setExpiresAt(e.target.value)} className="mt-1 w-full max-w-md rounded-lg border border-[#DDE8DF] p-2.5"/>
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             {DOMAINS.map(([key, label]) => {
               const approved = readiness?.approvals?.[key]?.approved;
               const status = readiness?.evidence?.[key]?.status || "NOT_SUBMITTED";
-              return <div key={key} className="rounded-lg border border-[#EAECF0] p-3">
+              return <div key={key} className="rounded-lg border border-[#E7EFE8] p-3">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#344054]">{label}</p>
-                  <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${approved ? "bg-[#ECFDF3] text-[#027A48]" : "bg-[#FFFAEB] text-[#B54708]"}`}>{approved ? "Approved" : status.replaceAll("_", " ")}</span>
+                  <p className="text-sm font-semibold text-[#263445]">{label}</p>
+                  <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${approved ? "bg-[#EAF7EB] text-[#35B83A]" : "bg-[#FFFAEB] text-[#B54708]"}`}>{approved ? "Approved" : status.replaceAll("_", " ")}</span>
                 </div>
-                <label className="block text-xs font-medium text-[#344054]">Official document reference number
-                  <input value={evidenceReferences[key] || ""} onChange={e => setEvidenceReferences(current => ({ ...current, [key]: e.target.value }))} maxLength={128} autoComplete="off" spellCheck={false} placeholder={`Enter ${label.toLowerCase()} document ref. no.`} className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5 font-mono text-sm"/>
+                <label className="block text-xs font-medium text-[#263445]">Official document reference number
+                  <input value={evidenceReferences[key] || ""} onChange={e => setEvidenceReferences(current => ({ ...current, [key]: e.target.value }))} maxLength={128} autoComplete="off" spellCheck={false} placeholder={`Enter ${label.toLowerCase()} document ref. no.`} className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5 font-mono text-sm"/>
                 </label>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" disabled={busy || !expiresAt || (evidenceReferences[key] || "").trim().length < 3} onClick={() => void submitEvidenceForDomain(key)} className="rounded-lg bg-[#101828] px-3 py-2 text-[11px] font-semibold text-white disabled:opacity-50">Submit reference</button>
-                  <button type="button" disabled={busy || status !== "PENDING_REVIEW"} onClick={() => void approveEvidence(key)} className="rounded-lg border border-[#D0D5DD] px-3 py-2 text-[11px] font-semibold text-[#344054] disabled:opacity-50">Approve as reviewer</button>
+                  <button type="button" disabled={busy || !expiresAt || (evidenceReferences[key] || "").trim().length < 3} onClick={() => void submitEvidenceForDomain(key)} className="rounded-lg bg-[#172B45] px-3 py-2 text-[11px] font-semibold text-white disabled:opacity-50">Submit reference</button>
+                  <button type="button" disabled={busy || status !== "PENDING_REVIEW"} onClick={() => void approveEvidence(key)} className="rounded-lg border border-[#DDE8DF] px-3 py-2 text-[11px] font-semibold text-[#263445] disabled:opacity-50">Approve as reviewer</button>
                 </div>
               </div>;
             })}
           </div>
-          <label className="mt-4 block text-xs font-medium text-[#344054]">Management summary (optional)
-            <textarea value={summary} onChange={e => setSummary(e.target.value)} rows={2} maxLength={1000} className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5"/>
+          <label className="mt-4 block text-xs font-medium text-[#263445]">Management summary (optional)
+            <textarea value={summary} onChange={e => setSummary(e.target.value)} rows={2} maxLength={1000} className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5"/>
           </label>
         </section>
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-white p-5">
-          <div className="mb-2 flex items-center gap-2"><ClipboardCheck className="h-5 w-5 text-[#475467]"/><h2 className="font-semibold text-[#101828]">Statistical and market-model validation</h2></div>
-          <p className="mb-3 text-sm text-[#667085]">Enter the official reference number for the independent model-validation report, then submit the per-case validation matrix. The server requires at least 1,000,000 observations per case, calibration within 0.5 percentage points and a 95% confidence interval containing the quoted probability.</p>
-          <label className="mb-3 block text-xs font-medium text-[#344054]">Model-validation report reference number<input value={modelEvidenceRef} onChange={e => setModelEvidenceRef(e.target.value)} maxLength={128} placeholder="Enter the official report reference number" className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5 font-mono"/></label>
-          <label className="text-xs font-medium text-[#344054]">Validation matrix JSON<textarea value={modelJson} onChange={e => setModelJson(e.target.value)} rows={7} placeholder={'[{"symbol":"...","type":"RISE_FALL","side":"RISE","digit":0,"duration":1,"unit":"ticks","sampleCount":1000000,"observedWinRate":0.5,"confidenceIntervalLow":0.499,"confidenceIntervalHigh":0.501}]'} className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-3 font-mono text-xs"/></label>
+        <section className="rounded-xl border border-[#DDE8DF] bg-white p-5">
+          <div className="mb-2 flex items-center gap-2"><ClipboardCheck className="h-5 w-5 text-[#263445]"/><h2 className="font-semibold text-[#172B45]">Statistical and market-model validation</h2></div>
+          <p className="mb-3 text-sm text-[#788596]">Enter the official reference number for the independent model-validation report, then submit the per-case validation matrix. The server requires at least 1,000,000 observations per case, calibration within 0.5 percentage points and a 95% confidence interval containing the quoted probability.</p>
+          <label className="mb-3 block text-xs font-medium text-[#263445]">Model-validation report reference number<input value={modelEvidenceRef} onChange={e => setModelEvidenceRef(e.target.value)} maxLength={128} placeholder="Enter the official report reference number" className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5 font-mono"/></label>
+          <label className="text-xs font-medium text-[#263445]">Validation matrix JSON<textarea value={modelJson} onChange={e => setModelJson(e.target.value)} rows={7} placeholder={'[{"symbol":"...","type":"RISE_FALL","side":"RISE","digit":0,"duration":1,"unit":"ticks","sampleCount":1000000,"observedWinRate":0.5,"confidenceIntervalLow":0.499,"confidenceIntervalHigh":0.501}]'} className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-3 font-mono text-xs"/></label>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button disabled={busy || !modelJson || modelEvidenceRef.trim().length < 3} onClick={() => void submitModel()} className="rounded-lg bg-[#101828] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Submit model report</button>
-            <button disabled={busy} onClick={() => void approveModel()} className="rounded-lg border border-[#D0D5DD] px-4 py-2.5 text-xs font-semibold text-[#344054] disabled:opacity-50">Approve model report</button>
+            <button disabled={busy || !modelJson || modelEvidenceRef.trim().length < 3} onClick={() => void submitModel()} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Submit model report</button>
+            <button disabled={busy} onClick={() => void approveModel()} className="rounded-lg border border-[#DDE8DF] px-4 py-2.5 text-xs font-semibold text-[#263445] disabled:opacity-50">Approve model report</button>
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-white p-5">
-          <div className="mb-2 flex items-center gap-2"><Landmark className="h-5 w-5 text-[#475467]"/><h2 className="font-semibold text-[#101828]">House bankroll reconciliation</h2></div>
-          <p className="mb-4 text-sm text-[#667085]">Record externally funded company capital and the official reference number on the bank confirmation document. This workflow does not initiate a bank transfer or independently authenticate that reference; a different authorized treasury checker must verify it.</p>
+        <section className="rounded-xl border border-[#DDE8DF] bg-white p-5">
+          <div className="mb-2 flex items-center gap-2"><Landmark className="h-5 w-5 text-[#263445]"/><h2 className="font-semibold text-[#172B45]">House bankroll reconciliation</h2></div>
+          <p className="mb-4 text-sm text-[#788596]">Record externally funded company capital and the official reference number on the bank confirmation document. This workflow does not initiate a bank transfer or independently authenticate that reference; a different authorized treasury checker must verify it.</p>
           <div className="grid gap-3 md:grid-cols-2">
-            <label className="text-xs font-medium text-[#344054]">Bank confirmation document reference number<input value={treasuryEvidenceRef} onChange={e => setTreasuryEvidenceRef(e.target.value)} maxLength={128} placeholder="Enter the bank document reference number" className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5 font-mono"/></label>
-            <label className="text-xs font-medium text-[#344054]">Verified external funding (USD)<input type="number" min="0.01" step="0.01" value={treasuryAmount} onChange={e => setTreasuryAmount(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5"/></label>
-            <label className="text-xs font-medium text-[#344054]">Bank transfer reference<input value={bankReference} onChange={e => setBankReference(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] p-2.5"/></label>
+            <label className="text-xs font-medium text-[#263445]">Bank confirmation document reference number<input value={treasuryEvidenceRef} onChange={e => setTreasuryEvidenceRef(e.target.value)} maxLength={128} placeholder="Enter the bank document reference number" className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5 font-mono"/></label>
+            <label className="text-xs font-medium text-[#263445]">Verified external funding (USD)<input type="number" min="0.01" step="0.01" value={treasuryAmount} onChange={e => setTreasuryAmount(e.target.value)} className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5"/></label>
+            <label className="text-xs font-medium text-[#263445]">Bank transfer reference<input value={bankReference} onChange={e => setBankReference(e.target.value)} className="mt-1 w-full rounded-lg border border-[#DDE8DF] p-2.5"/></label>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button disabled={busy || !(Number(treasuryAmount) > 0) || bankReference.length < 6 || treasuryEvidenceRef.trim().length < 3} onClick={() => void submitTreasury()} className="rounded-lg bg-[#101828] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Submit funding evidence</button>
-            <button disabled={busy} onClick={() => void approveTreasury()} className="rounded-lg border border-[#D0D5DD] px-4 py-2.5 text-xs font-semibold text-[#344054] disabled:opacity-50">Verify and reconcile</button>
+            <button disabled={busy || !(Number(treasuryAmount) > 0) || bankReference.length < 6 || treasuryEvidenceRef.trim().length < 3} onClick={() => void submitTreasury()} className="rounded-lg bg-[#172B45] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50">Submit funding evidence</button>
+            <button disabled={busy} onClick={() => void approveTreasury()} className="rounded-lg border border-[#DDE8DF] px-4 py-2.5 text-xs font-semibold text-[#263445] disabled:opacity-50">Verify and reconcile</button>
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#E4E7EC] bg-[#F9FAFB] p-5">
-          <div className="mb-3 flex items-center gap-2"><FileCheck2 className="h-5 w-5 text-[#475467]"/><h2 className="font-semibold text-[#101828]">Release readiness</h2></div>
-          {readiness?.enabled ? <p className="flex items-center gap-2 text-sm font-semibold text-[#027A48]"><CheckCircle2 className="h-4 w-4"/>All server-side readiness checks currently pass.</p> : <p className="flex items-start gap-2 text-sm text-[#B54708]"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0"/>{readiness?.blockedReason || "Readiness has not yet been established."}</p>}
-          <div className="mt-3 grid gap-2 text-xs text-[#475467] sm:grid-cols-2">
+        <section className="rounded-xl border border-[#DDE8DF] bg-[#F7FBF7] p-5">
+          <div className="mb-3 flex items-center gap-2"><FileCheck2 className="h-5 w-5 text-[#263445]"/><h2 className="font-semibold text-[#172B45]">Release readiness</h2></div>
+          {readiness?.enabled ? <p className="flex items-center gap-2 text-sm font-semibold text-[#35B83A]"><CheckCircle2 className="h-4 w-4"/>All server-side readiness checks currently pass.</p> : <p className="flex items-start gap-2 text-sm text-[#B54708]"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0"/>{readiness?.blockedReason || "Readiness has not yet been established."}</p>}
+          <div className="mt-3 grid gap-2 text-xs text-[#263445] sm:grid-cols-2">
             <p>Settlement worker: {readiness?.workers?.settlement || "Unknown"} · dead letters: {readiness?.workers?.settlementDeadLetters ?? "—"}</p>
             <p>Automation worker: {readiness?.workers?.automation || "Unknown"} · dead letters: {readiness?.workers?.automationDeadLetters ?? "—"}</p>
             <p>House bankroll: ${Number(readiness?.treasury?.houseBalance || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}</p>
@@ -272,7 +272,7 @@ export default function DerivedManagementPage() {
             <p>Validated model cases: {readiness?.modelValidation?.validationCases ?? 0}</p>
             <p>Live Automations flag: {readiness?.deploymentFlags?.liveAutomations ? "Enabled" : "Disabled"}</p>
           </div>
-          {busy && <p className="mt-3 flex items-center gap-2 text-xs text-[#667085]"><Loader2 className="h-4 w-4 animate-spin"/>Updating governance records…</p>}
+          {busy && <p className="mt-3 flex items-center gap-2 text-xs text-[#788596]"><Loader2 className="h-4 w-4 animate-spin"/>Updating governance records…</p>}
         </section>
       </div>
     </AuthedLayout>

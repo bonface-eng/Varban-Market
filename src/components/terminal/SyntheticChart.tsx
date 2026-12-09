@@ -337,20 +337,20 @@ export default function SyntheticChart({
 
   return (
     <div className={cn("flex h-full min-h-0 w-full flex-col overflow-hidden", activeDesign.shellClass, !compact && "min-h-[300px]")}>
-      <div className={cn("flex shrink-0 items-center justify-between gap-3 border-b", activeDesign.theme === "dark" ? "border-[#344454]" : "border-[#E4E7EC]", compact ? "px-2 py-1.5" : "px-4 py-2.5")}>
+      <div className={cn("flex shrink-0 items-center justify-between gap-3 border-b", activeDesign.theme === "dark" ? "border-[#344454]" : "border-[#DDE8DF]", compact ? "px-2 py-1.5" : "px-4 py-2.5")}>
         <div className="flex min-w-0 items-center gap-2">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h2 className="truncate text-xs font-bold uppercase tracking-wide" style={{ color: activeDesign.accent }}>{activeInst.name}</h2>
-              <span className={cn("shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide", status === "LIVE" ? "bg-[#ECFDF3] text-[#027A48]" : status === "UNAVAILABLE" ? "bg-[#FEF3F2] text-[#B42318]" : "bg-[#FFFAEB] text-[#B54708]")}>{status}</span>
+              <span className={cn("shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold tracking-wide", status === "LIVE" ? "bg-[#EAF7EB] text-[#2D7D34]" : status === "UNAVAILABLE" ? "bg-[#FEF3F2] text-[#B42318]" : "bg-[#FFFAEB] text-[#B54708]")}>{status}</span>
             </div>
-            {!compact && <p className="mt-0.5 text-[9px] uppercase tracking-widest text-[#667085]">DERIV SMARTCHARTS · AUTHORITATIVE MARKET FEED</p>}
+            {!compact && <p className="mt-0.5 text-[9px] uppercase tracking-widest text-[#788596]">DERIV SMARTCHARTS · AUTHORITATIVE MARKET FEED</p>}
           </div>
         </div>
         {typeof price === "number" && Number.isFinite(price) && (
           <div className="shrink-0 text-right">
-            <p className="font-mono text-sm font-bold tabular-nums" style={{ color: activeDesign.theme === "dark" ? "#F2F4F7" : "#101828" }}>{price.toFixed(2)}</p>
-            {!compact && <p className="text-[9px] text-[#667085]">Latest market quote</p>}
+            <p className="font-mono text-sm font-bold tabular-nums" style={{ color: activeDesign.theme === "dark" ? "#F0F8F2" : "#172B45" }}>{price.toFixed(2)}</p>
+            {!compact && <p className="text-[9px] text-[#788596]">Latest market quote</p>}
           </div>
         )}
       </div>
@@ -384,13 +384,13 @@ export default function SyntheticChart({
           </div>
         ) : (
           <div className="flex h-full min-h-[180px] flex-col items-center justify-center gap-2 text-center">
-            {loading ? <Loader2 className="h-6 w-6 animate-spin text-[#0055FF]" /> : <Activity className="h-6 w-6 text-[#98A2B3]" />}
-            <p className="text-xs font-semibold text-[#344054]">Loading Deriv SmartCharts</p>
-            <p className="max-w-xs text-[10px] text-[#667085]">Connecting the chart to the existing market feed.</p>
+            {loading ? <Loader2 className="h-6 w-6 animate-spin text-[#2D7D34]" /> : <Activity className="h-6 w-6 text-[#788596]" />}
+            <p className="text-xs font-semibold text-[#263445]">Loading Deriv SmartCharts</p>
+            <p className="max-w-xs text-[10px] text-[#788596]">Connecting the chart to the existing market feed.</p>
           </div>
         )}
       </div>
-      {!compact && <div className={cn("flex shrink-0 items-center justify-between border-t px-4 py-1.5 text-[9px]", activeDesign.theme === "dark" ? "border-[#344454] text-[#98A2B3]" : "border-[#F2F4F7] text-[#98A2B3]")}><span>VARBAN MARKETS · DERIVED TERMINAL</span><span>{ticks.length} observed ticks</span></div>}
+      {!compact && <div className={cn("flex shrink-0 items-center justify-between border-t px-4 py-1.5 text-[9px]", activeDesign.theme === "dark" ? "border-[#344454] text-[#788596]" : "border-[#F0F8F2] text-[#788596]")}><span>VARBAN MARKETS · DERIVED TERMINAL</span><span>{ticks.length} observed ticks</span></div>}
     </div>
   );
 }

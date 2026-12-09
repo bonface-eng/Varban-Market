@@ -98,7 +98,7 @@ export default function DisplayTab() {
     }
   };
 
-  if (loading) return <div className="p-12 text-center text-[#6B7280] font-mono animate-pulse">{c(locale, "accessingPreferences")}</div>;
+  if (loading) return <div className="p-12 text-center text-[#788596] font-mono animate-pulse">{c(locale, "accessingPreferences")}</div>;
 
   return (
     <div className="max-w-2xl mx-auto py-4">
@@ -109,19 +109,19 @@ export default function DisplayTab() {
         onClose={() => setDialog({ ...dialog, status: null })} 
       />
 
-      <Card className="bg-white border-[#E4E4E4] p-10 shadow-sm space-y-10">
-        <div className="space-y-0 divide-y divide-[#F7F7F5]">
+      <Card className="bg-white border-[#DDE8DF] p-10 shadow-sm space-y-10">
+        <div className="space-y-0 divide-y divide-[#F0F8F2]">
           {/* CURRENCY SELECTOR */}
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-4">
-              <DollarSign className="w-4 h-4 text-[#6B7280]" />
-              <span className="text-[11px] font-bold text-[#0A0A0A] uppercase tracking-widest">{c(locale, "currency").toUpperCase()}</span>
+              <DollarSign className="w-4 h-4 text-[#788596]" />
+              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "currency").toUpperCase()}</span>
             </div>
             <div className="relative group">
               <AppSelect 
                 value={form.currency} 
                 onChange={(e) => setForm({...form, currency: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#E4E7EC] bg-white px-3 py-2 text-[10px] font-bold text-[#0A0A0A] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
               >
                 <option value="USD">USD</option>\n                <option value="KES">KES</option>\n                <option value="GBP">GBP</option>\n                <option value="JPY">JPY</option>\n                <option value="AUD">AUD</option>\n                <option value="CAD">CAD</option>\n                <option value="CHF">CHF</option>
                 <option value="EUR">EUR</option>
@@ -135,14 +135,14 @@ export default function DisplayTab() {
           {/* LANGUAGE SELECTOR */}
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-4">
-              <Globe className="w-4 h-4 text-[#6B7280]" />
-              <span className="text-[11px] font-bold text-[#0A0A0A] uppercase tracking-widest">{c(locale, "language").toUpperCase()}</span>
+              <Globe className="w-4 h-4 text-[#788596]" />
+              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "language").toUpperCase()}</span>
             </div>
             <div className="relative group">
               <AppSelect 
                 value={form.language} 
                 onChange={(e) => setForm({...form, language: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#E4E7EC] bg-white px-3 py-2 text-[10px] font-bold text-[#0A0A0A] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
               >
                 <option value="ENGLISH">ENGLISH</option>
                 <option value="FRENCH">FRANÇAIS</option>
@@ -156,14 +156,14 @@ export default function DisplayTab() {
           {/* TIMEZONE SELECTOR */}
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-4">
-              <Clock className="w-4 h-4 text-[#6B7280]" />
-              <span className="text-[11px] font-bold text-[#0A0A0A] uppercase tracking-widest">{c(locale, "timezone").toUpperCase()}</span>
+              <Clock className="w-4 h-4 text-[#788596]" />
+              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "timezone").toUpperCase()}</span>
             </div>
             <div className="relative group">
               <AppSelect 
                 value={form.timezone} 
                 onChange={(e) => setForm({...form, timezone: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#E4E7EC] bg-white px-3 py-2 text-[10px] font-bold text-[#0A0A0A] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
               >
                 {TIMEZONES.map(tz => (
                   <option key={tz.value} value={tz.value}>{tz.label}</option>
@@ -177,7 +177,7 @@ export default function DisplayTab() {
         <button 
           onClick={handleSave}
           disabled={isSaving}
-          className="w-full bg-[#0A0A0A] text-white py-5 text-[11px] font-bold uppercase tracking-[0.25em] transition-all hover:bg-[#161616] disabled:opacity-40 shadow-md"
+          className="w-full bg-[#172B45] text-white py-5 text-[11px] font-bold uppercase tracking-[0.25em] transition-all hover:bg-[#161616] disabled:opacity-40 shadow-md"
         >
           {isSaving ? "SYNCING..." : "SAVE SETTINGS"}
         </button>

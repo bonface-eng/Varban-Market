@@ -61,27 +61,27 @@ export default function KycDocPreview({ label, storageKey, obj, optionalMissingT
   optionalMissingText?: string;
 }) {
   return (
-    <figure className="border border-[#E4E4E4] bg-[#F7F7F5] p-2">
-      <figcaption className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] mb-2">{label}</figcaption>
+    <figure className="rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-3">
+      <figcaption className="text-xs font-semibold text-[#788596] mb-2">{label}</figcaption>
       <div className="min-h-[140px] flex items-center justify-center">
         {!storageKey ? (
-          <p className="text-[11px] text-[#6B7280] text-center px-2">{optionalMissingText || "Not provided."}</p>
+          <p className="text-xs text-[#788596] text-center px-2">{optionalMissingText || "Not provided."}</p>
         ) : obj.state === "loading" || obj.state === "idle" ? (
-          <div role="status" className="flex items-center gap-2 text-[11px] text-[#6B7280]">
-            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading {label.toLowerCase()}...
+          <div role="status" className="flex items-center gap-2 text-xs text-[#788596]">
+            <Loader2 className="w-4 h-4 animate-spin text-[#35B83A]" aria-hidden="true" /> Loading {label.toLowerCase()}...
           </div>
         ) : obj.state === "error" ? (
-          <p role="alert" className="flex items-start gap-2 text-[11px] text-[#C43D3D] px-2">
+          <p role="alert" className="flex items-start gap-2 text-xs text-[#DC2626] px-2">
             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" /> {obj.error}
           </p>
         ) : obj.mime.startsWith("image/") ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={obj.url!} alt={`${label} submitted by the applicant`} className="max-h-80 w-auto max-w-full object-contain" />
+          <img src={obj.url!} alt={`${label} submitted by the applicant`} className="max-h-80 w-auto max-w-full rounded-lg object-contain" />
         ) : (
           <div className="text-center space-y-2">
-            <FileText className="w-8 h-8 mx-auto text-[#6B7280]" aria-hidden="true" />
-            <p className="text-[11px] text-[#6B7280]">{obj.mime === "application/pdf" ? "PDF document" : "Document"} (cannot be previewed inline)</p>
-            <a href={obj.url!} target="_blank" rel="noopener noreferrer" className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#0055FF] underline underline-offset-4">
+            <FileText className="w-8 h-8 mx-auto text-[#788596]" aria-hidden="true" />
+            <p className="text-xs text-[#788596]">{obj.mime === "application/pdf" ? "PDF document" : "Document"} (cannot be previewed inline)</p>
+            <a href={obj.url!} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-semibold text-[#248F29] underline underline-offset-4">
               Open {label.toLowerCase()}
             </a>
           </div>

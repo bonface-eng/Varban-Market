@@ -22,7 +22,7 @@ export default function HeatmapsPage() {
               onClick={() => setActiveType('crypto')}
               className={cn(
                 "px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest border transition-all flex items-center gap-2",
-                activeType === 'crypto' ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5]"
+                activeType === 'crypto' ? "bg-[#172B45] text-white border-[#172B45]" : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2]"
               )}
             >
               <Coins className="w-3.5 h-3.5" />
@@ -32,7 +32,7 @@ export default function HeatmapsPage() {
               onClick={() => setActiveType('forex')}
               className={cn(
                 "px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest border transition-all flex items-center gap-2",
-                activeType === 'forex' ? "bg-[#0A0A0A] text-white border-[#0A0A0A]" : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5]"
+                activeType === 'forex' ? "bg-[#172B45] text-white border-[#172B45]" : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2]"
               )}
             >
               <Globe className="w-3.5 h-3.5" />
@@ -40,8 +40,8 @@ export default function HeatmapsPage() {
             </button>
           </div>
           
-          <div className="hidden md:flex items-center gap-2 text-[10px] font-bold text-[#6B7280] uppercase tracking-widest">
-            <Info className="w-3.5 h-3.5 text-[#0055FF]" />
+          <div className="hidden md:flex items-center gap-2 text-[10px] font-bold text-[#788596] uppercase tracking-widest">
+            <Info className="w-3.5 h-3.5 text-[#35B83A]" />
             <span>Real-time Volatility Mapping</span>
           </div>
         </div>
@@ -50,9 +50,9 @@ export default function HeatmapsPage() {
           <MarketHeatmap type={activeType} key={activeType} />
         </div>
         
-        <div className="p-3 bg-[#F7F7F5] border border-[#E4E4E4] flex items-center gap-3 shrink-0">
-          <span className="w-2 h-2 rounded-full bg-[#16835B] animate-pulse"></span>
-          <p className="text-[9px] text-[#6B7280] uppercase font-bold tracking-widest">
+        <div className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] flex items-center gap-3 shrink-0">
+          <span className="w-2 h-2 rounded-full bg-[#35B83A] animate-pulse"></span>
+          <p className="text-[9px] text-[#788596] uppercase font-bold tracking-widest">
             Live Analysis: Color intensity indicates percentage change relative to session open.
           </p>
         </div>

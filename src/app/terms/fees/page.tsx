@@ -29,30 +29,30 @@ export default function FeesPage() {
   ];
 
   return (
-    <div className="bg-[#F7F7F5] min-h-screen py-12 text-[#0A0A0A]">
+    <div className="bg-[#F0F8F2] min-h-screen py-12 text-[#172B45]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="border-b border-[#E4E4E4] pb-8 mb-8">
-          <div className="text-[10px] font-bold text-[#0055FF] uppercase tracking-widest mb-2">
+        <div className="border-b border-[#DDE8DF] pb-8 mb-8">
+          <div className="text-[10px] font-bold text-[#35B83A] uppercase tracking-widest mb-2">
             Legal Suite &mdash; Page 6 of 8
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#0A0A0A]">
+          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#172B45]">
             Fees & Charges
           </h1>
-          <p className="text-xs text-[#6B7280] mt-3 leading-relaxed max-w-3xl">
+          <p className="text-xs text-[#788596] mt-3 leading-relaxed max-w-3xl">
             This page lists all costs for trading and moving money on the Varban platform. We prioritize total cost transparency for all traders.
           </p>
         </div>
 
-        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#E4E4E4] pb-4 mb-10 sticky top-0 bg-[#F7F7F5] z-10">
+        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#DDE8DF] pb-4 mb-10 sticky top-0 bg-[#F0F8F2] z-10">
           {navTabs.map((tab) => (
             <Link
               key={tab.href}
               href={tab.href}
               className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors border ${
                 tab.active
-                  ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
-                  : "bg-white text-[#6B7280] border-[#E4E4E4] hover:bg-[#F7F7F5] hover:text-[#0A0A0A]"
+                  ? "bg-[#172B45] text-white border-[#172B45]"
+                  : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2] hover:text-[#172B45]"
               }`}
             >
               {tab.label}
@@ -60,20 +60,20 @@ export default function FeesPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-[#E4E4E4] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
+        <div className="bg-white border border-[#DDE8DF] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {feeItems.map((item, idx) => (
-              <div key={idx} className="border-t border-[#E4E4E4] pt-4 space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#6B7280] block">{item.title}</span>
-                <span className="text-lg font-mono font-bold text-[#0A0A0A] block">{item.value}</span>
-                <p className="text-[10px] text-[#6B7280] uppercase font-bold">{item.desc}</p>
+              <div key={idx} className="border-t border-[#DDE8DF] pt-4 space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#788596] block">{item.title}</span>
+                <span className="text-lg font-mono font-bold text-[#172B45] block">{item.value}</span>
+                <p className="text-[10px] text-[#788596] uppercase font-bold">{item.desc}</p>
               </div>
             ))}
           </div>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A] border-b border-[#E4E4E4] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
               Currency Conversion
             </h2>
             <p>
@@ -82,7 +82,7 @@ export default function FeesPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A] border-b border-[#E4E4E4] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
               Promotion & Bonus Turnover
             </h2>
             <p>
@@ -90,11 +90,11 @@ export default function FeesPage() {
             </p>
           </section>
 
-          <div className="pt-8 border-t border-[#E4E4E4] flex justify-between items-center text-xs">
-            <Link href="/terms/trading-rules" className="font-bold text-[#6B7280] hover:text-[#0A0A0A]">
+          <div className="pt-8 border-t border-[#DDE8DF] flex justify-between items-center text-xs">
+            <Link href="/terms/trading-rules" className="font-bold text-[#788596] hover:text-[#172B45]">
               Back: Trading Rules
             </Link>
-            <Link href="/terms/complaints" className="px-6 py-2 bg-[#0055FF] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#0A0A0A] transition-colors">
+            <Link href="/terms/complaints" className="px-6 py-2 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#172B45] transition-colors">
               Next: Complaints
             </Link>
           </div>

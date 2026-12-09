@@ -77,89 +77,89 @@ export default function AccountClient() {
   return (
     <AuthedLayout title={c(locale, "clientAccountTitle")} subtitle={c(locale, "clientAccountSubtitle")}>
       <div className="mx-auto max-w-5xl space-y-6 pb-12">
-        <section aria-label={tx("Account identity")} className="overflow-hidden border border-[#E1E5EA] bg-white shadow-sm">
-          <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#EEF2F6] shadow-[0_0_0_1px_#D0D5DD] sm:h-24 sm:w-24">
+        <section aria-label={tx("Account identity")} className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
+          <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#35B83A] text-lg font-semibold text-white shadow-[0_0_0_1px_#DDE8DF] sm:h-22 sm:w-22">
               <ProfileAvatar user={user} profile={profile} className="h-full w-full object-cover" alt={tx("Account profile picture")} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="max-w-full truncate text-xl font-semibold tracking-tight text-[#101828] sm:text-2xl">{displayName}</h2>
+                <h2 className="max-w-full truncate text-xl font-bold tracking-tight text-[#172B45] sm:text-2xl">{displayName}</h2>
                 {isVerified ? (
-                  <span className="inline-flex items-center gap-1.5 border border-[#B7E4CC] bg-[#ECFDF3] px-2.5 py-1 text-[10px] font-semibold text-[#067647]">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> {tx("Profile verified")}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B9E5BC] bg-[#E7F7E8] px-2.5 py-0.5 text-[11px] font-semibold text-[#248F29]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> {tx("Profile verified")}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 border border-[#F2D6A0] bg-[#FFFAEB] px-2.5 py-1 text-[10px] font-semibold text-[#93370D]">
-                    <AlertCircle className="h-3.5 w-3.5" /> {tx("Verification required")}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                    <AlertCircle className="h-3.5 w-3.5 text-[#F59E0B]" /> {tx("Verification required")}
                   </span>
                 )}
                 {isProfileComplete && (
-                  <span className="inline-flex items-center gap-1.5 border border-[#D0D5DD] bg-[#F9FAFB] px-2.5 py-1 text-[10px] font-semibold text-[#344054]">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> {tx("Profile complete")}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE8DF] bg-[#F0F8F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#263445]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> {tx("Profile complete")}
                   </span>
                 )}
               </div>
-              <p className="mt-1 truncate text-sm text-[#667085]">@{username}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#667085]">
-                <span className="font-medium text-[#475467]">{tx("Account ID")}</span>
-                <span className="inline-flex max-w-full items-center gap-2 font-mono text-[11px] text-[#344054]">
+              <p className="mt-1 truncate text-sm text-[#788596]">@{username}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#788596]">
+                <span className="font-medium text-[#263445]">{tx("Account ID")}</span>
+                <span className="inline-flex max-w-full items-center gap-2 font-mono text-[11px] text-[#263445]">
                   <span className="max-w-[230px] truncate sm:max-w-[360px]">{accountId}</span>
-                  <button type="button" onClick={copyAccountId} aria-label={tx("Copy account ID")} className="inline-flex h-7 w-7 items-center justify-center border border-[#E4E7EC] text-[#667085] hover:bg-[#F2F4F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155EEF]">
-                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-[#067647]" /> : <Copy className="h-3.5 w-3.5" />}
+                  <button type="button" onClick={copyAccountId} aria-label={tx("Copy account ID")} className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#DDE8DF] text-[#788596] hover:bg-[#F0F8F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
+                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
-                  {copied && <span className="text-[10px] text-[#067647]" role="status">{tx("Copied")}</span>}
+                  {copied && <span className="text-[11px] font-medium text-[#248F29]" role="status">{tx("Copied")}</span>}
                 </span>
               </div>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:min-w-[176px]">
-              <button type="button" onClick={() => selectTab("profile")} className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#102A43] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#183B5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155EEF]">
+              <button type="button" onClick={() => selectTab("profile")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
                 <PencilLine className="h-4 w-4" /> {tx("Edit profile")}
               </button>
               {!isVerified && (
-                <button type="button" onClick={() => selectTab("kyc")} className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#D0D5DD] bg-white px-4 text-xs font-semibold text-[#344054] transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155EEF]">
-                  <ShieldCheck className="h-4 w-4" /> {tx("Complete verification")}
+                <button type="button" onClick={() => selectTab("kyc")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DDE8DF] bg-white px-4 text-xs font-semibold text-[#172B45] transition-colors hover:bg-[#F0F8F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
+                  <ShieldCheck className="h-4 w-4 text-[#35B83A]" /> {tx("Complete verification")}
                 </button>
               )}
             </div>
           </div>
-          <div className="grid grid-cols-1 border-t border-[#EAECF0] bg-[#F9FAFB] sm:grid-cols-3">
-            <div className="px-5 py-3 sm:px-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">{tx("Email address")}</p>
-              <p className="mt-1 truncate text-xs font-medium text-[#344054]">{user?.email || "—"}</p>
+          <div className="grid grid-cols-1 border-t border-[#E7EFE8] bg-[#F7FBF8] sm:grid-cols-3">
+            <div className="px-5 py-3 sm:px-6">
+              <p className="text-[11px] font-medium text-[#788596]">{tx("Email address")}</p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-[#263445]">{user?.email || "—"}</p>
             </div>
-            <div className="border-t border-[#EAECF0] px-5 py-3 sm:border-l sm:border-t-0 sm:px-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">{tx("Profile status")}</p>
-              <p className="mt-1 text-xs font-medium text-[#344054]">{isProfileComplete ? tx("Complete") : tx("Needs attention")}</p>
+            <div className="border-t border-[#E7EFE8] px-5 py-3 sm:border-l sm:border-t-0 sm:px-6">
+              <p className="text-[11px] font-medium text-[#788596]">{tx("Profile status")}</p>
+              <p className="mt-0.5 text-xs font-semibold text-[#263445]">{isProfileComplete ? tx("Complete") : tx("Needs attention")}</p>
             </div>
-            <div className="border-t border-[#EAECF0] px-5 py-3 sm:border-l sm:border-t-0 sm:px-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#98A2B3]">{tx("Identity verification")}</p>
-              <p className={cn("mt-1 text-xs font-semibold", isVerified ? "text-[#067647]" : "text-[#B54708]")}>{verificationStatus}</p>
+            <div className="border-t border-[#E7EFE8] px-5 py-3 sm:border-l sm:border-t-0 sm:px-6">
+              <p className="text-[11px] font-medium text-[#788596]">{tx("Identity verification")}</p>
+              <p className={cn("mt-0.5 text-xs font-semibold", isVerified ? "text-[#248F29]" : "text-[#B45309]")}>{verificationStatus}</p>
             </div>
           </div>
         </section>
 
         <section aria-label={tx("Account navigation")} className="space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#101828]">{tx("Account settings")}</h3>
-            <p className="mt-1 text-xs text-[#667085]">{tx("Manage your identity, security and workspace preferences.")}</p>
+            <h3 className="text-sm font-semibold text-[#172B45]">{tx("Account settings")}</h3>
+            <p className="mt-0.5 text-xs text-[#788596]">{tx("Manage your identity, security and workspace preferences.")}</p>
           </div>
           {groups.map(group => (
-            <div key={group} className="overflow-hidden border border-[#E4E7EC] bg-white">
-              <h4 className="border-b border-[#EAECF0] bg-[#F9FAFB] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#667085]">{group}</h4>
-              <div className="divide-y divide-[#EAECF0]">
+            <div key={group} className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
+              <h4 className="border-b border-[#E7EFE8] bg-[#F7FBF8] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]">{group}</h4>
+              <div className="divide-y divide-[#E7EFE8]">
                 {tabs.filter(tab => tab.group === group).map(tab => (
                   <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} onClick={() => selectTab(tab.id)}
-                    className={cn("flex min-h-[68px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F9FAFB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#155EEF]",
-                      activeTab === tab.id ? "bg-[#F2F6FC]" : "bg-white")}>
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center border", activeTab === tab.id ? "border-[#B2CCFF] bg-white text-[#175CD3]" : "border-[#EAECF0] bg-[#F9FAFB] text-[#667085]")}>
+                    className={cn("flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FBF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#35B83A]",
+                      activeTab === tab.id ? "bg-[#E7F7E8]/60" : "bg-white")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", activeTab === tab.id ? "border-[#B9E5BC] bg-white text-[#35B83A]" : "border-[#E7EFE8] bg-[#F7FBF8] text-[#64748B]")}>
                       <tab.icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block text-xs font-semibold", activeTab === tab.id ? "text-[#1849A9]" : "text-[#344054]")}>{tab.label}</span>
-                      <span className="mt-1 block text-[11px] leading-4 text-[#98A2B3]">{tab.description}</span>
+                      <span className={cn("block text-xs font-semibold", activeTab === tab.id ? "text-[#248F29]" : "text-[#172B45]")}>{tab.label}</span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-[#788596]">{tab.description}</span>
                     </span>
-                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeTab === tab.id ? "text-[#175CD3]" : "text-[#98A2B3]")} />
+                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeTab === tab.id ? "text-[#35B83A]" : "text-[#788596]")} />
                   </button>
                 ))}
               </div>

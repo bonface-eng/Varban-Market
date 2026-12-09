@@ -157,66 +157,66 @@ export default function AdminArticlesPage() {
         onConfirm={confirmDelete}
       />
       <div className="space-y-6">
-        {actionMessage && <p role={actionMessage.kind === "error" ? "alert" : "status"} className={cn("border p-3 text-xs", actionMessage.kind === "error" ? "border-[#C43D3D]/30 bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#16835B]/30 bg-[#16835B]/5 text-[#16835B]")}>{actionMessage.text}</p>}
+        {actionMessage && <p role={actionMessage.kind === "error" ? "alert" : "status"} className={cn("border p-3 text-xs", actionMessage.kind === "error" ? "border-[#C43D3D]/30 bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#35B83A]/30 bg-[#35B83A]/5 text-[#35B83A]")}>{actionMessage.text}</p>}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="relative w-full max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6B7280]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
             <input 
               type="text" 
               placeholder="Search briefings..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E4E4] text-xs focus:outline-none focus:border-[#0055FF] shadow-sm"
+              className="w-full pl-10 pr-4 py-2 bg-white border border-[#DDE8DF] text-xs focus:outline-none focus:border-[#35B83A] shadow-sm"
             />
           </div>
           <button 
             onClick={handleOpenCreate}
-            className="w-full md:w-auto bg-[#0A0A0A] text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest flex items-center justify-center space-x-2 shadow-sm hover:bg-[#0055FF] transition-colors"
+            className="w-full md:w-auto bg-[#172B45] text-white px-6 py-2.5 text-[10px] font-bold uppercase tracking-widest flex items-center justify-center space-x-2 shadow-sm hover:bg-[#35B83A] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Briefing</span>
           </button>
         </div>
 
-        <Card className="bg-white border-[#E4E4E4] overflow-hidden shadow-sm">
+        <Card className="bg-white border-[#DDE8DF] overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
-                <tr className="bg-[#F7F7F5] border-b border-[#E4E4E4]">
-                  <th className="p-4 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest">Document</th>
-                  <th className="p-4 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest text-center">Status</th>
-                  <th className="p-4 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest text-right">Published</th>
-                  <th className="p-4 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest text-center">Actions</th>
+                <tr className="bg-[#F0F8F2] border-b border-[#DDE8DF]">
+                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-widest">Document</th>
+                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-widest text-center">Status</th>
+                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-widest text-right">Published</th>
+                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-widest text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E4] text-xs">
+              <tbody className="divide-y divide-[#DDE8DF] text-xs">
                 {!db ? (
-                   <tr><td colSpan={4} className="p-12 text-center text-[#6B7280] font-mono italic">Database Node Offline.</td></tr>
+                   <tr><td colSpan={4} className="p-12 text-center text-[#788596] font-mono italic">Database Node Offline.</td></tr>
                 ) : loading ? (
-                  <tr><td colSpan={4} className="p-12 text-center text-[#6B7280] font-mono italic">Syncing Ledger...</td></tr>
+                  <tr><td colSpan={4} className="p-12 text-center text-[#788596] font-mono italic">Syncing Ledger...</td></tr>
                 ) : filteredArticles.length === 0 ? (
-                  <tr><td colSpan={4} className="p-12 text-center text-[#6B7280]">No active briefings detected.</td></tr>
+                  <tr><td colSpan={4} className="p-12 text-center text-[#788596]">No active briefings detected.</td></tr>
                 ) : filteredArticles.map((article) => (
-                  <tr key={article.id} className="hover:bg-[#F7F7F5] transition-colors">
+                  <tr key={article.id} className="hover:bg-[#F0F8F2] transition-colors">
                     <td className="p-4">
-                      <span className="font-bold block text-[#0A0A0A] truncate max-w-xs">{article.title}</span>
-                      <span className="text-[9px] text-[#6B7280] font-mono">REF: {article.id.slice(0, 8)}</span>
+                      <span className="font-bold block text-[#172B45] truncate max-w-xs">{article.title}</span>
+                      <span className="text-[9px] text-[#788596] font-mono">REF: {article.id.slice(0, 8)}</span>
                     </td>
                     <td className="p-4 text-center">
                       <span className={cn(
                         "px-2 py-0.5 border text-[9px] font-bold uppercase",
-                        article.status === 'Published' ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : "border-[#6B7280] text-[#6B7280] bg-[#F7F7F5]"
+                        article.status === 'Published' ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-[#788596] text-[#788596] bg-[#F0F8F2]"
                       )}>
                         {article.status}
                       </span>
                     </td>
-                    <td className="p-4 text-right text-[#6B7280] font-mono text-[10px]">
+                    <td className="p-4 text-right text-[#788596] font-mono text-[10px]">
                       {article.timestamp?.toDate ? formatDate(article.timestamp.toDate()) : 'Draft'}
                     </td>
                     <td className="p-4 text-center">
                       <div className="flex items-center justify-center space-x-2">
-                        <button onClick={() => handleOpenEdit(article)} className="p-1.5 border border-[#E4E4E4] bg-white hover:text-[#0055FF]"><Edit3 className="w-3.5 h-3.5" /></button>
-                        <button onClick={() => handleDelete(article.id)} className="p-1.5 border border-[#E4E4E4] bg-white hover:text-[#C43D3D]"><Trash2 className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => handleOpenEdit(article)} className="p-1.5 border border-[#DDE8DF] bg-white hover:text-[#35B83A]"><Edit3 className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => handleDelete(article.id)} className="p-1.5 border border-[#DDE8DF] bg-white hover:text-[#C43D3D]"><Trash2 className="w-3.5 h-3.5" /></button>
                       </div>
                     </td>
                   </tr>
@@ -237,23 +237,23 @@ export default function AdminArticlesPage() {
       </div>
 
       {isModalOpen && editingArticle && (
-        <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-[#0A0A0A]/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <Card className="w-full max-w-2xl bg-white border-[#E4E4E4] shadow-2xl relative overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)]">
-            <div className="p-3 border-b border-[#E4E4E4] flex justify-between items-center bg-[#F7F7F5]">
+        <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-[#172B45]/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <Card className="w-full max-w-2xl bg-white border-[#DDE8DF] shadow-2xl relative overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)]">
+            <div className="p-3 border-b border-[#DDE8DF] flex justify-between items-center bg-[#F0F8F2]">
               <div className="flex items-center space-x-2">
-                <FileText className="w-4 h-4 text-[#0055FF]" />
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#0A0A0A]">Briefing Editor</h3>
+                <FileText className="w-4 h-4 text-[#35B83A]" />
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45]">Briefing Editor</h3>
               </div>
-              <button onClick={() => setIsModalOpen(false)} className="text-[#6B7280] hover:text-[#0A0A0A]"><X className="w-4 h-4" /></button>
+              <button onClick={() => setIsModalOpen(false)} className="text-[#788596] hover:text-[#172B45]"><X className="w-4 h-4" /></button>
             </div>
             <form onSubmit={handleSave} className="p-6 space-y-4 overflow-y-auto no-scrollbar">
               <div>
-                <label className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] block mb-1.5">Title</label>
-                <input required value={editingArticle.title} onChange={e => setEditingArticle({...editingArticle, title: e.target.value})} className="w-full text-xs p-3 border border-[#E4E4E4] outline-none" />
+                <label className="text-[9px] font-bold uppercase tracking-widest text-[#788596] block mb-1.5">Title</label>
+                <input required value={editingArticle.title} onChange={e => setEditingArticle({...editingArticle, title: e.target.value})} className="w-full text-xs p-3 border border-[#DDE8DF] outline-none" />
               </div>
               <div>
-                <label className="text-[9px] font-bold uppercase tracking-widest text-[#6B7280] block mb-1.5">Content</label>
-                <textarea required rows={8} value={editingArticle.body} onChange={e => setEditingArticle({...editingArticle, body: e.target.value})} className="w-full text-xs p-4 border border-[#E4E4E4] outline-none" />
+                <label className="text-[9px] font-bold uppercase tracking-widest text-[#788596] block mb-1.5">Content</label>
+                <textarea required rows={8} value={editingArticle.body} onChange={e => setEditingArticle({...editingArticle, body: e.target.value})} className="w-full text-xs p-4 border border-[#DDE8DF] outline-none" />
               </div>
               <button type="submit" disabled={isSaving || !db} className="w-full btn-institutional-primary py-4">
                 {isSaving ? "Authorizing..." : "Finalize Briefing"}

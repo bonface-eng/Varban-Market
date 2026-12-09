@@ -29,28 +29,28 @@ export default function HowItWorksPage() {
   ];
 
   return (
-    <div className="bg-[#F7F7F5] min-h-screen py-16">
+    <div className="bg-[#F0F8F2] min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="border-b border-[#E4E4E4] pb-6 mb-12">
-          <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-widest block mb-2"><LocalizedText copyKey="process" /></span>
-          <h1 className="text-3xl font-bold uppercase tracking-tight text-[#0A0A0A] font-display"><LocalizedText copyKey="howItWorksTitle" /></h1>
-          <p className="text-sm text-[#6B7280] mt-2">
+        <div className="border-b border-[#DDE8DF] pb-6 mb-12">
+          <span className="text-[10px] font-bold text-[#788596] uppercase tracking-widest block mb-2"><LocalizedText copyKey="process" /></span>
+          <h1 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display"><LocalizedText copyKey="howItWorksTitle" /></h1>
+          <p className="text-sm text-[#788596] mt-2">
             <LocalizedText copyKey="howItWorksIntro" />
           </p>
         </div>
 
         <div className="space-y-8">
           {steps.map((step) => (
-            <div key={step.num} className="bg-white border border-[#E4E4E4] p-6 flex flex-col sm:flex-row items-start gap-4">
-              <span className="text-sm font-mono font-bold bg-[#0A0A0A] text-white px-2 py-1 shrink-0">
+            <div key={step.num} className="bg-white border border-[#DDE8DF] p-6 flex flex-col sm:flex-row items-start gap-4">
+              <span className="text-sm font-mono font-bold bg-[#172B45] text-white px-2 py-1 shrink-0">
                 {step.num}
               </span>
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A] mb-1">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#172B45] mb-1">
                   <LocalizedText copyKey={step.titleKey} />
                 </h3>
-                <p className="text-xs text-[#6B7280] leading-relaxed">
+                <p className="text-xs text-[#788596] leading-relaxed">
                   <LocalizedText copyKey={step.textKey} />
                 </p>
               </div>
@@ -66,9 +66,9 @@ export default function HowItWorksPage() {
           <CompanyInfoBlock />
         </div>
 
-        <div className="bg-white border border-[#E4E4E4] p-8 text-center mt-12 space-y-4">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]"><LocalizedText copyKey="readyToStartTrading" /></h4>
-          <p className="text-xs text-[#6B7280] max-w-md mx-auto">
+        <div className="bg-white border border-[#DDE8DF] p-8 text-center mt-12 space-y-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#172B45]"><LocalizedText copyKey="readyToStartTrading" /></h4>
+          <p className="text-xs text-[#788596] max-w-md mx-auto">
             <LocalizedText copyKey="howWorksCTAIntro" />
           </p>
           <InfoCtas className="justify-center pt-2" />

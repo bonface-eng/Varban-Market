@@ -46,7 +46,7 @@ const DropdownMenuContent = React.forwardRef<
       <Menu.Popup
         ref={ref}
         className={cn(
-          "z-[600] min-w-[8rem] overflow-hidden border border-[#E4E4E4] bg-white p-1 text-[#0A0A0A] shadow-2xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-2xl",
+          "z-[600] min-w-[8rem] overflow-hidden border border-[#DDE8DF] bg-white p-1.5 text-[#172B45] shadow-lg outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-xl",
           className
         )}
         {...props}
@@ -63,7 +63,7 @@ const DropdownMenuItem = React.forwardRef<
   <Menu.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-xl px-2 py-1.5 text-xs font-bold uppercase tracking-wider outline-none transition-colors focus:bg-[#F7F7F5] focus:text-[#0055FF] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-lg px-2.5 py-2 text-xs font-medium text-[#263445] outline-none transition-colors focus:bg-[#E7F7E8] focus:text-[#248F29] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
@@ -78,7 +78,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   <Menu.CheckboxItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-xl py-1.5 pl-8 pr-2 text-xs font-bold uppercase tracking-wider outline-none transition-colors focus:bg-[#F7F7F5] focus:text-[#0055FF] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-lg py-2 pl-8 pr-2.5 text-xs font-medium text-[#263445] outline-none transition-colors focus:bg-[#E7F7E8] focus:text-[#248F29] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     checked={checked}
@@ -86,7 +86,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <Menu.CheckboxItemIndicator>
-        <Check className="h-4 w-4 text-[#0055FF]" />
+        <Check className="h-4 w-4 text-[#35B83A]" />
       </Menu.CheckboxItemIndicator>
     </span>
     {children}
@@ -101,7 +101,7 @@ const DropdownMenuLabel = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "px-2 py-1.5 text-[9px] font-bold text-[#6B7280] uppercase tracking-widest",
+      "px-2.5 py-1.5 text-[11px] font-semibold text-[#788596]",
       inset && "pl-8",
       className
     )}
@@ -116,7 +116,7 @@ const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <Menu.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-[#E4E4E4]", className)}
+    className={cn("-mx-1 my-1 h-px bg-[#DDE8DF]", className)}
     {...props}
   />
 ))

@@ -51,31 +51,31 @@ export default function AccountWorkspace({
   ];
 
   const metrics = [
-    { label: 'Balance', value: profile?.balance || 0, color: 'text-[#0A0A0A]' },
-    { label: 'Margin', value: 0, color: 'text-[#6B7280]' },
-    { label: 'Free Margin', value: profile?.balance || 0, color: 'text-[#16835B]' },
-    { label: 'Margin Level', value: 'NaN%', color: 'text-[#6B7280]' },
-    { label: 'Equity', value: profile?.balance || 0, color: 'text-[#0A0A0A]' },
-    { label: 'Unrealized P/L', value: 0, color: 'text-[#16835B]' },
-    { label: 'Credit', value: 0, color: 'text-[#6B7280]' },
-    { label: 'Bonus', value: 0, color: 'text-[#0055FF]' }
+    { label: 'Balance', value: profile?.balance || 0, color: 'text-[#172B45]' },
+    { label: 'Margin', value: 0, color: 'text-[#788596]' },
+    { label: 'Free Margin', value: profile?.balance || 0, color: 'text-[#2D7D34]' },
+    { label: 'Margin Level', value: 'NaN%', color: 'text-[#788596]' },
+    { label: 'Equity', value: profile?.balance || 0, color: 'text-[#172B45]' },
+    { label: 'Unrealized P/L', value: 0, color: 'text-[#2D7D34]' },
+    { label: 'Credit', value: 0, color: 'text-[#788596]' },
+    { label: 'Bonus', value: 0, color: 'text-[#2D7D34]' }
   ];
 
   return (
-    <div className="h-full flex flex-col bg-white border-t border-[#E4E4E4] overflow-hidden">
+    <div className="h-full flex flex-col bg-white border-t border-[#DDE8DF] overflow-hidden">
       {/* ACCOUNT HEADER */}
-      <div className="h-10 border-b border-[#E4E4E4] bg-[#F7F7F5] flex items-center px-4 justify-between shrink-0">
+      <div className="h-10 border-b border-[#DDE8DF] bg-[#F0F8F2] flex items-center px-4 justify-between shrink-0">
         <div className="flex items-center space-x-6">
           <div className="flex items-center space-x-2">
-            <div className="w-5 h-5 bg-white border border-[#E4E4E4] flex items-center justify-center rounded-sm shadow-sm">
-              <ShieldCheck className="w-3 h-3 text-[#0055FF]" />
+            <div className="w-5 h-5 bg-white border border-[#DDE8DF] flex items-center justify-center rounded-sm shadow-sm">
+              <ShieldCheck className="w-3 h-3 text-[#2D7D34]" />
             </div>
-            <span className="text-[10px] font-bold text-[#0A0A0A] uppercase tracking-widest">Varban Markets Ltd</span>
+            <span className="text-[10px] font-bold text-[#172B45] uppercase tracking-widest">Varban Markets Ltd</span>
           </div>
-          <div className="h-4 w-px bg-[#E4E4E4]"></div>
-          <div className="flex items-center space-x-3 text-[10px] font-mono font-bold uppercase tracking-tight text-[#6B7280]">
+          <div className="h-4 w-px bg-[#DDE8DF]"></div>
+          <div className="flex items-center space-x-3 text-[10px] font-mono font-bold uppercase tracking-tight text-[#788596]">
             <span>Live-{profile?.id?.slice(0, 10) || '000000'}</span>
-            <span className="text-[#0A0A0A]">USD</span>
+            <span className="text-[#172B45]">USD</span>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export default function AccountWorkspace({
         <div className="hidden lg:flex items-center space-x-8 overflow-hidden">
           {metrics.map((m, i) => (
             <div key={i} className="flex flex-col text-right">
-              <span className="text-[7px] font-bold text-[#6B7280] uppercase tracking-widest whitespace-nowrap">{m.label}</span>
+              <span className="text-[7px] font-bold text-[#788596] uppercase tracking-widest whitespace-nowrap">{m.label}</span>
               <span className={cn("text-[10px] font-mono font-bold leading-tight", m.color)}>
                 {typeof m.value === 'number' ? formatNumber(m.value, { minimumFractionDigits: 2 }) : m.value}
               </span>
@@ -93,14 +93,14 @@ export default function AccountWorkspace({
       </div>
 
       {/* NAVIGATION TABS */}
-      <div className="flex border-b border-[#E4E4E4] bg-white shrink-0 overflow-x-auto no-scrollbar">
+      <div className="flex border-b border-[#DDE8DF] bg-white shrink-0 overflow-x-auto no-scrollbar">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as Tab)}
             className={cn(
-              "px-6 py-3 text-[9px] font-bold uppercase tracking-widest flex items-center gap-2 border-r border-[#E4E4E4] transition-all whitespace-nowrap",
-              activeTab === tab.id ? "bg-[#F7F7F5] text-[#0055FF] border-b-2 border-b-[#0055FF]" : "text-[#6B7280] hover:bg-[#F7F7F5]"
+              "px-6 py-3 text-[9px] font-bold uppercase tracking-widest flex items-center gap-2 border-r border-[#DDE8DF] transition-all whitespace-nowrap",
+              activeTab === tab.id ? "bg-[#F0F8F2] text-[#2D7D34] border-b-2 border-b-[#2D7D34]" : "text-[#788596] hover:bg-[#F0F8F2]"
             )}
           >
             <tab.icon className="w-3.5 h-3.5" />
@@ -115,8 +115,8 @@ export default function AccountWorkspace({
         {activeTab === 'POSITIONS' && (
           <div className="min-w-[1200px]">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-[#F7F7F5] border-b border-[#E4E4E4] sticky top-0 z-10 shadow-sm">
-                <tr className="text-[8px] font-bold text-[#6B7280] uppercase tracking-widest">
+              <thead className="bg-[#F0F8F2] border-b border-[#DDE8DF] sticky top-0 z-10 shadow-sm">
+                <tr className="text-[8px] font-bold text-[#788596] uppercase tracking-widest">
                   <th className="p-3">Market</th>
                   <th className="p-3">Side</th>
                   <th className="p-3 text-right">Qty</th>
@@ -130,7 +130,7 @@ export default function AccountWorkspace({
                   <th className="p-3 text-center">ID</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E4] text-[10px] font-mono text-[#0A0A0A]">
+              <tbody className="divide-y divide-[#DDE8DF] text-[10px] font-mono text-[#172B45]">
                 {positions.length === 0 ? (
                   <tr>
                     <td colSpan={11} className="p-12 text-center">
@@ -141,27 +141,27 @@ export default function AccountWorkspace({
                     </td>
                   </tr>
                 ) : positions.map(pos => (
-                  <tr key={pos.id} className="hover:bg-[#F7F7F5] transition-colors">
-                    <td className="p-3 font-bold text-[#0A0A0A]">{pos.instrument}</td>
+                  <tr key={pos.id} className="hover:bg-[#F0F8F2] transition-colors">
+                    <td className="p-3 font-bold text-[#172B45]">{pos.instrument}</td>
                     <td className="p-3">
                       <span className={cn(
                         "px-1.5 py-0.5 border text-[8px] font-bold uppercase rounded-sm",
-                        pos.vector === 'BUY' ? "border-[#16835B] text-[#16835B] bg-[#16835B]/5" : "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5"
+                        pos.vector === 'BUY' ? "border-[#2D7D34] text-[#2D7D34] bg-[#2D7D34]/5" : "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5"
                       )}>
                         {pos.vector}
                       </span>
                     </td>
                     <td className="p-3 text-right">1.00</td>
-                    <td className="p-3 text-right text-[#6B7280]">{pos.entryPrice.toFixed(2)}</td>
-                    <td className="p-3 text-right text-[#16835B]">{pos.tp || '0.00'}</td>
+                    <td className="p-3 text-right text-[#788596]">{pos.entryPrice.toFixed(2)}</td>
+                    <td className="p-3 text-right text-[#2D7D34]">{pos.tp || '0.00'}</td>
                     <td className="p-3 text-right text-[#C43D3D]">{pos.sl || '0.00'}</td>
                     <td className="p-3 text-right font-bold">{(pos.currentPrice ?? pos.entryPrice).toFixed(2)}</td>
-                    <td className="p-3 text-right text-[#6B7280]">$0.00</td>
-                    <td className="p-3 text-right text-[#6B7280]">$0.00</td>
-                    <td className={cn("p-3 text-right font-bold", (pos.floating ?? 0) >= 0 ? "text-[#16835B]" : "text-[#C43D3D]")}>
+                    <td className="p-3 text-right text-[#788596]">$0.00</td>
+                    <td className="p-3 text-right text-[#788596]">$0.00</td>
+                    <td className={cn("p-3 text-right font-bold", (pos.floating ?? 0) >= 0 ? "text-[#2D7D34]" : "text-[#C43D3D]")}>
                       {(pos.floating ?? 0) >= 0 ? '+' : ''}{pos.floating.toFixed(2)}
                     </td>
-                    <td className="p-3 text-center text-[#6B7280]">{pos.id.slice(0, 10).toUpperCase()}</td>
+                    <td className="p-3 text-center text-[#788596]">{pos.id.slice(0, 10).toUpperCase()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -172,8 +172,8 @@ export default function AccountWorkspace({
         {activeTab === 'HISTORY' && (
           <div className="min-w-[1000px]">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-[#F7F7F5] border-b border-[#E4E4E4] sticky top-0 z-10 shadow-sm">
-                <tr className="text-[8px] font-bold text-[#6B7280] uppercase tracking-widest">
+              <thead className="bg-[#F0F8F2] border-b border-[#DDE8DF] sticky top-0 z-10 shadow-sm">
+                <tr className="text-[8px] font-bold text-[#788596] uppercase tracking-widest">
                   <th className="p-3">Time</th>
                   <th className="p-3">Market</th>
                   <th className="p-3">Type</th>
@@ -182,17 +182,17 @@ export default function AccountWorkspace({
                   <th className="p-3 text-right">Net Outcome</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E4E4] text-[10px] font-mono text-[#0A0A0A]">
+              <tbody className="divide-y divide-[#DDE8DF] text-[10px] font-mono text-[#172B45]">
                 {history.length === 0 ? (
-                  <tr><td colSpan={6} className="p-12 text-center text-[#6B7280] uppercase font-bold tracking-widest opacity-30">Registry clear.</td></tr>
+                  <tr><td colSpan={6} className="p-12 text-center text-[#788596] uppercase font-bold tracking-widest opacity-30">Registry clear.</td></tr>
                 ) : history.map(h => (
-                  <tr key={h.id} className="hover:bg-[#F7F7F5] transition-colors">
-                    <td className="p-3 text-[#6B7280]">{new Date(h.timestamp).toLocaleTimeString()}</td>
+                  <tr key={h.id} className="hover:bg-[#F0F8F2] transition-colors">
+                    <td className="p-3 text-[#788596]">{new Date(h.timestamp).toLocaleTimeString()}</td>
                     <td className="p-3 font-bold">{h.instrument}</td>
                     <td className="p-3 uppercase">{h.vector}</td>
                     <td className="p-3 text-right">{h.entryPrice.toFixed(2)}</td>
                     <td className="p-3 text-right">{(h.exitPrice ?? h.entryPrice).toFixed(2)}</td>
-                    <td className={cn("p-3 text-right font-bold", h.pnl >= 0 ? "text-[#16835B]" : "text-[#C43D3D]")}>
+                    <td className={cn("p-3 text-right font-bold", h.pnl >= 0 ? "text-[#2D7D34]" : "text-[#C43D3D]")}>
                       {h.pnl >= 0 ? '+' : ''}{h.pnl.toFixed(2)}
                     </td>
                   </tr>
@@ -204,7 +204,7 @@ export default function AccountWorkspace({
       </div>
       
       {/* FOOTER BAR */}
-      <div className="h-6 border-t border-[#E4E4E4] bg-[#F7F7F5] flex items-center px-4 shrink-0 text-[8px] font-bold uppercase text-[#6B7280] tracking-widest">
+      <div className="h-6 border-t border-[#DDE8DF] bg-[#F0F8F2] flex items-center px-4 shrink-0 text-[8px] font-bold uppercase text-[#788596] tracking-widest">
          <span>Audit Hash: {Math.random().toString(36).substring(7).toUpperCase()}</span>
       </div>
     </div>

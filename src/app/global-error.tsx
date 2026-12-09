@@ -22,7 +22,7 @@ export default function GlobalErrorFallback({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-[#F7F7F5] min-h-screen">
+      <body className="bg-[#F0F8F2] min-h-screen">
         <I18nProvider>
           <div className="fixed inset-0 flex items-center justify-center">
             <ErrorNode error={error} reset={reset} context="Infrastructure" />

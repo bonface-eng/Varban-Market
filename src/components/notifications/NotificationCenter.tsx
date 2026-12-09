@@ -33,9 +33,9 @@ type NotificationTab = "all" | "trading" | "account" | "wallet";
 type NotificationCategory = Exclude<NotificationTab, "all">;
 
 const categoryMeta: Record<NotificationCategory, { label: string; Icon: LucideIcon; iconClass: string }> = {
-  trading: { label: "Trading", Icon: ArrowUpRight, iconClass: "bg-[#E8F5ED] text-[#168653]" },
-  account: { label: "Account", Icon: ShieldCheck, iconClass: "bg-[#EAF1FB] text-[#3569A8]" },
-  wallet: { label: "Wallet", Icon: Wallet, iconClass: "bg-[#F1EDFA] text-[#7555A6]" },
+  trading: { label: "Trading", Icon: ArrowUpRight, iconClass: "bg-[#E7F7E8] text-[#248F29]" },
+  account: { label: "Account", Icon: ShieldCheck, iconClass: "bg-[#F0F8F2] text-[#172B45]" },
+  wallet: { label: "Wallet", Icon: Wallet, iconClass: "bg-[#E7F7E8] text-[#35B83A]" },
 };
 
 function categoryOf(item: NotificationRecord): NotificationCategory {
@@ -123,11 +123,11 @@ export default function NotificationCenter() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(value => !value)}
-        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E7EC] bg-white text-[#344054] transition hover:border-[#C9D2DF] hover:bg-[#F7F9FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#98A2B3]"
+        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#263445] transition hover:bg-[#F0F8F2] hover:text-[#172B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]"
       >
         <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-[#D92D20] px-1 text-[9px] font-bold leading-none text-white tabular-nums">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-[#DC2626] px-1 text-[9px] font-bold leading-none text-white tabular-nums">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -138,32 +138,32 @@ export default function NotificationCenter() {
           <button
             type="button"
             aria-label="Close notifications"
-            className="fixed inset-0 z-[210] cursor-default bg-[#101828]/10"
+            className="fixed inset-0 z-[210] cursor-default bg-[#172B45]/10"
             onClick={() => setOpen(false)}
           />
           <section
             role="dialog"
             aria-label="Notifications"
-            className="fixed left-1/2 top-[calc(50%+2rem)] z-[220] flex max-h-[min(70dvh,38rem)] w-[calc(100vw-2rem)] max-w-[28rem] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-[#E4E7EC] bg-white text-[#101828] shadow-[0_18px_55px_rgba(16,24,40,.18)] sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-3 sm:max-h-[min(38rem,calc(100dvh-6rem))] sm:w-[min(24rem,calc(100vw-2rem))] sm:max-w-none sm:translate-x-0 sm:translate-y-0"
+            className="fixed left-1/2 top-[calc(50%+2rem)] z-[220] flex max-h-[min(70dvh,38rem)] w-[calc(100vw-2rem)] max-w-[28rem] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-[#DDE8DF] bg-white text-[#172B45] shadow-[0_18px_55px_rgba(16,24,40,.14)] sm:absolute sm:left-auto sm:top-full sm:right-0 sm:mt-3 sm:max-h-[min(38rem,calc(100dvh-6rem))] sm:w-[min(24rem,calc(100vw-2rem))] sm:max-w-none sm:translate-x-0 sm:translate-y-0"
           >
-            <header className="flex items-center justify-between border-b border-[#EAECF0] px-3 py-3 sm:px-4 sm:py-4">
+            <header className="flex items-center justify-between border-b border-[#E7EFE8] px-3 py-3 sm:px-4 sm:py-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-semibold tracking-[-0.01em] text-[#101828]">Notifications</h2>
+                  <h2 className="text-sm font-semibold tracking-[-0.01em] text-[#172B45]">Notifications</h2>
                   {unreadCount > 0 && (
-                    <span className="rounded-full bg-[#EAF1FB] px-2 py-0.5 text-[10px] font-semibold text-[#3569A8]">
+                    <span className="rounded-full bg-[#E7F7E8] px-2 py-0.5 text-[10px] font-semibold text-[#248F29]">
                       {unreadCount} new
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-[10px] leading-4 text-[#667085] sm:mt-1 sm:text-[11px]">Stay updated on your account and trading activity.</p>
+                <p className="mt-0.5 text-[10px] leading-4 text-[#788596] sm:mt-1 sm:text-[11px]">Stay updated on your account and trading activity.</p>
               </div>
               <div className="ml-3 flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={markAllRead}
                   disabled={unreadCount === 0}
-                  className="flex min-h-8 items-center gap-1.5 rounded-md px-2 text-[10px] font-semibold text-[#3569A8] transition hover:bg-[#F2F6FC] disabled:cursor-not-allowed disabled:text-[#98A2B3]"
+                  className="flex min-h-8 items-center gap-1.5 rounded-md px-2 text-[10px] font-semibold text-[#248F29] transition hover:bg-[#F0F8F2] disabled:cursor-not-allowed disabled:text-[#788596]"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Mark all read</span>
@@ -172,14 +172,14 @@ export default function NotificationCenter() {
                   type="button"
                   aria-label="Close notifications"
                   onClick={() => setOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#667085] transition hover:bg-[#F2F4F7] hover:text-[#101828] sm:hidden"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#788596] transition hover:bg-[#F0F8F2] hover:text-[#172B45] sm:hidden"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </header>
 
-            <nav aria-label="Notification categories" className="grid grid-cols-4 gap-1 border-b border-[#EAECF0] px-2.5 py-1.5 sm:px-3 sm:py-2">
+            <nav aria-label="Notification categories" className="grid grid-cols-4 gap-1 border-b border-[#E7EFE8] px-2.5 py-1.5 sm:px-3 sm:py-2">
               {tabs.map(item => (
                 <button
                   key={item.id}
@@ -188,32 +188,32 @@ export default function NotificationCenter() {
                   onClick={() => setTab(item.id)}
                   className={cn(
                     "flex min-h-8 items-center justify-center gap-1 rounded-lg px-1 text-[10px] font-medium transition sm:min-h-9 sm:px-1.5 sm:text-[11px]",
-                    tab === item.id ? "bg-[#F2F4F7] text-[#101828]" : "text-[#667085] hover:bg-[#F8F9FB] hover:text-[#344054]"
+                    tab === item.id ? "bg-[#E7F7E8] font-semibold text-[#248F29]" : "text-[#788596] hover:bg-[#F2FAF3] hover:text-[#263445]"
                   )}
                 >
                   {item.label}
-                  {item.count ? <span className="text-[9px] tabular-nums text-[#667085]">{item.count}</span> : null}
+                  {item.count ? <span className="text-[9px] tabular-nums text-[#788596]">{item.count}</span> : null}
                 </button>
               ))}
             </nav>
 
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
               {loading ? (
-                <div className="px-4 py-12 text-center text-xs text-[#667085]">Loading notifications…</div>
+                <div className="px-4 py-12 text-center text-xs text-[#788596]">Loading notifications…</div>
               ) : visible.length === 0 ? (
                 <div className="flex min-h-56 flex-col items-center justify-center px-6 py-12 text-center">
-                  <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F4F7]">
-                    <Bell className="h-5 w-5 text-[#98A2B3]" aria-hidden="true" />
+                  <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#F0F8F2]">
+                    <Bell className="h-5 w-5 text-[#788596]" aria-hidden="true" />
                   </span>
-                  <p className="text-xs font-semibold text-[#344054]">You're all caught up</p>
-                  <p className="mt-1 max-w-[15rem] text-[11px] leading-5 text-[#667085]">
+                  <p className="text-xs font-semibold text-[#263445]">You're all caught up</p>
+                  <p className="mt-1 max-w-[15rem] text-[11px] leading-5 text-[#788596]">
                     {tab === "all" ? "New account, trading and wallet updates will appear here." : `New ${tab} notifications will appear here.`}
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#F0F2F5]">
-                  <li className="bg-[#FAFBFC] px-4 py-2">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#98A2B3]">
+                <ul className="divide-y divide-[#E7EFE8]">
+                  <li className="bg-[#F7FBF8] px-4 py-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]">
                       {tab === "all" ? "Recent activity" : `${tab} activity`}
                     </p>
                   </li>
@@ -228,8 +228,8 @@ export default function NotificationCenter() {
                           href={href}
                           onClick={() => { void markRead(item); setOpen(false); }}
                           className={cn(
-                            "group flex gap-2.5 px-3 py-2.5 transition hover:bg-[#F8FAFC] sm:gap-3 sm:px-4 sm:py-3.5",
-                            item.read !== true && "bg-[#F7F9FD]"
+                            "group flex gap-2.5 px-3 py-2.5 transition hover:bg-[#F7FBF8] sm:gap-3 sm:px-4 sm:py-3.5",
+                            item.read !== true && "bg-[#F2FAF3]"
                           )}
                         >
                           <span className={cn("mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl", meta.iconClass)}>
@@ -238,15 +238,15 @@ export default function NotificationCenter() {
                           <span className="min-w-0 flex-1">
                             <span className="flex items-start justify-between gap-3">
                               <span className="flex min-w-0 items-center gap-1.5">
-                                <span className="truncate text-xs font-semibold leading-5 text-[#1D2939]">
+                                <span className="truncate text-xs font-semibold leading-5 text-[#172B45]">
                                   {item.title || (category === "trading" ? "Trading activity" : category === "wallet" ? "Wallet update" : "Account update")}
                                 </span>
-                                {item.read !== true && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2674C7]" aria-label="Unread" />}
+                                {item.read !== true && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#35B83A]" aria-label="Unread" />}
                               </span>
-                              <span className="shrink-0 pt-0.5 text-[10px] text-[#98A2B3]">{timeLabel(item.createdAt)}</span>
+                              <span className="shrink-0 pt-0.5 text-[10px] text-[#788596]">{timeLabel(item.createdAt)}</span>
                             </span>
                             {item.body && (
-                              <span className="mt-1 line-clamp-2 block text-[11px] leading-[1.55] text-[#667085]">
+                              <span className="mt-1 line-clamp-2 block text-[11px] leading-[1.55] text-[#788596]">
                                 {item.body}
                               </span>
                             )}
@@ -259,11 +259,11 @@ export default function NotificationCenter() {
               )}
             </div>
 
-            <footer className="flex items-center justify-between border-t border-[#EAECF0] bg-white px-3 py-2.5 sm:px-4 sm:py-3">
+            <footer className="flex items-center justify-between border-t border-[#E7EFE8] bg-white px-3 py-2.5 sm:px-4 sm:py-3">
               <Link
                 href="/client/alerts"
                 onClick={() => setOpen(false)}
-                className="text-[11px] font-semibold text-[#3569A8] transition hover:text-[#204E83] hover:underline"
+                className="text-[11px] font-semibold text-[#248F29] transition hover:text-[#1D7521] hover:underline"
               >
                 View notification history
               </Link>
@@ -272,7 +272,7 @@ export default function NotificationCenter() {
                 onClick={() => setOpen(false)}
                 aria-label="Notification preferences"
                 title="Notification preferences"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#667085] transition hover:bg-[#F2F4F7] hover:text-[#101828]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#788596] transition hover:bg-[#F0F8F2] hover:text-[#172B45]"
               >
                 <Settings2 className="h-4 w-4" />
               </Link>

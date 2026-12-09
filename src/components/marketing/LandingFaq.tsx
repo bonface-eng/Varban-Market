@@ -6,19 +6,19 @@ import { marketingCopy as m } from "@/app/lib/marketing-copy";
 export function LandingFaq() {
   const { locale } = useTranslation();
   return (
-    <section className="bg-white border border-[#E4E4E4] p-8 md:p-10 space-y-5 text-[#0A0A0A]" aria-labelledby="landing-faq-heading">
+    <section className="rounded-xl bg-white border border-[#DDE8DF] p-7 md:p-9 space-y-5 text-[#172B45]" aria-labelledby="landing-faq-heading">
       <div>
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] block mb-1 text-[#0055FF]">{m(locale, "faq")}</span>
-        <h2 id="landing-faq-heading" className="text-xl md:text-2xl font-bold uppercase tracking-tight">{m(locale, "faq")}</h2>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] block mb-1.5 text-[#248F29]">{m(locale, "faq")}</span>
+        <h2 id="landing-faq-heading" className="text-xl md:text-2xl font-bold tracking-tight text-[#172B45]">{m(locale, "faq")}</h2>
       </div>
-      <div className="divide-y divide-[#E4E4E4] border-y border-[#E4E4E4]">
+      <div className="divide-y divide-[#E7EFE8] border-y border-[#E7EFE8]">
         {Array.from({ length: 8 }, (_, index) => index + 1).map((number) => (
           <details key={number} className="group py-4">
-            <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-[#0A0A0A] list-none flex justify-between gap-4">
+            <summary className="cursor-pointer text-sm font-semibold text-[#172B45] list-none flex justify-between items-center gap-4">
               <span>{m(locale, `faq${number}q`)}</span>
-              <span className="text-[#0055FF] group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+              <span className="text-[#35B83A] text-lg font-medium group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
             </summary>
-            <p className="text-xs text-[#6B7280] leading-relaxed mt-3">{m(locale, `faq${number}a`)}</p>
+            <p className="text-sm text-[#788596] leading-relaxed mt-3">{m(locale, `faq${number}a`)}</p>
           </details>
         ))}
       </div>

@@ -9,7 +9,7 @@ test("registration is form-only and reuses the shared public header", async () =
   const navbar = await read("src/components/layout/Navbar.tsx");
   assert.doesNotMatch(page, /<aside|\/assets\/laptop\.png|registerHero|registerSubtitle/);
   assert.doesNotMatch(page, /<header|<Globe/);
-  assert.match(navbar, /sticky top-0 z-\[500\] h-20/);
+  assert.match(navbar, /sticky top-0 z-\[500\] h-16/);
   assert.match(page, /Registration is intentionally form-only/);
   assert.match(page, /max-w-2xl/);
 });
