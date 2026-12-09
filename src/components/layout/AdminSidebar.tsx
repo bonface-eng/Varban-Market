@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   ShieldAlert, Users, Database, ArrowLeftRight, Settings, Inbox, ShieldCheck,
   Newspaper, DollarSign, Shield, Server, FileCheck, Sparkles, Activity, Webhook,
-  ClipboardCheck, Bug, Wallet, Mail
+  ClipboardCheck, Bug, Wallet, Mail, X
 } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import { useTranslation } from "@/app/lib/i18n-context";
@@ -16,9 +16,10 @@ interface AdminSidebarProps {
   className?: string;
   isMobile?: boolean;
   expanded?: boolean;
+  onClose?: () => void;
 }
 
-export default function AdminSidebar({ onLinkClick, className, isMobile = false, expanded = false }: AdminSidebarProps) {
+export default function AdminSidebar({ onLinkClick, className, isMobile = false, expanded = false, onClose }: AdminSidebarProps) {
   const pathname = usePathname();
   const { t } = useTranslation();
   const showFullChrome = isMobile || expanded;
@@ -84,9 +85,21 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
     <div className="shrink-0 px-3 pt-4 pb-2">
       {showFullChrome ? (
         <>
-          <Link href="/admin" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
-            <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
-          </Link>
+          <div className="flex items-center justify-between gap-2 px-2 pb-3.5">
+            <Link href="/admin" onClick={onLinkClick} className="flex items-center">
+              <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+            </Link>
+            {isMobile && onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE8DF] text-[#263445] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:text-[#CBD5E1]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
           <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#132C1B]/60">
             <p className="text-xs font-medium text-[#4A5B6D] dark:text-[#CBD5E1]">Administrator</p>
             <span className="mt-1.5 inline-flex items-center rounded-full bg-[#35B83A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">

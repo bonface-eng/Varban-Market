@@ -22,7 +22,6 @@ import {
   ChevronRight,
   Activity,
   Globe,
-  Menu,
   SunMoon
 } from "lucide-react";
 import ThemeToggle from "@/components/ui/theme-toggle";
@@ -45,8 +44,6 @@ interface ProfileDropdownProps {
   onSignOut?: () => void;
   /** Render in normal flow (inside a drawer) instead of floating under the header. */
   inline?: boolean;
-  /** Opens workspace navigation drawer on compact viewports when mobile header hides the menu trigger. */
-  onOpenWorkspaceNav?: () => void;
 }
 
 const SUPER_ADMIN_EMAILS = ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com'];
@@ -60,8 +57,7 @@ export default function ProfileDropdown({
   onClose,
   onSelectMode,
   onSignOut,
-  inline = false,
-  onOpenWorkspaceNav
+  inline = false
 }: ProfileDropdownProps) {
   const router = useRouter();
   const { formatNumber, t, locale, setLocale } = useTranslation();
@@ -285,22 +281,6 @@ export default function ProfileDropdown({
             </AppSelect>
           </div>
         </div>
-
-        {onOpenWorkspaceNav && (
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onOpenWorkspaceNav();
-            }}
-            className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#172B45] hover:bg-[#F2FAF3] transition-colors flex items-center justify-between group rounded-lg lg:hidden"
-          >
-            <span className="flex items-center gap-2.5">
-              <Menu className="w-4 h-4 text-[#35B83A]" /> All Workspace Sections
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-        )}
 
         <button
           onClick={handleLogout}

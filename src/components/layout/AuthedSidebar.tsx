@@ -8,7 +8,7 @@ import {
   FileText, Clock, Star, Wallet, User, ShieldAlert,
   Share2, Newspaper, HelpCircle, Cpu,
   BarChart4, Calendar, Layers, RefreshCcw,
-  Server
+  Server, X
 } from "lucide-react";
 import DerivedMarketsIcon from "@/components/icons/DerivedMarketsIcon";
 import { cn } from "@/app/lib/utils";
@@ -21,11 +21,12 @@ interface AuthedSidebarProps {
   className?: string;
   isMobile?: boolean;
   expanded?: boolean;
+  onClose?: () => void;
 }
 
 const SUPER_ADMIN_EMAILS = ['macos8388@gmail.com', 'gmaina424@gmail.com', 'sokkosasa@gmail.com', 'bonfacewana3072@gmail.com'];
 
-export default function AuthedSidebar({ onLinkClick, className, isMobile = false, expanded = false }: AuthedSidebarProps) {
+export default function AuthedSidebar({ onLinkClick, className, isMobile = false, expanded = false, onClose }: AuthedSidebarProps) {
   const pathname = usePathname();
   const { t } = useTranslation();
   const { user } = useUser();
@@ -143,9 +144,21 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
       <div className="shrink-0 px-3 pt-4 pb-2">
         {showFullChrome ? (
           <>
-            <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center px-2 pb-3.5">
-              <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
-            </Link>
+            <div className="flex items-center justify-between gap-2 px-2 pb-3.5">
+              <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center">
+                <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+              </Link>
+              {isMobile && onClose && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close navigation"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE8DF] text-[#263445] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:text-[#CBD5E1]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
             <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#132C1B]/60">
               <p className="text-xs font-medium text-[#4A5B6D] dark:text-[#CBD5E1]">Client</p>
               <span

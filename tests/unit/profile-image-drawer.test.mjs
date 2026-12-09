@@ -80,8 +80,8 @@ test("authenticated client shells and terminal variants use the same ProfileDrop
   assert.match(adaptiveLayout, /<AuthedLayout/);
   assert.match(mobileTerminal, /isOpen={isProfileOpen}/);
   assert.match(mobileDerivedTerminal, /isOpen={isProfileOpen}/);
-  assert.doesNotMatch(mobileTerminal, /inline/);
-  assert.doesNotMatch(mobileDerivedTerminal, /inline/);
+  assert.doesNotMatch(mobileTerminal, /\binline\s*=/);
+  assert.doesNotMatch(mobileDerivedTerminal, /\binline\s*=/);
 });
 
 

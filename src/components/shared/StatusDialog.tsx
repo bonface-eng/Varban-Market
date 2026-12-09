@@ -43,9 +43,9 @@ export default function StatusDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-[600] flex items-center justify-center p-4 bg-[#172B45]/50 backdrop-blur-[2px] animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-[#172B45]/45 p-4 backdrop-blur-sm animate-in fade-in duration-200">
       <Card className={cn(
-        "bg-white w-full max-w-sm rounded-2xl shadow-xl border-t-4 animate-in zoom-in-95 duration-200 relative overflow-hidden",
+        "relative w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-[#DDE8DF] border-t-4 bg-white shadow-2xl animate-in zoom-in-95 duration-200 dark:border-[#1E3044] dark:bg-[#101B28]",
         borderColors[status]
       )}>
         {status !== 'loading' && (

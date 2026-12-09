@@ -6,8 +6,7 @@
  * `users/{uid}.demoBalance` so it follows the user to another device and survives cleared data.
  */
 
-import { doc, setDoc } from 'firebase/firestore';
-import { initializeFirebase } from '@/firebase';
+import { authFetch } from './auth-fetch';
 
 export const PRACTICE_KEY = 'varban_practice_balance';
 export const PRACTICE_INITIAL = 10000;
@@ -25,30 +24,15 @@ export function getPracticeBalance(): number {
 
 function writeLocal(value: number) {
   try { localStorage.setItem(PRACTICE_KEY, String(value)); } catch {}
-  window.dispatchEvent(new Event('varban_balance_update'));
-}
-
-async function persist(uid: string, value: number) {
-  inflight++;
-  try {
-    const { db } = initializeFirebase();
-    // Use setDoc with merge: true to ensure the field is created even if it doesn't exist.
-    await setDoc(doc(db, 'users', uid), { 
-      demoBalance: value,
-      demoBalanceUpdatedAt: Date.now()
-    }, { merge: true });
-  } catch (e) {
-    console.warn('Practice balance could not be saved to your account:', e);
-  } finally {
-    inflight--;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('varban_balance_update'));
   }
 }
 
-/** Set the balance. Pass the user's uid so it is saved to their account too. */
-export function setPracticeBalance(value: number, uid?: string): number {
+/** Cache the latest persisted balance in browser storage and broadcast to listeners. */
+export function setPracticeBalance(value: number, _uid?: string): number {
   const next = Math.max(0, round2(value));
   writeLocal(next);
-  if (uid) void persist(uid, next);
   return next;
 }
 
@@ -56,8 +40,23 @@ export function updatePracticeBalance(delta: number, uid?: string): number {
   return setPracticeBalance(getPracticeBalance() + delta, uid);
 }
 
-export function resetPracticeBalance(uid?: string) {
-  setPracticeBalance(PRACTICE_INITIAL, uid);
+/** Reset the persisted demo account via the authenticated backend API. */
+export async function resetPracticeBalance(user?: any): Promise<number | null> {
+  if (!user) return null;
+  inflight++;
+  try {
+    const res = await authFetch(user, '/api/account/demo', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'reset' }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Could not reset demo balance.');
+    const next = round2(Number(data.demoBalance));
+    if (Number.isFinite(next)) writeLocal(next);
+    return next;
+  } finally {
+    inflight--;
+  }
 }
 
 /** Take the saved value from the account, unless one of our own writes is still on its way. */

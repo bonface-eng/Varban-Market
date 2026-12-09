@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, ChevronDown, Globe } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { LANGUAGE_LABELS, LocaleCode } from "@/app/lib/i18n-dictionary";
@@ -220,23 +220,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center space-x-4">
-            <div className="flex items-center bg-[#F7FBF8] border border-[#DDE8DF] px-3 py-1 space-x-2 rounded-lg">
-               <Globe className="w-3.5 h-3.5 text-[#35B83A]" />
-               <div className="relative flex items-center">
-                  <AppSelect 
-                    value={locale}
-                    aria-label={t("workspace.menu.selectLanguage")}
-                    onChange={(e) => setLocale(e.target.value as LocaleCode)}
-                    className="min-h-7 w-auto min-w-[100px] bg-transparent text-xs font-semibold text-[#172B45] outline-none cursor-pointer pr-1"
-                  >
-                    {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
-                      <option key={code} value={code}>{label}</option>
-                    ))}
-                  </AppSelect>
-               </div>
-            </div>
-
+          <div className="hidden lg:flex items-center space-x-3">
             <ThemeToggle variant="icon" />
             <div className="flex items-center space-x-2.5">
               <Link 

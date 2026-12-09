@@ -15,6 +15,7 @@ import DisplayTab from "@/components/account/DisplayTab";
 import TradingPreferencesTab from "@/components/account/TradingPreferencesTab";
 import PrivacyPreferencesTab from "@/components/account/PrivacyPreferencesTab";
 import PermissionsTab from "@/components/account/PermissionsTab";
+import ModalDialog from "@/components/ui/modal-dialog";
 import { clientPageText } from "@/app/lib/client-page-translations";
 import { useUser, useDoc, useFirestore } from "@/firebase";
 import { useState } from "react";
@@ -31,7 +32,9 @@ export default function AccountClient() {
   const { data: profile } = useDoc<any>(db, user ? `users/${user.uid}` : null);
   const [copied, setCopied] = useState(false);
   const rawTab = searchParams.get("tab");
-  const activeTab: AccountTab = rawTab === "verification" ? "kyc" : (["profile", "kyc", "security", "alerts", "display", "trading", "privacy", "permissions"].includes(rawTab || "") ? rawTab as AccountTab : "profile");
+  const normalizedTab = rawTab === "verification" ? "kyc" : rawTab;
+  const validTabs: AccountTab[] = ["profile", "kyc", "security", "alerts", "display", "trading", "privacy", "permissions"];
+  const activeModalTab: AccountTab | null = normalizedTab && validTabs.includes(normalizedTab as AccountTab) ? (normalizedTab as AccountTab) : null;
 
   const tabs = [
     { id: "profile", label: c(locale, "tabProfile"), description: tx("Your personal and contact details"), icon: User, group: tx("Personal") },
@@ -47,8 +50,17 @@ export default function AccountClient() {
   const selectTab = (tab: AccountTab) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("tab", tab);
-    router.replace(`?${params.toString()}`, { scroll: false });
+    router.push(`?${params.toString()}`, { scroll: false });
   };
+
+  const closeTabModal = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("tab");
+    const nextQuery = params.toString();
+    router.replace(nextQuery ? `/client/account?${nextQuery}` : "/client/account", { scroll: false });
+  };
+
+  const selectedTabMeta = activeModalTab ? tabs.find(t => t.id === activeModalTab) : null;
 
   const displayName = profile?.profile?.fullName
     || [profile?.profile?.firstName, profile?.profile?.lastName].filter(Boolean).join(" ")
@@ -149,17 +161,17 @@ export default function AccountClient() {
               <h4 className="border-b border-[#E7EFE8] bg-[#F7FBF8] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]">{group}</h4>
               <div className="divide-y divide-[#E7EFE8]">
                 {tabs.filter(tab => tab.group === group).map(tab => (
-                  <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} onClick={() => selectTab(tab.id)}
+                  <button key={tab.id} type="button" onClick={() => selectTab(tab.id)}
                     className={cn("flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FBF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#35B83A]",
-                      activeTab === tab.id ? "bg-[#E7F7E8]/60" : "bg-white")}>
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", activeTab === tab.id ? "border-[#B9E5BC] bg-white text-[#35B83A]" : "border-[#E7EFE8] bg-[#F7FBF8] text-[#64748B]")}>
+                      activeModalTab === tab.id ? "bg-[#E7F7E8]/60" : "bg-white")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", activeModalTab === tab.id ? "border-[#B9E5BC] bg-white text-[#35B83A]" : "border-[#E7EFE8] bg-[#F7FBF8] text-[#64748B]")}>
                       <tab.icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block text-xs font-semibold", activeTab === tab.id ? "text-[#248F29]" : "text-[#172B45]")}>{tab.label}</span>
+                      <span className={cn("block text-xs font-semibold", activeModalTab === tab.id ? "text-[#248F29]" : "text-[#172B45]")}>{tab.label}</span>
                       <span className="mt-0.5 block text-[11px] leading-4 text-[#788596]">{tab.description}</span>
                     </span>
-                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeTab === tab.id ? "text-[#35B83A]" : "text-[#788596]")} />
+                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeModalTab === tab.id ? "text-[#35B83A]" : "text-[#788596]")} />
                   </button>
                 ))}
               </div>
@@ -167,16 +179,23 @@ export default function AccountClient() {
           ))}
         </section>
 
-        <div className="min-h-[360px] animate-in fade-in duration-200">
-          {activeTab === "profile" && <ProfileTab />}
-          {activeTab === "kyc" && <KycTab />}
-          {activeTab === "security" && <SecurityTab />}
-          {activeTab === "alerts" && <AlertsTab />}
-          {activeTab === "display" && <DisplayTab />}
-          {activeTab === "trading" && <TradingPreferencesTab />}
-          {activeTab === "privacy" && <PrivacyPreferencesTab />}
-          {activeTab === "permissions" && <PermissionsTab />}
-        </div>
+        <ModalDialog
+          open={Boolean(activeModalTab)}
+          onClose={closeTabModal}
+          eyebrow={selectedTabMeta?.group || tx("Account settings")}
+          title={selectedTabMeta?.label || tx("Account settings")}
+          subtitle={selectedTabMeta?.description}
+          maxWidthClass="max-w-3xl"
+        >
+          {activeModalTab === "profile" && <ProfileTab />}
+          {activeModalTab === "kyc" && <KycTab />}
+          {activeModalTab === "security" && <SecurityTab />}
+          {activeModalTab === "alerts" && <AlertsTab />}
+          {activeModalTab === "display" && <DisplayTab />}
+          {activeModalTab === "trading" && <TradingPreferencesTab />}
+          {activeModalTab === "privacy" && <PrivacyPreferencesTab />}
+          {activeModalTab === "permissions" && <PermissionsTab />}
+        </ModalDialog>
       </div>
     </AuthedLayout>
   );

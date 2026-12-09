@@ -1,55 +1,97 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useUser, useDoc, useFirestore } from '@/firebase';
-import { adoptRemoteBalance, getPracticeBalance, setPracticeBalance } from './demo-wallet';
+import { adoptRemoteBalance, setPracticeBalance } from './demo-wallet';
+import { authFetch } from './auth-fetch';
 
 export type AccountMode = 'REAL' | 'DEMO';
 export const MODE_KEY = 'varban_account_mode';
-const seeded = new Set<string>();
+const provisionedUsers = new Set<string>();
 
 /**
- * The one place that knows which account (real or demo) is active and what its balance is.
- * Treating the Firestore profile as the primary source of truth ensures that balance 
- * deductions from trades reflect instantly across the entire application.
+ * Resolves the active trading account context (REAL or DEMO) and its persisted balance.
+ * Demo funds are provisioned server-side (Supabase & Firestore) on signup or first load,
+ * never fabricated client-side and never applied to live balances.
  */
 export function useAccountMode() {
   const { user } = useUser();
   const db = useFirestore();
-  const { data: profile, loading: profileLoading, error: profileError } = useDoc<any>(db, user ? `users/${user.uid}` : null);
+  const { data: profile, loading: profileLoading, error: firestoreError } = useDoc<any>(db, user ? `users/${user.uid}` : null);
   const [mode, setModeState] = useState<AccountMode>('REAL');
-  const [localDemoBalance, setLocalDemoBalance] = useState<number>(getPracticeBalance());
+  const [serverDemoBalance, setServerDemoBalance] = useState<number | null>(null);
+  const [demoAccountNumber, setDemoAccountNumber] = useState<string>('');
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoError, setDemoError] = useState<string | null>(null);
 
   useEffect(() => {
-    const read = () => {
+    const readMode = () => {
       try {
         const m = localStorage.getItem(MODE_KEY);
         if (m === 'REAL' || m === 'DEMO') setModeState(m);
       } catch {}
-      setLocalDemoBalance(getPracticeBalance());
     };
-    read();
-    window.addEventListener('varban_account_mode_changed', read);
-    window.addEventListener('varban_balance_update', read);
-    window.addEventListener('storage', read);
+    readMode();
+    window.addEventListener('varban_account_mode_changed', readMode);
+    window.addEventListener('storage', readMode);
     return () => {
-      window.removeEventListener('varban_account_mode_changed', read);
-      window.removeEventListener('varban_balance_update', read);
-      window.removeEventListener('storage', read);
+      window.removeEventListener('varban_account_mode_changed', readMode);
+      window.removeEventListener('storage', readMode);
     };
   }, []);
 
-  // Synchronize the local practice wallet with the account document.
+  // Ensure the authenticated user has an idempotently provisioned virtual demo account in backend storage.
   useEffect(() => {
-    if (!user || !profile) return;
-    if (typeof profile.demoBalance === 'number') {
-      adoptRemoteBalance(profile.demoBalance);
-    } else if (!seeded.has(user.uid)) {
-      // Initialize remote demo balance if it doesn't exist yet.
-      seeded.add(user.uid);
-      setPracticeBalance(getPracticeBalance(), user.uid);
+    if (!user?.uid) {
+      setServerDemoBalance(null);
+      setDemoAccountNumber('');
+      setDemoError(null);
+      return;
     }
-  }, [user, profile]);
+
+    if (typeof profile?.demoBalance === 'number' && Number.isFinite(profile.demoBalance)) {
+      adoptRemoteBalance(profile.demoBalance);
+      setServerDemoBalance(profile.demoBalance);
+      if (profile.demoAccountNumber) setDemoAccountNumber(String(profile.demoAccountNumber));
+      setDemoError(null);
+      if (provisionedUsers.has(user.uid)) return;
+    }
+
+    if (provisionedUsers.has(user.uid) && serverDemoBalance !== null) return;
+
+    let active = true;
+    setDemoLoading(true);
+    setDemoError(null);
+
+    void authFetch(user, '/api/account/demo')
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Demo account unavailable.');
+        if (!active) return;
+        provisionedUsers.add(user.uid);
+        const bal = Number(data.demoBalance);
+        if (Number.isFinite(bal)) {
+          setServerDemoBalance(bal);
+          setPracticeBalance(bal);
+        }
+        if (data.demoAccountNumber) {
+          setDemoAccountNumber(String(data.demoAccountNumber));
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        if (typeof profile?.demoBalance !== 'number') {
+          setDemoError(err instanceof Error ? err.message : 'Unable to load demo account balance.');
+        }
+      })
+      .finally(() => {
+        if (active) setDemoLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [user?.uid, profile?.demoBalance, profile?.demoAccountNumber]);
 
   const setMode = useCallback((m: AccountMode) => {
     setModeState(m);
@@ -59,25 +101,30 @@ export function useAccountMode() {
 
   const isDemo = mode === 'DEMO';
   const currency = String(profile?.currency || 'USD').trim().toUpperCase() || 'USD';
-  
-  // Balance Resolve: Prefer real-time profile data for both modes to ensure deductions are visible immediately.
+
   const realBalance = Number(profile?.balance) || 0;
-  const docDemoBalance = typeof profile?.demoBalance === 'number' ? profile.demoBalance : localDemoBalance;
-  const currentBalance = isDemo ? docDemoBalance : realBalance;
+  const resolvedDemoBalance =
+    typeof profile?.demoBalance === 'number' && Number.isFinite(profile.demoBalance)
+      ? profile.demoBalance
+      : serverDemoBalance ?? 0;
+
+  const currentBalance = isDemo ? resolvedDemoBalance : realBalance;
+  const activeError = isDemo ? (demoError || (typeof profile?.demoBalance !== 'number' ? firestoreError : null)) : firestoreError;
 
   return {
     user,
     db,
     profile,
-    profileLoading,
-    profileError,
+    profileLoading: profileLoading || (isDemo && demoLoading && typeof profile?.demoBalance !== 'number' && serverDemoBalance === null),
+    profileError: activeError,
     currency,
     mode,
     isDemo,
     setMode,
-    demoBalance: docDemoBalance,
+    demoAccountNumber: demoAccountNumber || String(profile?.demoAccountNumber || ''),
+    demoBalance: resolvedDemoBalance,
     realBalance,
     balance: currentBalance,
-    equity: isDemo ? docDemoBalance : (Number(profile?.equity) || realBalance),
+    equity: isDemo ? resolvedDemoBalance : (Number(profile?.equity) || realBalance),
   };
 }

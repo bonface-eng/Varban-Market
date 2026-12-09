@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyUser, AuthError } from "@/app/lib/server/verify-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ageFromDate, MIN_AGE_YEARS } from "@/app/lib/profile-completion";
+import { ensureDemoAccountProvisioned } from "@/app/lib/server/demo-provisioning";
 import { backendFailure } from "@/lib/supabase/api-error";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +32,10 @@ async function ensureProfile(uid: string, email: string) {
   const db = createAdminClient();
   const { data, error } = await db.from("profiles").select(PROFILE_COLUMNS).eq("id", uid).maybeSingle();
   if (error) throw error;
-  if (data) return { db, row: data };
+  if (data) {
+    await ensureDemoAccountProvisioned({ uid, email });
+    return { db, row: data };
+  }
   const now = new Date().toISOString();
   const { data: created, error: createError } = await db.from("profiles").upsert({
     id: uid, email: email || null, full_name: "", first_name: "", last_name: "", phone: null,
@@ -41,6 +45,7 @@ async function ensureProfile(uid: string, email: string) {
     profile_data: {}, investor_data: {}, phone_verified: false, created_at: now, updated_at: now,
   }, { onConflict: "id" }).select(PROFILE_COLUMNS).single();
   if (createError) throw createError;
+  await ensureDemoAccountProvisioned({ uid, email });
   return { db, row: created };
 }
 

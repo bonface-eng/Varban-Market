@@ -463,21 +463,42 @@ html,
 .dark .bg-white:not([class*="dark:bg-"]) {
   background-color: #101B28 !important;
 }
+.dark .bg-\[\#FFFFFF\]:not([class*="dark:bg-"]) {
+  background-color: #101B28 !important;
+}
 .dark .bg-\[\#F0F8F2\]:not([class*="dark:bg-"]) {
   background-color: #0B121B !important;
 }
 .dark .bg-\[\#F7FBF8\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F7FBF7\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F9FCFA\]:not([class*="dark:bg-"]),
 .dark .bg-\[\#F2FAF3\]:not([class*="dark:bg-"]),
-.dark .bg-\[\#F8FAFD\]:not([class*="dark:bg-"]) {
+.dark .bg-\[\#F8FAFD\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F1FAF2\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FAFAF9\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FBFCFE\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F5F8FF\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F3F4F6\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F1F5F9\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#F0F0F0\]:not([class*="dark:bg-"]) {
   background-color: #152334 !important;
 }
 .dark .bg-\[\#E7F7E8\]:not([class*="dark:bg-"]),
-.dark .bg-\[\#EAF7EB\]:not([class*="dark:bg-"]) {
+.dark .bg-\[\#EAF7EB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#EAF3EC\]:not([class*="dark:bg-"]) {
   background-color: #132C1B !important;
 }
 .dark .bg-\[\#EDF3EF\]:not([class*="dark:bg-"]) {
   background-color: #1A2B3D !important;
+}
+.dark .bg-\[\#FDF2F3\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FEF2F2\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FEF3F2\]:not([class*="dark:bg-"]) {
+  background-color: #351D25 !important;
+}
+.dark .bg-\[\#FFFBEB\]:not([class*="dark:bg-"]),
+.dark .bg-\[\#FFFAEB\]:not([class*="dark:bg-"]) {
+  background-color: #332A18 !important;
 }
 
 .dark .border-\[\#DDE8DF\]:not([class*="dark:border-"]),
@@ -485,6 +506,32 @@ html,
 .dark .border-\[\#EAF0F7\]:not([class*="dark:border-"]),
 .dark .border-\[\#E4EAF4\]:not([class*="dark:border-"]) {
   border-color: #1E3044 !important;
+}
+.dark .border-\[\#E7EFE8\]:not([class*="dark:border-"]),
+.dark .border-\[\#D9DDE2\]:not([class*="dark:border-"]),
+.dark .border-\[\#D8DDE5\]:not([class*="dark:border-"]),
+.dark .border-\[\#DCE5F0\]:not([class*="dark:border-"]),
+.dark .border-\[\#DCE6F7\]:not([class*="dark:border-"]),
+.dark .border-\[\#E2E8F0\]:not([class*="dark:border-"]),
+.dark .border-\[\#F0F0F0\]:not([class*="dark:border-"]),
+.dark .border-\[\#F0F2F5\]:not([class*="dark:border-"]) {
+  border-color: #1E3044 !important;
+}
+.dark .border-\[\#B9E5BC\]:not([class*="dark:border-"]),
+.dark .border-\[\#B9E2BD\]:not([class*="dark:border-"]),
+.dark .border-\[\#ABEFC6\]:not([class*="dark:border-"]) {
+  border-color: #285735 !important;
+}
+.dark .border-\[\#F3D1D4\]:not([class*="dark:border-"]),
+.dark .border-\[\#FECACA\]:not([class*="dark:border-"]),
+.dark .border-\[\#FECDCA\]:not([class*="dark:border-"]),
+.dark .border-\[\#FDA29B\]:not([class*="dark:border-"]) {
+  border-color: #71313B !important;
+}
+.dark .border-\[\#FDE68A\]:not([class*="dark:border-"]),
+.dark .border-\[\#FEDF89\]:not([class*="dark:border-"]),
+.dark .border-\[\#F2D6A5\]:not([class*="dark:border-"]) {
+  border-color: #665126 !important;
 }
 .dark .divide-\[\#F0F8F2\] > :not([hidden]) ~ :not([hidden]),
 .dark .divide-\[\#DDE8DF\] > :not([hidden]) ~ :not([hidden]) {
@@ -502,8 +549,38 @@ html,
 .dark .text-\[\#64748B\]:not([class*="dark:text-"]) {
   color: #8FA3B8 !important;
 }
+.dark .text-\[\#333333\]:not([class*="dark:text-"]),
+.dark .text-\[\#30343B\]:not([class*="dark:text-"]),
+.dark .text-\[\#111111\]:not([class*="dark:text-"]),
+.dark .text-\[\#525252\]:not([class*="dark:text-"]),
+.dark .text-\[\#334155\]:not([class*="dark:text-"]),
+.dark .text-\[\#172B4D\]:not([class*="dark:text-"]) {
+  color: #E2E8F0 !important;
+}
+.dark .text-\[\#777777\]:not([class*="dark:text-"]),
+.dark .text-\[\#9CA3AF\]:not([class*="dark:text-"]),
+.dark .text-\[\#94A3B8\]:not([class*="dark:text-"]) {
+  color: #8FA3B8 !important;
+}
 .dark .text-\[\#248F29\]:not([class*="dark:text-"]) {
   color: #5CE064 !important;
+}
+.dark .text-\[\#067647\]:not([class*="dark:text-"]) {
+  color: #6FE3A2 !important;
+}
+.dark .text-\[\#854D0E\]:not([class*="dark:text-"]),
+.dark .text-\[\#B54708\]:not([class*="dark:text-"]),
+.dark .text-\[\#B45309\]:not([class*="dark:text-"]),
+.dark .text-\[\#92400E\]:not([class*="dark:text-"]),
+.dark .text-\[\#8A4B12\]:not([class*="dark:text-"]),
+.dark .text-\[\#70550F\]:not([class*="dark:text-"]),
+.dark .text-\[\#8a6d10\]:not([class*="dark:text-"]),
+.dark .text-\[\#9A7410\]:not([class*="dark:text-"]) {
+  color: #F5C76A !important;
+}
+.dark .text-\[\#991B1B\]:not([class*="dark:text-"]),
+.dark .text-\[\#B42318\]:not([class*="dark:text-"]) {
+  color: #FDA29B !important;
 }
 
 .dark .hover\:bg-\[\#F0F8F2\]:hover:not([class*="dark:hover:bg-"]),
@@ -513,6 +590,10 @@ html,
 }
 .dark .hover\:bg-\[\#E7F7E8\]:hover:not([class*="dark:hover:bg-"]) {
   background-color: #183823 !important;
+}
+.dark .hover\:bg-\[\#FFFFFF\]:hover:not([class*="dark:hover:bg-"]),
+.dark .hover\:bg-white:hover:not([class*="dark:hover:bg-"]) {
+  background-color: #192A3D !important;
 }
 
 .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([class*="dark:bg-"]),

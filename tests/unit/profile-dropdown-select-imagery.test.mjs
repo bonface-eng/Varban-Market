@@ -26,7 +26,6 @@ test("app select is a custom menu control and preserves select-style change valu
 test("all shared navigation and VPS setup selectors use the app dropdown", async () => {
   const paths = [
     "src/components/layout/Navbar.tsx",
-    "src/components/layout/AuthedLayout.tsx",
     "src/components/layout/ProfileDropdown.tsx",
     "src/components/account/DisplayTab.tsx",
     "src/components/account/ProfileTab.tsx",
@@ -60,6 +59,8 @@ test("all shared navigation and VPS setup selectors use the app dropdown", async
     assert.doesNotMatch(source, /<select\b/, path);
     assert.match(source, /<AppSelect\b/, path);
   }
+  const workspaceLayout = await read("src/components/layout/AuthedLayout.tsx");
+  assert.doesNotMatch(workspaceLayout, /<select\b/);
 });
 
 test("VPS customer pages have specific image-led banners, including Windows Remote Desktop", async () => {

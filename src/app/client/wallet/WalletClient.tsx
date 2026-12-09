@@ -33,11 +33,11 @@ import { cn } from "@/app/lib/utils";
 import { TransactionReceipt } from "@/components/wallet/TransactionReceipt";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { collection, query, orderBy, limit, doc, updateDoc } from "firebase/firestore";
+import { collection, query, orderBy, limit } from "firebase/firestore";
 import { filterTransactionsByMode } from "@/app/lib/transaction-mode";
 import AccountIdentityCard from "@/components/account/AccountIdentityCard";
 import { authFetch } from "@/app/lib/auth-fetch";
-import { setPracticeBalance, PRACTICE_INITIAL } from "@/app/lib/demo-wallet";
+import { resetPracticeBalance } from "@/app/lib/demo-wallet";
 
 function formatTransactionDateTime(value: any, locale: string) {
   const date = value?.toDate ? value.toDate() : value instanceof Date ? value : value ? new Date(value) : null;
@@ -133,14 +133,10 @@ export default function WalletClient() {
   };
 
   const handleResetBalance = async () => {
-    if (!user?.uid || !db || isResetting) return;
+    if (!user || isResetting) return;
     setIsResetting(true);
     try {
-      await updateDoc(doc(db, 'users', user.uid), {
-        demoBalance: PRACTICE_INITIAL,
-        demoBalanceUpdatedAt: Date.now()
-      });
-      setPracticeBalance(PRACTICE_INITIAL);
+      await resetPracticeBalance(user);
     } catch (error) {
       console.error("Balance reset failure:", error);
     } finally {
@@ -434,8 +430,8 @@ export default function WalletClient() {
               </Card>
 
               {selectedDepositMethod && (
-                <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/55 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !mpesaBusy && !cryptoBusy) setSelectedDepositMethod(null); }}>
-                  <section role="dialog" aria-modal="true" aria-labelledby="deposit-dialog-title" className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl border border-[#DDE8DF] bg-white shadow-2xl sm:rounded-2xl">
+                <div className="fixed inset-0 z-[550] flex items-center justify-center bg-[#172B45]/45 p-3 backdrop-blur-sm animate-in fade-in duration-150 sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget && !mpesaBusy && !cryptoBusy) setSelectedDepositMethod(null); }}>
+                  <section role="dialog" aria-modal="true" aria-labelledby="deposit-dialog-title" className="flex max-h-[min(90dvh,760px)] w-[calc(100vw-1.5rem)] max-w-xl flex-col overflow-hidden rounded-2xl border border-[#DDE8DF] bg-white shadow-2xl animate-in zoom-in-95 duration-150 dark:border-[#1E3044] dark:bg-[#101B28] sm:w-full">
                     <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#DDE8DF] p-5 sm:p-6">
                       <div>
                         <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#788596]">Add funds</p>

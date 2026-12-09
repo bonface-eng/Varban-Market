@@ -104,6 +104,15 @@ export default function MobileDerivedTerminal({
   const [closingPositionId, setClosingPositionId] = useState<string | null>(null);
   const [closePositionError, setClosePositionError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMenuOpen]);
+
   const activeBalance = accountMode === 'REAL' ? (profile?.balance || 0) : demoBalance;
 
   const filteredInstruments = useMemo(() =>
@@ -143,16 +152,27 @@ export default function MobileDerivedTerminal({
     <div className="fixed inset-0 flex w-full max-w-full min-w-0 flex-col overflow-hidden bg-white text-[#172B45] z-[200]">
       <MobilePermissionAudit />
       <header className="relative z-50 flex h-14 w-full shrink-0 items-center justify-between gap-2 border-b border-[#DDE8DF] bg-white px-3 dark:border-[#1E3044] dark:bg-[#101B28]">
-        <AccountModeSelector
-          mode={accountMode}
-          currency={currency}
-          balance={balance}
-          realBalance={realBalance}
-          demoBalance={demoBalance}
-          loading={profileLoading}
-          error={profileError}
-          onSelectMode={setAccountMode}
-        />
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open navigation"
+            aria-expanded={isMenuOpen}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE8DF] bg-white text-[#172B45] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:bg-[#101B28] dark:text-[#EDF4F0]"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+          <AccountModeSelector
+            mode={accountMode}
+            currency={currency}
+            balance={balance}
+            realBalance={realBalance}
+            demoBalance={demoBalance}
+            loading={profileLoading}
+            error={profileError}
+            onSelectMode={setAccountMode}
+          />
+        </div>
 
         <div className="flex shrink-0 items-center gap-2">
           {user && <NotificationCenter />}
@@ -335,10 +355,10 @@ export default function MobileDerivedTerminal({
       </TradeParametersDrawer>
 
       {isMenuOpen && (
-        <div className="fixed inset-0 z-[600]">
-          <div className="absolute inset-0 bg-[#172B45]/60 backdrop-blur-sm" onClick={() => setIsMenuOpen(false)}></div>
-          <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white animate-in slide-in-from-left duration-300">
-            <AuthedSidebar isMobile onLinkClick={() => setIsMenuOpen(false)} />
+        <div role="dialog" aria-modal="true" aria-label="Workspace navigation" className="fixed inset-0 z-[600]">
+          <div className="absolute inset-0 bg-[#172B45]/45 backdrop-blur-xs" onClick={() => setIsMenuOpen(false)}></div>
+          <div className="absolute left-0 top-0 bottom-0 w-[min(85vw,288px)] bg-white animate-in slide-in-from-left duration-200 dark:bg-[#101B28]">
+            <AuthedSidebar isMobile onLinkClick={() => setIsMenuOpen(false)} onClose={() => setIsMenuOpen(false)} />
           </div>
         </div>
       )}
@@ -351,7 +371,6 @@ export default function MobileDerivedTerminal({
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
         onSelectMode={setAccountMode}
-        onOpenWorkspaceNav={() => setIsMenuOpen(true)}
       />
     </div>
   );

@@ -218,19 +218,21 @@ export default function UserDashboard() {
           </section>
         )}
 
-        <section aria-label="Account metrics" className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="Account metrics" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {metrics.map((metric, idx) => (
-            <Reveal key={idx} delayMs={idx * 45}>
-              <Card className="flex min-h-[108px] flex-col justify-between rounded-xl border-[#DDE8DF] bg-white px-5 py-4 shadow-none transition-colors">
-                <span className="text-xs font-medium text-[#788596]">{metric.title}</span>
+            <Reveal key={idx} delayMs={idx * 40} className="h-full">
+              <Card className="flex h-full min-h-[124px] flex-col justify-between rounded-xl border-[#DDE8DF] bg-white px-4 py-4 shadow-none transition-colors sm:min-h-[138px] sm:px-5">
+                <span className="line-clamp-2 text-[11px] font-medium leading-snug text-[#788596] sm:text-xs">
+                  {metric.title}
+                </span>
                 {profileLoading || positionsLoading ? (
-                  <Skeleton className="mt-2.5 h-7 w-28" />
+                  <Skeleton className="mt-2.5 h-7 w-24 sm:w-28" />
                 ) : (
-                  <div>
-                    <span className={cn("mt-2 block text-[21px] font-bold tracking-tight tabular-nums", metric.color)}>
+                  <div className="min-w-0 pt-2">
+                    <span className={cn("block break-words text-lg font-bold tracking-tight tabular-nums sm:text-[21px]", metric.color)}>
                       {metric.signed && metric.value > 0 ? "+" : metric.value < 0 ? "-" : ""}${formatNumber(Math.abs(metric.value || 0), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
-                    <span className="mt-1 block text-[11px] text-[#788596]">{metric.caption}</span>
+                    <span className="mt-1.5 block truncate text-[10px] text-[#788596] sm:text-[11px]">{metric.caption}</span>
                   </div>
                 )}
               </Card>

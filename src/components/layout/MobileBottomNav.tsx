@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Bot, CandlestickChart, Home, Newspaper } from 'lucide-react';
+import { Bot, CandlestickChart, Home, Newspaper, User } from 'lucide-react';
 import { cn } from '@/app/lib/utils';
 
 const NAV_ITEMS = [
@@ -34,10 +34,10 @@ const NAV_ITEMS = [
     match: (path: string) => path.startsWith('/client/news') || path.startsWith('/news'),
   },
   {
-    label: 'Journal',
-    href: '/client/history',
-    icon: BookOpen,
-    match: (path: string) => path.startsWith('/client/history'),
+    label: 'My Account',
+    href: '/client/account',
+    icon: User,
+    match: (path: string) => path.startsWith('/client/account'),
   },
 ] as const;
 
@@ -56,7 +56,7 @@ export default function MobileBottomNav({ embedded = false, className }: MobileB
       className={cn(
         embedded
           ? 'grid h-full w-full grid-cols-5 items-center'
-          : 'fixed inset-x-0 bottom-0 z-[260] grid h-[calc(4rem+env(safe-area-inset-bottom))] grid-cols-5 items-center border-t border-[#DDE8DF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-colors dark:border-[#1E3044] dark:bg-[#101B28]/95 md:hidden',
+          : 'fixed inset-x-0 bottom-0 z-[260] grid h-[calc(4rem+env(safe-area-inset-bottom))] grid-cols-5 items-center border-t border-[#DDE8DF] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-colors dark:border-[#1E3044] dark:bg-[#101B28]/95 lg:hidden',
         className
       )}
     >
