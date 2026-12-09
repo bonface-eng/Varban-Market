@@ -25,6 +25,7 @@ import { cn } from "@/app/lib/utils";
 import MobilePermissionAudit from "@/components/layout/MobilePermissionAudit";
 import DeviceSessionTracker from "@/components/layout/DeviceSessionTracker";
 import NotificationCenter from "@/components/notifications/NotificationCenter";
+import ThemeToggle from "@/components/ui/theme-toggle";
 
 export default function AuthedLayout({ children, title, subtitle }: { children: React.ReactNode; title: string; subtitle?: string }) {
   const { user } = useUser();
@@ -170,6 +171,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
             </div>
 
             {user && <NotificationCenter />}
+            <ThemeToggle variant="icon" className="h-9 w-9" />
             <button
               data-profile-trigger
               aria-label="Account menu"

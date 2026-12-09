@@ -26,13 +26,14 @@ export default function ThemeToggle({ variant = 'segmented', className }: ThemeT
         type="button"
         onClick={toggleTheme}
         aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+        aria-pressed={isDark}
         title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
         className={cn(
-          'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#DDE8DF] bg-[#F7FBF8] text-[#172B45] transition-colors hover:bg-[#E7F7E8] hover:text-[#248F29] dark:border-[#1E3044] dark:bg-[#152334] dark:text-[#EDF4F0] dark:hover:bg-[#183823]',
+          'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] transition-colors hover:bg-[var(--vm-accent-soft)] hover:text-[var(--primary)]',
           className
         )}
       >
-        {isDark ? <Sun className="h-4 w-4 text-[#5CE064]" /> : <Moon className="h-4 w-4 text-[#263445]" />}
+        {isDark ? <Sun className="h-4 w-4 text-[var(--success)]" /> : <Moon className="h-4 w-4 text-[var(--text)]" />}
       </button>
     );
   }
@@ -42,7 +43,7 @@ export default function ThemeToggle({ variant = 'segmented', className }: ThemeT
       role="group"
       aria-label="Theme preference"
       className={cn(
-        'grid grid-cols-3 gap-1 rounded-lg border border-[#DDE8DF] bg-white p-1 dark:border-[#1E3044] dark:bg-[#0E1824]',
+        'grid grid-cols-3 gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1',
         className
       )}
     >
@@ -57,8 +58,8 @@ export default function ThemeToggle({ variant = 'segmented', className }: ThemeT
             className={cn(
               'flex min-h-8 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-semibold transition-colors',
               active
-                ? 'bg-[#35B83A] text-white shadow-xs'
-                : 'text-[#788596] hover:bg-[#F0F8F2] hover:text-[#172B45] dark:text-[#8FA3B8] dark:hover:bg-[#192A3D] dark:hover:text-[#EDF4F0]'
+                ? 'bg-[var(--primary)] text-[var(--primary-contrast)] shadow-xs'
+                : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
             )}
           >
             <Icon className="h-3.5 w-3.5 shrink-0" />
