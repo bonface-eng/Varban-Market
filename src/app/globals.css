@@ -608,6 +608,39 @@ html,
   filter: brightness(0) invert(1);
 }
 
+/* Touch layouts should retain a document scroll surface when a route does not
+   provide its own bounded scroller. Desktop keeps the existing fixed shell. */
+@media (max-width: 1024px) {
+  html {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+
+  .public-page-viewport {
+    flex: 1 0 auto;
+    min-height: 0;
+    overflow: visible;
+    overscroll-behavior-y: auto;
+    touch-action: auto;
+  }
+
+  .public-page-viewport--full {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
 /* Scroll reveal utility driven by IntersectionObserver in <Reveal /> */
 .vm-reveal {
   opacity: 0;
