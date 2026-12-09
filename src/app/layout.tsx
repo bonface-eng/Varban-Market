@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "@deriv-com/smartcharts-champion/dist/smartcharts.css";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PublicPageViewport from "@/components/layout/PublicPageViewport";
 import { FirebaseProvider } from "@/firebase";
