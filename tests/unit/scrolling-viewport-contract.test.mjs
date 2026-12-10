@@ -8,6 +8,9 @@ const rootLayout = read("../../src/app/layout.tsx");
 const authedLayout = read("../../src/components/layout/AuthedLayout.tsx");
 const publicViewport = read("../../src/components/layout/PublicPageViewport.tsx");
 const navbar = read("../../src/components/layout/Navbar.tsx");
+const cookieConsent = read("../../src/components/layout/CookieConsent.tsx");
+const landing = read("../../src/app/LandingClient.tsx");
+const heroVisual = read("../../src/components/marketing/MarketHeroVisual.tsx");
 const register = read("../../src/app/register/RegisterClient.tsx");
 const login = read("../../src/app/login/page.tsx");
 const signInSuccess = read("../../src/app/sign-in-success/page.tsx");
@@ -43,6 +46,20 @@ test("public pages scroll with the native document instead of a nested viewport"
   assert.match(css, /\.public-page-viewport--full[\s\S]*?touch-action: auto/);
   assert.doesNotMatch(css, /\.public-page-viewport \{[^}]*overflow-y:\s*(?:auto|scroll)/);
   assert.ok(css.includes("main {\n  min-width: 0;") || /main \{\s*min-width:\s*0/.test(css));
+});
+
+test("mobile landing overlays and hero effects preserve touch scrolling", () => {
+  assert.match(cookieConsent, /bottom-\[env\(safe-area-inset-bottom\)\]/);
+  assert.match(cookieConsent, /max-h-\[min\(70dvh,calc\(100dvh-env\(safe-area-inset-top\)-env\(safe-area-inset-bottom\)-1\.5rem\)\)\]/);
+  assert.match(cookieConsent, /touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-auto/);
+  assert.doesNotMatch(cookieConsent, /pointer-events-auto[^\"]*overflow-hidden/);
+  assert.match(landing, /MarketHeroVisual/);
+  assert.doesNotMatch(landing, /preventDefault\(|onTouchMove|onWheel/);
+  assert.match(heroVisual, /if \(entry\.isIntersecting\) setHasEntered\(true\)/);
+  assert.match(heroVisual, /data-entered=\{hasEntered\}/);
+  assert.match(css, /@media \(max-width: 767px\)[\s\S]*?market-hero-visual\[data-active="true"\][\s\S]*?animation: none/);
+  assert.match(css, /@media \(max-width: 1024px\) and \(max-height: 480px\)[\s\S]*?\.cookie-consent-panel[^\n]*60dvh[\s\S]*?\.cookie-consent-description/);
+  assert.match(css, /html \{[^}]*overflow-x:\s*clip;[^}]*overflow-y:\s*auto;/);
 });
 
 test("authenticated workspace owns a touch-scrollable vertical content region", () => {

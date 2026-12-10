@@ -132,38 +132,38 @@ export default function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[1100] p-3 sm:p-5 pointer-events-none">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[env(safe-area-inset-bottom)] z-[1100] p-3 sm:bottom-0 sm:p-5">
       <section
         aria-label="Cookie preferences"
         aria-describedby="cookie-consent-description"
-        className="pointer-events-auto mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-[#E7E3E0] bg-white shadow-[0_20px_70px_rgba(15,23,42,0.18)] animate-in slide-in-from-bottom-6 duration-300"
+        className="cookie-consent-panel pointer-events-auto mx-auto max-h-[min(70dvh,calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1.5rem))] w-full max-w-5xl touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-auto rounded-2xl border border-[#E7E3E0] bg-white shadow-[0_20px_70px_rgba(15,23,42,0.18)] animate-in slide-in-from-bottom-6 duration-300"
       >
-        <div className="p-5 sm:p-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+        <div className="cookie-consent-content p-4 sm:p-7">
+          <div className="cookie-consent-copy flex flex-col gap-3 sm:gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 flex-1">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#777477]">
+              <p className="cookie-consent-eyebrow mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#777477]">
                 Your privacy
               </p>
-              <h2 className="text-xl font-semibold tracking-tight text-[#191719] sm:text-2xl">
+              <h2 className="cookie-consent-heading text-lg font-semibold tracking-tight text-[#191719] sm:text-2xl">
                 Choose which cookies we can use
               </h2>
-              <p id="cookie-consent-description" className="mt-2 max-w-3xl text-sm leading-6 text-[#777477]">
+              <p id="cookie-consent-description" className="cookie-consent-description mt-2 line-clamp-2 max-w-3xl text-sm leading-5 text-[#777477] sm:line-clamp-none sm:leading-6">
                 {m(locale, 'cookieBody')} Essential cookies are always on because the site needs them to work and keep your account secure. You can choose whether to allow the other categories.
               </p>
               <Link
                 href="/terms/privacy"
-                className="mt-3 inline-flex text-sm font-medium text-[#191719] underline decoration-[#9CA3AF] underline-offset-4 hover:text-black"
+                className="cookie-consent-policy mt-2 inline-flex text-sm font-medium text-[#191719] underline decoration-[#9CA3AF] underline-offset-4 hover:text-black sm:mt-3"
               >
                 {m(locale, 'reviewPrivacy')}
               </Link>
             </div>
 
-            <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto lg:min-w-[190px] lg:flex-col">
+            <div className="cookie-consent-actions grid w-full grid-cols-2 gap-2 sm:flex sm:flex-row lg:w-auto lg:min-w-[190px] lg:flex-col">
               <button
                 type="button"
                 onClick={() => savePreferences({ necessary: true, preferences: true, analytics: true, marketing: true })}
                 disabled={isSaving}
-                className="min-h-11 rounded-lg bg-[#F36B0B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D95800] disabled:opacity-60"
+                className="cookie-consent-action min-h-11 rounded-lg bg-[#F36B0B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D95800] disabled:opacity-60"
               >
                 Accept all
               </button>
@@ -171,7 +171,7 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => savePreferences(DEFAULT_PREFERENCES)}
                 disabled={isSaving}
-                className="min-h-11 rounded-lg border border-[#E7E3E0] bg-white px-5 py-3 text-sm font-semibold text-[#191719] transition hover:bg-[#F7FBF8] disabled:opacity-60"
+                className="cookie-consent-action min-h-11 rounded-lg border border-[#E7E3E0] bg-white px-5 py-3 text-sm font-semibold text-[#191719] transition hover:bg-[#F7FBF8] disabled:opacity-60"
               >
                 Reject optional
               </button>
@@ -179,7 +179,7 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => setShowPreferences(value => !value)}
                 aria-expanded={showPreferences}
-                className="min-h-11 rounded-lg px-5 py-3 text-sm font-semibold text-[#191719] underline decoration-[#9CA3AF] underline-offset-4 hover:bg-[#F7FBF8]"
+                className="cookie-consent-action col-span-2 min-h-11 rounded-lg px-5 py-2 text-sm font-semibold text-[#191719] underline decoration-[#9CA3AF] underline-offset-4 hover:bg-[#F7FBF8] sm:col-auto sm:py-3"
               >
                 {showPreferences ? 'Hide preferences' : 'Manage preferences'}
               </button>

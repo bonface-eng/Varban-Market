@@ -6,12 +6,14 @@ export default function MarketHeroVisual() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useRef(false);
   const [active, setActive] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(([entry]) => {
       inView.current = entry.isIntersecting;
+      if (entry.isIntersecting) setHasEntered(true);
       setActive(inView.current && !document.hidden);
     }, { threshold: 0.15 });
     const onVisibility = () => setActive(inView.current && !document.hidden);
@@ -21,7 +23,7 @@ export default function MarketHeroVisual() {
   }, []);
 
   return (
-    <div ref={ref} className="market-hero-visual" data-active={active} role="img" aria-label="Illustrated currency chart with candlesticks and market network">
+    <div ref={ref} className="market-hero-visual" data-active={active} data-entered={hasEntered} role="img" aria-label="Illustrated currency chart with candlesticks and market network">
       <svg className="market-hero-svg" viewBox="0 0 620 500" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <filter id="panel-shadow" x="20" y="15" width="580" height="480" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16" /></filter>
