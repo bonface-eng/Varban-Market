@@ -51,10 +51,9 @@ export default function Footer() {
               <Image
                 src="/assets/sgm-logo.svg"
                 alt="Skydale Global Market"
-                width={100}
-                height={22}
-                style={{ height: 'auto' }}
-                className="w-auto object-contain"
+                width={92}
+                height={101}
+                className="h-auto w-[92px] object-contain"
                 priority
               />
             </div>

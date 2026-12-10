@@ -33,7 +33,7 @@ export default function AdminHeader({ title, subtitle }: AdminHeaderProps) {
     <header className="relative h-16 border-b border-[#E7E3E0] bg-white flex items-center justify-between px-4 md:px-6 shrink-0 z-[150]">
       <div className="flex items-center space-x-4">
         <Link href="/admin" className="flex items-center space-x-2.5">
-          <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={96} height={22} style={{ height: 'auto' }} className="w-auto object-contain" priority />
+          <Image src="/assets/sgm-icon.svg" alt="Skydale Global Markets" width={26} height={26} className="h-[26px] w-[26px] object-contain" priority />
           <span className="rounded-full bg-[#F8F4EF] px-2.5 py-0.5 text-[10px] font-semibold text-[#D95800]">
             {t("workspace.sections.administration")}
           </span>

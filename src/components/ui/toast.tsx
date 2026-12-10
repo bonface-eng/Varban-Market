@@ -79,7 +79,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               className="pointer-events-auto mx-auto w-full max-w-[410px] overflow-hidden rounded-[18px] border border-[#DDE3E9] bg-white text-[#191719] shadow-[0_18px_52px_rgba(16,24,40,0.18)] animate-in fade-in slide-in-from-top-3 zoom-in-95 duration-300"
             >
               <div className="flex min-h-12 items-center justify-between gap-3 border-b border-[#E7EFE8] bg-white px-4 py-2.5">
-                <img src="/assets/sgm-logo.svg" alt="Skydale Global Market" className="h-7 w-auto max-w-[168px] object-contain" />
+                <img src="/assets/sgm-icon.svg" alt="Skydale Global Markets" className="h-8 w-8 object-contain" />
                 <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#777477]">Trade confirmation</span>
               </div>
               <div className="p-4">

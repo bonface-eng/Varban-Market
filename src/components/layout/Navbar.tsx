@@ -160,12 +160,12 @@ export default function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center">
               <Image
-                src="/assets/sgm-logo.svg"
-                alt="Skydale Global Market"
-                width={100}
-                height={22}
+                src="/assets/sgm-icon.svg"
+                alt="Skydale Global Markets"
+                width={36}
+                height={36}
                 style={{ height: 'auto' }}
-                className="w-auto object-contain"
+                className="h-9 w-9 object-contain"
                 priority
               />
             </Link>
@@ -255,11 +255,11 @@ export default function Navbar() {
           <div className="flex flex-col h-full">
             <div className="h-16 border-b border-[#E7E3E0] flex items-center justify-between px-4 shrink-0">
               <Image
-                src="/assets/sgm-logo.svg"
-                alt="Skydale Global Market"
-                width={90}
-                height={20}
-                className="w-auto object-contain"
+                src="/assets/sgm-icon.svg"
+                alt="Skydale Global Markets"
+                width={36}
+                height={36}
+                className="h-9 w-9 object-contain"
               />
               <button
                 onClick={() => setIsMobileMenuOpen(false)}

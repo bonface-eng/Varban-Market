@@ -146,7 +146,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
           <>
             <div className="flex items-center justify-between gap-2 px-2 pb-3.5">
               <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center">
-                <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={116} height={26} className="h-6 w-auto object-contain" priority />
+                <Image src="/assets/sgm-icon.svg" alt="Skydale Global Markets" width={30} height={30} className="h-[30px] w-[30px] object-contain" priority />
               </Link>
               {isMobile && onClose && (
                 <button

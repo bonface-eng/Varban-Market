@@ -131,7 +131,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
             </button>
 
             <Link href="/client/dashboard" className={cn("hidden shrink-0 items-center gap-3 md:flex", !isAIWorkspace && "lg:hidden")}>
-              <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={96} height={22} className="h-5 w-auto object-contain" priority />
+              <Image src="/assets/sgm-icon.svg" alt="Skydale Global Markets" width={26} height={26} className="h-[26px] w-[26px] object-contain" priority />
               <span className="hidden h-5 w-px bg-[#E7E3E0] sm:block" aria-hidden="true" />
             </Link>
 

@@ -7,7 +7,7 @@ const read = path => readFile(resolve(process.cwd(), path), "utf8");
 
 test("profile menu uses the SGM logo, neutral header and account-provided identity", async () => {
   const source = await read("src/components/layout/ProfileDropdown.tsx");
-  assert.match(source, /Image src="\/assets\/sgm-logo\.svg"/);
+  assert.match(source, /Image src="\/assets\/sgm-icon\.svg"/);
   assert.match(source, /border-b border-\[#E7E3E0\] bg-white/);
   assert.doesNotMatch(source, /bg-\[#071A36\]/);
   assert.doesNotMatch(source, /"Trader"|trader@varbanmarkets\.com/);

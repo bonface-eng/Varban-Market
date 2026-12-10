@@ -12,11 +12,11 @@ export default function LoadingOverlay({ message = "", fullScreen = true }: Load
     <div className={`${fullScreen ? 'fixed inset-0 z-[1000]' : 'w-full h-full py-20'} flex flex-col items-center justify-center bg-[#F8F4EF]`}>
       <div className="animate-in fade-in zoom-in-95 duration-700 flex flex-col items-center space-y-12">
         <Image
-          src="/assets/sgm-logo.svg"
-          alt="Skydale Global Market"
-          width={280}
-          height={60}
-          className="w-auto h-10 md:h-12 object-contain opacity-80"
+          src="/assets/sgm-icon.svg"
+          alt="Skydale Global Markets"
+          width={56}
+          height={56}
+          className="h-14 w-14 object-contain opacity-90"
           priority
         />
         <div className="flex flex-col items-center space-y-4">

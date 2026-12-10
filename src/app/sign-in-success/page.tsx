@@ -82,7 +82,7 @@ export default function SignInSuccessPage() {
     <main className="flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-[#F8F4EF] px-4 py-8">
       <section className="my-auto w-full max-w-[440px] rounded-2xl border border-[#E7E3E0] bg-white px-6 py-8 text-center shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:px-10 sm:py-10">
         <Link href="/client/dashboard" aria-label="Skydale Global Market dashboard" className="mx-auto mb-7 flex w-fit">
-          <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={180} height={52} priority className="h-auto w-[150px] object-contain sm:w-[170px]" />
+          <Image src="/assets/sgm-logo.svg" alt="Skydale Global Markets Ltd." width={110} height={121} priority className="h-auto w-[110px] object-contain" />
         </Link>
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F4EF]">
           <Check aria-hidden="true" className="h-7 w-7 stroke-[2.5] text-[#F36B0B]" />

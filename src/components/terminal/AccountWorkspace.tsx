@@ -70,7 +70,7 @@ export default function AccountWorkspace({
             <div className="w-5 h-5 bg-white border border-[#E7E3E0] flex items-center justify-center rounded-sm shadow-sm">
               <ShieldCheck className="w-3 h-3 text-[#2D7D34]" />
             </div>
-            <span className="text-[10px] font-bold text-[#191719] uppercase tracking-widest">Varban Markets Ltd</span>
+            <span className="text-[10px] font-bold text-[#191719] uppercase tracking-widest">Skydale Global Markets Ltd</span>
           </div>
           <div className="h-4 w-px bg-[#E7E3E0]"></div>
           <div className="flex items-center space-x-3 text-[10px] font-mono font-bold uppercase tracking-tight text-[#777477]">

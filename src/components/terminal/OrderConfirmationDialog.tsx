@@ -63,7 +63,7 @@ export default function OrderConfirmationDialog({
       <section role="dialog" aria-modal="false" aria-labelledby="sidebar-order-confirmation-title" className="absolute inset-0 z-30 flex min-h-0 flex-col overflow-y-auto bg-white text-[#191719]">
         <div className="border-b border-[#E7EFE8] px-4 py-4">
           <div className="mb-4 flex items-center">
-            <img src="/assets/sgm-logo.svg" alt="Skydale Global Market app" className="h-9 w-9 object-contain" />
+            <img src="/assets/sgm-icon.svg" alt="Skydale Global Markets" className="h-9 w-9 object-contain" />
           </div>
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center text-[#191719]"><DirectionIcon className="h-5 w-5" style={{color:accentColor}}/></span>
@@ -97,7 +97,7 @@ export default function OrderConfirmationDialog({
         <div className="shrink-0 border-b border-[#E7EFE8] bg-white px-4 pb-3 pt-3 dark:border-[#1E3044] dark:bg-[#101B28] sm:px-6 sm:pb-4 sm:pt-5">
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center">
-              <img src="/assets/sgm-logo.svg" alt="Skydale Global Market app" className="h-9 w-9 object-contain" />
+              <img src="/assets/sgm-icon.svg" alt="Skydale Global Markets" className="h-9 w-9 object-contain" />
             </div>
             {!isProcessing && (
               <button

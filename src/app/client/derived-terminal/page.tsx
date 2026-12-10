@@ -219,7 +219,7 @@ function DerivedTerminalContent() {
       <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between border-b border-[#E7E3E0] bg-white px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button onClick={() => setIsMobileMenuOpen(true)} aria-label={c(locale, "openNavigation")} className="rounded-lg p-2 text-[#191719] hover:bg-[#F8F4EF] xl:hidden"><Menu className="h-5 w-5" /></button>
-          <Link href="/client/dashboard" className="shrink-0"><Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={95} height={22} className="h-5 w-auto object-contain" priority /></Link>
+          <Link href="/client/dashboard" className="shrink-0"><Image src="/assets/sgm-icon.svg" alt="Skydale Global Markets" width={26} height={26} className="h-[26px] w-[26px] object-contain" priority /></Link>
           <div className="hidden border-l border-[#E7E3E0] pl-4 md:block">
             <h1 className="text-sm font-semibold text-[#191719]">Derived Terminal</h1>
             <p className="text-[11px] text-[#777477]">Synthetic and derived markets</p>

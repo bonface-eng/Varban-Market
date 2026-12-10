@@ -273,8 +273,8 @@ export async function dispatchFcmNotificationToUser(
       notification: {
         title: payload.title,
         body: payload.body,
-        icon: "/assets/sgm-logo.svg",
-        badge: "/assets/sgm-logo.svg",
+        icon: "/assets/sgm-icon.svg",
+        badge: "/assets/sgm-icon.svg",
         tag: payload.tag || payload.data?.alertId || "varban-price-alert",
       },
       fcmOptions: {

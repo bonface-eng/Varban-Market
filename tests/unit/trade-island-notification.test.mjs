@@ -6,9 +6,9 @@ const toast = readFileSync("src/components/ui/toast.tsx", "utf8");
 const standard = readFileSync("src/components/terminal/ExecutionTicket.tsx", "utf8");
 const derived = readFileSync("src/components/terminal/DerivedTradeControls.tsx", "utf8");
 
-test("trade confirmations render the institutional receipt with enlarged SGM logo and directional accents", () => {
+test("trade confirmations render the institutional receipt with the SGM symbol and directional accents", () => {
   assert.match(toast, /rounded-\[18px\].*bg-white/);
-  assert.match(toast, /src="\/assets\/sgm-logo\.svg" alt="Skydale Global Market" className="h-7 w-auto/);
+  assert.match(toast, /src="\/assets\/sgm-icon\.svg" alt="Skydale Global Markets" className="h-8 w-8/);
   assert.match(toast, /Trade confirmation/);
   assert.match(toast, /ArrowUpRight, ArrowDownRight/);
   assert.match(toast, /tradeTone/);

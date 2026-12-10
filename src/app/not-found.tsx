@@ -26,10 +26,10 @@ export default function NotFound() {
         <div className="flex justify-center mb-8">
           <Image
             src="/assets/sgm-logo.svg"
-            alt="Skydale Global Market"
-            width={140}
-            height={30}
-            className="w-auto h-8 object-contain opacity-20 grayscale"
+            alt="Skydale Global Markets Ltd."
+            width={96}
+            height={106}
+            className="h-auto w-24 object-contain"
           />
         </div>
 

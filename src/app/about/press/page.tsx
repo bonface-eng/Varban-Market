@@ -61,7 +61,7 @@ export default function AboutPressPage() {
             <p className="text-xs text-[#777477] mt-1 max-w-xl"><LocalizedText copyKey="pressIntro" /></p>
           </div>
           <a
-            href="/assets/sgm-logo.svg"
+            href="/assets/sgm-logo-master.svg"
             download
             className="px-5 py-3 bg-[#F36B0B] hover:bg-[#D95800] text-white text-xs font-bold uppercase tracking-wider flex items-center space-x-2 transition-colors whitespace-nowrap"
           >

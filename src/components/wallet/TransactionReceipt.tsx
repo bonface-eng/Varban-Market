@@ -84,7 +84,7 @@ export const TransactionReceipt: React.FC<TransactionReceiptProps> = ({ transact
 
       {/* Footer */}
       <div className="text-center space-y-2 pt-4 border-t border-black border-dotted">
-        <p className="text-[9px] font-bold uppercase tracking-wider">Varban Markets Ltd.</p>
+        <p className="text-[9px] font-bold uppercase tracking-wider">Skydale Global Markets Ltd.</p>
         <p className="text-[8px] text-[#777477] leading-relaxed uppercase">
           Registered Office: Seychelles<br />
           Deterministic Execution & Settlement<br />

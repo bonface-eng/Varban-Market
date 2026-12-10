@@ -281,7 +281,7 @@ function TerminalContent() {
         <div className="flex items-center space-x-3.5">
           <button onClick={() => setIsMobileMenuOpen(true)} className="rounded-lg p-1.5 xl:hidden text-[#191719] hover:bg-[#F8F4EF]"><Menu className="w-5 h-5" /></button>
           <Link href="/client/dashboard" className="shrink-0">
-            <Image src="/assets/sgm-logo.svg" alt="SGM" width={92} height={22} className="w-auto h-5 object-contain" priority />
+            <Image src="/assets/sgm-icon.svg" alt="SGM" width={26} height={26} className="h-[26px] w-[26px] object-contain" priority />
           </Link>
           <div className="h-6 w-px bg-[#E7E3E0]"></div>
           <span className="hidden md:block text-sm font-semibold text-[#191719] whitespace-nowrap">{m(locale, "standardTerminal")}</span>

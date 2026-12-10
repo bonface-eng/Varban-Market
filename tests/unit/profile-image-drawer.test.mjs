@@ -55,8 +55,8 @@ test("mobile account menu is a full-height responsive drawer with internal scrol
   assert.match(drawer, /h-\[calc\(100dvh-env\(safe-area-inset-top\)-env\(safe-area-inset-bottom\)\)\]/);
   assert.match(drawer, /w-\[min\(88vw,390px\)\]/);
   assert.match(drawer, /overflow-y-auto overscroll-contain/);
-  assert.ok(drawer.includes('Image src="/assets/sgm-logo.svg"'));
-  assert.match(drawer, /alt="Skydale Global Market"/);
+  assert.ok(drawer.includes('Image src="/assets/sgm-icon.svg"'));
+  assert.match(drawer, /alt="Skydale Global Markets"/);
   assert.ok(drawer.includes("border-b border-[#E7E3E0] bg-white"));
   assert.equal(drawer.includes("trader@varbanmarkets.com"), false);
   assert.equal(drawer.includes('"Trader"'), false);

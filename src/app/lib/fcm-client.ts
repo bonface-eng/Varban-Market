@@ -390,8 +390,8 @@ export async function showNativeNotification(params: {
       if (reg?.showNotification) {
         await reg.showNotification(params.title, {
           body: params.body,
-          icon: "/assets/sgm-logo.svg",
-          badge: "/assets/sgm-logo.svg",
+          icon: "/assets/sgm-icon.svg",
+          badge: "/assets/sgm-icon.svg",
           tag: params.tag || "varban-price-alert",
           data: { link: safeLink },
         });
@@ -400,7 +400,7 @@ export async function showNativeNotification(params: {
     }
     new Notification(params.title, {
       body: params.body,
-      icon: "/assets/sgm-logo.svg",
+      icon: "/assets/sgm-icon.svg",
       tag: params.tag || "varban-price-alert",
     });
     return true;

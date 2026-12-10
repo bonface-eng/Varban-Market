@@ -33,7 +33,9 @@ test("public pages scroll with the native document instead of a nested viewport"
   assert.doesNotMatch(navbar, /AUTH_PATHS|isAuthPage/);
   assert.doesNotMatch(css, /html\s*\{[^}]*overflow:\s*hidden/);
   assert.doesNotMatch(css, /body\s*\{[^}]*overflow:\s*hidden/);
-  assert.match(css, /body \{[\s\S]*?min-height:\s*100dvh[\s\S]*?overflow-y:\s*auto/);
+  assert.match(css, /body \{[\s\S]*?min-height:\s*100dvh[\s\S]*?overflow-y:\s*visible/);
+  assert.match(css, /body \{[^}]*overflow-y:\s*visible/);
+  assert.doesNotMatch(css, /body\s*\{[^}]*overflow-y:\s*(?:auto|scroll)/);
   assert.match(css, /\.public-page-viewport \{[\s\S]*?overflow:\s*visible/);
   assert.match(css, /\.public-page-viewport \{[\s\S]*?touch-action:\s*auto/);
   assert.match(css, /\.public-page-viewport--full \{[\s\S]*?height:\s*auto[\s\S]*?overflow:\s*visible/);

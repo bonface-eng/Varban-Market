@@ -33,8 +33,8 @@ try {
 
     return self.registration.showNotification(title, {
       body: body,
-      icon: '/assets/sgm-logo.svg',
-      badge: '/assets/sgm-logo.svg',
+      icon: '/assets/sgm-icon.svg',
+      badge: '/assets/sgm-icon.svg',
       tag: data.alertId ? 'price-alert-' + data.alertId : 'varban-price-alert',
       data: { link: rawLink, symbol: data.symbol || '', alertId: data.alertId || '' }
     });

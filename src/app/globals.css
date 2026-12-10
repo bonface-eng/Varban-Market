@@ -239,7 +239,7 @@ body {
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-  overflow-y: auto;
+  overflow-y: visible;
 }
 
 img,
@@ -367,7 +367,7 @@ body {
   width: 100%;
   min-height: 100dvh;
   overflow-x: clip;
-  overflow-y: auto;
+  overflow-y: visible;
   touch-action: auto;
 }
 
@@ -618,7 +618,12 @@ html,
 }
 
 .dark img[src*="sgm-logo.svg"] {
-  filter: brightness(0) invert(1);
+  content: url("/assets/sgm-logo-dark.svg");
+  filter: none;
+}
+.dark img[src*="sgm-icon.svg"] {
+  content: url("/assets/sgm-icon-dark.svg");
+  filter: none;
 }
 
 /* Legacy brand utility colors resolve through accessible theme tokens too. */
@@ -746,14 +751,14 @@ html,
   body {
     height: auto;
     min-height: 100dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    touch-action: pan-y;
+    overflow-x: clip;
+    overflow-y: visible;
+    touch-action: auto;
   }
 
   .public-page-viewport {
     flex: 1 0 auto;
-    min-height: 0;
+    min-height: auto;
     overflow: visible;
     overscroll-behavior-y: auto;
     touch-action: auto;
