@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers at Varban Markets",
-  description: "Explore career opportunities at Varban Markets. Learn about our culture, the teams building our trading platform and how to apply for open roles.",
+  title: "Careers at Skydale Global Market",
+  description: "Explore career opportunities at Skydale Global Market. Learn about our culture, the teams building our trading platform and how to apply for open roles.",
   alternates: {
     canonical: "/about/careers",
   },

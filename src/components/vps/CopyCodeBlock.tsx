@@ -29,7 +29,7 @@ export default function CopyCodeBlock({ title, code }: { title: string; code: st
       setStatus("error");
     }
   };
-  return <section className="overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#172B45]">
+  return <section className="overflow-hidden rounded-xl border border-[#DCE5F0] bg-[#191719]">
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
       <p className="text-xs font-semibold text-white">{title}</p>
       <button type="button" onClick={copy} className="inline-flex min-h-10 items-center gap-2 rounded-md border border-white/20 px-3 text-xs font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label={status === "copied" ? "Copied to clipboard" : "Copy code"}>

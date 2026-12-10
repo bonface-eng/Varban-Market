@@ -50,23 +50,23 @@ export default function SyntheticAnalysis({ activeInst, ticks = [] }: SyntheticA
   return (
     <div className="space-y-4 bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2"><Activity className="h-4 w-4 text-[#2D7D34]" /><h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#263445]">Observed market metrics</h3></div>
-        <span className="rounded-full bg-[#F2F5FA] px-2.5 py-1 text-[10px] font-semibold text-[#788596]">{activeInst.symbol}</span>
+        <div className="flex items-center gap-2"><Activity className="h-4 w-4 text-[#2D7D34]" /><h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#191719]">Observed market metrics</h3></div>
+        <span className="rounded-full bg-[#F2F5FA] px-2.5 py-1 text-[10px] font-semibold text-[#777477]">{activeInst.symbol}</span>
       </div>
       {metrics ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {items.map(item => <div key={item.label} className="min-w-0 rounded-xl border border-[#EAF0F7] bg-[#FBFCFE] p-3">
-            <p className="text-[9px] font-semibold uppercase tracking-wider text-[#788596]">{item.label}</p>
-            <p className="mt-2 break-words font-mono text-sm font-bold text-[#172B45]">{item.value}</p>
-            <p className="mt-1 text-[10px] text-[#788596]">{item.detail}</p>
+            <p className="text-[9px] font-semibold uppercase tracking-wider text-[#777477]">{item.label}</p>
+            <p className="mt-2 break-words font-mono text-sm font-bold text-[#191719]">{item.value}</p>
+            <p className="mt-1 text-[10px] text-[#777477]">{item.detail}</p>
           </div>)}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-[#DCE3EE] bg-[#F8FAFD] p-6 text-center text-xs text-[#788596]">Waiting for observed ticks to calculate market metrics.</div>
+        <div className="rounded-xl border border-dashed border-[#DCE3EE] bg-[#F8FAFD] p-6 text-center text-xs text-[#777477]">Waiting for observed ticks to calculate market metrics.</div>
       )}
       <div className="flex items-start gap-2 rounded-xl border border-[#E3EAF5] bg-[#F8FAFD] p-3">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#788596]" />
-        <p className="text-[10px] leading-5 text-[#788596]">These statistics describe the currently loaded price sample. They are not verified predictive signals and should not be interpreted as a recommendation to enter a contract.</p>
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#777477]" />
+        <p className="text-[10px] leading-5 text-[#777477]">These statistics describe the currently loaded price sample. They are not verified predictive signals and should not be interpreted as a recommendation to enter a contract.</p>
       </div>
     </div>
   );

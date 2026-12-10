@@ -182,9 +182,9 @@ export default function PriceAlertsPage() {
       subtitle="Real-time target monitoring and Firebase Cloud Messaging push alerts"
     >
       <div className="mx-auto max-w-6xl space-y-6 pb-12">
-        <div className="flex flex-col gap-4 border-b border-[#DDE8DF] pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#788596] tabular-nums">
-            <span className="font-semibold text-[#172B45]">{counts.active} Active</span>
+        <div className="flex flex-col gap-4 border-b border-[#E7E3E0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#777477] tabular-nums">
+            <span className="font-semibold text-[#191719]">{counts.active} Active</span>
             <span aria-hidden="true">·</span>
             <span>{counts.triggered} Triggered</span>
             <span aria-hidden="true">·</span>
@@ -195,7 +195,7 @@ export default function PriceAlertsPage() {
               type="button"
               disabled={evaluatingNow}
               onClick={handleCheckNow}
-              className="flex h-10 items-center gap-2 rounded-lg border border-[#DDE8DF] bg-white px-4 text-xs font-semibold text-[#172B45] hover:bg-[#F0F8F2] disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="flex h-10 items-center gap-2 rounded-lg border border-[#E7E3E0] bg-white px-4 text-xs font-semibold text-[#191719] hover:bg-[#F8F4EF] disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <RefreshCw className={cn("h-3.5 w-3.5", evaluatingNow && "animate-spin")} />
               <span>Check Prices Now</span>
@@ -203,7 +203,7 @@ export default function PriceAlertsPage() {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="flex h-10 items-center gap-2 rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white hover:bg-[#2CA331] whitespace-nowrap shrink-0"
+              className="flex h-10 items-center gap-2 rounded-lg bg-[#F36B0B] px-4 text-xs font-semibold text-white hover:bg-[#D95800] whitespace-nowrap shrink-0"
             >
               <Plus className="h-4 w-4" />
               <span>New Price Alert</span>
@@ -213,9 +213,9 @@ export default function PriceAlertsPage() {
 
         <PushDeliveryPanel />
 
-        <section className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
-          <div className="flex flex-col gap-3 border-b border-[#DDE8DF] p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-1 rounded-lg bg-[#F0F8F2] p-1">
+        <section className="overflow-hidden rounded-xl border border-[#E7E3E0] bg-white">
+          <div className="flex flex-col gap-3 border-b border-[#E7E3E0] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-1 rounded-lg bg-[#F8F4EF] p-1">
               {(["All", "Active", "Triggered", "Paused"] as FilterTab[]).map((tab) => (
                 <button
                   key={tab}
@@ -223,7 +223,7 @@ export default function PriceAlertsPage() {
                   onClick={() => setFilter(tab)}
                   className={cn(
                     "min-h-8 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap",
-                    filter === tab ? "bg-white font-semibold text-[#172B45] shadow-xs" : "text-[#788596] hover:text-[#172B45]"
+                    filter === tab ? "bg-white font-semibold text-[#191719] shadow-xs" : "text-[#777477] hover:text-[#191719]"
                   )}
                 >
                   {tab}
@@ -232,32 +232,32 @@ export default function PriceAlertsPage() {
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#788596]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777477]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter by symbol or note…"
-                className="min-h-10 w-full rounded-lg border border-[#DDE8DF] bg-[#F7FBF8] pl-9 pr-3 text-xs text-[#172B45] focus:border-[#35B83A] focus:bg-white focus:outline-none"
+                className="min-h-10 w-full rounded-lg border border-[#E7E3E0] bg-[#F7FBF8] pl-9 pr-3 text-xs text-[#191719] focus:border-[#F36B0B] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           {alertsLoading ? (
-            <div className="p-8 text-center text-xs text-[#788596]">Loading price alerts…</div>
+            <div className="p-8 text-center text-xs text-[#777477]">Loading price alerts…</div>
           ) : filteredAlerts.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-              <Bell className="mb-3 h-8 w-8 text-[#DDE8DF]" aria-hidden="true" />
-              <h3 className="text-sm font-semibold text-[#172B45]">
+              <Bell className="mb-3 h-8 w-8 text-[#E7E3E0]" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-[#191719]">
                 {alerts.length === 0 ? "No price alerts configured" : "No alerts match this filter"}
               </h3>
-              <p className="mt-1 max-w-md text-xs text-[#788596]">
+              <p className="mt-1 max-w-md text-xs text-[#777477]">
                 Track any Forex, Crypto, Equity, Commodity, Index, or Derived Synthetic instrument and get notified the instant it reaches your price target.
               </p>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="mt-4 flex h-10 items-center gap-2 rounded-lg bg-[#35B83A] px-5 text-xs font-semibold text-white hover:bg-[#2CA331]"
+                className="mt-4 flex h-10 items-center gap-2 rounded-lg bg-[#F36B0B] px-5 text-xs font-semibold text-white hover:bg-[#D95800]"
               >
                 <Plus className="h-4 w-4" />
                 <span>Create First Price Alert</span>
@@ -266,7 +266,7 @@ export default function PriceAlertsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#DDE8DF] bg-[#F7FBF8] text-[11px] font-semibold text-[#788596]">
+                <thead className="border-b border-[#E7E3E0] bg-[#F7FBF8] text-[11px] font-semibold text-[#777477]">
                   <tr>
                     <th className="px-4 py-3">Instrument</th>
                     <th className="px-4 py-3">Condition</th>
@@ -285,32 +285,32 @@ export default function PriceAlertsPage() {
                         : `/client/terminal?symbol=${encodeURIComponent(alert.symbol)}`;
                     const statusTone =
                       alert.status === "Active"
-                        ? "text-[#35B83A]"
+                        ? "text-[#F36B0B]"
                         : alert.status === "Triggered"
-                        ? "text-[#35B83A]"
+                        ? "text-[#F36B0B]"
                         : "text-[#D97706]";
 
                     return (
                       <tr key={alert.id} className="hover:bg-[#FAFAFA]">
                         <td className="px-4 py-3.5">
-                          <div className="font-mono font-bold text-[#172B45]">{alert.symbol}</div>
-                          <div className="mt-0.5 text-[11px] text-[#788596]">
+                          <div className="font-mono font-bold text-[#191719]">{alert.symbol}</div>
+                          <div className="mt-0.5 text-[11px] text-[#777477]">
                             {alert.instrumentName}
                             {alert.note ? ` · ${alert.note}` : ""}
                           </div>
                         </td>
-                        <td className="px-4 py-3.5 text-[#263445]">{describeAlertCondition(alert.condition)}</td>
-                        <td className="px-4 py-3.5 text-right font-mono font-bold tabular-nums text-[#172B45]">
+                        <td className="px-4 py-3.5 text-[#191719]">{describeAlertCondition(alert.condition)}</td>
+                        <td className="px-4 py-3.5 text-right font-mono font-bold tabular-nums text-[#191719]">
                           {formatAlertPrice(alert.targetPrice, alert.symbol)}
                         </td>
-                        <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[#788596]">
+                        <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[#777477]">
                           {alert.lastTriggeredPrice
                             ? formatAlertPrice(alert.lastTriggeredPrice, alert.symbol)
                             : alert.lastCheckedPrice
                             ? formatAlertPrice(alert.lastCheckedPrice, alert.symbol)
                             : "—"}
                         </td>
-                        <td className="px-4 py-3.5 text-[#788596]">
+                        <td className="px-4 py-3.5 text-[#777477]">
                           {alert.repeat ? `Repeat (${Math.round((alert.cooldownSeconds || 300) / 60)}m)` : "Once"}
                           <span className="block text-[11px] text-[#9CA3AF]">
                             {alert.channels?.push ? "Push" : ""}
@@ -335,7 +335,7 @@ export default function PriceAlertsPage() {
                                 onClick={() => handleToggleStatus(alert, "Paused")}
                                 title="Pause alert"
                                 aria-label={`Pause ${alert.symbol} alert`}
-                                className="flex h-9 w-9 items-center justify-center border border-[#DDE8DF] text-[#788596] hover:bg-[#F3F4F6] disabled:opacity-50"
+                                className="flex h-9 w-9 items-center justify-center border border-[#E7E3E0] text-[#777477] hover:bg-[#F3F4F6] disabled:opacity-50"
                               >
                                 <Pause className="h-3.5 w-3.5" />
                               </button>
@@ -346,7 +346,7 @@ export default function PriceAlertsPage() {
                                 onClick={() => handleToggleStatus(alert, "Active")}
                                 title={alert.status === "Triggered" ? "Re-arm alert" : "Resume alert"}
                                 aria-label={`Activate ${alert.symbol} alert`}
-                                className="flex h-9 w-9 items-center justify-center border border-[#DDE8DF] text-[#35B83A] hover:bg-[#EAF7EB] disabled:opacity-50"
+                                className="flex h-9 w-9 items-center justify-center border border-[#E7E3E0] text-[#F36B0B] hover:bg-[#EAF7EB] disabled:opacity-50"
                               >
                                 {alert.status === "Triggered" ? (
                                   <RotateCcw className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ export default function PriceAlertsPage() {
                               href={terminalHref}
                               title="Open terminal"
                               aria-label={`Open ${alert.symbol} in terminal`}
-                              className="flex h-9 w-9 items-center justify-center border border-[#DDE8DF] text-[#788596] hover:border-[#35B83A] hover:text-[#35B83A]"
+                              className="flex h-9 w-9 items-center justify-center border border-[#E7E3E0] text-[#777477] hover:border-[#F36B0B] hover:text-[#F36B0B]"
                             >
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </Link>
@@ -371,7 +371,7 @@ export default function PriceAlertsPage() {
                               onClick={() => handleDelete(alert)}
                               title="Delete alert"
                               aria-label={`Delete ${alert.symbol} alert`}
-                              className="flex h-9 w-9 items-center justify-center border border-[#DDE8DF] text-[#788596] hover:border-[#C43D3D] hover:text-[#C43D3D] disabled:opacity-50"
+                              className="flex h-9 w-9 items-center justify-center border border-[#E7E3E0] text-[#777477] hover:border-[#C43D3D] hover:text-[#C43D3D] disabled:opacity-50"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -386,17 +386,17 @@ export default function PriceAlertsPage() {
           )}
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
-          <div className="flex items-center justify-between border-b border-[#DDE8DF] px-5 py-3.5">
+        <section className="overflow-hidden rounded-xl border border-[#E7E3E0] bg-white">
+          <div className="flex items-center justify-between border-b border-[#E7E3E0] px-5 py-3.5">
             <div>
-              <h2 className="text-sm font-semibold text-[#172B45]">Recent Triggered Notifications</h2>
-              <p className="text-xs text-[#788596]">History of price threshold notifications dispatched to your account</p>
+              <h2 className="text-sm font-semibold text-[#191719]">Recent Triggered Notifications</h2>
+              <p className="text-xs text-[#777477]">History of price threshold notifications dispatched to your account</p>
             </div>
-            <span className="font-mono text-xs tabular-nums text-[#788596]">{alertEvents.length}</span>
+            <span className="font-mono text-xs tabular-nums text-[#777477]">{alertEvents.length}</span>
           </div>
 
           {alertEvents.length === 0 ? (
-            <div className="px-5 py-8 text-center text-xs text-[#788596]">
+            <div className="px-5 py-8 text-center text-xs text-[#777477]">
               Triggered price alerts and test pushes will appear here.
             </div>
           ) : (
@@ -410,12 +410,12 @@ export default function PriceAlertsPage() {
                   )}
                 >
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#172B45]">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#191719]">
                       <span>{event.title || "Price Alert"}</span>
-                      {!event.read && <span className="text-[11px] font-medium text-[#248F29]">· Unread</span>}
+                      {!event.read && <span className="text-[11px] font-medium text-[#D95800]">· Unread</span>}
                     </div>
-                    <p className="text-xs text-[#788596]">{event.body}</p>
-                    <p className="font-mono text-[11px] tabular-nums text-[#788596]">
+                    <p className="text-xs text-[#777477]">{event.body}</p>
+                    <p className="font-mono text-[11px] tabular-nums text-[#777477]">
                       {event.createdAt ? new Date(event.createdAt).toLocaleString() : ""}
                     </p>
                   </div>
@@ -424,7 +424,7 @@ export default function PriceAlertsPage() {
                       <button
                         type="button"
                         onClick={() => markRead(event.id)}
-                        className="flex min-h-9 items-center gap-1 rounded-lg border border-[#DDE8DF] bg-white px-3 text-[11px] font-medium text-[#263445] hover:bg-[#F0F8F2]"
+                        className="flex min-h-9 items-center gap-1 rounded-lg border border-[#E7E3E0] bg-white px-3 text-[11px] font-medium text-[#191719] hover:bg-[#F8F4EF]"
                       >
                         <Check className="h-3.5 w-3.5" />
                         <span>Mark Read</span>
@@ -433,7 +433,7 @@ export default function PriceAlertsPage() {
                     {event.link && event.link.startsWith("/") && (
                       <Link
                         href={event.link}
-                        className="flex min-h-9 items-center gap-1 rounded-lg border border-[#DDE8DF] bg-white px-3 text-[11px] font-semibold text-[#172B45] hover:border-[#35B83A] hover:text-[#248F29]"
+                        className="flex min-h-9 items-center gap-1 rounded-lg border border-[#E7E3E0] bg-white px-3 text-[11px] font-semibold text-[#191719] hover:border-[#F36B0B] hover:text-[#D95800]"
                       >
                         <span>Open Chart</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />

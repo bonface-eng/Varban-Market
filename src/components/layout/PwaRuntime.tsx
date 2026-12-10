@@ -35,7 +35,7 @@ export default function PwaRuntime() {
     const localHttp = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if (process.env.NODE_ENV === 'production' && (window.location.protocol === 'https:' || localHttp)) {
       void navigator.serviceWorker?.register('/sw.js', { scope: '/' }).catch((error) => {
-        console.warn('Varban Markets offline support could not be registered.', error);
+        console.warn('Skydale Global Market offline support could not be registered.', error);
       });
     }
 
@@ -97,7 +97,7 @@ export default function PwaRuntime() {
         <div className="vm-install-heading">
           <span className="vm-install-icon" aria-hidden="true"><Download size={17} /></span>
           <div className="min-w-0 flex-1">
-            <h2 id="vm-install-title">Install Varban Markets</h2>
+            <h2 id="vm-install-title">Install Skydale Global Market</h2>
             <p id="vm-install-description">
               {installKind === 'ios' ? 'Tap Share, then Add to Home Screen.' :
                 installKind === 'mac-safari' ? 'In Safari, choose File, then Add to Dock.' :

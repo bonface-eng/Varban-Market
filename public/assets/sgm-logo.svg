@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-labelledby="title desc">
+  <title id="title">Skydale Global Market</title>
+  <desc id="desc">SGM geometric market mark with the Skydale Global Market wordmark</desc>
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#191719"/>
+  <path d="M22 62V34l18 18 18-18v28M60 62l13-28 13 28M65 52h16" fill="none" stroke="#F36B0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="47" fill="#191719" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="1">SKYDALE</text>
+  <text x="113" y="73" fill="#777477" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">GLOBAL MARKET</text>
+</svg>

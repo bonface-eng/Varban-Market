@@ -10,11 +10,11 @@ const attachmentVariants = cva(
   {
     variants: {
       state: {
-        idle: "border-[#DDE8DF]",
-        uploading: "border-[#35B83A]/20",
+        idle: "border-[#E7E3E0]",
+        uploading: "border-[#F36B0B]/20",
         processing: "border-[#C9A227]/20",
         error: "border-[#C43D3D] bg-[#C43D3D]/5",
-        done: "border-[#DDE8DF] hover:border-[#35B83A]",
+        done: "border-[#E7E3E0] hover:border-[#F36B0B]",
       },
       size: {
         default: "p-4 gap-4",
@@ -53,8 +53,8 @@ const AttachmentMedia = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex shrink-0 items-center justify-center overflow-hidden bg-[#F0F8F2] border border-[#DDE8DF]",
-      variant === "icon" ? "w-10 h-10 text-[#788596]" : "w-full aspect-video",
+      "flex shrink-0 items-center justify-center overflow-hidden bg-[#F8F4EF] border border-[#E7E3E0]",
+      variant === "icon" ? "w-10 h-10 text-[#777477]" : "w-full aspect-video",
       className
     )}
     {...props}
@@ -78,14 +78,14 @@ const AttachmentTitle = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLHeadingElement>
 >(({ className, ...props }, ref) => {
-  const isShimmering = React.useContext(AttachmentContext)?.state === 'uploading' || 
+  const isShimmering = React.useContext(AttachmentContext)?.state === 'uploading' ||
                       React.useContext(AttachmentContext)?.state === 'processing';
-  
+
   return (
     <h4
       ref={ref}
       className={cn(
-        "text-[11px] font-bold uppercase tracking-tight text-[#172B45] truncate",
+        "text-[11px] font-bold uppercase tracking-tight text-[#191719] truncate",
         isShimmering && "animate-pulse opacity-50",
         className
       )}
@@ -101,7 +101,7 @@ const AttachmentDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-[9px] font-bold uppercase tracking-widest text-[#788596] truncate", className)}
+    className={cn("text-[9px] font-bold uppercase tracking-widest text-[#777477] truncate", className)}
     {...props}
   />
 ))
@@ -126,7 +126,7 @@ const AttachmentAction = React.forwardRef<
   <button
     ref={ref}
     className={cn(
-      "flex h-7 w-7 items-center justify-center border border-[#DDE8DF] bg-white text-[#788596] hover:bg-[#F0F8F2] hover:text-[#172B45] transition-all",
+      "flex h-7 w-7 items-center justify-center border border-[#E7E3E0] bg-white text-[#777477] hover:bg-[#F8F4EF] hover:text-[#191719] transition-all",
       className
     )}
     {...props}
@@ -143,7 +143,7 @@ const AttachmentTrigger = React.forwardRef<
     <Comp
       ref={ref}
       className={cn(
-        "absolute inset-0 z-0 bg-transparent cursor-pointer ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A] focus-visible:ring-offset-2",
+        "absolute inset-0 z-0 bg-transparent cursor-pointer ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B] focus-visible:ring-offset-2",
         className
       )}
       {...props}

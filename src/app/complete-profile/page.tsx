@@ -67,12 +67,12 @@ function CompleteProfileInner() {
   if (loading || !user || !checked) return <LoadingOverlay message="Establishing Secure Routing" />;
 
   return (
-    <div className="min-h-screen bg-[#F0F8F2] text-[#172B45]">
+    <div className="min-h-screen bg-[#F8F4EF] text-[#191719]">
       <div className="max-w-5xl mx-auto px-4 md:px-8 pt-8">
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="space-y-1.5">
-            <h1 className="text-xl font-bold tracking-tight text-[#172B45]">Complete your profile</h1>
-            <p className="text-sm text-[#788596] leading-relaxed max-w-xl">
+            <h1 className="text-xl font-bold tracking-tight text-[#191719]">Complete your profile</h1>
+            <p className="text-sm text-[#777477] leading-relaxed max-w-xl">
               As a regulated trading platform we must verify who you are before you can use your account.
               Please provide your details below; you must be 18 or older. This takes about two minutes.
             </p>
@@ -80,7 +80,7 @@ function CompleteProfileInner() {
           <button
             type="button"
             onClick={signOut}
-            className="shrink-0 rounded-lg border border-[#DDE8DF] bg-white px-4 py-2 text-xs font-semibold text-[#263445] hover:bg-[#F7FBF8] transition-colors"
+            className="shrink-0 rounded-lg border border-[#E7E3E0] bg-white px-4 py-2 text-xs font-semibold text-[#191719] hover:bg-[#F7FBF8] transition-colors"
           >
             Sign out
           </button>

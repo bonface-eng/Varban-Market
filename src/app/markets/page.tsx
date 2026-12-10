@@ -8,7 +8,7 @@ import MarketsClient from './MarketsClient';
 
 export const metadata: Metadata = {
   title: "Global Market Registry | Live Asset Pricing",
-  description: "Explore Varban Markets global registry. Browse live pricing across forex, crypto, equities and commodities, and open any market to view its chart and trade.",
+  description: "Explore Skydale Global Market global registry. Browse live pricing across forex, crypto, equities and commodities, and open any market to view its chart and trade.",
   alternates: {
     canonical: '/markets',
   },

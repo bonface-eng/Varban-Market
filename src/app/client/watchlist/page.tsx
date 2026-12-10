@@ -102,10 +102,10 @@ export default function WatchlistPage() {
 
 
       <div className="space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#DDE8DF]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E7E3E0]">
           <div>
-            <h2 className="text-base font-semibold text-[#172B45]">{m(locale, "trackedMarkets")}</h2>
-            <p className="text-xs text-[#788596] mt-0.5">{watchlist.length} {c(locale, "trackedMarkets").toLowerCase()}</p>
+            <h2 className="text-base font-semibold text-[#191719]">{m(locale, "trackedMarkets")}</h2>
+            <p className="text-xs text-[#777477] mt-0.5">{watchlist.length} {c(locale, "trackedMarkets").toLowerCase()}</p>
           </div>
           <button onClick={() => setIsAddModalOpen(true)} className="btn-institutional-primary h-10 px-4 flex items-center justify-center gap-1.5 text-xs">
             <Plus className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export default function WatchlistPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {loading ? (
             [1, 2, 3, 4].map(i => (
-              <Card key={i} className="bg-white border-[#DDE8DF] p-5 space-y-4">
+              <Card key={i} className="bg-white border-[#E7E3E0] p-5 space-y-4">
                 <div className="flex justify-between">
                   <Skeleton className="h-5 w-16" />
                   <Skeleton className="h-4 w-4" />
@@ -129,9 +129,9 @@ export default function WatchlistPage() {
               </Card>
             ))
           ) : watchlist.length === 0 ? (
-            <Card className="bg-white border-[#DDE8DF] p-12 flex flex-col items-center justify-center text-[#788596] col-span-full">
-              <Star className="w-9 h-9 mb-3 text-[#DDE8DF]" />
-              <h3 className="text-sm font-semibold text-[#172B45] mb-3">{t('dashboard.emptyWatchlist')}</h3>
+            <Card className="bg-white border-[#E7E3E0] p-12 flex flex-col items-center justify-center text-[#777477] col-span-full">
+              <Star className="w-9 h-9 mb-3 text-[#E7E3E0]" />
+              <h3 className="text-sm font-semibold text-[#191719] mb-3">{t('dashboard.emptyWatchlist')}</h3>
               <button onClick={() => setIsAddModalOpen(true)} className="btn-institutional-primary">{m(locale, "addFirstMarket")}</button>
             </Card>
           ) : (
@@ -139,20 +139,20 @@ export default function WatchlistPage() {
               const live = prices[item.symbol];
               const isPositive = live?.changePercent >= 0;
               return (
-                <Card key={item.symbol} className="bg-white border-[#DDE8DF] p-5 group hover:border-[#35B83A] transition-colors relative overflow-hidden">
+                <Card key={item.symbol} className="bg-white border-[#E7E3E0] p-5 group hover:border-[#F36B0B] transition-colors relative overflow-hidden">
                   <div className="flex justify-between items-start mb-4 relative z-10">
                     <div>
-                      <span className="text-xs font-mono font-semibold bg-[#E7F7E8] text-[#248F29] px-2 py-0.5 rounded-md mb-1 inline-block">{item.symbol}</span>
-                      <h4 className="text-xs text-[#788596] truncate max-w-[140px]">{item.name}</h4>
+                      <span className="text-xs font-mono font-semibold bg-[#F8F4EF] text-[#D95800] px-2 py-0.5 rounded-md mb-1 inline-block">{item.symbol}</span>
+                      <h4 className="text-xs text-[#777477] truncate max-w-[140px]">{item.name}</h4>
                     </div>
-                    <button onClick={() => toggleSymbol(item)} className="text-[#788596] hover:text-[#DC2626] transition-colors p-1 rounded-md hover:bg-[#FDF2F3]"><X className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => toggleSymbol(item)} className="text-[#777477] hover:text-[#DC2626] transition-colors p-1 rounded-md hover:bg-[#FDF2F3]"><X className="w-3.5 h-3.5" /></button>
                   </div>
                   <div className="flex justify-between items-end relative z-10">
                     <div>
-                      <div className="text-xl font-bold text-[#172B45] tabular-nums">{live ? formatNumber(live.price, { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : "---"}</div>
-                      {live && <div className={cn("flex items-center space-x-1 text-xs font-mono font-semibold mt-0.5", isPositive ? 'text-[#248F29]' : 'text-[#DC2626]')}><span>{isPositive ? "+" : ""}{live.changePercent}%</span></div>}
+                      <div className="text-xl font-bold text-[#191719] tabular-nums">{live ? formatNumber(live.price, { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : "---"}</div>
+                      {live && <div className={cn("flex items-center space-x-1 text-xs font-mono font-semibold mt-0.5", isPositive ? 'text-[#D95800]' : 'text-[#DC2626]')}><span>{isPositive ? "+" : ""}{live.changePercent}%</span></div>}
                     </div>
-                    <Link href={`/client/terminal?symbol=${item.symbol}`} className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#F0F8F2] border border-[#DDE8DF] text-[#172B45] hover:bg-[#35B83A] hover:border-[#35B83A] hover:text-white transition-colors"><Sliders className="w-4 h-4" /></Link>
+                    <Link href={`/client/terminal?symbol=${item.symbol}`} className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#F8F4EF] border border-[#E7E3E0] text-[#191719] hover:bg-[#F36B0B] hover:border-[#F36B0B] hover:text-white transition-colors"><Sliders className="w-4 h-4" /></Link>
                   </div>
                 </Card>
               );
@@ -162,28 +162,28 @@ export default function WatchlistPage() {
       </div>
 
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 bg-[#172B45]/50 backdrop-blur-[2px] animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl border border-[#DDE8DF] w-full max-w-xl shadow-xl overflow-hidden relative flex flex-col max-h-[calc(100dvh-1.5rem)]">
-            <div className="px-5 py-4 border-b border-[#DDE8DF] flex justify-between items-center bg-white shrink-0">
-              <h3 className="text-sm font-semibold text-[#172B45]">{m(locale, "addMarket")}</h3>
-              <button onClick={() => setIsAddModalOpen(false)} className="rounded-lg p-1.5 hover:bg-[#F0F8F2] transition-colors"><X className="w-4 h-4 text-[#788596]" /></button>
+        <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 bg-[#191719]/50 backdrop-blur-[2px] animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl border border-[#E7E3E0] w-full max-w-xl shadow-xl overflow-hidden relative flex flex-col max-h-[calc(100dvh-1.5rem)]">
+            <div className="px-5 py-4 border-b border-[#E7E3E0] flex justify-between items-center bg-white shrink-0">
+              <h3 className="text-sm font-semibold text-[#191719]">{m(locale, "addMarket")}</h3>
+              <button onClick={() => setIsAddModalOpen(false)} className="rounded-lg p-1.5 hover:bg-[#F8F4EF] transition-colors"><X className="w-4 h-4 text-[#777477]" /></button>
             </div>
-            <div className="p-4 border-b border-[#DDE8DF] space-y-3 bg-white shrink-0">
-              <div className="relative"><Search className="w-4 h-4 text-[#788596] absolute left-3 top-1/2 -translate-y-1/2" /><input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={c(locale, "searchMarkets")} className="w-full rounded-lg text-xs pl-9 pr-3 py-2.5 border border-[#DDE8DF] bg-[#F7FBF8] focus:bg-white focus:border-[#35B83A] focus:outline-none" /></div>
-              <div className="flex space-x-1.5 overflow-x-auto no-scrollbar pb-1">{[{id:"All",label:c(locale,"allMarkets")},{id:"Crypto",label:m(locale,"crypto")},{id:"Forex",label:m(locale,"forex")},{id:"Commodities",label:m(locale,"commodities")},{id:"Equities",label:m(locale,"equities")}].map((cat) => (<button key={cat.id} onClick={() => setSelectedCategory(cat.id)} className={cn("rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors shrink-0", selectedCategory === cat.id ? "bg-[#E7F7E8] text-[#248F29] border-[#B9E5BC] font-semibold" : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8]")}>{cat.label}</button>))}</div>
+            <div className="p-4 border-b border-[#E7E3E0] space-y-3 bg-white shrink-0">
+              <div className="relative"><Search className="w-4 h-4 text-[#777477] absolute left-3 top-1/2 -translate-y-1/2" /><input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={c(locale, "searchMarkets")} className="w-full rounded-lg text-xs pl-9 pr-3 py-2.5 border border-[#E7E3E0] bg-[#F7FBF8] focus:bg-white focus:border-[#F36B0B] focus:outline-none" /></div>
+              <div className="flex space-x-1.5 overflow-x-auto no-scrollbar pb-1">{[{id:"All",label:c(locale,"allMarkets")},{id:"Crypto",label:m(locale,"crypto")},{id:"Forex",label:m(locale,"forex")},{id:"Commodities",label:m(locale,"commodities")},{id:"Equities",label:m(locale,"equities")}].map((cat) => (<button key={cat.id} onClick={() => setSelectedCategory(cat.id)} className={cn("rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors shrink-0", selectedCategory === cat.id ? "bg-[#F8F4EF] text-[#D95800] border-[#B9E5BC] font-semibold" : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F7FBF8]")}>{cat.label}</button>))}</div>
             </div>
             <div className="p-4 overflow-y-auto flex-grow divide-y divide-[#E7EFE8]">
               {filteredInstruments.map((inst) => {
                 const isTracked = trackedSymbols.has(inst.symbol);
                 return (
                   <div key={inst.symbol} className="py-3 flex items-center justify-between hover:bg-[#F7FBF8] px-2.5 rounded-lg transition-colors">
-                    <div><span className="text-xs font-mono font-semibold text-[#172B45]">{inst.symbol}</span><p className="text-[11px] text-[#788596] mt-0.5">{inst.name}</p></div>
-                    <button onClick={() => toggleSymbol(inst)} className={cn("rounded-lg px-3 py-1.5 text-xs font-semibold flex items-center space-x-1 border transition-colors", isTracked ? "bg-[#E7F7E8] border-[#B9E5BC] text-[#248F29]" : "bg-white border-[#DDE8DF] text-[#172B45] hover:bg-[#35B83A] hover:border-[#35B83A] hover:text-white")}>{isTracked ? <><Check className="w-3.5 h-3.5" /><span>{m(locale, "added")}</span></> : <><Plus className="w-3.5 h-3.5" /><span>{m(locale, "add")}</span></>}</button>
+                    <div><span className="text-xs font-mono font-semibold text-[#191719]">{inst.symbol}</span><p className="text-[11px] text-[#777477] mt-0.5">{inst.name}</p></div>
+                    <button onClick={() => toggleSymbol(inst)} className={cn("rounded-lg px-3 py-1.5 text-xs font-semibold flex items-center space-x-1 border transition-colors", isTracked ? "bg-[#F8F4EF] border-[#B9E5BC] text-[#D95800]" : "bg-white border-[#E7E3E0] text-[#191719] hover:bg-[#F36B0B] hover:border-[#F36B0B] hover:text-white")}>{isTracked ? <><Check className="w-3.5 h-3.5" /><span>{m(locale, "added")}</span></> : <><Plus className="w-3.5 h-3.5" /><span>{m(locale, "add")}</span></>}</button>
                   </div>
                 );
               })}
             </div>
-            <div className="px-5 py-3.5 border-t border-[#DDE8DF] bg-[#F7FBF8] text-right shrink-0"><button onClick={() => setIsAddModalOpen(false)} className="btn-institutional-primary h-9 px-5 text-xs">{t('common.dismiss')}</button></div>
+            <div className="px-5 py-3.5 border-t border-[#E7E3E0] bg-[#F7FBF8] text-right shrink-0"><button onClick={() => setIsAddModalOpen(false)} className="btn-institutional-primary h-9 px-5 text-xs">{t('common.dismiss')}</button></div>
           </div>
         </div>
       )}

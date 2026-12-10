@@ -10,30 +10,30 @@ import { clientCopy as c } from "@/app/lib/client-copy";
 export default function ScreenerPage() {
   const { locale } = useTranslation();
   return (
-    <AuthedLayout 
-      title={c(locale, "screenerTitle")} 
+    <AuthedLayout
+      title={c(locale, "screenerTitle")}
       subtitle={c(locale, "screenerSubtitle")}
     >
       <div className="space-y-6 h-[calc(100dvh-180px)] flex flex-col">
-        <div className="p-4 bg-[#35B83A]/5 border border-[#35B83A]/20 flex flex-col md:flex-row items-center justify-between gap-4 shrink-0">
+        <div className="p-4 bg-[#F36B0B]/5 border border-[#F36B0B]/20 flex flex-col md:flex-row items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <Filter className="w-4 h-4 text-[#35B83A]" />
+            <Filter className="w-4 h-4 text-[#F36B0B]" />
             <div>
-              <span className="text-[9px] font-bold text-[#35B83A] uppercase tracking-widest block">{c(locale, "discoveryTools")}</span>
-              <p className="text-xs font-bold text-[#172B45] uppercase">{c(locale, "multiAssetFilter")}</p>
+              <span className="text-[9px] font-bold text-[#F36B0B] uppercase tracking-widest block">{c(locale, "discoveryTools")}</span>
+              <p className="text-xs font-bold text-[#191719] uppercase">{c(locale, "multiAssetFilter")}</p>
             </div>
           </div>
-          <div className="flex items-center gap-6 text-[9px] font-bold text-[#788596] uppercase tracking-widest">
+          <div className="flex items-center gap-6 text-[9px] font-bold text-[#777477] uppercase tracking-widest">
             <div className="flex items-center gap-2"><BarChart4 className="w-3 h-3" /> {c(locale, "technicalSignals")}</div>
-            <div className="flex items-center gap-2"><ShieldCheck className="w-3 h-3 text-[#35B83A]" /> {c(locale, "verifiedData")}</div>
+            <div className="flex items-center gap-2"><ShieldCheck className="w-3 h-3 text-[#F36B0B]" /> {c(locale, "verifiedData")}</div>
           </div>
         </div>
 
         <div className="flex-grow min-h-0">
           <MarketScreener />
         </div>
-        
-        <div className="bg-[#172B45] p-3 text-center shrink-0">
+
+        <div className="bg-[#191719] p-3 text-center shrink-0">
           <span className="text-[8px] font-bold text-white uppercase tracking-[0.4em]">
             {c(locale, "screenerFooter")}
           </span>

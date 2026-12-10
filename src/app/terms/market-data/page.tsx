@@ -13,30 +13,30 @@ export default function MarketDataTermsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen py-12 text-[#172B45]">
+    <div className="bg-[#F8F4EF] min-h-screen py-12 text-[#191719]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="border-b border-[#DDE8DF] pb-8 mb-8">
-          <div className="text-[10px] font-bold text-[#35B83A] uppercase tracking-widest mb-2">
+
+        <div className="border-b border-[#E7E3E0] pb-8 mb-8">
+          <div className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-widest mb-2">
             Legal Suite &mdash; Page 8 of 8
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#172B45]">
+          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#191719]">
             Market Data
           </h1>
-          <p className="text-xs text-[#788596] mt-3 leading-relaxed max-w-3xl">
+          <p className="text-xs text-[#777477] mt-3 leading-relaxed max-w-3xl">
             This page explains where our pricing comes from and the rules for using that information.
           </p>
         </div>
 
-        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#DDE8DF] pb-4 mb-10 sticky top-0 bg-[#F0F8F2] z-10">
+        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#E7E3E0] pb-4 mb-10 sticky top-0 bg-[#F8F4EF] z-10">
           {navTabs.map((tab) => (
             <Link
               key={tab.href}
               href={tab.href}
               className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors border ${
                 tab.active
-                  ? "bg-[#172B45] text-white border-[#172B45]"
-                  : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2] hover:text-[#172B45]"
+                  ? "bg-[#191719] text-white border-[#191719]"
+                  : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F8F4EF] hover:text-[#191719]"
               }`}
             >
               {tab.label}
@@ -44,10 +44,10 @@ export default function MarketDataTermsPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-[#DDE8DF] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
-          
+        <div className="bg-white border border-[#E7E3E0] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
+
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               1. Where the Prices Come From
             </h2>
             <p>
@@ -56,7 +56,7 @@ export default function MarketDataTermsPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               2. Prices May Change Instantly
             </h2>
             <p>
@@ -65,7 +65,7 @@ export default function MarketDataTermsPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               3. No Scraping or Copying
             </h2>
             <p>
@@ -73,17 +73,17 @@ export default function MarketDataTermsPage() {
             </p>
           </section>
 
-          <div className="p-6 border-l-4 border-[#35B83A] bg-[#F0F8F2]">
-            <p className="text-[10px] text-[#788596] font-bold uppercase">
+          <div className="p-6 border-l-4 border-[#F36B0B] bg-[#F8F4EF]">
+            <p className="text-[10px] text-[#777477] font-bold uppercase">
               "Market data is provided as-is and as-available."
             </p>
           </div>
 
-          <div className="pt-8 border-t border-[#DDE8DF] flex justify-between items-center text-xs">
-            <Link href="/terms/complaints" className="font-bold text-[#788596] hover:text-[#172B45]">
+          <div className="pt-8 border-t border-[#E7E3E0] flex justify-between items-center text-xs">
+            <Link href="/terms/complaints" className="font-bold text-[#777477] hover:text-[#191719]">
               Back: Complaints
             </Link>
-            <Link href="/terms" className="font-bold text-[#35B83A] hover:underline">
+            <Link href="/terms" className="font-bold text-[#F36B0B] hover:underline">
               Return to General Terms
             </Link>
           </div>

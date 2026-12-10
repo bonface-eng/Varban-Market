@@ -12,7 +12,7 @@ interface ProfileAvatarProps {
 export default function ProfileAvatar({ user, profile, className = "h-full w-full object-cover", alt = "Account profile" }: ProfileAvatarProps) {
   const [privatePhoto, setPrivatePhoto] = useState<string | null>(null);
   const photoUrl = profile?.profile?.photoUrl;
-  const initials = (profile?.profile?.fullName || user?.displayName || user?.email?.split("@")[0] || "VM")
+  const initials = (profile?.profile?.fullName || user?.displayName || user?.email?.split("@")[0] || "SGM")
     .trim().split(/\s+/).slice(0, 2).map((part: string) => part[0]).join("").toUpperCase();
 
   useEffect(() => {
@@ -45,5 +45,5 @@ export default function ProfileAvatar({ user, profile, className = "h-full w-ful
   const source = uploaded || user?.photoURL;
   return source
     ? <img src={source} alt={alt} referrerPolicy="no-referrer" className={className} />
-    : <span className="flex h-full w-full items-center justify-center">{initials || "VM"}</span>;
+    : <span className="flex h-full w-full items-center justify-center">{initials || "SGM"}</span>;
 }

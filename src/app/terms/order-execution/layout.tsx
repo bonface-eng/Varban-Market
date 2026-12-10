@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Order Execution Policy",
-  description: "Read how Varban Markets handles and executes client orders, including order types, price slippage, requotes and the factors that can affect execution.",
+  description: "Read how Skydale Global Market handles and executes client orders, including order types, price slippage, requotes and the factors that can affect execution.",
   alternates: {
     canonical: "/terms/order-execution",
   },

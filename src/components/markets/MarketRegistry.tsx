@@ -43,7 +43,7 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
     if (!db || !user) return null;
     return collection(db, `users/${user.uid}/watchlist`);
   }, [db, user]);
-  
+
   const { data: watchlist } = useCollection<any>(watchlistQuery);
 
   const isInWatchlist = (symbol: string) => {
@@ -56,11 +56,11 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
     if (isInWatchlist(inst.symbol)) {
       deleteDoc(docRef).catch(() => {});
     } else {
-      setDoc(docRef, { 
-        symbol: inst.symbol, 
+      setDoc(docRef, {
+        symbol: inst.symbol,
         name: inst.name,
         category: inst.category,
-        timestamp: new Date().toISOString() 
+        timestamp: new Date().toISOString()
       }).catch(() => {});
     }
   };
@@ -128,7 +128,7 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
 
   const filteredInstruments = AVAILABLE_INSTRUMENTS.filter((inst) => {
     const matchesCategory = selectedCategory === "All" || inst.category === selectedCategory;
-    const matchesSearch = inst.symbol.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    const matchesSearch = inst.symbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           inst.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
@@ -142,7 +142,7 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
         </div>
       )}
 
-      <Card className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#DDE8DF] bg-white">
+      <Card className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#E7E3E0] bg-white">
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <Button
@@ -158,29 +158,29 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none w-4 h-4 text-[#788596]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none w-4 h-4 text-[#777477]" />
           <input
             type="text"
             placeholder={c(locale, "marketSearchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full text-sm pl-9 pr-3 py-2 bg-[#F7FBF8] border border-[#DDE8DF] rounded-lg text-[#172B45] placeholder:text-[#788596] focus:outline-none focus:border-[#35B83A]"
+            className="w-full text-sm pl-9 pr-3 py-2 bg-[#F7FBF8] border border-[#E7E3E0] rounded-lg text-[#191719] placeholder:text-[#777477] focus:outline-none focus:border-[#F36B0B]"
           />
         </div>
       </Card>
 
-      <Card className="border-[#DDE8DF] overflow-hidden">
+      <Card className="border-[#E7E3E0] overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader className="bg-[#F7FBF8]">
               <TableRow>
                 <TableHead className="w-12 text-center">{c(locale, "fav")}</TableHead>
-                <TableHead className="text-xs font-semibold text-[#788596]">{c(locale, "instrument")}</TableHead>
-                <TableHead className="text-xs font-semibold text-[#788596]">{c(locale, "sector")}</TableHead>
-                <TableHead className="text-right text-xs font-semibold text-[#788596]">{c(locale, "livePrice")}</TableHead>
-                <TableHead className="text-right text-xs font-semibold text-[#788596]">{c(locale, "change24h")}</TableHead>
-                <TableHead className="text-center text-xs font-semibold text-[#788596]">{c(locale, "nodeStatus")}</TableHead>
-                <TableHead className="text-center text-xs font-semibold text-[#788596]">{c(locale, "execution")}</TableHead>
+                <TableHead className="text-xs font-semibold text-[#777477]">{c(locale, "instrument")}</TableHead>
+                <TableHead className="text-xs font-semibold text-[#777477]">{c(locale, "sector")}</TableHead>
+                <TableHead className="text-right text-xs font-semibold text-[#777477]">{c(locale, "livePrice")}</TableHead>
+                <TableHead className="text-right text-xs font-semibold text-[#777477]">{c(locale, "change24h")}</TableHead>
+                <TableHead className="text-center text-xs font-semibold text-[#777477]">{c(locale, "nodeStatus")}</TableHead>
+                <TableHead className="text-center text-xs font-semibold text-[#777477]">{c(locale, "execution")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className="bg-white">
@@ -196,42 +196,42 @@ export default function MarketRegistry({ variant }: { variant: "public" | "clien
                 return (
                   <TableRow key={inst.symbol} className="hover:bg-[#F7FBF8] transition-colors group">
                     <TableCell className="text-center">
-                      <button 
+                      <button
                         onClick={() => toggleWatchlist(inst)}
                         disabled={!user}
-                        className={`transition-all transform active:scale-90 ${!user ? 'opacity-20' : starred ? 'text-[#35B83A]' : 'text-[#DDE8DF] hover:text-[#35B83A]'}`}
+                        className={`transition-all transform active:scale-90 ${!user ? 'opacity-20' : starred ? 'text-[#F36B0B]' : 'text-[#E7E3E0] hover:text-[#F36B0B]'}`}
                       >
-                        <Star className={`w-4 h-4 ${starred ? 'fill-[#35B83A]' : ''}`} />
+                        <Star className={`w-4 h-4 ${starred ? 'fill-[#F36B0B]' : ''}`} />
                       </button>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center space-x-3.5">
                         <MarketIcon symbol={inst.symbol} size="md" />
                         <div className="flex flex-col">
-                          <span className="font-mono font-semibold text-xs text-[#172B45]">{inst.symbol}</span>
-                          <span className="text-xs text-[#788596]">{inst.name}</span>
+                          <span className="font-mono font-semibold text-xs text-[#191719]">{inst.symbol}</span>
+                          <span className="text-xs text-[#777477]">{inst.name}</span>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-[#788596] text-xs font-medium">
+                    <TableCell className="text-[#777477] text-xs font-medium">
                       {inst.category === "Forex" ? c(locale, "forexCategory") : inst.category === "Equities" ? c(locale, "equitiesCategory") : inst.category === "Crypto" ? c(locale, "cryptoCategory") : c(locale, "commoditiesCategory")}
                     </TableCell>
-                    <TableCell className="text-right font-mono font-semibold text-sm text-[#172B45]">
+                    <TableCell className="text-right font-mono font-semibold text-sm text-[#191719]">
                       {price > 0 && (status === "Open" || status === "Closed") ? formatNumber(price, { minimumFractionDigits: 2, maximumFractionDigits: 5 }) : status === "Unavailable" ? "Feed unavailable" : status === "Loading" ? "Loading…" : status === "Stale" ? "Quote delayed" : "—"}
                     </TableCell>
-                    <TableCell className={`text-right font-mono font-semibold text-xs ${isPositive ? "text-[#248F29]" : "text-[#DC2626]"}`}>
+                    <TableCell className={`text-right font-mono font-semibold text-xs ${isPositive ? "text-[#D95800]" : "text-[#DC2626]"}`}>
                       {status === "Open" && percent !== undefined ? (isPositive ? "+" : "") + formatNumber(percent, { minimumFractionDigits: 2 }) + "%" : isReferenceOnly ? "Reference only" : status === "Closed" ? "Market closed" : status === "Unavailable" ? "No quote" : status === "Loading" ? "Loading…" : "—"}
                     </TableCell>
                     <TableCell className="text-center">
                       <span className={cn(
                         "text-[11px] font-semibold px-2.5 py-0.5 border rounded-full",
-                        status === 'Open' ? "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]" : status === 'Stale' ? "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]" : "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]"
+                        status === 'Open' ? "border-[#F36B0B]/30 text-[#D95800] bg-[#F8F4EF]" : status === 'Stale' ? "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]" : "border-[#E7E3E0] text-[#777477] bg-[#F8F4EF]"
                       )}>
                         {isReferenceOnly ? "Reference only" : status}
                       </span>
                     </TableCell>
                     <TableCell className="text-center">
-                      {inst.executionEnabled === false ? <span className="text-xs font-medium text-[#788596]">Reference only</span> : <Button asChild size="sm" variant="brand" className="h-8 px-4">
+                      {inst.executionEnabled === false ? <span className="text-xs font-medium text-[#777477]">Reference only</span> : <Button asChild size="sm" variant="brand" className="h-8 px-4">
                         <Link href={user || variant === "client" ? `/client/terminal?symbol=${encodeURIComponent(inst.symbol)}` : '/login'}>
                           <span className="text-xs font-semibold">{c(locale, "tradeTerminal")}</span>
                           <Sliders className="ml-1.5 w-3.5 h-3.5" />

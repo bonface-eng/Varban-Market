@@ -70,8 +70,8 @@ export default function AdminInbox() {
   };
 
   return (
-    <AuthedLayout 
-      title="Support Inbox" 
+    <AuthedLayout
+      title="Support Inbox"
       subtitle="Institutional inquiry management and user assistance"
     >
       <AdminConfirmDialog
@@ -86,73 +86,73 @@ export default function AdminInbox() {
       />
       {actionError && <p role="alert" className="mb-4 border border-[#B42318]/30 bg-[#B42318]/5 p-3 text-sm text-[#B42318]">{actionError}</p>}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100dvh-180px)]">
-        
+
         {/* Message List Sidebar */}
-        <Card className="bg-white border-[#DDE8DF] flex flex-col overflow-hidden shadow-sm">
-          <div className="p-4 border-b border-[#DDE8DF] bg-[#F0F8F2]">
+        <Card className="bg-white border-[#E7E3E0] flex flex-col overflow-hidden shadow-sm">
+          <div className="p-4 border-b border-[#E7E3E0] bg-[#F8F4EF]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#788596]" />
-              <input 
-                type="text" 
-                placeholder="Filter inquiries..." 
-                className="w-full bg-white border border-[#DDE8DF] text-[10px] pl-9 pr-4 py-2 focus:outline-none"
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#777477]" />
+              <input
+                type="text"
+                placeholder="Filter inquiries..."
+                className="w-full bg-white border border-[#E7E3E0] text-[10px] pl-9 pr-4 py-2 focus:outline-none"
               />
             </div>
           </div>
-          
-          <div className="flex-grow overflow-y-auto divide-y divide-[#DDE8DF] no-scrollbar">
+
+          <div className="flex-grow overflow-y-auto divide-y divide-[#E7E3E0] no-scrollbar">
             {loading ? (
-              <div className="p-8 text-center text-[#788596] text-[10px] font-mono">Synchronizing Inbox...</div>
+              <div className="p-8 text-center text-[#777477] text-[10px] font-mono">Synchronizing Inbox...</div>
             ) : messages?.length === 0 ? (
-              <div className="p-8 text-center text-[#788596] text-[10px]">Inbox clear. No active inquiries.</div>
+              <div className="p-8 text-center text-[#777477] text-[10px]">Inbox clear. No active inquiries.</div>
             ) : messages?.map((msg: any) => (
-              <button 
+              <button
                 key={msg.id}
                 onClick={() => { setSelectedMsgId(msg.id); handleMarkRead(msg.id); }}
                 className={cn(
-                  "w-full text-left p-4 hover:bg-[#F0F8F2] transition-colors border-l-2",
-                  selectedMsgId === msg.id ? "bg-[#F0F8F2] border-[#35B83A]" : "border-transparent",
-                  msg.status === 'New' ? "bg-[#35B83A]/5" : ""
+                  "w-full text-left p-4 hover:bg-[#F8F4EF] transition-colors border-l-2",
+                  selectedMsgId === msg.id ? "bg-[#F8F4EF] border-[#F36B0B]" : "border-transparent",
+                  msg.status === 'New' ? "bg-[#F36B0B]/5" : ""
                 )}
               >
                 <div className="flex justify-between items-start mb-1">
-                  <span className={cn("text-[10px] font-bold uppercase truncate max-w-[150px]", msg.status === 'New' ? "text-[#35B83A]" : "text-[#172B45]")}>
+                  <span className={cn("text-[10px] font-bold uppercase truncate max-w-[150px]", msg.status === 'New' ? "text-[#F36B0B]" : "text-[#191719]")}>
                     {msg.fullName}
                   </span>
-                  <span className="text-[8px] font-mono text-[#788596]">
+                  <span className="text-[8px] font-mono text-[#777477]">
                     {msg.timestamp?.toDate ? msg.timestamp.toDate().toLocaleDateString() : '---'}
                   </span>
                 </div>
-                <p className="text-[11px] font-bold text-[#172B45] truncate">{msg.topic}</p>
-                <p className="text-[10px] text-[#788596] truncate mt-1">{msg.message}</p>
+                <p className="text-[11px] font-bold text-[#191719] truncate">{msg.topic}</p>
+                <p className="text-[10px] text-[#777477] truncate mt-1">{msg.message}</p>
               </button>
             ))}
           </div>
         </Card>
 
         {/* Message Content Area */}
-        <Card className="lg:col-span-2 bg-white border-[#DDE8DF] flex flex-col overflow-hidden shadow-sm">
+        <Card className="lg:col-span-2 bg-white border-[#E7E3E0] flex flex-col overflow-hidden shadow-sm">
           {selectedMessage ? (
             <div className="flex flex-col h-full">
-              <div className="p-6 border-b border-[#DDE8DF] bg-[#F0F8F2] flex justify-between items-center">
+              <div className="p-6 border-b border-[#E7E3E0] bg-[#F8F4EF] flex justify-between items-center">
                 <div>
-                  <h3 className="text-sm font-bold uppercase tracking-tight text-[#172B45]">{selectedMessage.topic}</h3>
-                  <div className="flex items-center space-x-3 text-[10px] text-[#788596] mt-1">
-                    <span className="font-bold text-[#172B45]">{selectedMessage.fullName}</span>
+                  <h3 className="text-sm font-bold uppercase tracking-tight text-[#191719]">{selectedMessage.topic}</h3>
+                  <div className="flex items-center space-x-3 text-[10px] text-[#777477] mt-1">
+                    <span className="font-bold text-[#191719]">{selectedMessage.fullName}</span>
                     <span>&bull;</span>
                     <span className="font-mono">{selectedMessage.email}</span>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <button 
+                  <button
                     onClick={() => handleDelete(selectedMessage.id)}
-                    className="p-2 border border-[#DDE8DF] bg-white hover:text-[#C43D3D] transition-colors shadow-sm"
+                    className="p-2 border border-[#E7E3E0] bg-white hover:text-[#C43D3D] transition-colors shadow-sm"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
-                  <a 
+                  <a
                     href={`mailto:${selectedMessage.email}?subject=Re: ${selectedMessage.topic}`}
-                    className="px-4 py-2 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest shadow-sm hover:bg-[#172B45] transition-colors"
+                    className="px-4 py-2 bg-[#F36B0B] text-white text-[10px] font-bold uppercase tracking-widest shadow-sm hover:bg-[#191719] transition-colors"
                   >
                     Reply
                   </a>
@@ -162,14 +162,14 @@ export default function AdminInbox() {
               <div className="p-8 flex-grow overflow-y-auto no-scrollbar">
                 <div className="max-w-3xl space-y-6">
                   <div className="flex items-start space-x-4">
-                    <div className="w-8 h-8 rounded-full bg-[#172B45] text-white flex items-center justify-center font-bold text-[10px]">
+                    <div className="w-8 h-8 rounded-full bg-[#191719] text-white flex items-center justify-center font-bold text-[10px]">
                       {selectedMessage.fullName.charAt(0)}
                     </div>
                     <div className="flex-grow">
-                      <div className="bg-[#F0F8F2] border border-[#DDE8DF] p-6 text-xs leading-relaxed text-[#172B45] whitespace-pre-wrap">
+                      <div className="bg-[#F8F4EF] border border-[#E7E3E0] p-6 text-xs leading-relaxed text-[#191719] whitespace-pre-wrap">
                         {selectedMessage.message}
                       </div>
-                      <div className="mt-2 text-[9px] text-[#788596] flex items-center space-x-2">
+                      <div className="mt-2 text-[9px] text-[#777477] flex items-center space-x-2">
                         <Clock className="w-3 h-3" />
                         <span>Transmitted: {selectedMessage.timestamp?.toDate ? formatDate(selectedMessage.timestamp.toDate()) : '---'}</span>
                         <span>&bull;</span>
@@ -179,12 +179,12 @@ export default function AdminInbox() {
                   </div>
                 </div>
               </div>
-              
-              <div className="p-4 border-t border-[#DDE8DF] bg-[#F0F8F2] flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase text-[#788596]">Inquiry Reference: {selectedMessage.id.toUpperCase()}</span>
+
+              <div className="p-4 border-t border-[#E7E3E0] bg-[#F8F4EF] flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase text-[#777477]">Inquiry Reference: {selectedMessage.id.toUpperCase()}</span>
                 <span className={cn(
                   "px-2 py-0.5 border text-[8px] font-bold uppercase tracking-widest",
-                  selectedMessage.status === 'New' ? "border-[#35B83A] text-[#35B83A]" : "border-[#35B83A] text-[#35B83A]"
+                  selectedMessage.status === 'New' ? "border-[#F36B0B] text-[#F36B0B]" : "border-[#F36B0B] text-[#F36B0B]"
                 )}>
                   {selectedMessage.status}
                 </span>
@@ -192,10 +192,10 @@ export default function AdminInbox() {
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-12 space-y-4">
-              <Mail className="w-12 h-12 text-[#DDE8DF]" />
+              <Mail className="w-12 h-12 text-[#E7E3E0]" />
               <div>
-                <h3 className="text-sm font-bold uppercase text-[#172B45]">No message selected</h3>
-                <p className="text-[10px] text-[#788596] uppercase tracking-wider mt-1">Select an inquiry from the list to view full telemetry</p>
+                <h3 className="text-sm font-bold uppercase text-[#191719]">No message selected</h3>
+                <p className="text-[10px] text-[#777477] uppercase tracking-wider mt-1">Select an inquiry from the list to view full telemetry</p>
               </div>
             </div>
           )}

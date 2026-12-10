@@ -20,7 +20,7 @@ import AdminConfirmDialog from '@/components/admin/AdminConfirmDialog';
 export default function AdminWithdrawalQueue() {
   const { formatDate, formatNumber } = useTranslation();
   const { user } = useUser();
-  
+
   const [withdrawals, setWithdrawals] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [isSyncing, setIsSyncing] = useState<string | null>(null);
@@ -32,7 +32,7 @@ export default function AdminWithdrawalQueue() {
   const [loadError, setLoadError] = useState("");
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
-  
+
   const [dialog, setDialog] = useState<{ status: DialogStatus; title: string; message: string }>({
     status: null,
     title: '',
@@ -150,9 +150,9 @@ export default function AdminWithdrawalQueue() {
           confirmLabel={pendingCryptoSettlement ? "Record settlement" : pendingAction?.action === "dispatch" ? "Dispatch payout" : pendingAction?.action === "approve" ? "Approve for payout" : "Reject and refund"}
           confirmDisabled={!!pendingCryptoSettlement && (!/^[a-fA-F0-9]{64}$/.test(cryptoTransactionHash.trim()) || !cryptoOnChainConfirmed)}
           children={pendingCryptoSettlement ? <>
-            <label className="block text-xs font-semibold text-[#263445]" htmlFor="crypto-settlement-hash">TRON transaction hash</label>
-            <input id="crypto-settlement-hash" value={cryptoTransactionHash} onChange={(event) => setCryptoTransactionHash(event.target.value)} autoComplete="off" spellCheck={false} placeholder="64-character transaction hash" className="w-full border border-[#DDE8DF] bg-white px-3 py-2.5 font-mono text-xs text-[#172B45] outline-none focus:border-[#172B45]" />
-            <label className="flex items-start gap-2 text-xs leading-5 text-[#263445]">
+            <label className="block text-xs font-semibold text-[#191719]" htmlFor="crypto-settlement-hash">TRON transaction hash</label>
+            <input id="crypto-settlement-hash" value={cryptoTransactionHash} onChange={(event) => setCryptoTransactionHash(event.target.value)} autoComplete="off" spellCheck={false} placeholder="64-character transaction hash" className="w-full border border-[#E7E3E0] bg-white px-3 py-2.5 font-mono text-xs text-[#191719] outline-none focus:border-[#191719]" />
+            <label className="flex items-start gap-2 text-xs leading-5 text-[#191719]">
               <input type="checkbox" checked={cryptoOnChainConfirmed} onChange={(event) => setCryptoOnChainConfirmed(event.target.checked)} className="mt-1" />
               I independently verified the successful transfer, exact amount and destination on-chain.
             </label>
@@ -162,24 +162,24 @@ export default function AdminWithdrawalQueue() {
           onCancel={() => { setPendingAction(null); setPendingCryptoSettlement(null); }}
           onConfirm={pendingCryptoSettlement ? executeCryptoSettlement : executeWithdrawalAction}
         />
-        <StatusDialog 
-          status={dialog.status} 
-          title={dialog.title} 
-          message={dialog.message} 
-          onClose={() => setDialog({ ...dialog, status: null })} 
+        <StatusDialog
+          status={dialog.status}
+          title={dialog.title}
+          message={dialog.message}
+          onClose={() => setDialog({ ...dialog, status: null })}
         />
 
         <div className="flex flex-wrap items-center gap-2">
           {["ALL", "PENDING", "SUCCESSFUL", "FAILED"].map(status => (
-            <button key={status} onClick={() => setStatusFilter(status)} className={cn("px-4 py-2 rounded-lg border text-xs font-semibold transition-colors", statusFilter === status ? "border-[#35B83A] bg-[#35B83A] text-white" : "border-[#DDE8DF] bg-white text-[#788596] hover:bg-[#F7FBF8]")}>
+            <button key={status} onClick={() => setStatusFilter(status)} className={cn("px-4 py-2 rounded-lg border text-xs font-semibold transition-colors", statusFilter === status ? "border-[#F36B0B] bg-[#F36B0B] text-white" : "border-[#E7E3E0] bg-white text-[#777477] hover:bg-[#F7FBF8]")}>
               {status}
             </button>
           ))}
         </div>
-        <Card className="bg-white border-[#DDE8DF] overflow-hidden">
+        <Card className="bg-white border-[#E7E3E0] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[950px]">
-              <thead className="bg-[#F7FBF8] border-b border-[#DDE8DF] text-xs font-semibold text-[#788596]">
+              <thead className="bg-[#F7FBF8] border-b border-[#E7E3E0] text-xs font-semibold text-[#777477]">
                 <tr>
                   <th className="p-4">Recipient Profile</th>
                   <th className="p-4">Remittance Value</th>
@@ -189,45 +189,45 @@ export default function AdminWithdrawalQueue() {
                   <th className="p-4 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE8DF] text-xs">
+              <tbody className="divide-y divide-[#E7E3E0] text-xs">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="p-20 text-center">
-                      <Loader2 className="w-8 h-8 text-[#35B83A] animate-spin mx-auto mb-2" />
-                      <span className="text-[10px] font-bold uppercase text-[#788596]">Syncing Risk Queue...</span>
+                      <Loader2 className="w-8 h-8 text-[#F36B0B] animate-spin mx-auto mb-2" />
+                      <span className="text-[10px] font-bold uppercase text-[#777477]">Syncing Risk Queue...</span>
                     </td>
                   </tr>
                  ) : visibleWithdrawals.length === 0 ? (
-                  <tr><td colSpan={6} className="p-16 text-center text-[#788596] uppercase font-bold tracking-widest">No withdrawals in this status.</td></tr>
+                  <tr><td colSpan={6} className="p-16 text-center text-[#777477] uppercase font-bold tracking-widest">No withdrawals in this status.</td></tr>
                 ) : visibleWithdrawals.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-[#F0F8F2] transition-colors">
+                  <tr key={tx.id} className="hover:bg-[#F8F4EF] transition-colors">
                     <td className="p-4">
                       <div className="flex items-center space-x-3">
-                        <User className="w-4 h-4 text-[#35B83A]" />
+                        <User className="w-4 h-4 text-[#F36B0B]" />
                         <div>
-                          <span className="font-bold block text-[#172B45]">{tx.profiles?.full_name || (tx.user_id || "").slice(0, 8)}</span>
-                          <span className="text-[9px] text-[#788596] font-mono lowercase">{tx.profiles?.email}</span>
+                          <span className="font-bold block text-[#191719]">{tx.profiles?.full_name || (tx.user_id || "").slice(0, 8)}</span>
+                          <span className="text-[9px] text-[#777477] font-mono lowercase">{tx.profiles?.email}</span>
                         </div>
                       </div>
                     </td>
                     <td className="p-4 font-mono font-bold text-[#C43D3D]">
                       ${formatNumber(tx.amount || 0, { minimumFractionDigits: 2 })}
                     </td>
-                    <td className="p-4"><span className={cn("inline-flex px-2 py-1 border text-[9px] font-bold uppercase", statusGroup(tx.status) === "SUCCESSFUL" ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : statusGroup(tx.status) === "FAILED" ? "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5" : "border-[#C9A227] text-[#9A7410] bg-[#C9A227]/5")}>{tx.status || "Pending"}</span><span className="block mt-1 text-[9px] text-[#788596]">{tx.meta_data?.payoutState || "—"}</span></td>
-                    <td className="p-4 font-mono text-[10px] text-[#788596]">
-                      <span className="block font-bold text-[#172B45] uppercase tracking-tighter">{tx.meta_data?.method === "USDT_TRC20" ? "USDT · TRC20" : "M-PESA B2C · KES " + Number(tx.meta_data?.payoutAmountKes || 0).toLocaleString("en-KE")}</span>
+                    <td className="p-4"><span className={cn("inline-flex px-2 py-1 border text-[9px] font-bold uppercase", statusGroup(tx.status) === "SUCCESSFUL" ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : statusGroup(tx.status) === "FAILED" ? "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5" : "border-[#C9A227] text-[#9A7410] bg-[#C9A227]/5")}>{tx.status || "Pending"}</span><span className="block mt-1 text-[9px] text-[#777477]">{tx.meta_data?.payoutState || "—"}</span></td>
+                    <td className="p-4 font-mono text-[10px] text-[#777477]">
+                      <span className="block font-bold text-[#191719] uppercase tracking-tighter">{tx.meta_data?.method === "USDT_TRC20" ? "USDT · TRC20" : "M-PESA B2C · KES " + Number(tx.meta_data?.payoutAmountKes || 0).toLocaleString("en-KE")}</span>
                       <span className="truncate max-w-[220px] block">{tx.meta_data?.payoutAddress || tx.meta_data?.payoutPhone || "Recipient missing"}</span>
                       {tx.meta_data?.method === "USDT_TRC20" && <span className="block text-[9px] text-[#9A7410]">15-minute settlement target</span>}
                     </td>
-                    <td className="p-4 text-[#788596] font-mono text-[10px]">
+                    <td className="p-4 text-[#777477] font-mono text-[10px]">
                       {tx.created_at ? formatDate(new Date(tx.created_at)) : '---'}
                     </td>
                     <td className="p-4 text-center">
                       <div className="flex justify-center space-x-2">
                         {tx.status === "Pending Verification" && tx.meta_data?.payoutState === "AWAITING_ADMIN_APPROVAL" && <>
-                        <button onClick={() => runWithdrawalAction(tx, "approve")} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#35B83A] hover:bg-[#2CA331] text-white text-xs font-semibold transition-colors">Approve</button><button onClick={() => runWithdrawalAction(tx, "reject")} disabled={!!isSyncing} className="rounded-lg p-1.5 border border-[#F3D1D4] bg-[#FDF2F3] text-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors" title="Reject and refund"><XCircle className="w-4 h-4" /></button>
+                        <button onClick={() => runWithdrawalAction(tx, "approve")} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#F36B0B] hover:bg-[#D95800] text-white text-xs font-semibold transition-colors">Approve</button><button onClick={() => runWithdrawalAction(tx, "reject")} disabled={!!isSyncing} className="rounded-lg p-1.5 border border-[#F3D1D4] bg-[#FDF2F3] text-[#DC2626] hover:bg-[#DC2626] hover:text-white transition-colors" title="Reject and refund"><XCircle className="w-4 h-4" /></button>
                         </>}
-                        {tx.status === "Approved" && tx.meta_data?.payoutState === "APPROVED_AWAITING_DISPATCH" && (tx.meta_data?.method === "USDT_TRC20" ? <button onClick={() => startCryptoSettlement(tx)} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#172B45] hover:bg-[#263445] text-white text-xs font-semibold transition-colors">Record TRC20 settlement</button> : <button onClick={() => runWithdrawalAction(tx, "dispatch")} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#172B45] hover:bg-[#263445] text-white text-xs font-semibold transition-colors">Dispatch payout</button>)}
+                        {tx.status === "Approved" && tx.meta_data?.payoutState === "APPROVED_AWAITING_DISPATCH" && (tx.meta_data?.method === "USDT_TRC20" ? <button onClick={() => startCryptoSettlement(tx)} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#191719] hover:bg-[#191719] text-white text-xs font-semibold transition-colors">Record TRC20 settlement</button> : <button onClick={() => runWithdrawalAction(tx, "dispatch")} disabled={!!isSyncing} className="rounded-lg px-3 py-1.5 bg-[#191719] hover:bg-[#191719] text-white text-xs font-semibold transition-colors">Dispatch payout</button>)}
                       </div>
                     </td>
                   </tr>
@@ -237,10 +237,10 @@ export default function AdminWithdrawalQueue() {
           </div>
         </Card>
 
-        <div className="flex justify-end"><button onClick={() => void loadWithdrawals(true)} disabled={!nextCursor || loadingMore} className="px-4 py-2 border border-[#DDE8DF] text-xs font-bold uppercase tracking-wider disabled:opacity-40">{loadingMore ? "Loading..." : nextCursor ? "Load more withdrawals" : "End of results"}</button></div>
-        <div className="p-4 bg-[#172B45]/5 border border-[#DDE8DF] flex items-start space-x-3">
+        <div className="flex justify-end"><button onClick={() => void loadWithdrawals(true)} disabled={!nextCursor || loadingMore} className="px-4 py-2 border border-[#E7E3E0] text-xs font-bold uppercase tracking-wider disabled:opacity-40">{loadingMore ? "Loading..." : nextCursor ? "Load more withdrawals" : "End of results"}</button></div>
+        <div className="p-4 bg-[#191719]/5 border border-[#E7E3E0] flex items-start space-x-3">
           <ShieldAlert className="w-4 h-4 text-[#C43D3D] shrink-0 mt-0.5" />
-          <p className="text-[9px] text-[#788596] uppercase font-bold leading-relaxed">
+          <p className="text-[9px] text-[#777477] uppercase font-bold leading-relaxed">
             Approval and payout dispatch are separate. Dispatch requires MPESA_B2C_ENABLED=true and valid Daraja B2C credentials. Dispatch sends the approved payout through Safaricom. An initiation acknowledgement is not proof of payment; only a correlated successful result callback with matching amount, recipient and receipt marks it Paid. Timeouts require manual reconciliation.
           </p>
         </div>

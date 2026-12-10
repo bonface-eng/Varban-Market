@@ -106,10 +106,10 @@ export default function NewsHubPage() {
       <div className="space-y-6 max-w-6xl mx-auto pb-12">
 
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-[#788596]">
+          <div className="flex items-center gap-2 text-xs text-[#777477]">
             <span>{m(locale, "liveMarketHeadlines")}</span>
             {isRefreshing && (
-              <span className="flex items-center gap-1.5 text-[11px] bg-[#E7F7E8] text-[#248F29] px-2.5 py-0.5 rounded-full font-semibold">
+              <span className="flex items-center gap-1.5 text-[11px] bg-[#F8F4EF] text-[#D95800] px-2.5 py-0.5 rounded-full font-semibold">
                 <RefreshCw className="w-2.5 h-2.5 animate-spin" /> {c(locale, "updating")}
               </span>
             )}
@@ -117,7 +117,7 @@ export default function NewsHubPage() {
           <button
             onClick={() => loadNews(searchQuery, activeCategory)}
             disabled={isLoading || isRefreshing}
-            className="h-9 rounded-lg px-4 bg-[#35B83A] hover:bg-[#2CA331] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 disabled:opacity-50"
+            className="h-9 rounded-lg px-4 bg-[#F36B0B] hover:bg-[#D95800] text-white text-xs font-semibold transition-colors flex items-center gap-1.5 disabled:opacity-50"
           >
             <RefreshCw className={cn("w-3.5 h-3.5", isRefreshing && "animate-spin")} />
             <span>{m(locale, "refresh")}</span>
@@ -126,9 +126,9 @@ export default function NewsHubPage() {
 
         {/* Categories Bar */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <div className="flex items-center gap-1.5 pr-3 border-r border-[#DDE8DF] mr-1 shrink-0">
-             <Filter className="w-3.5 h-3.5 text-[#788596]" />
-             <span className="text-xs font-medium text-[#788596]">{c(locale, "newsSectors")}</span>
+          <div className="flex items-center gap-1.5 pr-3 border-r border-[#E7E3E0] mr-1 shrink-0">
+             <Filter className="w-3.5 h-3.5 text-[#777477]" />
+             <span className="text-xs font-medium text-[#777477]">{c(locale, "newsSectors")}</span>
           </div>
           {CATEGORIES.map((cat) => (
             <button
@@ -137,8 +137,8 @@ export default function NewsHubPage() {
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap",
                 activeCategory === cat.id
-                  ? "bg-[#E7F7E8] text-[#248F29] border-[#B9E5BC] font-semibold"
-                  : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8] hover:text-[#172B45]"
+                  ? "bg-[#F8F4EF] text-[#D95800] border-[#B9E5BC] font-semibold"
+                  : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F7FBF8] hover:text-[#191719]"
               )}
             >
               {cat.label}
@@ -146,21 +146,21 @@ export default function NewsHubPage() {
           ))}
         </div>
 
-        <Card className="bg-white border-[#DDE8DF] p-4">
+        <Card className="bg-white border-[#E7E3E0] p-4">
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-grow">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777477]" />
               <input
                 type="text"
                 placeholder={c(locale, "newsSearch")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-10 rounded-lg pl-9 pr-4 bg-[#F7FBF8] border border-[#DDE8DF] text-xs focus:bg-white focus:outline-none focus:border-[#35B83A]"
+                className="w-full h-10 rounded-lg pl-9 pr-4 bg-[#F7FBF8] border border-[#E7E3E0] text-xs focus:bg-white focus:outline-none focus:border-[#F36B0B]"
               />
             </div>
             <button
               type="submit"
-              className="h-10 rounded-lg px-5 bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors"
+              className="h-10 rounded-lg px-5 bg-[#F36B0B] text-white text-xs font-semibold hover:bg-[#D95800] transition-colors"
             >
               {c(locale, "updateSearch")}
             </button>
@@ -173,60 +173,60 @@ export default function NewsHubPage() {
               <AlertTriangle className="w-6 h-6 text-[#DC2626]" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#172B45]">{m(locale, "syncInterrupted")}</h3>
-              <p className="text-xs text-[#788596] mt-1.5 max-w-md mx-auto">{c(locale, "newsSyncInterrupted")}</p>
+              <h3 className="text-sm font-semibold text-[#191719]">{m(locale, "syncInterrupted")}</h3>
+              <p className="text-xs text-[#777477] mt-1.5 max-w-md mx-auto">{c(locale, "newsSyncInterrupted")}</p>
             </div>
             <button
               onClick={() => loadNews(searchQuery, activeCategory)}
-              className="h-9 rounded-lg px-5 bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors"
+              className="h-9 rounded-lg px-5 bg-[#F36B0B] text-white text-xs font-semibold hover:bg-[#D95800] transition-colors"
             >
               {c(locale, "retry")}
             </button>
           </Card>
         ) : isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-3">
-            <Loader2 className="w-7 h-7 text-[#35B83A] animate-spin" />
-            <span className="text-xs text-[#788596]">{m(locale, "loadingMarketNews")}</span>
+            <Loader2 className="w-7 h-7 text-[#F36B0B] animate-spin" />
+            <span className="text-xs text-[#777477]">{m(locale, "loadingMarketNews")}</span>
           </div>
         ) : news.length === 0 ? (
           <Card className="p-16 text-center border-dashed bg-white">
-            <Newspaper className="w-10 h-10 text-[#DDE8DF] mx-auto mb-3" />
-            <h3 className="text-sm font-semibold text-[#172B45]">{m(locale, "noNews")}</h3>
-            <p className="text-xs text-[#788596] mt-1">{m(locale, "widenSearch")}</p>
+            <Newspaper className="w-10 h-10 text-[#E7E3E0] mx-auto mb-3" />
+            <h3 className="text-sm font-semibold text-[#191719]">{m(locale, "noNews")}</h3>
+            <p className="text-xs text-[#777477] mt-1">{m(locale, "widenSearch")}</p>
           </Card>
         ) : (
           <div className="grid grid-cols-1 gap-4">
             {news.map((item) => (
-              <Card key={item.uuid} className="bg-white border-[#DDE8DF] p-5 hover:border-[#35B83A] transition-colors group">
+              <Card key={item.uuid} className="bg-white border-[#E7E3E0] p-5 hover:border-[#F36B0B] transition-colors group">
                 <div className="flex flex-col lg:flex-row gap-5">
                   <div className="lg:w-48 shrink-0 border-b lg:border-b-0 lg:border-r border-[#E7EFE8] pb-4 lg:pb-0 lg:pr-5">
                     <div className="space-y-2.5">
                       <div className="flex flex-col">
-                        <span className="text-[11px] font-medium text-[#788596]">{m(locale, "source")}</span>
-                        <span className="text-xs font-semibold text-[#172B45] truncate">{item.publisher}</span>
+                        <span className="text-[11px] font-medium text-[#777477]">{m(locale, "source")}</span>
+                        <span className="text-xs font-semibold text-[#191719] truncate">{item.publisher}</span>
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[11px] font-medium text-[#788596]">{m(locale, "time")}</span>
-                        <span className="text-xs font-mono text-[#263445]">{new Date(item.published_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                        <span className="text-[11px] font-medium text-[#777477]">{m(locale, "time")}</span>
+                        <span className="text-xs font-mono text-[#191719]">{new Date(item.published_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                       </div>
                       <div className="flex items-center gap-1.5 pt-0.5">
-                         <Globe className="w-3 h-3 text-[#35B83A]" />
-                         <span className="text-[11px] font-semibold text-[#248F29]">{m(locale, "verifiedFeed")}</span>
+                         <Globe className="w-3 h-3 text-[#F36B0B]" />
+                         <span className="text-[11px] font-semibold text-[#D95800]">{m(locale, "verifiedFeed")}</span>
                       </div>
                     </div>
                   </div>
                   <div className="flex-grow space-y-2.5">
                     <div className="flex flex-wrap gap-1.5">
                       {(item.category || ['Market Update']).slice(0, 3).map((cat) => (
-                        <span key={cat} className="rounded-md px-2 py-0.5 bg-[#F0F8F2] border border-[#DDE8DF] text-[10px] font-semibold text-[#64748B]">
+                        <span key={cat} className="rounded-md px-2 py-0.5 bg-[#F8F4EF] border border-[#E7E3E0] text-[10px] font-semibold text-[#64748B]">
                           {cat.replace('_', ' ')}
                         </span>
                       ))}
                     </div>
-                    <h2 className="text-base font-semibold text-[#172B45] leading-snug group-hover:text-[#248F29] transition-colors line-clamp-2">{item.title}</h2>
-                    <p className="text-xs text-[#788596] line-clamp-2 leading-relaxed">{item.description}</p>
+                    <h2 className="text-base font-semibold text-[#191719] leading-snug group-hover:text-[#D95800] transition-colors line-clamp-2">{item.title}</h2>
+                    <p className="text-xs text-[#777477] line-clamp-2 leading-relaxed">{item.description}</p>
                     <div className="flex items-center justify-end pt-3 border-t border-[#E7EFE8]">
-                      <Link href={`/client/news/${item.uuid}`} className="h-9 rounded-lg text-xs font-semibold bg-[#35B83A] text-white px-4 hover:bg-[#2CA331] transition-colors inline-flex items-center gap-1.5">
+                      <Link href={`/client/news/${item.uuid}`} className="h-9 rounded-lg text-xs font-semibold bg-[#F36B0B] text-white px-4 hover:bg-[#D95800] transition-colors inline-flex items-center gap-1.5">
                         <span>{m(locale, "analyzeReport")}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>

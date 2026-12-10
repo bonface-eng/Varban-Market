@@ -64,24 +64,24 @@ export function DataTable<TData extends RowData>({
         <div className="flex items-center justify-between gap-4">
           {filterColumn && (
             <div className="relative max-w-sm w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#788596]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#777477]" />
               <Input
                 placeholder={filterPlaceholder}
                 value={(table.getColumn(filterColumn)?.getFilterValue() as string) ?? ""}
                 onChange={(event) =>
                   table.getColumn(filterColumn)?.setFilterValue(event.target.value)
                 }
-                className="pl-9 bg-white border-[#DDE8DF] text-xs h-10 rounded-lg focus-visible:ring-2 focus-visible:ring-[#35B83A]/20 focus-visible:border-[#35B83A]"
+                className="pl-9 bg-white border-[#E7E3E0] text-xs h-10 rounded-lg focus-visible:ring-2 focus-visible:ring-[#F36B0B]/20 focus-visible:border-[#F36B0B]"
               />
             </div>
           )}
-          
+
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="sm" className="ml-auto h-10 rounded-lg border-[#DDE8DF] text-xs font-medium gap-2" />}>
+            <DropdownMenuTrigger render={<Button variant="outline" size="sm" className="ml-auto h-10 rounded-lg border-[#E7E3E0] text-xs font-medium gap-2" />}>
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Columns
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="rounded-xl border-[#DDE8DF] shadow-lg">
+            <DropdownMenuContent align="end" className="rounded-xl border-[#E7E3E0] shadow-lg">
               {table
                 .getAllColumns()
                 .filter((column) => column.getCanHide())
@@ -102,13 +102,13 @@ export function DataTable<TData extends RowData>({
         </div>
       )}
 
-      <div className="overflow-x-auto overflow-y-hidden rounded-xl border border-[#DDE8DF] bg-white">
+      <div className="overflow-x-auto overflow-y-hidden rounded-xl border border-[#E7E3E0] bg-white">
         <Table>
           <TableHeader className="bg-[#F7FBF8]">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="hover:bg-transparent border-b-[#DDE8DF]">
+              <TableRow key={headerGroup.id} className="hover:bg-transparent border-b-[#E7E3E0]">
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="h-11 px-4 text-[11px] font-semibold text-[#788596]">
+                  <TableHead key={header.id} className="h-11 px-4 text-[11px] font-semibold text-[#777477]">
                     {header.isPlaceholder ? null : (
                       <table.FlexRender header={header} />
                     )}
@@ -126,7 +126,7 @@ export function DataTable<TData extends RowData>({
                   className="hover:bg-[#F7FBF8] transition-colors border-b-[#E7EFE8] last:border-0"
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="px-4 py-3.5 text-xs font-medium text-[#263445]">
+                    <TableCell key={cell.id} className="px-4 py-3.5 text-xs font-medium text-[#191719]">
                       <table.FlexRender cell={cell} />
                     </TableCell>
                   ))}
@@ -134,7 +134,7 @@ export function DataTable<TData extends RowData>({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-32 text-center text-xs font-medium text-[#788596]">
+                <TableCell colSpan={columns.length} className="h-32 text-center text-xs font-medium text-[#777477]">
                   No records available yet.
                 </TableCell>
               </TableRow>
@@ -144,7 +144,7 @@ export function DataTable<TData extends RowData>({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 py-2">
-        <div className="flex-1 text-xs text-[#788596]">
+        <div className="flex-1 text-xs text-[#777477]">
           {table.getFilteredSelectedRowModel().rows.length} of{" "}
           {table.getFilteredRowModel().rows.length} row(s) selected
         </div>
@@ -152,19 +152,19 @@ export function DataTable<TData extends RowData>({
           <Button
             variant="outline"
             size="sm"
-            className="h-8 w-8 p-0 rounded-lg border-[#DDE8DF]"
+            className="h-8 w-8 p-0 rounded-lg border-[#E7E3E0]"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <div className="text-xs font-medium text-[#263445] px-2">
+          <div className="text-xs font-medium text-[#191719] px-2">
             Page {table.store.state.pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())}
           </div>
           <Button
             variant="outline"
             size="sm"
-            className="h-8 w-8 p-0 rounded-lg border-[#DDE8DF]"
+            className="h-8 w-8 p-0 rounded-lg border-[#E7E3E0]"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >

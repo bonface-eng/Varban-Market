@@ -83,52 +83,52 @@ function VerifyEmailContent() {
   };
 
   if (loading) {
-    return <main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F0F8F2]"><Loader2 className="h-7 w-7 animate-spin text-[#35B83A]" /></main>;
+    return <main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F8F4EF]"><Loader2 className="h-7 w-7 animate-spin text-[#F36B0B]" /></main>;
   }
 
   return (
-    <main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F0F8F2] px-4 py-12">
-      <section className="w-full max-w-lg rounded-2xl border border-[#DDE8DF] bg-white p-7 shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:p-9">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F7E8]">
-          <MailCheck className="h-7 w-7 text-[#35B83A]" />
+    <main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F8F4EF] px-4 py-12">
+      <section className="w-full max-w-lg rounded-2xl border border-[#E7E3E0] bg-white p-7 shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:p-9">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F4EF]">
+          <MailCheck className="h-7 w-7 text-[#F36B0B]" />
         </div>
         <div className="mt-5 space-y-2 text-center">
-          <p className="text-xs font-semibold text-[#248F29]">Varban Markets account security</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#172B45]">Verify your email address</h1>
-          <p className="text-sm leading-relaxed text-[#788596]">
-          {(user?.email || pendingEmail) ? <>A verification link has been sent to <strong className="text-[#172B45]">{user?.email || pendingEmail}</strong>. Open that email and select <strong className="text-[#172B45]">Verify Email Address</strong> before signing in to the authenticated trading platform.</> : "Sign in to your account to request a verification email and continue."}
+          <p className="text-xs font-semibold text-[#D95800]">Skydale Global Market account security</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[#191719]">Verify your email address</h1>
+          <p className="text-sm leading-relaxed text-[#777477]">
+          {(user?.email || pendingEmail) ? <>A verification link has been sent to <strong className="text-[#191719]">{user?.email || pendingEmail}</strong>. Open that email and select <strong className="text-[#191719]">Verify Email Address</strong> before signing in to the authenticated trading platform.</> : "Sign in to your account to request a verification email and continue."}
           </p>
           {(user?.email || pendingEmail) && (
-            <p role="status" className="mt-3 rounded-xl border border-[#B9E5BC] bg-[#E7F7E8]/60 px-4 py-3 text-xs leading-relaxed text-[#263445]">
+            <p role="status" className="mt-3 rounded-xl border border-[#B9E5BC] bg-[#F8F4EF]/60 px-4 py-3 text-xs leading-relaxed text-[#191719]">
               Check your inbox and spam folder. If the message has not arrived, use Resend verification email below.
             </p>
           )}
         </div>
 
         {error ? <div role="alert" className="mt-5 flex gap-2 rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] p-3.5 text-xs text-[#DC2626]"><AlertCircle className="h-4 w-4 shrink-0" />{error}</div> : null}
-        {notice ? <div role="status" className="mt-5 flex gap-2 rounded-xl border border-[#B9E5BC] bg-[#E7F7E8] p-3.5 text-xs text-[#248F29]"><CheckCircle2 className="h-4 w-4 shrink-0 text-[#35B83A]" />{notice}</div> : null}
+        {notice ? <div role="status" className="mt-5 flex gap-2 rounded-xl border border-[#B9E5BC] bg-[#F8F4EF] p-3.5 text-xs text-[#D95800]"><CheckCircle2 className="h-4 w-4 shrink-0 text-[#F36B0B]" />{notice}</div> : null}
 
         {user || pendingEmail ? (
           <div className="mt-6 space-y-3">
-            <button onClick={resend} disabled={sending || cooldown > 0} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#DDE8DF] bg-white px-4 text-xs font-semibold text-[#172B45] hover:border-[#35B83A] hover:bg-[#F7FBF8] disabled:cursor-not-allowed disabled:opacity-50">
+            <button onClick={resend} disabled={sending || cooldown > 0} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#E7E3E0] bg-white px-4 text-xs font-semibold text-[#191719] hover:border-[#F36B0B] hover:bg-[#F7FBF8] disabled:cursor-not-allowed disabled:opacity-50">
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
               {cooldown > 0 ? "Resend available in " + cooldown + "s" : "Resend verification email"}
             </button>
-            <button onClick={refreshVerification} disabled={checking} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white hover:bg-[#2CA331] disabled:opacity-50">
+            <button onClick={refreshVerification} disabled={checking} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#F36B0B] px-4 text-xs font-semibold text-white hover:bg-[#D95800] disabled:opacity-50">
               {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
               I have verified my email
             </button>
           </div>
         ) : (
-          <Link href="/login" className="mt-6 flex min-h-11 items-center justify-center rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white hover:bg-[#2CA331]">Go to sign in</Link>
+          <Link href="/login" className="mt-6 flex min-h-11 items-center justify-center rounded-lg bg-[#F36B0B] px-4 text-xs font-semibold text-white hover:bg-[#D95800]">Go to sign in</Link>
         )}
 
-        <p className="mt-6 text-center text-xs text-[#788596]">Need assistance? <a href="mailto:support@varbanmarkets.com" className="font-semibold text-[#248F29] hover:underline">Contact support</a></p>
+        <p className="mt-6 text-center text-xs text-[#777477]">Need assistance? <a href="mailto:support@varbanmarkets.com" className="font-semibold text-[#D95800] hover:underline">Contact support</a></p>
       </section>
     </main>
   );
 }
 
 export default function VerifyEmailPage() {
-  return <Suspense fallback={<main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F0F8F2]"><Loader2 className="h-7 w-7 animate-spin text-[#35B83A]" /></main>}><VerifyEmailContent /></Suspense>;
+  return <Suspense fallback={<main className="flex min-h-[calc(100dvh-5rem)] items-center justify-center bg-[#F8F4EF]"><Loader2 className="h-7 w-7 animate-spin text-[#F36B0B]" /></main>}><VerifyEmailContent /></Suspense>;
 }

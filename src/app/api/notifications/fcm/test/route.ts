@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     }
 
     const now = Date.now();
-    const title = "Varban Markets · Push Active";
+    const title = "Skydale Global Market · Push Active";
     const body = "Firebase Cloud Messaging is verified and ready for live price alerts.";
     const link = "/client/alerts";
 

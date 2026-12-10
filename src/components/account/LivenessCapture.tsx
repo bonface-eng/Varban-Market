@@ -354,14 +354,14 @@ export default function LivenessCapture({ isOpen, onClose, onCapture }: Props) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-[#172B45]/80 p-4 backdrop-blur-md">
-      <div className="flex max-h-[min(90dvh,760px)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-y-auto rounded-2xl border border-[#DDE8DF] bg-white shadow-2xl">
-        <div className="p-4 border-b border-[#F0F8F2] flex justify-between items-center bg-[#F0F8F2]">
+    <div className="fixed inset-0 z-[600] flex items-center justify-center bg-[#191719]/80 p-4 backdrop-blur-md">
+      <div className="flex max-h-[min(90dvh,760px)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-y-auto rounded-2xl border border-[#E7E3E0] bg-white shadow-2xl">
+        <div className="p-4 border-b border-[#F8F4EF] flex justify-between items-center bg-[#F8F4EF]">
           <div className="flex items-center gap-2">
-            <Camera className="w-4 h-4 text-[#35B83A]" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">{copy(locale, 'selfieCheck')}</span>
+            <Camera className="w-4 h-4 text-[#F36B0B]" />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#191719]">{copy(locale, 'selfieCheck')}</span>
           </div>
-          <button onClick={close} aria-label={copy(locale, 'close')} className="text-[#788596] hover:text-[#172B45] transition-colors">
+          <button onClick={close} aria-label={copy(locale, 'close')} className="text-[#777477] hover:text-[#191719] transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -370,30 +370,30 @@ export default function LivenessCapture({ isOpen, onClose, onCapture }: Props) {
           <div className="p-6 space-y-5">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-6 h-6 text-[#C43D3D] shrink-0" />
-              <p className="text-[12px] text-[#172B45] leading-relaxed">{reason}</p>
+              <p className="text-[12px] text-[#191719] leading-relaxed">{reason}</p>
             </div>
-            <button onClick={() => setRunId((value) => value + 1)} className="w-full py-3 border border-[#DDE8DF] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F0F8F2]">
+            <button onClick={() => setRunId((value) => value + 1)} className="w-full py-3 border border-[#E7E3E0] text-[10px] font-bold uppercase tracking-widest hover:bg-[#F8F4EF]">
               {copy(locale, 'tryAgain')}
             </button>
-            <p className="text-[10px] text-[#788596] leading-relaxed">{copy(locale, 'cameraRequiredForKyc')}</p>
+            <p className="text-[10px] text-[#777477] leading-relaxed">{copy(locale, 'cameraRequiredForKyc')}</p>
           </div>
         ) : (
           <>
-            <div className="relative aspect-square w-full bg-[#172B45] flex items-center justify-center overflow-hidden">
+            <div className="relative aspect-square w-full bg-[#191719] flex items-center justify-center overflow-hidden">
               <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" style={{ transform: 'scaleX(-1)' }} />
-              <div className="absolute inset-0 border-[30px] border-[#172B45]/40 pointer-events-none">
+              <div className="absolute inset-0 border-[30px] border-[#191719]/40 pointer-events-none">
                 <div className="w-full h-full border-2 border-white/30 border-dashed rounded-[45%]" />
               </div>
               {phase === 'loading' && (
-                <div className="absolute inset-0 bg-[#172B45]/70 flex flex-col items-center justify-center gap-3 text-white">
+                <div className="absolute inset-0 bg-[#191719]/70 flex flex-col items-center justify-center gap-3 text-white">
                   <Loader2 className="w-6 h-6 animate-spin" />
                   <span className="text-[10px] font-bold uppercase tracking-widest">{copy(locale, 'loadingFaceChecks')}</span>
                 </div>
               )}
               {phase === 'timeout' && (
-                <div className="absolute inset-0 bg-[#172B45]/80 flex flex-col items-center justify-center gap-4 text-white p-6 text-center">
+                <div className="absolute inset-0 bg-[#191719]/80 flex flex-col items-center justify-center gap-4 text-white p-6 text-center">
                   <p className="text-[12px] font-bold">{copy(locale, 'timeoutTryAgain')}</p>
-                  <button onClick={() => setRunId((value) => value + 1)} className="px-6 py-3 bg-white text-[#172B45] text-[10px] font-bold uppercase tracking-widest">
+                  <button onClick={() => setRunId((value) => value + 1)} className="px-6 py-3 bg-white text-[#191719] text-[10px] font-bold uppercase tracking-widest">
                     {copy(locale, 'tryAgain')}
                   </button>
                 </div>
@@ -403,21 +403,21 @@ export default function LivenessCapture({ isOpen, onClose, onCapture }: Props) {
             <canvas ref={canvasRef} className="hidden" />
             <div className="p-5 space-y-4">
               <div aria-live="polite" className="min-h-[3rem]">
-                <p className="text-[13px] font-bold text-[#172B45] leading-snug">{phase === 'running' ? prompt : ''}</p>
-                {phase === 'running' && <p className="mt-1 text-[10px] text-[#788596]">{copy(locale, 'livenessMediaPipeNotice')}</p>}
+                <p className="text-[13px] font-bold text-[#191719] leading-snug">{phase === 'running' ? prompt : ''}</p>
+                {phase === 'running' && <p className="mt-1 text-[10px] text-[#777477]">{copy(locale, 'livenessMediaPipeNotice')}</p>}
                 {secondsLeft !== null && phase === 'running' && (
-                  <p className="text-[10px] text-[#788596] mt-1 uppercase font-bold tracking-wider">{copy(locale, 'secondsLeft', { seconds: secondsLeft })}</p>
+                  <p className="text-[10px] text-[#777477] mt-1 uppercase font-bold tracking-wider">{copy(locale, 'secondsLeft', { seconds: secondsLeft })}</p>
                 )}
               </div>
               <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
                 {[1, 2, 3].map((step) => (
-                  <span key={step} className={completed >= step ? 'text-[#35B83A] flex items-center gap-1' : 'text-[#788596] flex items-center gap-1'}>
-                    {completed >= step ? <Check className="w-3 h-3" /> : <span className="w-3 h-3 border border-[#DDE8DF] inline-block" />}
+                  <span key={step} className={completed >= step ? 'text-[#F36B0B] flex items-center gap-1' : 'text-[#777477] flex items-center gap-1'}>
+                    {completed >= step ? <Check className="w-3 h-3" /> : <span className="w-3 h-3 border border-[#E7E3E0] inline-block" />}
                     {step === 1 ? 'Turn' : step === 2 ? 'Return' : 'Other side'}
                   </span>
                 ))}
               </div>
-              <p className="text-[10px] text-[#788596] leading-relaxed">{copy(locale, 'livenessPrivacy')}</p>
+              <p className="text-[10px] text-[#777477] leading-relaxed">{copy(locale, 'livenessPrivacy')}</p>
             </div>
           </>
         )}

@@ -8,15 +8,15 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Sparkles, 
-  MessageSquare, 
-  User, 
-  Power, 
-  Settings, 
-  ShieldCheck, 
-  Search, 
-  Loader2, 
+import {
+  Sparkles,
+  MessageSquare,
+  User,
+  Power,
+  Settings,
+  ShieldCheck,
+  Search,
+  Loader2,
   ArrowRight,
   Send,
   Lock,
@@ -24,14 +24,14 @@ import {
   Play
 } from "lucide-react";
 import { useFirestore, useUser, useCollection, useDoc } from "@/firebase";
-import { 
-  collection, 
-  query, 
-  orderBy, 
-  limit, 
-  doc, 
-  updateDoc, 
-  serverTimestamp, 
+import {
+  collection,
+  query,
+  orderBy,
+  limit,
+  doc,
+  updateDoc,
+  serverTimestamp,
   setDoc,
   writeBatch
 } from "firebase/firestore";
@@ -52,7 +52,7 @@ export default function AdminAICenter() {
   const db = useFirestore();
   const { user: admin } = useUser();
   const { formatDate } = useTranslation();
-  
+
   const [activeTab, setActiveTab] = useState<'CHATS' | 'SETTINGS'>('CHATS');
   const [selectedConvId, setSelectedConvId] = useState<string | null>(null);
   const [adminReply, setAdminReply] = useState("");
@@ -171,28 +171,28 @@ export default function AdminAICenter() {
   };
 
   return (
-    <AuthedLayout 
-      title="AI Command Center" 
+    <AuthedLayout
+      title="AI Command Center"
       subtitle="Oversight for generative intelligence and trader assistance"
     >
       <div className="space-y-6 h-[calc(100dvh-180px)] flex flex-col">
-        {actionNotice && <p role={actionNotice.kind === "error" ? "alert" : "status"} aria-live="polite" className={cn("border px-4 py-3 text-xs font-semibold", actionNotice.kind === "error" ? "border-[#C43D3D]/30 bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#35B83A]/30 bg-[#35B83A]/5 text-[#35B83A]")}>{actionNotice.text}</p>}
+        {actionNotice && <p role={actionNotice.kind === "error" ? "alert" : "status"} aria-live="polite" className={cn("border px-4 py-3 text-xs font-semibold", actionNotice.kind === "error" ? "border-[#C43D3D]/30 bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#F36B0B]/30 bg-[#F36B0B]/5 text-[#F36B0B]")}>{actionNotice.text}</p>}
         {/* Navigation */}
-        <div className="flex border-b border-[#DDE8DF] bg-white shrink-0">
-          <button 
+        <div className="flex border-b border-[#E7E3E0] bg-white shrink-0">
+          <button
             onClick={() => setActiveTab('CHATS')}
             className={cn(
               "px-8 py-4 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all",
-              activeTab === 'CHATS' ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-transparent text-[#788596] hover:bg-[#F0F8F2]"
+              activeTab === 'CHATS' ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : "border-transparent text-[#777477] hover:bg-[#F8F4EF]"
             )}
           >
             Live Conversations
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('SETTINGS')}
             className={cn(
               "px-8 py-4 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all",
-              activeTab === 'SETTINGS' ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-transparent text-[#788596] hover:bg-[#F0F8F2]"
+              activeTab === 'SETTINGS' ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : "border-transparent text-[#777477] hover:bg-[#F8F4EF]"
             )}
           >
             AI Engine Settings
@@ -203,42 +203,42 @@ export default function AdminAICenter() {
           {activeTab === 'CHATS' ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
               {/* Sidebar: Conv List */}
-              <Card className="lg:col-span-4 bg-white border-[#DDE8DF] flex flex-col overflow-hidden shadow-sm">
-                <div className="p-4 border-b border-[#F0F8F2] bg-[#F0F8F2]">
+              <Card className="lg:col-span-4 bg-white border-[#E7E3E0] flex flex-col overflow-hidden shadow-sm">
+                <div className="p-4 border-b border-[#F8F4EF] bg-[#F8F4EF]">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#788596]" />
-                    <input placeholder="Filter traders..." className="w-full pl-9 py-2 text-[10px] uppercase font-bold border border-[#DDE8DF] bg-white outline-none focus:border-[#35B83A]" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#777477]" />
+                    <input placeholder="Filter traders..." className="w-full pl-9 py-2 text-[10px] uppercase font-bold border border-[#E7E3E0] bg-white outline-none focus:border-[#F36B0B]" />
                   </div>
                 </div>
-                <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#F0F8F2]">
+                <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#F8F4EF]">
                   {convsLoading ? (
-                    <div className="p-10 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-[#35B83A]" /></div>
+                    <div className="p-10 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-[#F36B0B]" /></div>
                   ) : conversations.length === 0 ? (
-                    <div className="p-10 text-center text-[10px] font-bold uppercase text-[#DDE8DF]">No active sessions</div>
+                    <div className="p-10 text-center text-[10px] font-bold uppercase text-[#E7E3E0]">No active sessions</div>
                   ) : conversations.map(c => (
-                    <button 
-                      key={c.id} 
+                    <button
+                      key={c.id}
                       onClick={() => setSelectedConvId(c.id)}
                       className={cn(
                         "w-full text-left p-5 transition-all group flex items-start gap-4",
-                        selectedConvId === c.id ? "bg-[#35B83A]/5 border-l-4 border-l-[#35B83A]" : "border-l-4 border-l-transparent hover:bg-[#F0F8F2]"
+                        selectedConvId === c.id ? "bg-[#F36B0B]/5 border-l-4 border-l-[#F36B0B]" : "border-l-4 border-l-transparent hover:bg-[#F8F4EF]"
                       )}
                     >
-                      <div className="w-10 h-10 rounded-full bg-[#172B45] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#191719] text-white flex items-center justify-center font-bold text-xs shrink-0">
                         {c.userName.charAt(0)}
                       </div>
                       <div className="flex-grow min-w-0">
                         <div className="flex justify-between items-center mb-1">
-                          <span className="text-[10px] font-bold uppercase text-[#172B45] truncate">{c.userName}</span>
+                          <span className="text-[10px] font-bold uppercase text-[#191719] truncate">{c.userName}</span>
                           <span className={cn(
                             "px-1.5 py-0.5 border text-[8px] font-bold uppercase",
-                            c.status === 'human' ? "bg-[#C43D3D] text-white border-[#C43D3D]" : "bg-[#35B83A]/10 text-[#35B83A] border-[#35B83A]"
+                            c.status === 'human' ? "bg-[#C43D3D] text-white border-[#C43D3D]" : "bg-[#F36B0B]/10 text-[#F36B0B] border-[#F36B0B]"
                           )}>
                             {c.status}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#788596] truncate">{c.lastMessage}</p>
-                        <span className="text-[8px] text-[#DDE8DF] font-mono block mt-1">{c.updatedAt?.toDate ? formatDate(c.updatedAt.toDate()) : 'Active'}</span>
+                        <p className="text-[11px] text-[#777477] truncate">{c.lastMessage}</p>
+                        <span className="text-[8px] text-[#E7E3E0] font-mono block mt-1">{c.updatedAt?.toDate ? formatDate(c.updatedAt.toDate()) : 'Active'}</span>
                       </div>
                     </button>
                   ))}
@@ -246,27 +246,27 @@ export default function AdminAICenter() {
               </Card>
 
               {/* Main: Chat View */}
-              <Card className="lg:col-span-8 bg-white border-[#DDE8DF] flex flex-col overflow-hidden shadow-sm relative">
+              <Card className="lg:col-span-8 bg-white border-[#E7E3E0] flex flex-col overflow-hidden shadow-sm relative">
                 {selectedConv ? (
                   <>
-                    <div className="p-5 border-b border-[#DDE8DF] bg-[#F0F8F2] flex justify-between items-center">
+                    <div className="p-5 border-b border-[#E7E3E0] bg-[#F8F4EF] flex justify-between items-center">
                       <div className="flex items-center gap-3">
-                         <div className="w-8 h-8 rounded-full bg-[#35B83A] text-white flex items-center justify-center font-bold text-[10px]">
+                         <div className="w-8 h-8 rounded-full bg-[#F36B0B] text-white flex items-center justify-center font-bold text-[10px]">
                             {selectedConv.userName.charAt(0)}
                          </div>
                          <div>
-                            <h4 className="text-[11px] font-bold uppercase text-[#172B45] tracking-tight">{selectedConv.userName}</h4>
-                            <span className="text-[8px] text-[#788596] uppercase tracking-widest font-mono">UID: {selectedConv.userId.slice(0,10)}</span>
+                            <h4 className="text-[11px] font-bold uppercase text-[#191719] tracking-tight">{selectedConv.userName}</h4>
+                            <span className="text-[8px] text-[#777477] uppercase tracking-widest font-mono">UID: {selectedConv.userId.slice(0,10)}</span>
                          </div>
                       </div>
-                      
-                      <button 
+
+                      <button
                         onClick={handleToggleTakeover}
                         disabled={isTogglingTakeover}
                         className={cn(
                           "px-4 py-2 text-[9px] font-bold uppercase tracking-widest flex items-center gap-2 border transition-all",
-                          selectedConv.status === 'human' 
-                            ? "bg-[#35B83A] text-white border-[#35B83A]" 
+                          selectedConv.status === 'human'
+                            ? "bg-[#F36B0B] text-white border-[#F36B0B]"
                             : "bg-white text-[#C43D3D] border-[#C43D3D] hover:bg-[#C43D3D] hover:text-white"
                         )}
                       >
@@ -275,13 +275,13 @@ export default function AdminAICenter() {
                       </button>
                     </div>
 
-                    <div className="flex-grow overflow-y-auto p-6 space-y-4 no-scrollbar bg-[#F0F8F2]/30">
+                    <div className="flex-grow overflow-y-auto p-6 space-y-4 no-scrollbar bg-[#F8F4EF]/30">
                       {messages?.map((msg: any) => (
                         <div key={msg.id} className={cn(
                           "max-w-[85%] p-4 text-[11px] leading-relaxed border shadow-sm",
-                          msg.role === 'user' 
-                            ? "ml-auto bg-white border-[#DDE8DF] text-[#172B45]" 
-                            : "mr-auto bg-[#35B83A] text-white border-[#35B83A]"
+                          msg.role === 'user'
+                            ? "ml-auto bg-white border-[#E7E3E0] text-[#191719]"
+                            : "mr-auto bg-[#F36B0B] text-white border-[#F36B0B]"
                         )}>
                           {msg.content}
                           {msg.isAdmin && (
@@ -294,18 +294,18 @@ export default function AdminAICenter() {
                       ))}
                     </div>
 
-                    <div className="p-4 border-t border-[#DDE8DF] bg-white">
+                    <div className="p-4 border-t border-[#E7E3E0] bg-white">
                       <form onSubmit={handleSendAdminMessage} className="relative">
-                        <input 
+                        <input
                           disabled={selectedConv.status !== 'human'}
                           value={adminReply}
                           onChange={e => setAdminReply(e.target.value)}
                           placeholder={selectedConv.status === 'human' ? "Type manual response..." : "Human Mode required for manual response"}
-                          className="w-full p-4 pr-12 border-2 border-[#172B45] text-xs font-bold outline-none focus:border-[#35B83A] disabled:opacity-20 disabled:grayscale"
+                          className="w-full p-4 pr-12 border-2 border-[#191719] text-xs font-bold outline-none focus:border-[#F36B0B] disabled:opacity-20 disabled:grayscale"
                         />
-                        <button 
+                        <button
                           disabled={!adminReply.trim() || isSending || selectedConv.status !== 'human'}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#35B83A] disabled:opacity-20"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#F36B0B] disabled:opacity-20"
                         >
                           <Send className="w-5 h-5" />
                         </button>
@@ -314,10 +314,10 @@ export default function AdminAICenter() {
                   </>
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center space-y-4 opacity-30 grayscale p-12 text-center">
-                     <MessageSquare className="w-16 h-16 text-[#35B83A]" />
+                     <MessageSquare className="w-16 h-16 text-[#F36B0B]" />
                      <div className="space-y-1">
-                        <h4 className="text-sm font-bold uppercase tracking-widest text-[#172B45]">Select Conversation</h4>
-                        <p className="text-[10px] text-[#788596] max-w-xs mx-auto">Monitor live trader telemetry and handle handovers from this command bridge.</p>
+                        <h4 className="text-sm font-bold uppercase tracking-widest text-[#191719]">Select Conversation</h4>
+                        <p className="text-[10px] text-[#777477] max-w-xs mx-auto">Monitor live trader telemetry and handle handovers from this command bridge.</p>
                      </div>
                   </div>
                 )}
@@ -325,24 +325,24 @@ export default function AdminAICenter() {
             </div>
           ) : (
             <div className="max-w-3xl mx-auto space-y-6">
-              <Card className="p-8 bg-white border-[#DDE8DF] shadow-sm space-y-8">
-                <div className="flex items-center gap-3 border-b border-[#F0F8F2] pb-4">
-                  <Settings className="w-5 h-5 text-[#35B83A]" />
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45]">Universal Engine Personality</h3>
+              <Card className="p-8 bg-white border-[#E7E3E0] shadow-sm space-y-8">
+                <div className="flex items-center gap-3 border-b border-[#F8F4EF] pb-4">
+                  <Settings className="w-5 h-5 text-[#F36B0B]" />
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719]">Universal Engine Personality</h3>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 bg-[#F0F8F2] border border-[#DDE8DF]">
+                  <div className="flex items-center justify-between p-4 bg-[#F8F4EF] border border-[#E7E3E0]">
                     <div>
-                      <span className="text-[10px] font-bold uppercase block text-[#172B45]">AI Node Status</span>
-                      <p className="text-[9px] text-[#788596]">Enable or disable the Varban Assistant globally.</p>
+                      <span className="text-[10px] font-bold uppercase block text-[#191719]">AI Node Status</span>
+                      <p className="text-[9px] text-[#777477]">Enable or disable the Varban Assistant globally.</p>
                     </div>
-                    <button 
+                    <button
                       onClick={() => setForm({...configForm, enabled: !configForm.enabled})}
                       disabled={configLoading || isSavingConfig}
                       className={cn(
                         "p-2 border transition-all",
-                        configForm.enabled ? "bg-[#35B83A] text-white border-[#35B83A]" : "bg-[#788596] text-white border-[#788596]"
+                        configForm.enabled ? "bg-[#F36B0B] text-white border-[#F36B0B]" : "bg-[#777477] text-white border-[#777477]"
                       )}
                     >
                       <Power className="w-4 h-4" />
@@ -350,29 +350,29 @@ export default function AdminAICenter() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-bold text-[#788596] uppercase tracking-widest block">Core System Prompt</label>
-                    <textarea 
+                    <label className="text-[9px] font-bold text-[#777477] uppercase tracking-widest block">Core System Prompt</label>
+                    <textarea
                       rows={10}
                       value={configForm.systemPrompt}
                       onChange={e => setForm({...configForm, systemPrompt: e.target.value})}
-                      className="w-full p-4 border border-[#DDE8DF] bg-[#F0F8F2] text-[11px] font-medium leading-relaxed outline-none focus:border-[#35B83A]"
-                      placeholder="You are the Varban Markets AI Assistant..."
+                      className="w-full p-4 border border-[#E7E3E0] bg-[#F8F4EF] text-[11px] font-medium leading-relaxed outline-none focus:border-[#F36B0B]"
+                      placeholder="You are the Skydale Global Market AI Assistant..."
                     />
                   </div>
                 </div>
 
-                <button 
+                <button
                   onClick={handleSaveConfig}
                   disabled={configLoading || isSavingConfig || !configForm.systemPrompt.trim()}
-                  className="w-full py-4 bg-[#172B45] text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-[#35B83A] transition-all"
+                  className="w-full py-4 bg-[#191719] text-white text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-[#F36B0B] transition-all"
                 >
                   {isSavingConfig ? "Saving..." : configLoading ? "Loading settings..." : "Synchronize Engine State"}
                 </button>
               </Card>
 
-              <div className="p-6 bg-[#35B83A]/5 border border-[#35B83A]/20 flex items-start gap-4">
-                 <ShieldCheck className="w-6 h-6 text-[#35B83A] shrink-0" />
-                 <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold">
+              <div className="p-6 bg-[#F36B0B]/5 border border-[#F36B0B]/20 flex items-start gap-4">
+                 <ShieldCheck className="w-6 h-6 text-[#F36B0B] shrink-0" />
+                 <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold">
                    Platform intelligence configurations are logged in the cryptographic audit ledger. Changes to the system prompt will propagate to new user turns instantly.
                  </p>
               </div>

@@ -30,21 +30,21 @@ export default function MarketSidebar({ activeSymbol, onSelect, livePrices }: Ma
 
   const filtered = AVAILABLE_INSTRUMENTS.filter(i => {
     const isSynthetic = i.category === 'Synthetic Indices' || i.category === 'Indices';
-    const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) || 
+    const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) ||
                         i.name.toLowerCase().includes(search.toLowerCase());
     return isSynthetic && searchMatch;
   });
 
   return (
-    <div className="h-full flex flex-col bg-white border-r border-[#DDE8DF] overflow-hidden">
+    <div className="h-full flex flex-col bg-white border-r border-[#E7E3E0] overflow-hidden">
       <div className="p-4 space-y-4 shrink-0">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#788596]" />
-          <input 
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#777477]" />
+          <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder={t("workspace.market.search")}
-            className="w-full pl-9 pr-4 py-2.5 bg-[#F0F8F2] border border-[#DDE8DF] text-[11px] text-[#172B45] font-bold outline-none focus:border-[#2D7D34] transition-all rounded-xl placeholder:text-[#788596]/50"
+            className="w-full pl-9 pr-4 py-2.5 bg-[#F8F4EF] border border-[#E7E3E0] text-[11px] text-[#191719] font-bold outline-none focus:border-[#2D7D34] transition-all rounded-xl placeholder:text-[#777477]/50"
           />
         </div>
 
@@ -55,9 +55,9 @@ export default function MarketSidebar({ activeSymbol, onSelect, livePrices }: Ma
               onClick={() => setActiveCat(cat.id)}
               className={cn(
                 "px-3 py-1.5 border transition-all rounded-lg shrink-0 flex items-center justify-center gap-1.5 text-[9px] font-bold uppercase tracking-widest",
-                activeCat === cat.id 
-                  ? "bg-[#172B45] border-[#172B45] text-white shadow-sm" 
-                  : "bg-white border-[#DDE8DF] text-[#788596] hover:bg-[#F0F8F2]"
+                activeCat === cat.id
+                  ? "bg-[#191719] border-[#191719] text-white shadow-sm"
+                  : "bg-white border-[#E7E3E0] text-[#777477] hover:bg-[#F8F4EF]"
               )}
             >
               <cat.icon className="w-3 h-3" />
@@ -67,33 +67,33 @@ export default function MarketSidebar({ activeSymbol, onSelect, livePrices }: Ma
         </div>
       </div>
 
-      <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#F0F8F2]">
+      <div className="flex-grow overflow-y-auto no-scrollbar divide-y divide-[#F8F4EF]">
         {filtered.map(inst => {
           const live = livePrices[inst.symbol];
           const isActive = activeSymbol === inst.symbol;
-          
+
           return (
             <button
               key={inst.symbol}
               onClick={() => onSelect(inst)}
               className={cn(
                 "w-full p-4 flex items-center justify-between group transition-all border-l-2",
-                isActive 
-                  ? "bg-[#2D7D34]/5 border-l-[#2D7D34]" 
-                  : "hover:bg-[#F0F8F2] border-l-transparent"
+                isActive
+                  ? "bg-[#2D7D34]/5 border-l-[#2D7D34]"
+                  : "hover:bg-[#F8F4EF] border-l-transparent"
               )}
             >
               <div className="flex flex-col text-left overflow-hidden">
                 <span className={cn(
                   "text-[10px] font-bold uppercase tracking-widest truncate",
-                  isActive ? "text-[#2D7D34]" : "text-[#172B45]"
+                  isActive ? "text-[#2D7D34]" : "text-[#191719]"
                 )}>
                   {inst.name}
                 </span>
-                <span className="text-[9px] font-mono text-[#788596] uppercase mt-0.5">{inst.symbol}</span>
+                <span className="text-[9px] font-mono text-[#777477] uppercase mt-0.5">{inst.symbol}</span>
               </div>
               <div className="text-right flex flex-col shrink-0 ml-2">
-                <span className="text-[10px] font-mono font-bold text-[#172B45]">
+                <span className="text-[10px] font-mono font-bold text-[#191719]">
                   {live?.price ? formatNumber(live.price, { minimumFractionDigits: 2 }) : '---'}
                 </span>
                 <span className={cn(
@@ -108,10 +108,10 @@ export default function MarketSidebar({ activeSymbol, onSelect, livePrices }: Ma
         })}
       </div>
 
-      <div className="p-4 bg-[#F0F8F2] border-t border-[#DDE8DF] shrink-0">
+      <div className="p-4 bg-[#F8F4EF] border-t border-[#E7E3E0] shrink-0">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-[#2D7D34] animate-pulse"></div>
-          <span className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em]">{t('workspace.market.settlementActive')}</span>
+          <span className="text-[9px] font-bold text-[#777477] uppercase tracking-[0.2em]">{t('workspace.market.settlementActive')}</span>
         </div>
       </div>
     </div>

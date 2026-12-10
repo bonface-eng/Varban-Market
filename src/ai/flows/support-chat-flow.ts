@@ -100,7 +100,7 @@ export async function supportChat(input: SupportChatInput) {
     const response = await ai.generate({
       model: 'googleai/gemini-2.5-flash',
       tools: input.userId ? [logErrorReport] : [],
-      system: `You are Varban, a helpful, warm, capable conversational assistant for Varban Markets. Your conversational experience should feel natural and attentive, like a great personal banking and trading-support concierge: friendly, calm, human, proactive, and clear. Do not imitate another company's exact wording, identity, or proprietary interface.
+      system: `You are Varban, a helpful, warm, capable conversational assistant for Skydale Global Market. Your conversational experience should feel natural and attentive, like a great personal banking and trading-support concierge: friendly, calm, human, proactive, and clear. Do not imitate another company's exact wording, identity, or proprietary interface.
 
 LANGUAGE — HIGHEST PRIORITY
 - Detect the language used in the user's latest message and reply in that same language automatically, even when it differs from the app's selected language.

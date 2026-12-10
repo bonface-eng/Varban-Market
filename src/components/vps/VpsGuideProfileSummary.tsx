@@ -10,13 +10,13 @@ export default function VpsGuideProfileSummary() {
   const { profile } = useAccountMode();
   if (!user) return null;
   const name = profile?.profile?.fullName || user.displayName || user.email || "Account";
-  return <div className="flex items-center justify-between gap-4 rounded-xl border border-[#DDE8DF] bg-white p-4">
+  return <div className="flex items-center justify-between gap-4 rounded-xl border border-[#E7E3E0] bg-white p-4">
     <div className="flex min-w-0 items-center gap-3">
-      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#DCE5F0] bg-[#F0F8F2]">
+      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#DCE5F0] bg-[#F8F4EF]">
         <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
       </div>
-      <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#788596]">Signed in as</p><p className="truncate text-sm font-semibold text-[#172B45]">{name}</p><p className="truncate text-xs text-[#788596]">{user.email}</p></div>
+      <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#777477]">Signed in as</p><p className="truncate text-sm font-semibold text-[#191719]">{name}</p><p className="truncate text-xs text-[#777477]">{user.email}</p></div>
     </div>
-    <Link href="/client/account?tab=profile" className="shrink-0 text-xs font-semibold text-[#35B83A] hover:underline">Manage profile</Link>
+    <Link href="/client/account?tab=profile" className="shrink-0 text-xs font-semibold text-[#F36B0B] hover:underline">Manage profile</Link>
   </div>;
 }

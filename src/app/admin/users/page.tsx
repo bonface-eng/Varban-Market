@@ -33,12 +33,12 @@ type UserProfile = {
 export default function UserManagement() {
   const { formatNumber } = useTranslation();
   const { user } = useUser();
-  
+
   const [data, setData] = React.useState<UserProfile[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [isProcessing, setIsProcessing] = React.useState<string | null>(null);
   const [pendingRole, setPendingRole] = React.useState<{ userId: string; currentRole: string } | null>(null);
-  
+
   const [dialog, setDialog] = React.useState<{ status: DialogStatus; title: string; message: string }>({
     status: null,
     title: '',
@@ -99,13 +99,13 @@ export default function UserManagement() {
       cell: info => (
         <div className="flex flex-col">
           <span className="font-bold">{info.getValue() || "Unnamed Entity"}</span>
-          <span className="text-[9px] text-[#788596] font-mono">{info.row.original.id.slice(0, 12).toUpperCase()}</span>
+          <span className="text-[9px] text-[#777477] font-mono">{info.row.original.id.slice(0, 12).toUpperCase()}</span>
         </div>
       ),
     }),
     columnHelper.accessor("email", {
       header: "Contact Domain",
-      cell: info => <span className="font-mono text-[#788596]">{info.getValue()}</span>,
+      cell: info => <span className="font-mono text-[#777477]">{info.getValue()}</span>,
     }),
     columnHelper.accessor("verification_status", {
       header: "KYC Status",
@@ -115,7 +115,7 @@ export default function UserManagement() {
           <div className="text-center">
             <span className={cn(
               "inline-flex rounded-full px-2.5 py-0.5 border text-[11px] font-semibold",
-              v === 'Verified' ? "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]" : "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]"
+              v === 'Verified' ? "border-[#F36B0B]/30 text-[#D95800] bg-[#F8F4EF]" : "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]"
             )}>
               {v || "Not Verified"}
             </span>
@@ -126,13 +126,13 @@ export default function UserManagement() {
     columnHelper.accessor("role", {
       header: "Authority",
       cell: info => (
-        <button 
+        <button
           onClick={() => handleToggleRole(info.row.original.id, info.getValue())}
           disabled={isProcessing === info.row.original.id}
           aria-label={`Change ${info.row.original.full_name || "client"} role from ${info.getValue()}`}
           className={cn(
             "px-3 py-1 rounded-lg border text-xs font-semibold transition-colors flex items-center gap-1.5 mx-auto",
-            info.getValue() === 'Admin' ? "bg-[#172B45] text-white border-[#172B45]" : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8] hover:text-[#172B45]"
+            info.getValue() === 'Admin' ? "bg-[#191719] text-white border-[#191719]" : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F7FBF8] hover:text-[#191719]"
           )}
         >
           <UserCog className="w-3.5 h-3.5" />
@@ -142,11 +142,11 @@ export default function UserManagement() {
     }),
     columnHelper.accessor("real_balance", {
       header: () => <div className="text-right">REAL Balance (USD)</div>,
-      cell: info => <div className="text-right font-mono font-bold text-[#172B45]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
+      cell: info => <div className="text-right font-mono font-bold text-[#191719]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
     }),
     columnHelper.accessor("demo_balance", {
       header: () => <div className="text-right">DEMO Balance (USD)</div>,
-      cell: info => <div className="text-right font-mono font-bold text-[#788596]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
+      cell: info => <div className="text-right font-mono font-bold text-[#777477]">${formatNumber(info.getValue() || 0, { minimumFractionDigits: 2 })}</div>,
     }),
     columnHelper.display({
       id: "actions",
@@ -154,7 +154,7 @@ export default function UserManagement() {
       cell: info => (
         <Link
           href="/admin/kyc-approvals"
-          className="text-xs font-semibold text-[#248F29] underline underline-offset-4 hover:text-[#172B45] transition-colors"
+          className="text-xs font-semibold text-[#D95800] underline underline-offset-4 hover:text-[#191719] transition-colors"
         >
           Review submission
         </Link>
@@ -175,25 +175,25 @@ export default function UserManagement() {
           onCancel={() => setPendingRole(null)}
           onConfirm={confirmRoleChange}
         />
-        <StatusDialog 
-          status={dialog.status} 
-          title={dialog.title} 
-          message={dialog.message} 
-          onClose={() => setDialog({ ...dialog, status: null })} 
+        <StatusDialog
+          status={dialog.status}
+          title={dialog.title}
+          message={dialog.message}
+          onClose={() => setDialog({ ...dialog, status: null })}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#DDE8DF] bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E7E3E0] bg-white px-4 py-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#172B45]">Client account balances</p>
-            <p className="text-[10px] text-[#788596]">REAL funds and DEMO practice funds are shown separately. DEMO balances are not withdrawable.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#191719]">Client account balances</p>
+            <p className="text-[10px] text-[#777477]">REAL funds and DEMO practice funds are shown separately. DEMO balances are not withdrawable.</p>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#788596]">{loading ? "Loading accounts…" : `${data.length} accounts loaded`}</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#777477]">{loading ? "Loading accounts…" : `${data.length} accounts loaded`}</span>
         </div>
-        <DataTable 
-          columns={columns as any} 
-          data={data} 
-          filterColumn="full_name" 
-          filterPlaceholder="Search entities..." 
+        <DataTable
+          columns={columns as any}
+          data={data}
+          filterColumn="full_name"
+          filterPlaceholder="Search entities..."
         />
       </div>
     </AuthedLayout>

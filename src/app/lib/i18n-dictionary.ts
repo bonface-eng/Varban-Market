@@ -1,5 +1,5 @@
 /**
- * @fileOverview Universal Institutional Dictionary Matrix for Varban Markets.
+ * @fileOverview Universal Institutional Dictionary Matrix for Skydale Global Market.
  * Covers 5 international languages: English, French, Spanish, Portuguese, and Simplified Chinese.
  */
 
@@ -110,13 +110,13 @@ export const DICTIONARY = {
           companyInfo: '{legalName} is registered in Seychelles and maintains regulatory infrastructure for international clients. Registered office: {registeredOffice}.',
           registrationLine: 'Registration number: {registrationNumber}.',
           regulatedLine: 'Regulated by {regulator}, licence number {licenseNumber}.',
-          authNotice: 'The entity above is duly authorized to operate under the Varban Markets brand and trademarks.',
+          authNotice: 'The entity above is duly authorized to operate under the Skydale Global Market brand and trademarks.',
           riskWarningFull: 'Risk Warning: Online derivatives and synthetic contracts are complex instruments and carry a significant risk of capital loss. Traders should evaluate their financial objectives and risk tolerance before initiating any market activity. Trading these instruments may result in the loss of your initial stake.',
-          liabilityNotice: 'Under no circumstances shall Varban Markets have any liability to any person or entity for any loss or damage in whole or part caused by, resulting from, or relating to any financial activity.',
+          liabilityNotice: 'Under no circumstances shall Skydale Global Market have any liability to any person or entity for any loss or damage in whole or part caused by, resulting from, or relating to any financial activity.',
           restrictedRegions: 'The entity above does not offer services to residents of certain jurisdictions including the USA, Canada, Iran, North Korea, and others.',
           noAdvice: 'The information on this website does not constitute investment advice or a recommendation or a solicitation to engage in any investment activity.',
-          copyrightNotice: 'The information on this website may only be copied with the express written permission of Varban Markets.',
-          pciNotice: 'Varban Markets complies with the Payment Card Industry Data Security Standard (PCI DSS) to ensure your security and privacy. We conduct regular vulnerability scans and penetration tests in accordance with the PCI DSS requirements for our business model.'
+          copyrightNotice: 'The information on this website may only be copied with the express written permission of Skydale Global Market.',
+          pciNotice: 'Skydale Global Market complies with the Payment Card Industry Data Security Standard (PCI DSS) to ensure your security and privacy. We conduct regular vulnerability scans and penetration tests in accordance with the PCI DSS requirements for our business model.'
         }
       },
       heroTitle: 'Trade online with a leading broker',
@@ -203,7 +203,7 @@ export const DICTIONARY = {
       blockchainNetwork: 'Blockchain Network',
       cardBankTransfer: 'Card / Bank Transfer',
       instructionQueued: 'Withdrawal Instruction Queued',
-      transparencyNotice: 'Varban Markets operates with total transparency.'
+      transparencyNotice: 'Skydale Global Market operates with total transparency.'
     },
     dashboard: {
       recentTrades: 'Recent Activity',
@@ -261,7 +261,7 @@ export const DICTIONARY = {
       portalTitle: 'Referral Program',
       portalSubtitle: 'Invite others and earn partner rewards',
       bannerTitle: 'Build Your Trading Community.',
-      bannerDesc: 'Invite others to join Varban Markets. Track the people who sign up through your link and see the rewards available to you.',
+      bannerDesc: 'Invite others to join Skydale Global Market. Track the people who sign up through your link and see the rewards available to you.',
       totalNetwork: 'Total Network',
       activeTraders: 'Active Traders',
       pendingPayout: 'Pending Payout',
@@ -388,13 +388,13 @@ export const DICTIONARY = {
           companyInfo: '{legalName} est enregistrée aux Seychelles et dispose d\'une infrastructure réglementaire pour les clients internationaux. Siège social : {registeredOffice}.',
           registrationLine: 'Numéro d\'enregistrement : {registrationNumber}.',
           regulatedLine: 'Réglementée par {regulator}, licence n° {licenseNumber}.',
-          authNotice: 'L\'entité ci-dessus est dûment autorisée à opérer sous la marque et les marques déposées Varban Markets.',
+          authNotice: 'L\'entité ci-dessus est dûment autorisée à opérer sous la marque et les marques déposées Skydale Global Market.',
           riskWarningFull: 'Avertissement sur les risques : Les dérivés en ligne et les contrats synthétiques sont des instruments complexes et comportent un risque élevé de perte de capital. Les traders doivent évaluer leurs objectifs financiers et leur tolérance au risque avant d\'initier toute activité de marché. Le trading de ces instruments peut entraîner la perte de votre mise initiale.',
-          liabilityNotice: 'En aucun cas Varban Markets ne pourra être tenu responsable envers une personne ou une entité pour toute perte ou dommage, en tout ou en partie, causé par, résultant de ou lié à une activité financière.',
+          liabilityNotice: 'En aucun cas Skydale Global Market ne pourra être tenu responsable envers une personne ou une entité pour toute perte ou dommage, en tout ou en partie, causé par, résultant de ou lié à une activité financière.',
           restrictedRegions: 'L\'entité ci-dessus n\'offre pas de services aux résidents de certaines juridictions, notamment les États-Unis, le Canada, l\'Iran, la Corée du Nord et d\'autres.',
           noAdvice: 'Les informations contenues sur ce site Web ne constituent pas un conseil en investissement, une recommandation ou une sollicitation à s\'engager dans une activité d\'investissement.',
-          copyrightNotice: 'Les informations contenues sur ce site Web ne peuvent être copiées qu\'avec l\'autorisation écrite expresse de Varban Markets.',
-          pciNotice: 'Varban Markets est conforme à la norme de sécurité des données de l\'industrie des cartes de paiement (PCI DSS) pour garantir votre sécurité et votre confidentialité. Nous effectuons régulièrement des analyses de vulnérabilité et des tests d\'intrusion conformément aux exigences PCI DSS pour notre modèle économique.'
+          copyrightNotice: 'Les informations contenues sur ce site Web ne peuvent être copiées qu\'avec l\'autorisation écrite expresse de Skydale Global Market.',
+          pciNotice: 'Skydale Global Market est conforme à la norme de sécurité des données de l\'industrie des cartes de paiement (PCI DSS) pour garantir votre sécurité et votre confidentialité. Nous effectuons régulièrement des analyses de vulnérabilité et des tests d\'intrusion conformément aux exigences PCI DSS pour notre modèle économique.'
         }
       },
       heroTitle: 'Tradez en ligne avec un courtier leader',
@@ -481,7 +481,7 @@ export const DICTIONARY = {
       blockchainNetwork: 'Réseau Blockchain',
       cardBankTransfer: 'Carte / Virement Bancaire',
       instructionQueued: 'Instruction de Retrait mise en Attente',
-      transparencyNotice: 'Varban Markets fonctionne avec une transparence totale.'
+      transparencyNotice: 'Skydale Global Market fonctionne avec une transparence totale.'
     },
     dashboard: {
       recentTrades: 'Activité Récente',
@@ -495,7 +495,7 @@ export const DICTIONARY = {
       openRisk: 'Risque Actif',
       dailyPL: 'Résultats du Jour',
       integrityTitle: 'Intégrité de la Plateforme',
-      integrityDesc: 'Varban Markets fonctionne avec un temps de disponibilité de 99,98 %. Tous les flux de prix sont soumis à un audit déterministe multi-sources.',
+      integrityDesc: 'Skydale Global Market fonctionne avec un temps de disponibilité de 99,98 %. Tous les flux de prix sont soumis à un audit déterministe multi-sources.',
       practiceNotice: 'Vous utilisez un compte d\'entraînement. Les résultats sont simulés pour vous aider à apprendre.'
     },
     bots: {
@@ -539,7 +539,7 @@ export const DICTIONARY = {
       portalTitle: 'Programme de Parrainage',
       portalSubtitle: 'Élargissez votre réseau et gagnez des récompenses institutionnelles',
       bannerTitle: 'Créez votre Communauté de Trading.',
-      bannerDesc: 'Invitez d\'autres traders sophistiqués dans l\'écosystème Varban Markets. Chaque intégration réussie via votre canal unique contribue aux métriques de croissance de votre réseau.',
+      bannerDesc: 'Invitez d\'autres traders sophistiqués dans l\'écosystème Skydale Global Market. Chaque intégration réussie via votre canal unique contribue aux métriques de croissance de votre réseau.',
       totalNetwork: 'Réseau Total',
       activeTraders: 'Traders Actifs',
       pendingPayout: 'Paiement en Attente',
@@ -666,13 +666,13 @@ export const DICTIONARY = {
           companyInfo: '{legalName} está registrada en Seychelles y mantiene una infraestructura regulatoria para clientes internacionales. Domicilio social: {registeredOffice}.',
           registrationLine: 'Número de registro: {registrationNumber}.',
           regulatedLine: 'Regulada por {regulator}, licencia n.º {licenseNumber}.',
-          authNotice: 'La entidad anterior está debidamente autorizada para operar bajo la marca y marcas comerciales de Varban Markets.',
+          authNotice: 'La entidad anterior está debidamente autorizada para operar bajo la marca y marcas comerciales de Skydale Global Market.',
           riskWarningFull: 'Advertencia de riesgo: Los derivados en línea y los contratos sintéticos son instrumentos complejos y conllevan un alto riesgo de pérdida de capital. Los operadores deben evaluar sus objetivos financieros y su tolerancia al riesgo antes de iniciar cualquier actividad de mercado. Operar con estos instrumentos puede resultar en la pérdida de su capital inicial.',
-          liabilityNotice: 'Bajo ninguna circunstancia Varban Markets tendrá responsabilidad alguna ante ninguna persona o entidad por cualquier pérdida o daño total o parcial causado por, resultante de o relacionado con cualquier actividad financiera.',
+          liabilityNotice: 'Bajo ninguna circunstancia Skydale Global Market tendrá responsabilidad alguna ante ninguna persona o entidad por cualquier pérdida o daño total o parcial causado por, resultante de o relacionado con cualquier actividad financiera.',
           restrictedRegions: 'La entidad anterior no ofrece servicios a residentes de ciertas jurisdicciones, incluidos EE. UU., Canadá, Irán, Corea del Norte y otros.',
           noAdvice: 'La información de este sitio web no constituye asesoramiento de inversión ni una recomendación o solicitud para participar en ninguna actividad de inversión.',
-          copyrightNotice: 'La información de este sitio web solo puede copiarse con el permiso expreso por escrito de Varban Markets.',
-          pciNotice: 'Varban Markets cumple con el Estándar de Seguridad de Datos de la Industria de Tarjetas de Pago (PCI DSS) para garantizar su seguridad y privacidad. Realizamos escaneos regulares de vulnerabilidades y pruebas de penetración de acuerdo con los requisitos de PCI DSS para nuestro modelo de negocio.'
+          copyrightNotice: 'La información de este sitio web solo puede copiarse con el permiso expreso por escrito de Skydale Global Market.',
+          pciNotice: 'Skydale Global Market cumple con el Estándar de Seguridad de Datos de la Industria de Tarjetas de Pago (PCI DSS) para garantizar su seguridad y privacidad. Realizamos escaneos regulares de vulnerabilidades y pruebas de penetración de acuerdo con los requisitos de PCI DSS para nuestro modelo de negocio.'
         }
       },
       heroTitle: 'Opere en línea con un bróker líder',
@@ -759,7 +759,7 @@ export const DICTIONARY = {
       blockchainNetwork: 'Red Blockchain',
       cardBankTransfer: 'Tarjeta / Transferencia Bancaria',
       instructionQueued: 'Instrucción de Retiro en Cola',
-      transparencyNotice: 'Varban Markets opera con total transparencia.'
+      transparencyNotice: 'Skydale Global Market opera con total transparencia.'
     },
     dashboard: {
       recentTrades: 'Actividad Reciente',
@@ -773,7 +773,7 @@ export const DICTIONARY = {
       openRisk: 'Riesgo Activo',
       dailyPL: 'Resultados de Hoy',
       integrityTitle: 'Integridad de la Plateforma',
-      integrityDesc: 'Varban Markets funciona con un tiempo de actividad de ejecución del 99,98 %. Todos los feeds de precios están sujetos a auditoría determinista multifuente.',
+      integrityDesc: 'Skydale Global Market funciona con un tiempo de actividad de ejecución del 99,98 %. Todos los feeds de precios están sujetos a auditoría determinista multifuente.',
       practiceNotice: 'Estás usando una cuenta de práctica. Los resultados están simulados para ayudarte a aprender.'
     },
     bots: {
@@ -817,7 +817,7 @@ export const DICTIONARY = {
       portalTitle: 'Programa de Referidos',
       portalSubtitle: 'Amplíe su red y gane recompensas institucionales',
       bannerTitle: 'Construya su Comunidad de Trading.',
-      bannerDesc: 'Invite a otros operadores sofisticados al ecosistema de Varban Markets. Cada incorporación exitosa a través de su conducto único contribuye a las métricas de crecimiento de su red.',
+      bannerDesc: 'Invite a otros operadores sofisticados al ecosistema de Skydale Global Market. Cada incorporación exitosa a través de su conducto único contribuye a las métricas de crecimiento de su red.',
       totalNetwork: 'Red Total',
       activeTraders: 'Operadores Activos',
       pendingPayout: 'Pago Pendiente',
@@ -944,13 +944,13 @@ export const DICTIONARY = {
           companyInfo: 'A {legalName} está registada nas Seicheles e mantém uma infraestrutura regulatória para clientes internacionais. Sede social: {registeredOffice}.',
           registrationLine: 'Número de registo: {registrationNumber}.',
           regulatedLine: 'Regulada por {regulator}, licença n.º {licenseNumber}.',
-          authNotice: 'A entidade acima está devidamente autorizada a operar sob a marca e marcas registadas da Varban Markets.',
+          authNotice: 'A entidade acima está devidamente autorizada a operar sob a marca e marcas registadas da Skydale Global Market.',
           riskWarningFull: 'Aviso de Risco: Derivados online e contratos synthéticos são instrumentos complexos e acarretam um risco significativo de perda de capital. Os investidores devem avaliar os seus objetivos financeiros e tolerância ao risco antes de iniciar qualquer atividade de mercado. Negociar estes instrumentos pode resultar na perda da sua aposta inicial.',
-          liabilityNotice: 'Em nenhuma circunstância a Varban Markets terá qualquer responsabilidade perante qualquer pessoa ou entidade por qualquer perda ou dano total ou parcial causado por, resultante de ou relacionado com qualquer atividade financeira.',
+          liabilityNotice: 'Em nenhuma circunstância a Skydale Global Market terá qualquer responsabilidade perante qualquer pessoa ou entidade por qualquer perda ou dano total ou parcial causado por, resultante de ou relacionado com qualquer atividade financeira.',
           restrictedRegions: 'A entidade acima não oferece serviços a residentes de certas jurisdições, incluindo os EUA, Canadá, Irão, Coreia do Norte e outros.',
           noAdvice: 'As informações contidas neste website não constituem aconselhamento de investimento, recomendação ou solicitação para participar em qualquer atividade de investimento.',
-          copyrightNotice: 'As informações contidas neste website só podem ser copiadas com a permissão expressa por escrito da Varban Markets.',
-          pciNotice: 'A Varban Markets cumpre o Padrão de Segurança de Dados da Indústria de Cartões de Pagamento (PCI DSS) para garantir a sua segurança e privacidade. Realizamos verificações regulares de vulnerabilidade e testes de penetração de acordo com os requisitos do PCI DSS para o nosso modelo de negócio.'
+          copyrightNotice: 'As informações contidas neste website só podem ser copiadas com a permissão expressa por escrito da Skydale Global Market.',
+          pciNotice: 'A Skydale Global Market cumpre o Padrão de Segurança de Dados da Indústria de Cartões de Pagamento (PCI DSS) para garantir a sua segurança e privacidade. Realizamos verificações regulares de vulnerabilidade e testes de penetração de acordo com os requisitos do PCI DSS para o nosso modelo de negócio.'
         }
       },
       heroTitle: 'Negocie online com uma corretora líder',
@@ -1037,7 +1037,7 @@ export const DICTIONARY = {
       blockchainNetwork: 'Rede Blockchain',
       cardBankTransfer: 'Cartão / Transferência Bancaria',
       instructionQueued: 'Instrução de Levantamento em Fila',
-      transparencyNotice: 'Varban Markets opera com total transparência.'
+      transparencyNotice: 'Skydale Global Market opera com total transparência.'
     },
     dashboard: {
       recentTrades: 'Atividade Recente',
@@ -1051,7 +1051,7 @@ export const DICTIONARY = {
       openRisk: 'Risco Ativo',
       dailyPL: 'Resultados de Hoje',
       integrityTitle: 'Integridade da Plateforma',
-      integrityDesc: 'A Varban Markets opera com 99,98% de tempo de atividade de execução. Todos os feeds de preços estão sujeitos a auditoria determinística multi-fonte.',
+      integrityDesc: 'A Skydale Global Market opera com 99,98% de tempo de atividade de execução. Todos os feeds de preços estão sujeitos a auditoria determinística multi-fonte.',
       practiceNotice: 'Você está usando uma conta de prática. Os resultados são simulados para ajudá-lo a aprender.'
     },
     bots: {
@@ -1095,7 +1095,7 @@ export const DICTIONARY = {
       portalTitle: 'Programa de Indicação',
       portalSubtitle: 'Expanda sua rede e ganhe recompensas institucionais',
       bannerTitle: 'Construua sua Comunidade de Negociação.',
-      bannerDesc: 'Convide outros negociadores sofisticados para o ecossistema Varban Markets. Cada integração bem-sucedida através de seu condutor exclusivo contribui para as métricas de crescimento de sua rede.',
+      bannerDesc: 'Convide outros negociadores sofisticados para o ecossistema Skydale Global Market. Cada integração bem-sucedida através de seu condutor exclusivo contribui para as métricas de crescimento de sua rede.',
       totalNetwork: 'Rede Total',
       activeTraders: 'Negociadores Ativos',
       pendingPayout: 'Pagamento Pendente',
@@ -1222,13 +1222,13 @@ export const DICTIONARY = {
           companyInfo: '{legalName} 在塞舌尔注册，并为国际客户维护监管基础设施。注册办事处：{registeredOffice}。',
           registrationLine: '注册号：{registrationNumber}。',
           regulatedLine: '受 {regulator} 监管，执照号：{licenseNumber}。',
-          authNotice: '上述实体已获得正式授权，以 Varban Markets 品牌和商标进行运营。',
+          authNotice: '上述实体已获得正式授权，以 Skydale Global Market 品牌和商标进行运营。',
           riskWarningFull: '风险提示：在线衍生品和合成合约是复杂的工具，具有资本损失的高风险。交易者在启动任何市场活动之前应评估其财务目标和风险承受能力。交易这些工具可能会导致您的初始本金损失。',
-          liabilityNotice: '在任何情况下，Varban Markets 对任何个人或实体因任何金融活动引起、导致或与之相关的全部或部分损失或损害均不承担任何责任。',
+          liabilityNotice: '在任何情况下，Skydale Global Market 对任何个人或实体因任何金融活动引起、导致或与之相关的全部或部分损失或损害均不承担任何责任。',
           restrictedRegions: '上述实体不向某些司法管辖区的居民提供服务，包括美国、加拿大、伊朗、朝鲜等。',
           noAdvice: '本网站上的信息不构成投资建议、建议或从事任何投资活动的招揽。',
-          copyrightNotice: '未经 Varban Markets 明确书面许可，不得复制本网站上的信息。',
-          pciNotice: 'Varban Markets 符合支付卡行业数据安全标准 (PCI DSS)，以确保您的安全和隐私。我们根据 PCI DSS 要求，对我们的业务模式进行定期的漏洞扫描和渗透测试。'
+          copyrightNotice: '未经 Skydale Global Market 明确书面许可，不得复制本网站上的信息。',
+          pciNotice: 'Skydale Global Market 符合支付卡行业数据安全标准 (PCI DSS)，以确保您的安全和隐私。我们根据 PCI DSS 要求，对我们的业务模式进行定期的漏洞扫描和渗透测试。'
         }
       },
       heroTitle: '在全领先的经纪商进行在线交易',
@@ -1315,7 +1315,7 @@ export const DICTIONARY = {
       blockchainNetwork: '区块链网络',
       cardBankTransfer: '卡支付 / 银行转账',
       instructionQueued: '提现指令已进入队列',
-      transparencyNotice: 'Varban Markets 以完全透明的方式运营。'
+      transparencyNotice: 'Skydale Global Market 以完全透明的方式运营。'
     },
     dashboard: {
       recentTrades: '近期活动',
@@ -1329,7 +1329,7 @@ export const DICTIONARY = {
       openRisk: '活动风险',
       dailyPL: '今日盈亏',
       integrityTitle: '平台完整性',
-      integrityDesc: 'Varban Markets 的执行在线率达 99.98%。所有价格信息均经过多源确定性审核。',
+      integrityDesc: 'Skydale Global Market 的执行在线率达 99.98%。所有价格信息均经过多源确定性审核。',
       practiceNotice: '您正在使用练习账户。结果为模拟，仅供学习参考。'
     },
     bots: {
@@ -1373,7 +1373,7 @@ export const DICTIONARY = {
       portalTitle: '推荐计划',
       portalSubtitle: '扩大您的网络并赚取机构奖励',
       bannerTitle: '建立您的交易社区。',
-      bannerDesc: '邀请其他资深交易者加入 Varban Markets 生态系统。通过您的专属渠道成功邀请的每一位新用户都将计入您的网络增长指标。',
+      bannerDesc: '邀请其他资深交易者加入 Skydale Global Market 生态系统。通过您的专属渠道成功邀请的每一位新用户都将计入您的网络增长指标。',
       totalNetwork: '总网络规模',
       activeTraders: '活跃交易者',
       pendingPayout: '待结佣金',

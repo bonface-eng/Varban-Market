@@ -37,9 +37,9 @@ export function MessageScrollerProvider({ children, autoScroll = true }: Message
     }
   }, []);
 
-  const value = React.useMemo(() => ({ 
-    scrollToBottom, 
-    isAtBottom, 
+  const value = React.useMemo(() => ({
+    scrollToBottom,
+    isAtBottom,
     setIsAtBottom,
     viewportRef,
     autoScroll
@@ -86,10 +86,10 @@ export const MessageScrollerViewport = React.forwardRef<HTMLDivElement, React.HT
     }, [children, autoScroll, isAtBottom, scrollToBottom]);
 
     return (
-      <div 
+      <div
         ref={viewportRef}
         onScroll={handleScroll}
-        className={cn("flex-1 overflow-y-auto p-2 no-scrollbar", className)} 
+        className={cn("flex-1 overflow-y-auto p-2 no-scrollbar", className)}
         {...props}
       >
         {children}
@@ -104,14 +104,14 @@ export const MessageScrollerContent = ({ className, children }: { className?: st
   </div>
 );
 
-export const MessageScrollerItem = ({ 
-  children, 
-  messageId, 
-  scrollAnchor 
-}: { 
-  children: React.ReactNode, 
-  messageId?: string, 
-  scrollAnchor?: boolean 
+export const MessageScrollerItem = ({
+  children,
+  messageId,
+  scrollAnchor
+}: {
+  children: React.ReactNode,
+  messageId?: string,
+  scrollAnchor?: boolean
 }) => {
   const itemRef = React.useRef<HTMLDivElement>(null);
   const { isAtBottom, autoScroll } = useMessageScroller();
@@ -131,13 +131,13 @@ export const MessageScrollerItem = ({
 
 export const MessageScrollerButton = () => {
   const { scrollToBottom, isAtBottom } = useMessageScroller();
-  
+
   if (isAtBottom) return null;
 
   return (
     <button
       onClick={scrollToBottom}
-      className="absolute bottom-4 right-4 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#172B45] text-white shadow-lg transition-all hover:bg-[#35B83A] animate-in fade-in zoom-in duration-200"
+      className="absolute bottom-4 right-4 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#191719] text-white shadow-lg transition-all hover:bg-[#F36B0B] animate-in fade-in zoom-in duration-200"
     >
       <ChevronDown className="h-4 w-4" />
     </button>

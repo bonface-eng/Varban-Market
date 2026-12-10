@@ -62,53 +62,53 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-5rem)] items-start justify-center overflow-x-clip bg-[#F0F8F2] px-4 py-8 lg:items-center lg:py-16">
-      <div className="bg-white rounded-2xl border border-[#DDE8DF] max-w-4xl w-full shadow-[0_12px_36px_rgba(23,43,69,0.06)] flex overflow-hidden min-h-[560px] relative">
-        <Link href="/login" className="absolute top-6 left-6 z-20 flex items-center space-x-1.5 text-xs font-semibold text-[#788596] hover:text-[#172B45] transition-colors lg:text-white">
+    <div className="flex min-h-[calc(100dvh-5rem)] items-start justify-center overflow-x-clip bg-[#F8F4EF] px-4 py-8 lg:items-center lg:py-16">
+      <div className="bg-white rounded-2xl border border-[#E7E3E0] max-w-4xl w-full shadow-[0_12px_36px_rgba(23,43,69,0.06)] flex overflow-hidden min-h-[560px] relative">
+        <Link href="/login" className="absolute top-6 left-6 z-20 flex items-center space-x-1.5 text-xs font-semibold text-[#777477] hover:text-[#191719] transition-colors lg:text-white">
           <ArrowLeft className="w-3.5 h-3.5" /><span>Back to sign in</span>
         </Link>
         <div className="hidden lg:block w-1/2 relative">
-          <Image src={placeholderImages.auth.url} alt="Varban Markets Recovery" fill className="object-cover" priority sizes="50vw" data-ai-hint={placeholderImages.auth.hint}/>
-          <div className="absolute inset-0 bg-[#172B45]/55"></div>
+          <Image src={placeholderImages.auth.url} alt="Skydale Global Market Recovery" fill className="object-cover" priority sizes="50vw" data-ai-hint={placeholderImages.auth.hint}/>
+          <div className="absolute inset-0 bg-[#191719]/55"></div>
           <div className="absolute bottom-10 left-10 right-10 z-10">
             <span className="text-xs font-semibold text-[#8CE790] block mb-2">Account recovery</span>
             <h2 className="text-2xl font-bold text-white tracking-tight leading-snug">Restore access to your trading workspace.</h2>
-            <div className="w-10 h-1 rounded-full bg-[#35B83A] mt-4"></div>
+            <div className="w-10 h-1 rounded-full bg-[#F36B0B] mt-4"></div>
           </div>
         </div>
         <div className="w-full lg:w-1/2 p-7 sm:p-10 flex flex-col justify-center bg-white">
           <div className="border-b border-[#E7EFE8] pb-5 mb-6 mt-5 lg:mt-0">
-            <h1 className="text-2xl font-bold tracking-tight text-[#172B45] font-display">Reset password</h1>
-            <p className="text-xs text-[#788596] mt-1">Secure identity verification for your Varban Markets account.</p>
+            <h1 className="text-2xl font-bold tracking-tight text-[#191719] font-display">Reset password</h1>
+            <p className="text-xs text-[#777477] mt-1">Secure identity verification for your Skydale Global Market account.</p>
           </div>
           {success ? (
             <div className="space-y-5">
-              <div className="rounded-xl p-6 bg-[#E7F7E8]/60 border border-[#B9E5BC] text-center space-y-2.5">
-                <CheckCircle2 className="w-8 h-8 text-[#35B83A] mx-auto"/>
-                <p className="text-sm font-semibold text-[#172B45]">Check your email</p>
-                <p className="text-xs text-[#788596] leading-relaxed">If the details matched an eligible account, Supabase has sent password-reset instructions to its registered email address. Follow the secure link to choose a new password.</p>
+              <div className="rounded-xl p-6 bg-[#F8F4EF]/60 border border-[#B9E5BC] text-center space-y-2.5">
+                <CheckCircle2 className="w-8 h-8 text-[#F36B0B] mx-auto"/>
+                <p className="text-sm font-semibold text-[#191719]">Check your email</p>
+                <p className="text-xs text-[#777477] leading-relaxed">If the details matched an eligible account, Supabase has sent password-reset instructions to its registered email address. Follow the secure link to choose a new password.</p>
               </div>
               <Link href="/login" className="w-full btn-institutional-primary h-11 flex items-center justify-center space-x-2"><ArrowLeft className="w-4 h-4"/><span>Return to sign in</span></Link>
             </div>
           ) : <>
             <div className="grid grid-cols-2 gap-2.5 mb-5">
-              <button type="button" onClick={() => { setMode("email"); setError(null); }} className={`rounded-xl border p-3 text-xs font-semibold transition-colors ${mode === "email" ? "border-[#35B83A] bg-[#E7F7E8]/75 text-[#248F29]" : "border-[#DDE8DF] text-[#788596] hover:bg-[#F7FBF8]"}`}><Mail className="w-4 h-4 mx-auto mb-1"/>Email link</button>
-              <button type="button" onClick={() => { setMode("questions"); setError(null); setSuccess(false); }} className={`rounded-xl border p-3 text-xs font-semibold transition-colors ${mode === "questions" ? "border-[#35B83A] bg-[#E7F7E8]/75 text-[#248F29]" : "border-[#DDE8DF] text-[#788596] hover:bg-[#F7FBF8]"}`}><ShieldQuestion className="w-4 h-4 mx-auto mb-1"/>Security questions</button>
+              <button type="button" onClick={() => { setMode("email"); setError(null); }} className={`rounded-xl border p-3 text-xs font-semibold transition-colors ${mode === "email" ? "border-[#F36B0B] bg-[#F8F4EF]/75 text-[#D95800]" : "border-[#E7E3E0] text-[#777477] hover:bg-[#F7FBF8]"}`}><Mail className="w-4 h-4 mx-auto mb-1"/>Email link</button>
+              <button type="button" onClick={() => { setMode("questions"); setError(null); setSuccess(false); }} className={`rounded-xl border p-3 text-xs font-semibold transition-colors ${mode === "questions" ? "border-[#F36B0B] bg-[#F8F4EF]/75 text-[#D95800]" : "border-[#E7E3E0] text-[#777477] hover:bg-[#F7FBF8]"}`}><ShieldQuestion className="w-4 h-4 mx-auto mb-1"/>Security questions</button>
             </div>
             {error && <div role="alert" className="mb-5 rounded-xl p-3.5 bg-[#FDF2F3] border border-[#F3D1D4] text-xs font-medium text-[#DC2626] flex items-start gap-2.5"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5"/><span>{error}</span></div>}
             {mode === "email" ? (
               <form onSubmit={handleEmailReset} className="space-y-5">
-                <label className="block"><span className="text-xs font-semibold text-[#263445] block mb-1.5">Registered email</span><span className="relative block"><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full min-h-11 text-sm px-3.5 py-2.5 border border-[#DDE8DF] rounded-lg focus:outline-none focus:border-[#35B83A] bg-white text-[#172B45] pr-10" placeholder="trader@varbanmarkets.com"/><Mail className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]"/></span></label>
-                <p className="rounded-xl bg-[#F7FBF8] border border-[#DDE8DF] p-3.5 text-xs text-[#788596] leading-relaxed">A secure password-reset link will be sent to the registered email address.</p>
+                <label className="block"><span className="text-xs font-semibold text-[#191719] block mb-1.5">Registered email</span><span className="relative block"><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full min-h-11 text-sm px-3.5 py-2.5 border border-[#E7E3E0] rounded-lg focus:outline-none focus:border-[#F36B0B] bg-white text-[#191719] pr-10" placeholder="trader@varbanmarkets.com"/><Mail className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777477]"/></span></label>
+                <p className="rounded-xl bg-[#F7FBF8] border border-[#E7E3E0] p-3.5 text-xs text-[#777477] leading-relaxed">A secure password-reset link will be sent to the registered email address.</p>
                 <button type="submit" disabled={loading} className="w-full btn-institutional-primary h-11">{loading ? <span className="flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin"/>Sending…</span> : "Send recovery link"}</button>
               </form>
             ) : (
               <form onSubmit={handleQuestionRecovery} className="space-y-4">
-                <label className="block"><span className="text-xs font-semibold text-[#263445] block mb-1.5">Registered email</span><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full min-h-11 rounded-lg text-sm px-3.5 py-2.5 border border-[#DDE8DF] bg-white text-[#172B45] focus:border-[#35B83A] focus:outline-none" placeholder="trader@varbanmarkets.com"/></label>
-                <p className="text-xs leading-relaxed text-[#788596]">Select the three questions you saved in Account Security and enter the answers exactly as you remember them. If the answers match a verified account, a password-reset email will be sent.</p>
-                {answers.map((entry, index) => <div key={index} className="space-y-2 rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-3.5">
-                  <label className="block"><span className="text-xs font-semibold text-[#263445] block mb-1">Question {index + 1}</span><AppSelect required value={entry.questionId} onChange={e => updateAnswer(index, "questionId", e.target.value)} className="w-full rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs text-[#172B45]"><option value="">Choose your saved question</option>{QUESTIONS.map(q => <option key={q.id} value={q.id} disabled={answers.some((a, i) => i !== index && a.questionId === q.id)}>{q.label}</option>)}</AppSelect></label>
-                  <label className="block"><span className="text-xs font-semibold text-[#263445] block mb-1">Answer</span><input type="password" required autoComplete="off" minLength={3} maxLength={120} value={entry.answer} onChange={e => updateAnswer(index, "answer", e.target.value)} className="w-full rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs text-[#172B45] focus:border-[#35B83A] focus:outline-none" placeholder="Your answer"/></label>
+                <label className="block"><span className="text-xs font-semibold text-[#191719] block mb-1.5">Registered email</span><input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full min-h-11 rounded-lg text-sm px-3.5 py-2.5 border border-[#E7E3E0] bg-white text-[#191719] focus:border-[#F36B0B] focus:outline-none" placeholder="trader@varbanmarkets.com"/></label>
+                <p className="text-xs leading-relaxed text-[#777477]">Select the three questions you saved in Account Security and enter the answers exactly as you remember them. If the answers match a verified account, a password-reset email will be sent.</p>
+                {answers.map((entry, index) => <div key={index} className="space-y-2 rounded-xl border border-[#E7E3E0] bg-[#F7FBF8] p-3.5">
+                  <label className="block"><span className="text-xs font-semibold text-[#191719] block mb-1">Question {index + 1}</span><AppSelect required value={entry.questionId} onChange={e => updateAnswer(index, "questionId", e.target.value)} className="w-full rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-xs text-[#191719]"><option value="">Choose your saved question</option>{QUESTIONS.map(q => <option key={q.id} value={q.id} disabled={answers.some((a, i) => i !== index && a.questionId === q.id)}>{q.label}</option>)}</AppSelect></label>
+                  <label className="block"><span className="text-xs font-semibold text-[#191719] block mb-1">Answer</span><input type="password" required autoComplete="off" minLength={3} maxLength={120} value={entry.answer} onChange={e => updateAnswer(index, "answer", e.target.value)} className="w-full rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-xs text-[#191719] focus:border-[#F36B0B] focus:outline-none" placeholder="Your answer"/></label>
                 </div>)}
                 <p className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#B45309]">For privacy, this page always shows the same confirmation. Recovery is limited to five attempts per 15 minutes for the account and source IP. A verified email address is still required.</p>
                 <button type="submit" disabled={loading || !email.includes("@") || answers.some(a => !a.questionId || a.answer.trim().length < 3)} className="w-full btn-institutional-primary h-11">{loading ? <span className="flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin"/>Verifying…</span> : "Verify and send reset link"}</button>

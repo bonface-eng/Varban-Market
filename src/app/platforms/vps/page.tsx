@@ -9,10 +9,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  Check, 
-  ChevronDown, 
-  Plus, 
+import {
+  Check,
+  ChevronDown,
+  Plus,
   ArrowRight,
   ShieldCheck,
   Star,
@@ -25,13 +25,13 @@ import {
   X
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
 } from "@/components/ui/table";
 import { cn } from '@/app/lib/utils';
 import placeholderImages from "@/app/lib/placeholder-images.json";
@@ -111,15 +111,15 @@ export default function VpsLandingPage() {
   ];
 
   return (
-    <div className="bg-white min-h-screen text-[#172B45] pb-24">
+    <div className="bg-white min-h-screen text-[#191719] pb-24">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[600px] bg-[#172B45] overflow-hidden flex items-center border-b border-[#DDE8DF]">
+      <section className="relative min-h-[600px] bg-[#191719] overflow-hidden flex items-center border-b border-[#E7E3E0]">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://cdn-sw.spidersweb.pl/2025/05/nask-1.jpg" 
-            alt="Data Center Infrastructure" 
-            fill 
-            className="object-cover opacity-30" 
+          <Image
+            src="https://cdn-sw.spidersweb.pl/2025/05/nask-1.jpg"
+            alt="Data Center Infrastructure"
+            fill
+            className="object-cover opacity-30"
             priority
             data-ai-hint="server cluster"
           />
@@ -128,21 +128,21 @@ export default function VpsLandingPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="max-w-2xl space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
-            <span className="text-[10px] font-bold text-[#35B83A] uppercase tracking-[0.4em] block">
+            <span className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-[0.4em] block">
               Vps (Virtual private server )
             </span>
-            
+
             <h1 className="text-4xl md:text-7xl font-normal tracking-tight font-display leading-[1.1]">
               VPS HOSTING <br />
               <span className="text-white/60">Get full control.</span>
             </h1>
-            
+
             <p className="text-sm md:text-lg text-white/80 leading-relaxed font-medium uppercase tracking-tight max-w-xl">
               Absolute freedom on your self-managed virtual private server with full root access, NVMe SSD speed, effortless upscaling, and flat rate pricing.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-6">
-              <Link href={`/register?next=${encodeURIComponent("/client/vps/setup")}`} className="bg-[#35B83A] hover:bg-[#2CA331] text-white px-10 py-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-all shadow-xl text-center min-w-[200px] rounded-xl">
+              <Link href={`/register?next=${encodeURIComponent("/client/vps/setup")}`} className="bg-[#F36B0B] hover:bg-[#D95800] text-white px-10 py-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-all shadow-xl text-center min-w-[200px] rounded-xl">
                 See All Plans
               </Link>
               <Link href="/about/contact" className="bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm px-10 py-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-all text-center min-w-[200px] rounded-xl">
@@ -152,11 +152,11 @@ export default function VpsLandingPage() {
 
             <div className="grid grid-cols-2 gap-6 pt-10 border-t border-white/10">
               <div className="flex items-center gap-3">
-                <Check className="text-[#35B83A] w-4 h-4" />
+                <Check className="text-[#F36B0B] w-4 h-4" />
                 <span className="text-[9px] font-bold uppercase tracking-widest text-white/70">AMD EPYC + PCIE 5</span>
               </div>
               <div className="flex items-center gap-3">
-                <Check className="text-[#35B83A] w-4 h-4" />
+                <Check className="text-[#F36B0B] w-4 h-4" />
                 <span className="text-[9px] font-bold uppercase tracking-widest text-white/70">DDoS Protection</span>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function VpsLandingPage() {
                 <div className="flex gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#DC2626]/70"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/70"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#35B83A]/80"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#F36B0B]/80"></div>
                 </div>
                 <div className="flex items-center gap-2 text-[10px] text-white/60">
                   <Lock className="w-3 h-3" />
@@ -177,7 +177,7 @@ export default function VpsLandingPage() {
                 </div>
               </div>
               <div className="p-8 space-y-2 text-xs">
-                <p className="text-[#35B83A]"># Deploying institutional trading node...</p>
+                <p className="text-[#F36B0B]"># Deploying institutional trading node...</p>
                 <p className="text-white">$ varban vps deploy --tier nvme-4</p>
                 <div className="pl-4 space-y-1 text-white/60">
                   <p>â–º Provisioning 2 vCPU, 4GB DDR5 RAM...</p>
@@ -203,8 +203,8 @@ export default function VpsLandingPage() {
       {/* 2. PRICING PLANS */}
       <section className="py-24 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16 space-y-3">
-          <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#172B45] font-display">Choose your plan</h2>
-          <p className="text-xs text-[#788596] max-w-xl mx-auto font-bold uppercase tracking-widest">
+          <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#191719] font-display">Choose your plan</h2>
+          <p className="text-xs text-[#777477] max-w-xl mx-auto font-bold uppercase tracking-widest">
             Modern, high-performance hardware with Claude Code pre-installed.
           </p>
         </div>
@@ -212,36 +212,36 @@ export default function VpsLandingPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {plans.map((plan) => (
             <Card key={plan.id} className={cn(
-              "p-8 bg-white border-[#DDE8DF] flex flex-col justify-between transition-all group rounded-xl shadow-sm",
-              plan.recommended && "border-[#35B83A] ring-1 ring-[#35B83A]/10 shadow-lg"
+              "p-8 bg-white border-[#E7E3E0] flex flex-col justify-between transition-all group rounded-xl shadow-sm",
+              plan.recommended && "border-[#F36B0B] ring-1 ring-[#F36B0B]/10 shadow-lg"
             )}>
               <div className="space-y-8">
                 <div>
                   <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-xl font-bold uppercase tracking-tight text-[#172B45]">{plan.name}</h3>
+                    <h3 className="text-xl font-bold uppercase tracking-tight text-[#191719]">{plan.name}</h3>
                     {plan.recommended && (
-                      <span className="bg-[#35B83A] text-white text-[8px] font-bold uppercase px-2 py-1 tracking-widest rounded-sm">RECOMMENDED</span>
+                      <span className="bg-[#F36B0B] text-white text-[8px] font-bold uppercase px-2 py-1 tracking-widest rounded-sm">RECOMMENDED</span>
                     )}
                   </div>
-                  <p className="text-[10px] text-[#788596] font-bold uppercase leading-relaxed h-8">{plan.tagline}</p>
+                  <p className="text-[10px] text-[#777477] font-bold uppercase leading-relaxed h-8">{plan.tagline}</p>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-mono font-bold text-[#172B45]">${plan.price}</span>
-                    <span className="text-[10px] text-[#788596] font-bold uppercase">/MO</span>
+                    <span className="text-4xl font-mono font-bold text-[#191719]">${plan.price}</span>
+                    <span className="text-[10px] text-[#777477] font-bold uppercase">/MO</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] text-[#788596] line-through">${plan.oldPrice}</span>
-                    <span className="text-[9px] text-[#35B83A] font-bold uppercase">Save {plan.savings}</span>
+                    <span className="text-[9px] text-[#777477] line-through">${plan.oldPrice}</span>
+                    <span className="text-[9px] text-[#F36B0B] font-bold uppercase">Save {plan.savings}</span>
                   </div>
                 </div>
 
-                <div className="space-y-4 pt-8 border-t border-[#F0F8F2]">
+                <div className="space-y-4 pt-8 border-t border-[#F8F4EF]">
                   {plan.features.map((feat, i) => (
                     <div key={i} className="flex items-center gap-3">
-                      <Check className="w-3.5 h-3.5 text-[#35B83A]" />
-                      <span className="text-[10px] font-bold uppercase tracking-tight text-[#788596]">{feat}</span>
+                      <Check className="w-3.5 h-3.5 text-[#F36B0B]" />
+                      <span className="text-[10px] font-bold uppercase tracking-tight text-[#777477]">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -250,7 +250,7 @@ export default function VpsLandingPage() {
               <div className="mt-10">
                 <Link href={`/register?next=${encodeURIComponent(`/client/vps/setup?planId=${plan.id}`)}`} className={cn(
                   "w-full py-4 text-[10px] font-bold uppercase tracking-widest flex items-center justify-center transition-all rounded-lg",
-                  plan.recommended ? "bg-[#35B83A] text-white hover:bg-[#172B45]" : "bg-[#F0F8F2] text-[#172B45] hover:bg-[#DDE8DF]"
+                  plan.recommended ? "bg-[#F36B0B] text-white hover:bg-[#191719]" : "bg-[#F8F4EF] text-[#191719] hover:bg-[#E7E3E0]"
                 )}>
                   Select Plan
                 </Link>
@@ -259,59 +259,59 @@ export default function VpsLandingPage() {
           ))}
         </div>
 
-        <div className="mt-12 p-6 bg-[#F0F8F2] border border-[#DDE8DF] rounded-xl flex items-start gap-4">
-          <Info className="w-4 h-4 text-[#35B83A] shrink-0 mt-0.5" />
-          <p className="text-[10px] text-[#788596] font-bold uppercase leading-relaxed tracking-tight">
-            All VPS tiers include root SSH + API access. cPanel and 24/7 priority support are available as optional add-ons. 
+        <div className="mt-12 p-6 bg-[#F8F4EF] border border-[#E7E3E0] rounded-xl flex items-start gap-4">
+          <Info className="w-4 h-4 text-[#F36B0B] shrink-0 mt-0.5" />
+          <p className="text-[10px] text-[#777477] font-bold uppercase leading-relaxed tracking-tight">
+            All VPS tiers include root SSH + API access. cPanel and 24/7 priority support are available as optional add-ons.
             Renews at standard rates after the initial 24 month term.
           </p>
         </div>
       </section>
 
       {/* 3. COMPARISON TABLE */}
-      <section className="py-24 bg-[#F0F8F2] border-y border-[#DDE8DF]">
+      <section className="py-24 bg-[#F8F4EF] border-y border-[#E7E3E0]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 space-y-2">
-            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">VPS Infrastructure Matrix</h2>
-            <p className="text-[10px] text-[#788596] uppercase tracking-widest font-bold">Plan Comparison</p>
+            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">VPS Infrastructure Matrix</h2>
+            <p className="text-[10px] text-[#777477] uppercase tracking-widest font-bold">Plan Comparison</p>
           </div>
 
-          <Card className="bg-white border-[#DDE8DF] shadow-sm overflow-hidden rounded-xl">
+          <Card className="bg-white border-[#E7E3E0] shadow-sm overflow-hidden rounded-xl">
             <Table>
-              <TableHeader className="bg-[#F0F8F2]">
+              <TableHeader className="bg-[#F8F4EF]">
                 <TableRow>
                   <TableHead className="w-1/4 uppercase text-[9px] font-bold">Comparison</TableHead>
-                  <TableHead className="bg-[#35B83A]/5 text-[#35B83A] uppercase text-[9px] font-bold">Self-Managed VPS</TableHead>
+                  <TableHead className="bg-[#F36B0B]/5 text-[#F36B0B] uppercase text-[9px] font-bold">Self-Managed VPS</TableHead>
                   <TableHead className="uppercase text-[9px] font-bold">Managed VPS</TableHead>
                   <TableHead className="uppercase text-[9px] font-bold">Shared Hosting</TableHead>
                   <TableHead className="uppercase text-[9px] font-bold">Dedicated Server</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody className="text-[11px] uppercase font-bold tracking-tight">
-                <TableRow className="border-b border-[#F0F8F2]">
-                  <TableCell className="text-[9px] text-[#788596] tracking-widest">Description</TableCell>
+                <TableRow className="border-b border-[#F8F4EF]">
+                  <TableCell className="text-[9px] text-[#777477] tracking-widest">Description</TableCell>
                   <TableCell>Full root access & isolation</TableCell>
                   <TableCell>Expert support & management</TableCell>
                   <TableCell>Pooled resources</TableCell>
                   <TableCell>Physical server isolation</TableCell>
                 </TableRow>
-                <TableRow className="border-b border-[#F0F8F2]">
-                  <TableCell className="text-[9px] text-[#788596] tracking-widest">Control Level</TableCell>
-                  <TableCell className="text-[#35B83A]">Complete control</TableCell>
+                <TableRow className="border-b border-[#F8F4EF]">
+                  <TableCell className="text-[9px] text-[#777477] tracking-widest">Control Level</TableCell>
+                  <TableCell className="text-[#F36B0B]">Complete control</TableCell>
                   <TableCell>High (Abstracted)</TableCell>
                   <TableCell>Low</TableCell>
                   <TableCell>Complete (HW + OS)</TableCell>
                 </TableRow>
-                <TableRow className="border-b border-[#F0F8F2]">
-                  <TableCell className="text-[9px] text-[#788596] tracking-widest">Resources</TableCell>
+                <TableRow className="border-b border-[#F8F4EF]">
+                  <TableCell className="text-[9px] text-[#777477] tracking-widest">Resources</TableCell>
                   <TableCell>Allocated & Scalable</TableCell>
                   <TableCell>Allocated</TableCell>
                   <TableCell>Shared</TableCell>
                   <TableCell>Dedicated Machine</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="text-[9px] text-[#788596] tracking-widest">Best For</TableCell>
-                  <TableCell className="text-[#35B83A]">Flexibility & Speed</TableCell>
+                  <TableCell className="text-[9px] text-[#777477] tracking-widest">Best For</TableCell>
+                  <TableCell className="text-[#F36B0B]">Flexibility & Speed</TableCell>
                   <TableCell>Ease of Use</TableCell>
                   <TableCell>Small Websites</TableCell>
                   <TableCell>Compliance & Scale</TableCell>
@@ -327,63 +327,63 @@ export default function VpsLandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
           {/* Performance Column */}
           <div className="space-y-10">
-            <div className="pb-4 border-b border-[#F0F8F2]">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#172B45]">Performance & Scale</h3>
+            <div className="pb-4 border-b border-[#F8F4EF]">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#191719]">Performance & Scale</h3>
             </div>
             <div className="space-y-8">
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">AMD EPYC Processors</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Modern cores deliver low-latency compute for parallel trading jobs.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">AMD EPYC Processors</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Modern cores deliver low-latency compute for parallel trading jobs.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">NVMe SSD Storage</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">High-throughput storage accelerates tick logs and databases.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">NVMe SSD Storage</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">High-throughput storage accelerates tick logs and databases.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">Add resources on demand</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Scale CPU/RAM as volume growsâ€”no rebuild required.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">Add resources on demand</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Scale CPU/RAM as volume growsâ€”no rebuild required.</p>
               </div>
             </div>
           </div>
 
           {/* Control Column */}
           <div className="space-y-10">
-            <div className="pb-4 border-b border-[#F0F8F2]">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#172B45]">Control & Access</h3>
+            <div className="pb-4 border-b border-[#F8F4EF]">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#191719]">Control & Access</h3>
             </div>
             <div className="space-y-8">
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">Full Root Access (SSH)</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Configure services, tune kernels, and automate bot deploys.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">Full Root Access (SSH)</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Configure services, tune kernels, and automate bot deploys.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">Management Panel</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Optional control panel for painless DNS and security management.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">Management Panel</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Optional control panel for painless DNS and security management.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">Install Custom Software</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Run any professional application your workflow requires.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">Install Custom Software</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Run any professional application your workflow requires.</p>
               </div>
             </div>
           </div>
 
           {/* Security Column */}
           <div className="space-y-10">
-            <div className="pb-4 border-b border-[#F0F8F2]">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#172B45]">Security & Reliability</h3>
+            <div className="pb-4 border-b border-[#F8F4EF]">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#191719]">Security & Reliability</h3>
             </div>
             <div className="space-y-8">
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">DDoS Protection</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Network-level filtering shields from high-volume traffic attacks.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">DDoS Protection</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Network-level filtering shields from high-volume traffic attacks.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">Deterministic Infrastructure</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Actively monitored 24/7 with 99.99% system uptime guarantee.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">Deterministic Infrastructure</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Actively monitored 24/7 with 99.99% system uptime guarantee.</p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-bold uppercase text-[#172B45]">High availability nodes</h4>
-                <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">Architect zero downtime with distributed cloud gateways.</p>
+                <h4 className="text-[11px] font-bold uppercase text-[#191719]">High availability nodes</h4>
+                <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">Architect zero downtime with distributed cloud gateways.</p>
               </div>
             </div>
           </div>
@@ -391,23 +391,23 @@ export default function VpsLandingPage() {
       </section>
 
       {/* 5. ONE-CLICK DEPLOY MARKETPLACE */}
-      <section className="py-24 bg-[#F0F8F2] border-y border-[#DDE8DF]">
+      <section className="py-24 bg-[#F8F4EF] border-y border-[#E7E3E0]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">One-Click Deploy</h2>
-              <p className="text-[10px] text-[#788596] font-bold uppercase tracking-widest">Spin up Linux distros and trading stacks in minutes.</p>
+              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">One-Click Deploy</h2>
+              <p className="text-[10px] text-[#777477] font-bold uppercase tracking-widest">Spin up Linux distros and trading stacks in minutes.</p>
             </div>
-            <button className="text-[10px] font-bold uppercase tracking-widest text-[#35B83A] flex items-center gap-1.5 hover:underline">
+            <button className="text-[10px] font-bold uppercase tracking-widest text-[#F36B0B] flex items-center gap-1.5 hover:underline">
               View All Apps <ArrowRight className="w-3 h-3" />
             </button>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {apps.map((app, i) => (
-              <Card key={i} className="bg-white border-[#DDE8DF] p-6 hover:border-[#35B83A] transition-all cursor-pointer group rounded-xl flex flex-col items-center justify-center text-center space-y-2 shadow-sm">
-                 <h4 className="text-[11px] font-bold text-[#172B45] uppercase tracking-tight group-hover:text-[#35B83A] transition-colors">{app.name}</h4>
-                 <p className="text-[8px] text-[#788596] font-bold uppercase tracking-tighter line-clamp-1">{app.desc}</p>
+              <Card key={i} className="bg-white border-[#E7E3E0] p-6 hover:border-[#F36B0B] transition-all cursor-pointer group rounded-xl flex flex-col items-center justify-center text-center space-y-2 shadow-sm">
+                 <h4 className="text-[11px] font-bold text-[#191719] uppercase tracking-tight group-hover:text-[#F36B0B] transition-colors">{app.name}</h4>
+                 <p className="text-[8px] text-[#777477] font-bold uppercase tracking-tighter line-clamp-1">{app.desc}</p>
               </Card>
             ))}
           </div>
@@ -417,11 +417,11 @@ export default function VpsLandingPage() {
       {/* 6. TESTIMONIALS */}
       <section className="py-24 max-w-7xl mx-auto px-6">
         <div className="text-center mb-16 space-y-3">
-          <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Institutional Trust</h2>
+          <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Institutional Trust</h2>
           <div className="flex justify-center items-center gap-2">
             <Star className="w-4 h-4 fill-[#C9A227] text-[#C9A227]" />
             <span className="text-lg font-mono font-bold">4.5/5.0</span>
-            <span className="text-[9px] font-bold text-[#788596] uppercase tracking-widest">Excellent Rating</span>
+            <span className="text-[9px] font-bold text-[#777477] uppercase tracking-widest">Excellent Rating</span>
           </div>
         </div>
 
@@ -431,14 +431,14 @@ export default function VpsLandingPage() {
             { name: "Lyn Bratton", text: "The technical support team is highly knowledgeable. They resolved my migration issues in one session with total professionality." },
             { name: "Randy Jackson", text: "Best VPS Host for my project. Responsive system and complete control over the kernel and network configurations." }
           ].map((rev, i) => (
-            <Card key={i} className="p-8 bg-white border border-[#DDE8DF] space-y-4 rounded-xl shadow-sm">
+            <Card key={i} className="p-8 bg-white border border-[#E7E3E0] space-y-4 rounded-xl shadow-sm">
               <div className="flex gap-0.5">
-                {[1,2,3,4,5].map(j => <Star key={j} className="w-3 h-3 fill-[#35B83A] text-[#35B83A]" />)}
+                {[1,2,3,4,5].map(j => <Star key={j} className="w-3 h-3 fill-[#F36B0B] text-[#F36B0B]" />)}
               </div>
               <p className="text-[11px] text-[#333333] leading-relaxed italic font-medium">"{rev.text}"</p>
-              <div className="flex items-center gap-3 pt-4 border-t border-[#F0F8F2]">
-                <div className="w-7 h-7 rounded-full bg-[#F0F8F2] flex items-center justify-center font-bold text-[9px] uppercase">{rev.name.charAt(0)}</div>
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#172B45]">{rev.name}</span>
+              <div className="flex items-center gap-3 pt-4 border-t border-[#F8F4EF]">
+                <div className="w-7 h-7 rounded-full bg-[#F8F4EF] flex items-center justify-center font-bold text-[9px] uppercase">{rev.name.charAt(0)}</div>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-[#191719]">{rev.name}</span>
               </div>
             </Card>
           ))}
@@ -446,7 +446,7 @@ export default function VpsLandingPage() {
       </section>
 
       {/* 7. CONTACT FORM */}
-      <section className="py-24 bg-[#172B45] text-white">
+      <section className="py-24 bg-[#191719] text-white">
         <div className="max-w-4xl mx-auto px-6 text-center space-y-12">
           <div className="space-y-3">
             <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight font-display">Get a consultation</h2>
@@ -456,17 +456,17 @@ export default function VpsLandingPage() {
           <form className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
             <div className="space-y-1.5">
               <label className="text-[8px] font-bold uppercase tracking-widest text-white/40 ml-1">First Name</label>
-              <input type="text" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#35B83A] rounded-lg" placeholder="Enter first name" />
+              <input type="text" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#F36B0B] rounded-lg" placeholder="Enter first name" />
             </div>
             <div className="space-y-1.5">
               <label className="text-[8px] font-bold uppercase tracking-widest text-white/40 ml-1">Last Name</label>
-              <input type="text" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#35B83A] rounded-lg" placeholder="Enter last name" />
+              <input type="text" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#F36B0B] rounded-lg" placeholder="Enter last name" />
             </div>
             <div className="md:col-span-2 space-y-1.5">
               <label className="text-[8px] font-bold uppercase tracking-widest text-white/40 ml-1">Business Email</label>
-              <input type="email" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#35B83A] rounded-lg" placeholder="jane.doe@institutional.com" />
+              <input type="email" className="w-full bg-white/5 border border-white/10 p-4 text-sm outline-none focus:border-[#F36B0B] rounded-lg" placeholder="jane.doe@institutional.com" />
             </div>
-            <button className="md:col-span-2 bg-[#35B83A] hover:bg-[#2CA331] text-white py-5 text-[11px] font-bold uppercase tracking-[0.3em] transition-all shadow-xl rounded-xl mt-4">
+            <button className="md:col-span-2 bg-[#F36B0B] hover:bg-[#D95800] text-white py-5 text-[11px] font-bold uppercase tracking-[0.3em] transition-all shadow-xl rounded-xl mt-4">
               Request Call Back
             </button>
           </form>
@@ -476,22 +476,22 @@ export default function VpsLandingPage() {
       {/* 8. FAQS */}
       <section className="py-24 max-w-5xl mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">VPS Hosting FAQs</h2>
+          <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">VPS Hosting FAQs</h2>
         </div>
 
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <Card key={i} className="border-[#DDE8DF] bg-white overflow-hidden rounded-lg">
-              <button 
+            <Card key={i} className="border-[#E7E3E0] bg-white overflow-hidden rounded-lg">
+              <button
                 onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                className="w-full p-6 text-left flex justify-between items-center hover:bg-[#F0F8F2] transition-colors"
+                className="w-full p-6 text-left flex justify-between items-center hover:bg-[#F8F4EF] transition-colors"
               >
-                <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-wide">{faq.q}</span>
-                <ChevronDown className={cn("w-4 h-4 text-[#788596] transition-transform", activeFaq === i && "rotate-180")} />
+                <span className="text-[11px] font-bold text-[#191719] uppercase tracking-wide">{faq.q}</span>
+                <ChevronDown className={cn("w-4 h-4 text-[#777477] transition-transform", activeFaq === i && "rotate-180")} />
               </button>
               {activeFaq === i && (
                 <div className="px-6 pb-6 animate-in slide-in-from-top-1 duration-200">
-                  <p className="text-xs text-[#788596] leading-relaxed border-t border-[#F0F8F2] pt-4">{faq.a}</p>
+                  <p className="text-xs text-[#777477] leading-relaxed border-t border-[#F8F4EF] pt-4">{faq.a}</p>
                 </div>
               )}
             </Card>

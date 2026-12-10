@@ -234,7 +234,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
           aria-expanded={isOpen}
           aria-controls="varban-chat-popup"
           title={chat('launch')}
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-[150] flex h-14 w-14 items-center justify-center rounded-full border border-white bg-white shadow-[0_6px_20px_rgba(15,23,42,.14)] transition hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-[62px] sm:w-[62px]"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-[150] flex h-14 w-14 items-center justify-center rounded-full border border-white bg-white shadow-[0_6px_20px_rgba(15,23,42,.14)] transition hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-[62px] sm:w-[62px]"
         >
           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="Varban Assistant" className="h-full w-full rounded-full object-cover" />
           <span className="sr-only">{chat('launch')}</span>
@@ -256,7 +256,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
               <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-9 w-9 shrink-0 rounded-full border border-[#E2E8F0] object-cover" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-[#172B4D]">Varban Assistant</p>
-                <p className="text-[11px] text-[#788596]">{isHumanMode ? chat('statusHuman') : chat('statusAi')}</p>
+                <p className="text-[11px] text-[#777477]">{isHumanMode ? chat('statusHuman') : chat('statusAi')}</p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1">
@@ -266,9 +266,9 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
                   className="h-4 w-4 accent-sky-500" aria-label="Use conversation context" />
               </label>
               <button type="button" onClick={() => setShowMore(v => !v)} aria-label="More chat options" aria-expanded={showMore} aria-controls="varban-ai-more-menu"
-                className="rounded-lg p-2 text-[#788596] hover:bg-[#F1F5F9] hover:text-[#172B4D]"><MoreHorizontal size={18} /></button>
+                className="rounded-lg p-2 text-[#777477] hover:bg-[#F1F5F9] hover:text-[#172B4D]"><MoreHorizontal size={18} /></button>
               {!isFullPage && <button type="button" onClick={() => setIsOpen(false)} aria-label={chat('closeChat')}
-                className="rounded-lg p-2 text-[#788596] hover:bg-[#F1F5F9] hover:text-[#172B4D]"><X size={18} /></button>}
+                className="rounded-lg p-2 text-[#777477] hover:bg-[#F1F5F9] hover:text-[#172B4D]"><X size={18} /></button>}
             </div>
           </header>
           )}
@@ -279,22 +279,22 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
                 className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#334155] hover:bg-white/10">
                 <Sparkles size={15} /> {personalize ? 'Turn off personalization' : 'Use conversation context'}
               </button>
-              <p className="px-3 py-2 text-[11px] leading-4 text-[#788596]">Powered by Gemini 2.5 Flash. Web browsing and voice input are not enabled in this assistant.</p>
+              <p className="px-3 py-2 text-[11px] leading-4 text-[#777477]">Powered by Gemini 2.5 Flash. Web browsing and voice input are not enabled in this assistant.</p>
             </div>
           )}
 
           <div id="ai-conversation" onMouseUp={handleQuoteSelection} className="ai-conversation-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#F7FBF7] px-4 py-5 sm:px-6">
             {!user && (
               <div className="mx-auto mt-8 max-w-sm text-center">
-                <p className="text-sm text-[#788596]">You are chatting as a guest. This conversation is kept only in this browser tab and expires after 30 minutes of inactivity.</p>
+                <p className="text-sm text-[#777477]">You are chatting as a guest. This conversation is kept only in this browser tab and expires after 30 minutes of inactivity.</p>
                 <Link href="/login" className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[#F0F0F0] px-5 text-sm font-semibold text-[#111]">{t('auth.signIn')} for account support</Link>
               </div>
             )}
-            {user && ownsConversation && messagesLoading && messages.length === 0 && <p className="py-8 text-center text-sm text-[#788596]">{chat('loading')}</p>}
+            {user && ownsConversation && messagesLoading && messages.length === 0 && <p className="py-8 text-center text-sm text-[#777477]">{chat('loading')}</p>}
             {(!user || (user && ownsConversation)) && messages.length === 0 && (!user || !messagesLoading) && (
               <div className={cn("mx-auto mb-7 pt-5", isFullPage ? "max-w-full" : "max-w-2xl")}>
-                <div className="mb-4 flex items-center gap-3 text-[#1E293B]"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-10 w-10 rounded-full border border-[#E2E8F0] object-cover" /><div><p className="font-semibold">Welcome to Varban Assistant</p><p className="text-xs text-[#788596]">Ask about your account, platform or trading tools.</p></div></div>
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-4 text-sm leading-6 text-[#334155]">I can help you navigate Varban Markets, understand platform features and explain general trading concepts. What would you like to work on?</div>
+                <div className="mb-4 flex items-center gap-3 text-[#1E293B]"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-10 w-10 rounded-full border border-[#E2E8F0] object-cover" /><div><p className="font-semibold">Welcome to Varban Assistant</p><p className="text-xs text-[#777477]">Ask about your account, platform or trading tools.</p></div></div>
+                <div className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-4 text-sm leading-6 text-[#334155]">I can help you navigate Skydale Global Market, understand platform features and explain general trading concepts. What would you like to work on?</div>
               </div>
             )}
 
@@ -306,17 +306,17 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
               const text = String(message.content || '');
               const isLong = text.length > 560;
               const isExpandedMessage = expandedMessages[messageId];
-              
-              const bubbleMaxWidth = isFullPage 
-                ? (isUser ? 'max-w-[95%]' : 'max-w-[98%]') 
+
+              const bubbleMaxWidth = isFullPage
+                ? (isUser ? 'max-w-[95%]' : 'max-w-[98%]')
                 : (isUser ? 'max-w-[90%] sm:max-w-[82%]' : 'max-w-[96%] sm:max-w-[92%]');
 
               return (
                 <article key={messageId} className={cn('mb-6', isUser ? 'ml-auto' : 'mr-auto', bubbleMaxWidth)}>
                   <div className={cn('mb-2 flex items-center gap-2', isUser && 'justify-end')}>
                     {!isUser && <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-8 w-8 rounded-full border border-[#E2E8F0] object-cover" />}
-                    <span className="text-xs font-semibold text-[#788596]">{isUser ? 'You' : 'Varban'}</span>
-                    {time && <span className="text-[10px] text-[#788596]">{time}</span>}
+                    <span className="text-xs font-semibold text-[#777477]">{isUser ? 'You' : 'Varban'}</span>
+                    {time && <span className="text-[10px] text-[#777477]">{time}</span>}
                     {isUser && <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#303B4A] text-white"><UserRound size={16} /></span>}
                   </div>
                   <div data-ai-message-text className={cn(
@@ -324,18 +324,18 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
                     isUser ? 'bg-[#0757B8] text-white' : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#1E293B]',
                   )}>
                     {isLong && !isExpandedMessage ? `${text.slice(0, 560)}…` : text}
-                    {message.hasImage && <span className="mt-2 block text-xs text-[#788596]">{chat('imageOnly')}</span>}
+                    {message.hasImage && <span className="mt-2 block text-xs text-[#777477]">{chat('imageOnly')}</span>}
                   </div>
                   {isLong && <button type="button" onClick={() => setExpandedMessages(v => ({ ...v, [messageId]: !v[messageId] }))}
                     className="mt-2 inline-flex items-center gap-1 text-xs text-sky-300 hover:text-sky-200">
                     {isExpandedMessage ? <>Show less <ChevronUp size={13} /></> : <>Read full response <ChevronDown size={13} /></>}
                   </button>}
-                  {time && !isUser && <p className="mt-1 pl-2 text-[10px] text-[#788596]">Select text to quote in your next message</p>}
+                  {time && !isUser && <p className="mt-1 pl-2 text-[10px] text-[#777477]">Select text to quote in your next message</p>}
                 </article>
               );
             })}
 
-            {isLoading && <div className="mb-4 flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9]"><Sparkles size={17} /></span><div className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#788596]"><span className="h-2 w-2 animate-pulse rounded-full bg-sky-400" />{chat('thinking')}</div></div>}
+            {isLoading && <div className="mb-4 flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9]"><Sparkles size={17} /></span><div className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 text-sm text-[#777477]"><span className="h-2 w-2 animate-pulse rounded-full bg-sky-400" />{chat('thinking')}</div></div>}
             {humanNotice && <p role="status" className="mb-4 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-sm text-[#92400E]">{humanNotice}</p>}
             {isHumanMode && <p className="mb-3 text-xs text-[#C49B5C]">{chat('humanTakeover')}</p>}
             {errorMessage && <p role="alert" className="mb-4 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]">{errorMessage}</p>}
@@ -360,13 +360,13 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button type="button" disabled={isLoading || (!user && !guestSessionReady)} onClick={() => fileInputRef.current?.click()} aria-label={chat('attach')}
-                    className="rounded-lg p-2 text-[#788596] hover:bg-[#F1F5F9] hover:text-[#172B4D] disabled:opacity-40"><Paperclip size={18} /></button>
+                    className="rounded-lg p-2 text-[#777477] hover:bg-[#F1F5F9] hover:text-[#172B4D] disabled:opacity-40"><Paperclip size={18} /></button>
                   <input ref={fileInputRef} type="file" onChange={handleImageUpload} accept="image/*" className="hidden" />
                   <span className="rounded-full bg-[#E2E8F0] px-2.5 py-1 text-[11px] text-[#334155]"><Sparkles size={12} className="mr-1 inline" />Gemini 2.5 Flash</span>
-                  <label className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-[#788596] hover:bg-white/5" title="Include earlier messages as context">
+                  <label className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-[#777477] hover:bg-white/5" title="Include earlier messages as context">
                     <input type="checkbox" checked={personalize} onChange={e => setPersonalize(e.target.checked)} className="h-3 w-3 accent-sky-500" /> Context
                   </label>
-                  <button type="button" onClick={() => setShowMore(v => !v)} aria-label="More options" aria-expanded={showMore} aria-controls="varban-ai-more-menu" className="rounded-lg p-2 text-[#788596] hover:bg-white/10"><MoreHorizontal size={18} /></button>
+                  <button type="button" onClick={() => setShowMore(v => !v)} aria-label="More options" aria-expanded={showMore} aria-controls="varban-ai-more-menu" className="rounded-lg p-2 text-[#777477] hover:bg-white/10"><MoreHorizontal size={18} /></button>
                 </div>
                 <button type="submit" disabled={(!input.trim() && !selectedImage) || isLoading || (!user && !guestSessionReady)}
                   aria-label={chat('send')} className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500 text-white transition hover:bg-[#064A9D] disabled:cursor-not-allowed disabled:bg-[#CBD5E1]">
@@ -374,7 +374,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
                 </button>
               </div>
             </form>
-            <p className="mt-2 text-center text-[10px] text-[#788596]">Varban Assistant can make mistakes. Check important account and trading information.</p>
+            <p className="mt-2 text-center text-[10px] text-[#777477]">Varban Assistant can make mistakes. Check important account and trading information.</p>
           </footer>
         </section>
       )}

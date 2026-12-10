@@ -89,17 +89,17 @@ export default function AccountClient() {
   return (
     <AuthedLayout title={c(locale, "clientAccountTitle")} subtitle={c(locale, "clientAccountSubtitle")}>
       <div className="mx-auto max-w-5xl space-y-6 pb-12">
-        <section aria-label={tx("Account identity")} className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
+        <section aria-label={tx("Account identity")} className="overflow-hidden rounded-xl border border-[#E7E3E0] bg-white">
           <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#35B83A] text-lg font-semibold text-white shadow-[0_0_0_1px_#DDE8DF] sm:h-22 sm:w-22">
+            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#F36B0B] text-lg font-semibold text-white shadow-[0_0_0_1px_#E7E3E0] sm:h-22 sm:w-22">
               <ProfileAvatar user={user} profile={profile} className="h-full w-full object-cover" alt={tx("Account profile picture")} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="max-w-full truncate text-xl font-bold tracking-tight text-[#172B45] sm:text-2xl">{displayName}</h2>
+                <h2 className="max-w-full truncate text-xl font-bold tracking-tight text-[#191719] sm:text-2xl">{displayName}</h2>
                 {isVerified ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B9E5BC] bg-[#E7F7E8] px-2.5 py-0.5 text-[11px] font-semibold text-[#248F29]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> {tx("Profile verified")}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B9E5BC] bg-[#F8F4EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#D95800]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F36B0B]" /> {tx("Profile verified")}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
@@ -107,71 +107,71 @@ export default function AccountClient() {
                   </span>
                 )}
                 {isProfileComplete && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE8DF] bg-[#F0F8F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#263445]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> {tx("Profile complete")}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E3E0] bg-[#F8F4EF] px-2.5 py-0.5 text-[11px] font-semibold text-[#191719]">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#F36B0B]" /> {tx("Profile complete")}
                   </span>
                 )}
               </div>
-              <p className="mt-1 truncate text-sm text-[#788596]">@{username}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#788596]">
-                <span className="font-medium text-[#263445]">{tx("Account ID")}</span>
-                <span className="inline-flex max-w-full items-center gap-2 font-mono text-[11px] text-[#263445]">
+              <p className="mt-1 truncate text-sm text-[#777477]">@{username}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#777477]">
+                <span className="font-medium text-[#191719]">{tx("Account ID")}</span>
+                <span className="inline-flex max-w-full items-center gap-2 font-mono text-[11px] text-[#191719]">
                   <span className="max-w-[230px] truncate sm:max-w-[360px]">{accountId}</span>
-                  <button type="button" onClick={copyAccountId} aria-label={tx("Copy account ID")} className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#DDE8DF] text-[#788596] hover:bg-[#F0F8F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
-                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-[#35B83A]" /> : <Copy className="h-3.5 w-3.5" />}
+                  <button type="button" onClick={copyAccountId} aria-label={tx("Copy account ID")} className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E7E3E0] text-[#777477] hover:bg-[#F8F4EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]">
+                    {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-[#F36B0B]" /> : <Copy className="h-3.5 w-3.5" />}
                   </button>
-                  {copied && <span className="text-[11px] font-medium text-[#248F29]" role="status">{tx("Copied")}</span>}
+                  {copied && <span className="text-[11px] font-medium text-[#D95800]" role="status">{tx("Copied")}</span>}
                 </span>
               </div>
             </div>
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:min-w-[176px]">
-              <button type="button" onClick={() => selectTab("profile")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#2CA331] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
+              <button type="button" onClick={() => selectTab("profile")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#F36B0B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#D95800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]">
                 <PencilLine className="h-4 w-4" /> {tx("Edit profile")}
               </button>
               {!isVerified && (
-                <button type="button" onClick={() => selectTab("kyc")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#DDE8DF] bg-white px-4 text-xs font-semibold text-[#172B45] transition-colors hover:bg-[#F0F8F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]">
-                  <ShieldCheck className="h-4 w-4 text-[#35B83A]" /> {tx("Complete verification")}
+                <button type="button" onClick={() => selectTab("kyc")} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#E7E3E0] bg-white px-4 text-xs font-semibold text-[#191719] transition-colors hover:bg-[#F8F4EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]">
+                  <ShieldCheck className="h-4 w-4 text-[#F36B0B]" /> {tx("Complete verification")}
                 </button>
               )}
             </div>
           </div>
           <div className="grid grid-cols-1 border-t border-[#E7EFE8] bg-[#F7FBF8] sm:grid-cols-3">
             <div className="px-5 py-3 sm:px-6">
-              <p className="text-[11px] font-medium text-[#788596]">{tx("Email address")}</p>
-              <p className="mt-0.5 truncate text-xs font-semibold text-[#263445]">{user?.email || "—"}</p>
+              <p className="text-[11px] font-medium text-[#777477]">{tx("Email address")}</p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-[#191719]">{user?.email || "—"}</p>
             </div>
             <div className="border-t border-[#E7EFE8] px-5 py-3 sm:border-l sm:border-t-0 sm:px-6">
-              <p className="text-[11px] font-medium text-[#788596]">{tx("Profile status")}</p>
-              <p className="mt-0.5 text-xs font-semibold text-[#263445]">{isProfileComplete ? tx("Complete") : tx("Needs attention")}</p>
+              <p className="text-[11px] font-medium text-[#777477]">{tx("Profile status")}</p>
+              <p className="mt-0.5 text-xs font-semibold text-[#191719]">{isProfileComplete ? tx("Complete") : tx("Needs attention")}</p>
             </div>
             <div className="border-t border-[#E7EFE8] px-5 py-3 sm:border-l sm:border-t-0 sm:px-6">
-              <p className="text-[11px] font-medium text-[#788596]">{tx("Identity verification")}</p>
-              <p className={cn("mt-0.5 text-xs font-semibold", isVerified ? "text-[#248F29]" : "text-[#B45309]")}>{verificationStatus}</p>
+              <p className="text-[11px] font-medium text-[#777477]">{tx("Identity verification")}</p>
+              <p className={cn("mt-0.5 text-xs font-semibold", isVerified ? "text-[#D95800]" : "text-[#B45309]")}>{verificationStatus}</p>
             </div>
           </div>
         </section>
 
         <section aria-label={tx("Account navigation")} className="space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#172B45]">{tx("Account settings")}</h3>
-            <p className="mt-0.5 text-xs text-[#788596]">{tx("Manage your identity, security and workspace preferences.")}</p>
+            <h3 className="text-sm font-semibold text-[#191719]">{tx("Account settings")}</h3>
+            <p className="mt-0.5 text-xs text-[#777477]">{tx("Manage your identity, security and workspace preferences.")}</p>
           </div>
           {groups.map(group => (
-            <div key={group} className="overflow-hidden rounded-xl border border-[#DDE8DF] bg-white">
-              <h4 className="border-b border-[#E7EFE8] bg-[#F7FBF8] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]">{group}</h4>
+            <div key={group} className="overflow-hidden rounded-xl border border-[#E7E3E0] bg-white">
+              <h4 className="border-b border-[#E7EFE8] bg-[#F7FBF8] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#777477]">{group}</h4>
               <div className="divide-y divide-[#E7EFE8]">
                 {tabs.filter(tab => tab.group === group).map(tab => (
                   <button key={tab.id} type="button" onClick={() => selectTab(tab.id)}
-                    className={cn("flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FBF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#35B83A]",
-                      activeModalTab === tab.id ? "bg-[#E7F7E8]/60" : "bg-white")}>
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", activeModalTab === tab.id ? "border-[#B9E5BC] bg-white text-[#35B83A]" : "border-[#E7EFE8] bg-[#F7FBF8] text-[#64748B]")}>
+                    className={cn("flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7FBF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F36B0B]",
+                      activeModalTab === tab.id ? "bg-[#F8F4EF]/60" : "bg-white")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border", activeModalTab === tab.id ? "border-[#B9E5BC] bg-white text-[#F36B0B]" : "border-[#E7EFE8] bg-[#F7FBF8] text-[#64748B]")}>
                       <tab.icon className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block text-xs font-semibold", activeModalTab === tab.id ? "text-[#248F29]" : "text-[#172B45]")}>{tab.label}</span>
-                      <span className="mt-0.5 block text-[11px] leading-4 text-[#788596]">{tab.description}</span>
+                      <span className={cn("block text-xs font-semibold", activeModalTab === tab.id ? "text-[#D95800]" : "text-[#191719]")}>{tab.label}</span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-[#777477]">{tab.description}</span>
                     </span>
-                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeModalTab === tab.id ? "text-[#35B83A]" : "text-[#788596]")} />
+                    <ChevronRight className={cn("h-4 w-4 shrink-0", activeModalTab === tab.id ? "text-[#F36B0B]" : "text-[#777477]")} />
                   </button>
                 ))}
               </div>

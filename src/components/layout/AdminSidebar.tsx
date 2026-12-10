@@ -64,7 +64,7 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
   ];
   const renderItems = () => sections.map(section => (
     <section key={section.title} aria-label={section.title} className="space-y-0.5">
-      <h2 className={cn("mb-1.5 overflow-hidden whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]", !isMobile && (expanded ? "block" : "hidden group-hover/sidebar:block group-focus-within/sidebar:block"))}>
+      <h2 className={cn("mb-1.5 overflow-hidden whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#777477]", !isMobile && (expanded ? "block" : "hidden group-hover/sidebar:block group-focus-within/sidebar:block"))}>
         {section.title}
       </h2>
       {section.items.map(item => {
@@ -72,8 +72,8 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
         return <Link key={item.href} href={item.href} onClick={onLinkClick} title={item.description} aria-current={isActive ? "page" : undefined}
           className={cn("flex items-center rounded-lg py-2 text-[13px] font-medium transition-colors whitespace-nowrap group/item",
             isMobile ? "mx-2.5 px-3" : expanded ? "mx-2.5 justify-start px-3" : "mx-1.5 justify-center px-0 group-hover/sidebar:mx-2.5 group-hover/sidebar:justify-start group-hover/sidebar:px-3 group-focus-within/sidebar:mx-2.5 group-focus-within/sidebar:justify-start group-focus-within/sidebar:px-3",
-            isActive ? "bg-[#E7F7E8] text-[#248F29] font-semibold" : "text-[#263445] hover:bg-[#F2FAF3] hover:text-[#172B45]")}>
-          <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#35B83A]" : "text-[#64748B] group-hover/item:text-[#172B45]")} />
+            isActive ? "bg-[#F8F4EF] text-[#D95800] font-semibold" : "text-[#191719] hover:bg-[#F2FAF3] hover:text-[#191719]")}>
+          <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#F36B0B]" : "text-[#64748B] group-hover/item:text-[#191719]")} />
           <div className={cn("min-w-0 overflow-hidden whitespace-nowrap", isMobile ? "ml-3 flex" : cn("transition-[max-width,opacity,margin] duration-200", expanded ? "ml-3 flex max-w-[190px] opacity-100" : "ml-0 flex max-w-0 opacity-0 group-hover/sidebar:ml-3 group-hover/sidebar:max-w-[190px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:ml-3 group-focus-within/sidebar:max-w-[190px] group-focus-within/sidebar:opacity-100"))}>
             <span className="truncate">{item.label}</span>
           </div>
@@ -87,14 +87,14 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
         <>
           <div className="flex items-center justify-between gap-2 px-2 pb-3.5">
             <Link href="/admin" onClick={onLinkClick} className="flex items-center">
-              <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+              <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={116} height={26} className="h-6 w-auto object-contain" priority />
             </Link>
             {isMobile && onClose && (
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE8DF] text-[#263445] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:text-[#CBD5E1]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E7E3E0] text-[#191719] transition hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:text-[#CBD5E1]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -102,7 +102,7 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
           </div>
           <div className="rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#132C1B]/60">
             <p className="text-xs font-medium text-[#4A5B6D] dark:text-[#CBD5E1]">Administrator</p>
-            <span className="mt-1.5 inline-flex items-center rounded-full bg-[#35B83A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="mt-1.5 inline-flex items-center rounded-full bg-[#F36B0B] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
               AUTHORIZED
             </span>
           </div>
@@ -112,7 +112,7 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
           href="/admin"
           onClick={onLinkClick}
           title="Varban Admin"
-          className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#248F29] transition-colors hover:bg-[#E7F7E8] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#5CE064]"
+          className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#D95800] transition-colors hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#FF9A55]"
         >
           AD
         </Link>
@@ -121,15 +121,15 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
     <nav aria-label="Admin navigation" className={cn("min-h-0 flex-1 overscroll-contain", isMobile ? "overflow-y-auto overflow-x-hidden touch-pan-y [-webkit-overflow-scrolling:touch] pb-6" : "overflow-y-auto no-scrollbar")}>
       <div className="space-y-4 py-3">{renderItems()}</div>
     </nav>
-    <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
+    <div className="shrink-0 border-t border-[#E7E3E0] bg-white px-3.5 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
       <div className={cn("flex items-center gap-2", showFullChrome ? "justify-between" : "justify-center")}>
         {showFullChrome && (
-          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
-            <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#191719] dark:text-[#CBD5E1]">
+            <span className="h-2 w-2 rounded-full bg-[#F36B0B]" aria-hidden="true" />
             <span>Online</span>
           </span>
         )}
-        <Link href="/client/dashboard" onClick={onLinkClick} title={t("workspace.traderMode")} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#248F29] transition-colors hover:bg-[#E7F7E8]">
+        <Link href="/client/dashboard" onClick={onLinkClick} title={t("workspace.traderMode")} className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#D95800] transition-colors hover:bg-[#F8F4EF]">
           <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
           <span className={cn("overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200", !isMobile && (expanded ? "max-w-[140px] opacity-100" : "max-w-0 opacity-0 group-hover/sidebar:max-w-[140px] group-hover/sidebar:opacity-100 group-focus-within/sidebar:max-w-[140px] group-focus-within/sidebar:opacity-100"))}>{t("workspace.traderMode")}</span>
         </Link>

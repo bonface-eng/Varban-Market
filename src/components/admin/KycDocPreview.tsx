@@ -61,14 +61,14 @@ export default function KycDocPreview({ label, storageKey, obj, optionalMissingT
   optionalMissingText?: string;
 }) {
   return (
-    <figure className="rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-3">
-      <figcaption className="text-xs font-semibold text-[#788596] mb-2">{label}</figcaption>
+    <figure className="rounded-xl border border-[#E7E3E0] bg-[#F7FBF8] p-3">
+      <figcaption className="text-xs font-semibold text-[#777477] mb-2">{label}</figcaption>
       <div className="min-h-[140px] flex items-center justify-center">
         {!storageKey ? (
-          <p className="text-xs text-[#788596] text-center px-2">{optionalMissingText || "Not provided."}</p>
+          <p className="text-xs text-[#777477] text-center px-2">{optionalMissingText || "Not provided."}</p>
         ) : obj.state === "loading" || obj.state === "idle" ? (
-          <div role="status" className="flex items-center gap-2 text-xs text-[#788596]">
-            <Loader2 className="w-4 h-4 animate-spin text-[#35B83A]" aria-hidden="true" /> Loading {label.toLowerCase()}...
+          <div role="status" className="flex items-center gap-2 text-xs text-[#777477]">
+            <Loader2 className="w-4 h-4 animate-spin text-[#F36B0B]" aria-hidden="true" /> Loading {label.toLowerCase()}...
           </div>
         ) : obj.state === "error" ? (
           <p role="alert" className="flex items-start gap-2 text-xs text-[#DC2626] px-2">
@@ -79,9 +79,9 @@ export default function KycDocPreview({ label, storageKey, obj, optionalMissingT
           <img src={obj.url!} alt={`${label} submitted by the applicant`} className="max-h-80 w-auto max-w-full rounded-lg object-contain" />
         ) : (
           <div className="text-center space-y-2">
-            <FileText className="w-8 h-8 mx-auto text-[#788596]" aria-hidden="true" />
-            <p className="text-xs text-[#788596]">{obj.mime === "application/pdf" ? "PDF document" : "Document"} (cannot be previewed inline)</p>
-            <a href={obj.url!} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-semibold text-[#248F29] underline underline-offset-4">
+            <FileText className="w-8 h-8 mx-auto text-[#777477]" aria-hidden="true" />
+            <p className="text-xs text-[#777477]">{obj.mime === "application/pdf" ? "PDF document" : "Document"} (cannot be previewed inline)</p>
+            <a href={obj.url!} target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-semibold text-[#D95800] underline underline-offset-4">
               Open {label.toLowerCase()}
             </a>
           </div>

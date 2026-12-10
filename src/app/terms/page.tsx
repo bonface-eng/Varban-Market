@@ -13,30 +13,30 @@ export default function TermsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen py-12 text-[#172B45]">
+    <div className="bg-[#F8F4EF] min-h-screen py-12 text-[#191719]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="border-b border-[#DDE8DF] pb-8 mb-8">
-          <div className="text-[10px] font-bold text-[#35B83A] uppercase tracking-widest mb-2">
+
+        <div className="border-b border-[#E7E3E0] pb-8 mb-8">
+          <div className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-widest mb-2">
             Legal Suite &mdash; Page 1 of 8
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#172B45]">
+          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#191719]">
             Terms of Service
           </h1>
-          <p className="text-xs text-[#788596] mt-3 leading-relaxed max-w-3xl font-mono uppercase">
+          <p className="text-xs text-[#777477] mt-3 leading-relaxed max-w-3xl font-mono uppercase">
             Operated by Varban Markets Ltd. Â· Effective 18 November 2026 Â· Governing law: Seychelles, subject to mandatory local consumer protections.
           </p>
         </div>
 
-        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#DDE8DF] pb-4 mb-10 sticky top-0 bg-[#F0F8F2] z-10">
+        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#E7E3E0] pb-4 mb-10 sticky top-0 bg-[#F8F4EF] z-10">
           {navTabs.map((tab) => (
             <Link
               key={tab.href}
               href={tab.href}
               className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors border ${
                 tab.active
-                  ? "bg-[#172B45] text-white border-[#172B45]"
-                  : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2] hover:text-[#172B45]"
+                  ? "bg-[#191719] text-white border-[#191719]"
+                  : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F8F4EF] hover:text-[#191719]"
               }`}
             >
               {tab.label}
@@ -44,28 +44,28 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-[#DDE8DF] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
-          
+        <div className="bg-white border border-[#E7E3E0] p-8 md:p-12 space-y-12 shadow-sm text-xs leading-relaxed text-[#333333]">
+
           <section className="border-l-4 border-[#C43D3D] pl-6 space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#C43D3D]">
               1. Important Risk Warning
             </h2>
-            <p className="font-bold text-[#172B45] uppercase leading-relaxed">
-              Trading financial markets involves significant risk. You may lose some or all of the money you commit to trading. Varban Markets does not guarantee profits or uninterrupted access to market data.
+            <p className="font-bold text-[#191719] uppercase leading-relaxed">
+              Trading financial markets involves significant risk. You may lose some or all of the money you commit to trading. Skydale Global Market does not guarantee profits or uninterrupted access to market data.
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               2. Our Services
             </h2>
             <p>
-              Varban Markets provides online account services and trading-related features through its website and applications. The Platform may include practice environments, market information, trading tools and payment or withdrawal features where those services are enabled for your account and location. Product-specific rules and disclosures shown in the Platform also apply. Nothing in these Terms represents a promise that a particular feature, instrument, payment method or market will always be available.
+              Skydale Global Market provides online account services and trading-related features through its website and applications. The Platform may include practice environments, market information, trading tools and payment or withdrawal features where those services are enabled for your account and location. Product-specific rules and disclosures shown in the Platform also apply. Nothing in these Terms represents a promise that a particular feature, instrument, payment method or market will always be available.
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               3. Who Can Trade
             </h2>
             <p>
@@ -74,7 +74,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               4. Electronic Agreements
             </h2>
             <p>
@@ -83,7 +83,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               5. Account Security
             </h2>
             <p>
@@ -92,7 +92,7 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               6. Responsibility for Losses
             </h2>
             <p>
@@ -102,35 +102,35 @@ export default function TermsPage() {
 
 
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">7. Orders, Trading and Practice Accounts</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">7. Orders, Trading and Practice Accounts</h2>
             <p>Trading features may involve leveraged, derivative or synthetic products and can result in rapid losses. Prices, execution, settlement, payouts, expiry rules and early-close availability are governed by the relevant instrument information and Trading Rules displayed when you place an order. A displayed quote is not a guarantee that an order will be accepted or filled at that price. Practice or demo balances are simulated, have no cash value and cannot be withdrawn.</p>
           </section>
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">8. Deposits, Withdrawals and Fees</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">8. Deposits, Withdrawals and Fees</h2>
             <p>Payment methods, currencies, minimums, processing times and charges are shown in the Platform or the applicable Fees &amp; Charges page. A payment instruction is not proof that funds have cleared. We may delay, reject or review a transaction where a provider, bank, blockchain network, security check or legal obligation requires it. Withdrawals may be subject to identity verification, source-of-funds checks, fraud screening and payment-provider limits. We do not promise a fixed processing time where a third-party provider is involved.</p>
           </section>
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">9. Identity Checks and Account Restrictions</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">9. Identity Checks and Account Restrictions</h2>
             <p>We may request identity, address, payment ownership or other supporting information to meet legal, security and risk-management requirements. We may restrict deposits, trading, transfers or withdrawals while checks are pending or where we reasonably suspect fraud, unauthorized use, sanctions exposure, a breach of these Terms or unlawful activity. Restrictions will be applied in accordance with applicable law and our Identity &amp; KYC Rules.</p>
           </section>
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">10. Service Availability and Changes</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">10. Service Availability and Changes</h2>
             <p>We may maintain, update, suspend or discontinue features for security, operational, provider, market or legal reasons. We will take reasonable steps to communicate material changes where appropriate. We do not guarantee uninterrupted access, error-free operation or continuous availability of any market or payment service.</p>
           </section>
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">11. Privacy and Personal Information</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">11. Privacy and Personal Information</h2>
             <p>Our Privacy Policy explains what personal information we collect, why we use it, how it is protected, when it may be shared and the rights available to you. By using the Platform, you acknowledge that your information will be handled as described in that policy and as permitted or required by law.</p>
           </section>
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">12. Complaints, Updates and Governing Law</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">12. Complaints, Updates and Governing Law</h2>
             <p>Please use the Complaints Procedure page to raise a concern. We may update these Terms to reflect changes to the Platform, services, law or risk controls. The current version and effective date will be published here; material changes may require renewed acceptance before you continue using affected services. These Terms are governed by the laws of Seychelles, without limiting mandatory rights or protections that apply in your country of residence.</p>
           </section>
-          <div className="pt-10 border-t border-[#DDE8DF] flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="pt-10 border-t border-[#E7E3E0] flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-              <span className="text-[10px] font-bold uppercase text-[#172B45] block">Governing Law</span>
-              <span className="text-[9px] text-[#788596] uppercase tracking-widest">Seychelles law Â· mandatory local rights preserved</span>
+              <span className="text-[10px] font-bold uppercase text-[#191719] block">Governing Law</span>
+              <span className="text-[9px] text-[#777477] uppercase tracking-widest">Seychelles law Â· mandatory local rights preserved</span>
             </div>
-            <Link href="/terms/privacy" className="px-8 py-3 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#172B45] transition-colors border border-[#35B83A]">
+            <Link href="/terms/privacy" className="px-8 py-3 bg-[#F36B0B] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#191719] transition-colors border border-[#F36B0B]">
               Next: Privacy Policy
             </Link>
           </div>

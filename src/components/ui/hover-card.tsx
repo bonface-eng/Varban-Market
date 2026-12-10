@@ -64,7 +64,7 @@ const HoverCardContent = React.forwardRef<
       <PreviewCard.Popup
         ref={ref}
         className={cn(
-          "z-[1000] w-64 overflow-hidden border border-[#DDE8DF] bg-white p-4 text-[#172B45] shadow-2xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-2xl",
+          "z-[1000] w-64 overflow-hidden border border-[#E7E3E0] bg-white p-4 text-[#191719] shadow-2xl outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-2xl",
           className
         )}
         {...props}

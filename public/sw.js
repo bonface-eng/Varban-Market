@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'varban-public-v1';
-const APP_SHELL = ['/', '/offline.html', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png'];
+const CACHE_VERSION = 'varban-public-v2';
+const APP_SHELL = ['/', '/offline.html', '/assets/sgm-icon.svg'];
 const STATIC_PREFIXES = ['/_next/static/', '/assets/', '/icons/'];
 
 self.addEventListener('install', (event) => {

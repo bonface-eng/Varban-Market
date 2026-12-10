@@ -1,5 +1,5 @@
 /**
- * @fileOverview Global Country Registry for Varban Markets.
+ * @fileOverview Global Country Registry for Skydale Global Market.
  * Comprehensive list of all countries, ISO codes, flags, and dial codes.
  */
 

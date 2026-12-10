@@ -68,9 +68,9 @@ export default function ReferralPortal() {
   };
 
   const metrics = [
-    { label: t('referral.totalNetwork'), value: referredUsers?.length || 0, icon: Users, color: "text-[#35B83A]" },
-    { label: t('referral.activeTraders'), value: referredUsers?.filter(u => u.isActive).length || 0, icon: TrendingUp, color: "text-[#35B83A]" },
-    { label: t('referral.pendingPayout'), value: "$0.00", icon: DollarSign, color: "text-[#788596]" },
+    { label: t('referral.totalNetwork'), value: referredUsers?.length || 0, icon: Users, color: "text-[#F36B0B]" },
+    { label: t('referral.activeTraders'), value: referredUsers?.filter(u => u.isActive).length || 0, icon: TrendingUp, color: "text-[#F36B0B]" },
+    { label: t('referral.pendingPayout'), value: "$0.00", icon: DollarSign, color: "text-[#777477]" },
     { label: t('referral.partnerLevel'), value: "Standard", icon: Trophy, color: "text-[#F59E0B]" }
   ];
 
@@ -80,27 +80,27 @@ export default function ReferralPortal() {
       subtitle={t('referral.portalSubtitle')}
     >
       <div className="max-w-5xl mx-auto space-y-6">
-        <Card className="bg-white text-[#172B45] p-6 md:p-8 relative overflow-hidden border-[#DDE8DF]">
+        <Card className="bg-white text-[#191719] p-6 md:p-8 relative overflow-hidden border-[#E7E3E0]">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E7F7E8] px-3 py-1 text-xs font-semibold text-[#248F29] mb-3">
-              <Gift className="w-3.5 h-3.5 text-[#35B83A]" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#F8F4EF] px-3 py-1 text-xs font-semibold text-[#D95800] mb-3">
+              <Gift className="w-3.5 h-3.5 text-[#F36B0B]" />
               <span>{m(locale, "referralGrowth")}</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-[#172B45]">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-[#191719]">
               {t('referral.bannerTitle')}
             </h2>
-            <p className="text-sm text-[#788596] leading-relaxed mb-6">
+            <p className="text-sm text-[#777477] leading-relaxed mb-6">
               {t('referral.bannerDesc')}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-3">
-              <div className="w-full sm:w-auto flex-grow rounded-lg bg-[#F0F8F2] border border-[#DDE8DF] px-3.5 py-2 flex items-center justify-between group">
-                <code className="text-xs font-mono text-[#172B45] truncate mr-3">{referralLink || (referralsLoading ? "Preparing your personal link…" : "Referral link unavailable")}</code>
+              <div className="w-full sm:w-auto flex-grow rounded-lg bg-[#F8F4EF] border border-[#E7E3E0] px-3.5 py-2 flex items-center justify-between group">
+                <code className="text-xs font-mono text-[#191719] truncate mr-3">{referralLink || (referralsLoading ? "Preparing your personal link…" : "Referral link unavailable")}</code>
                 <button
                   onClick={copyToClipboard}
-                  className="rounded-md p-1.5 hover:bg-[#DDE8DF] transition-colors shrink-0"
+                  className="rounded-md p-1.5 hover:bg-[#E7E3E0] transition-colors shrink-0"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#35B83A]" /> : <Copy className="w-4 h-4 text-[#788596]" />}
+                  {copied ? <Check className="w-4 h-4 text-[#F36B0B]" /> : <Copy className="w-4 h-4 text-[#777477]" />}
                 </button>
               </div>
               <button
@@ -116,12 +116,12 @@ export default function ReferralPortal() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {metrics.map((m, idx) => (
-            <Card key={idx} className="bg-white border-[#DDE8DF] p-5">
+            <Card key={idx} className="bg-white border-[#E7E3E0] p-5">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[#788596]">{m.label}</span>
+                <span className="text-xs font-medium text-[#777477]">{m.label}</span>
                 <m.icon className={cn("w-4 h-4", m.color)} />
               </div>
-              <div className="text-xl font-bold text-[#172B45] tabular-nums">
+              <div className="text-xl font-bold text-[#191719] tabular-nums">
                 {referralsLoading ? "..." : m.value}
               </div>
             </Card>
@@ -130,48 +130,48 @@ export default function ReferralPortal() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-sm font-semibold text-[#172B45] px-1">{m(locale, "referralList")}</h3>
-            <Card className="bg-white border-[#DDE8DF] overflow-hidden">
+            <h3 className="text-sm font-semibold text-[#191719] px-1">{m(locale, "referralList")}</h3>
+            <Card className="bg-white border-[#E7E3E0] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[#F7FBF8] border-b border-[#DDE8DF]">
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#788596]">{m(locale, "referralMember")}</th>
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#788596]">{m(locale, "enrollmentDate")}</th>
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#788596] text-right">{m(locale, "activityStatus")}</th>
+                    <tr className="bg-[#F7FBF8] border-b border-[#E7E3E0]">
+                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477]">{m(locale, "referralMember")}</th>
+                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477]">{m(locale, "enrollmentDate")}</th>
+                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477] text-right">{m(locale, "activityStatus")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E7EFE8] text-xs">
                     {referralsLoading ? (
-                      <tr><td colSpan={3} className="p-8 text-center text-[#788596]">{m(locale, "loadingNetwork")}</td></tr>
+                      <tr><td colSpan={3} className="p-8 text-center text-[#777477]">{m(locale, "loadingNetwork")}</td></tr>
                     ) : referredUsers?.length === 0 ? (
                       <tr>
                         <td colSpan={3} className="p-12 text-center">
-                          <Users className="w-8 h-8 text-[#DDE8DF] mx-auto mb-2.5" />
-                          <p className="text-xs font-semibold text-[#172B45]">{m(locale, "noNetworkMembers")}</p>
-                          <p className="text-xs text-[#788596] mt-1">{m(locale, "shareReferralLink")}</p>
+                          <Users className="w-8 h-8 text-[#E7E3E0] mx-auto mb-2.5" />
+                          <p className="text-xs font-semibold text-[#191719]">{m(locale, "noNetworkMembers")}</p>
+                          <p className="text-xs text-[#777477] mt-1">{m(locale, "shareReferralLink")}</p>
                         </td>
                       </tr>
                     ) : referredUsers?.map((ref: any) => (
                       <tr key={ref.id} className="hover:bg-[#F7FBF8]">
                         <td className="px-4 py-3.5">
                           <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 rounded-full bg-[#E7F7E8] flex items-center justify-center font-semibold text-xs text-[#248F29]">
+                            <div className="w-8 h-8 rounded-full bg-[#F8F4EF] flex items-center justify-center font-semibold text-xs text-[#D95800]">
                               {ref.fullName?.charAt(0) || "U"}
                             </div>
                             <div>
-                              <span className="font-semibold block text-[#172B45]">{ref.fullName || "Unnamed Entity"}</span>
-                              <span className="text-[11px] text-[#788596] font-mono">{ref.id.slice(0, 10).toUpperCase()}</span>
+                              <span className="font-semibold block text-[#191719]">{ref.fullName || "Unnamed Entity"}</span>
+                              <span className="text-[11px] text-[#777477] font-mono">{ref.id.slice(0, 10).toUpperCase()}</span>
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5 text-[#788596]">
+                        <td className="px-4 py-3.5 text-[#777477]">
                           {ref.createdAt ? formatDate(new Date(ref.createdAt)) : "---"}
                         </td>
                         <td className="px-4 py-3.5 text-right">
                           <span className={cn(
                             "rounded-full px-2.5 py-0.5 border text-[10px] font-semibold",
-                            ref.verificationStatus === 'Verified' ? "border-[#B9E5BC] bg-[#E7F7E8] text-[#248F29]" : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
+                            ref.verificationStatus === 'Verified' ? "border-[#B9E5BC] bg-[#F8F4EF] text-[#D95800]" : "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
                           )}>
                             {ref.verificationStatus || t('common.pending')}
                           </span>
@@ -185,8 +185,8 @@ export default function ReferralPortal() {
           </div>
 
           <div className="space-y-5">
-            <Card className="bg-white border-[#DDE8DF] p-5">
-              <h3 className="text-sm font-semibold text-[#172B45] border-b border-[#E7EFE8] pb-3 mb-4">
+            <Card className="bg-white border-[#E7E3E0] p-5">
+              <h3 className="text-sm font-semibold text-[#191719] border-b border-[#E7EFE8] pb-3 mb-4">
                 {t('referral.howItWorks')}
               </h3>
               <div className="space-y-5">
@@ -196,25 +196,25 @@ export default function ReferralPortal() {
                   { step: "03", title: t('referral.step3Title'), text: t('referral.step3Desc') }
                 ].map((s, idx) => (
                   <div key={idx} className="flex gap-3.5">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E7F7E8] text-[11px] font-bold text-[#248F29]">{s.step}</span>
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F8F4EF] text-[11px] font-bold text-[#D95800]">{s.step}</span>
                     <div>
-                      <h4 className="text-xs font-semibold text-[#172B45] mb-0.5">{s.title}</h4>
-                      <p className="text-xs text-[#788596] leading-relaxed">{s.text}</p>
+                      <h4 className="text-xs font-semibold text-[#191719] mb-0.5">{s.title}</h4>
+                      <p className="text-xs text-[#777477] leading-relaxed">{s.text}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </Card>
 
-            <Card className="bg-white border-[#DDE8DF] p-5 text-center">
-              <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F7E8] text-[#35B83A]">
+            <Card className="bg-white border-[#E7E3E0] p-5 text-center">
+              <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F4EF] text-[#F36B0B]">
                 <Gift className="w-5 h-5" />
               </span>
-              <h4 className="text-sm font-semibold text-[#172B45] mb-1.5">{t('referral.rewardsActive')}</h4>
-              <p className="text-xs text-[#788596] leading-relaxed">
+              <h4 className="text-sm font-semibold text-[#191719] mb-1.5">{t('referral.rewardsActive')}</h4>
+              <p className="text-xs text-[#777477] leading-relaxed">
                 {t('referral.rewardsPolicy')}
               </p>
-              <Link href="/help" className="inline-flex items-center text-xs font-semibold text-[#248F29] mt-3 hover:underline">
+              <Link href="/help" className="inline-flex items-center text-xs font-semibold text-[#D95800] mt-3 hover:underline">
                 View Policy Details <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </Card>

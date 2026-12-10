@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     const otpCode = randomInt(100000, 1000000).toString();
     const expiry = new Date(Date.now() + 5 * 60_000).toISOString();
     const authHeader = 'Basic ' + Buffer.from(`${accountSid}:${authToken}`).toString('base64');
-    const params = new URLSearchParams({ Body: `Your Varban Markets verification code is ${otpCode}. It expires in 5 minutes. Do not share this code.`, From: fromNumber, To: phoneNumber });
+    const params = new URLSearchParams({ Body: `Your Skydale Global Market verification code is ${otpCode}. It expires in 5 minutes. Do not share this code.`, From: fromNumber, To: phoneNumber });
     const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`, { method: 'POST', headers: { Authorization: authHeader, 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString(), cache: 'no-store' });
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));

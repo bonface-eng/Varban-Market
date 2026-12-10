@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  LayoutDashboard, Monitor, Globe, Briefcase, Target, 
+import {
+  LayoutDashboard, Monitor, Globe, Briefcase, Target,
   FileText, Clock, Star, Wallet, User, ShieldAlert,
   Share2, Newspaper, HelpCircle, Cpu,
   BarChart4, Calendar, Layers, RefreshCcw,
@@ -98,7 +98,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
 
   const renderItem = (item: any) => {
     const isActive = pathname === item.href || (item.href !== '/client/dashboard' && item.href !== '/client/markets' && pathname?.startsWith(item.href));
-    
+
     return (
       <Link
         key={item.href}
@@ -110,12 +110,12 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
           showFullChrome
             ? "mx-2.5 flex items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors whitespace-nowrap group/item"
             : "mx-1.5 flex items-center justify-center rounded-lg px-0 py-2.5 text-[13px] font-medium transition-colors whitespace-nowrap group/item group-hover/sidebar:mx-2.5 group-hover/sidebar:justify-start group-hover/sidebar:px-3 group-focus-within/sidebar:mx-2.5 group-focus-within/sidebar:justify-start group-focus-within/sidebar:px-3",
-          isActive 
-            ? "bg-[#E7F7E8] text-[#248F29] font-semibold" 
-            : "text-[#263445] hover:bg-[#F2FAF3] hover:text-[#172B45]"
+          isActive
+            ? "bg-[#F8F4EF] text-[#D95800] font-semibold"
+            : "text-[#191719] hover:bg-[#F2FAF3] hover:text-[#191719]"
         )}
       >
-        <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#35B83A]" : "text-[#64748B] group-hover/item:text-[#172B45]")} />
+        <item.icon className={cn("h-4 w-4 shrink-0 transition-colors", isActive ? "text-[#F36B0B]" : "text-[#64748B] group-hover/item:text-[#191719]")} />
         <div className={cn(
           "min-w-0 flex-1 items-center justify-between overflow-hidden whitespace-nowrap",
           isMobile
@@ -138,7 +138,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
 
   return (
     <aside className={cn(
-      isMobile ? "flex h-full flex-col bg-white" : "flex h-full w-full flex-col overflow-x-hidden overflow-y-auto bg-white border-r border-[#DDE8DF] no-scrollbar",
+      isMobile ? "flex h-full flex-col bg-white" : "flex h-full w-full flex-col overflow-x-hidden overflow-y-auto bg-white border-r border-[#E7E3E0] no-scrollbar",
       className
     )}>
       <div className="shrink-0 px-3 pt-4 pb-2">
@@ -146,14 +146,14 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
           <>
             <div className="flex items-center justify-between gap-2 px-2 pb-3.5">
               <Link href="/client/dashboard" onClick={onLinkClick} className="flex items-center">
-                <Image src="/assets/logo2.png" alt="Varban Markets" width={116} height={26} className="h-6 w-auto object-contain" priority />
+                <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={116} height={26} className="h-6 w-auto object-contain" priority />
               </Link>
               {isMobile && onClose && (
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close navigation"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE8DF] text-[#263445] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:text-[#CBD5E1]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E7E3E0] text-[#191719] transition hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:text-[#CBD5E1]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -164,7 +164,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
               <span
                 className={cn(
                   "mt-1.5 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white",
-                  isVerified ? "bg-[#35B83A]" : isPending ? "bg-[#F59E0B]" : "bg-[#F59E0B]"
+                  isVerified ? "bg-[#F36B0B]" : isPending ? "bg-[#F59E0B]" : "bg-[#F59E0B]"
                 )}
               >
                 {isVerified ? "VERIFIED" : isPending ? "PENDING" : "UNVERIFIED"}
@@ -175,10 +175,10 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
           <Link
             href="/client/dashboard"
             onClick={onLinkClick}
-            title="Varban Markets"
-            className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#248F29] transition-colors hover:bg-[#E7F7E8] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#5CE064]"
+            title="Skydale Global Market"
+            className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#D95800] transition-colors hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#FF9A55]"
           >
-            VM
+            <Image src="/assets/sgm-icon.svg" alt="SGM" width={36} height={36} className="h-9 w-9 rounded-lg" />
           </Link>
         )}
       </div>
@@ -187,7 +187,7 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
         {sections.map((section) => (
           <div key={section.title} className="space-y-0.5">
             <h3 className={cn(
-              "mb-1.5 overflow-hidden whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#788596]",
+              "mb-1.5 overflow-hidden whitespace-nowrap px-5 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#777477]",
               !isMobile && (expanded ? "block opacity-100" : "hidden opacity-0 group-hover/sidebar:block group-hover/sidebar:opacity-100 group-focus-within/sidebar:block group-focus-within/sidebar:opacity-100")
             )}>
               {section.title}
@@ -197,17 +197,17 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
         ))}
       </nav>
 
-      <div className="shrink-0 border-t border-[#DDE8DF] bg-white px-3 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
+      <div className="shrink-0 border-t border-[#E7E3E0] bg-white px-3 py-2.5 dark:border-[#1E3044] dark:bg-[#101B28]">
         {showFullChrome ? (
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#263445] dark:text-[#CBD5E1]">
-              <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#191719] dark:text-[#CBD5E1]">
+              <span className="h-2 w-2 rounded-full bg-[#F36B0B]" aria-hidden="true" />
               <span>Online</span>
             </span>
             <Link
               href="/help"
               onClick={onLinkClick}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A]"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#777477] transition-colors hover:bg-[#F8F4EF] hover:text-[#191719] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]"
             >
               <HelpCircle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               <span>{t("nav.help")}</span>
@@ -218,9 +218,9 @@ export default function AuthedSidebar({ onLinkClick, className, isMobile = false
             href="/help"
             onClick={onLinkClick}
             title={t("nav.help")}
-            className="flex min-h-9 items-center justify-center gap-2 rounded-lg px-2 text-xs font-medium text-[#788596] transition-colors hover:bg-[#F0F8F2] hover:text-[#172B45]"
+            className="flex min-h-9 items-center justify-center gap-2 rounded-lg px-2 text-xs font-medium text-[#777477] transition-colors hover:bg-[#F8F4EF] hover:text-[#191719]"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#35B83A]" aria-hidden="true" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#F36B0B]" aria-hidden="true" />
             <HelpCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         )}

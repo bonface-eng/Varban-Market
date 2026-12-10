@@ -14,30 +14,30 @@ export default function AmlKycPolicyPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen py-12 text-[#172B45]">
+    <div className="bg-[#F8F4EF] min-h-screen py-12 text-[#191719]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="border-b border-[#DDE8DF] pb-8 mb-8">
-          <div className="text-[10px] font-bold text-[#35B83A] uppercase tracking-widest mb-2">
+
+        <div className="border-b border-[#E7E3E0] pb-8 mb-8">
+          <div className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-widest mb-2">
             Legal Suite &mdash; Page 4 of 8
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#172B45]">
+          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#191719]">
             Identity & Security Rules
           </h1>
-          <p className="text-xs text-[#788596] mt-3 leading-relaxed max-w-3xl">
+          <p className="text-xs text-[#777477] mt-3 leading-relaxed max-w-3xl">
             To keep our platform safe and follow international rules, we verify the identity of every trader and monitor for suspicious activity.
           </p>
         </div>
 
-        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#DDE8DF] pb-4 mb-10 sticky top-0 bg-[#F0F8F2] z-10">
+        <div className="flex overflow-x-auto no-scrollbar space-x-2 border-b border-[#E7E3E0] pb-4 mb-10 sticky top-0 bg-[#F8F4EF] z-10">
           {navTabs.map((tab) => (
             <Link
               key={tab.href}
               href={tab.href}
               className={`px-4 py-2 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap transition-colors border ${
                 tab.active
-                  ? "bg-[#172B45] text-white border-[#172B45]"
-                  : "bg-white text-[#788596] border-[#DDE8DF] hover:bg-[#F0F8F2] hover:text-[#172B45]"
+                  ? "bg-[#191719] text-white border-[#191719]"
+                  : "bg-white text-[#777477] border-[#E7E3E0] hover:bg-[#F8F4EF] hover:text-[#191719]"
               }`}
             >
               {tab.label}
@@ -45,31 +45,31 @@ export default function AmlKycPolicyPage() {
           ))}
         </div>
 
-        <div className="bg-white border border-[#DDE8DF] p-8 md:p-12 space-y-10 shadow-sm text-xs leading-relaxed text-[#333333]">
-          
+        <div className="bg-white border border-[#E7E3E0] p-8 md:p-12 space-y-10 shadow-sm text-xs leading-relaxed text-[#333333]">
+
           <section className="space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               1. Account Verification Levels
             </h2>
             <p>Verification is divided into three levels based on how much you trade:</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-              <div className="border-t-2 border-[#DDE8DF] pt-4">
-                <span className="font-bold text-[#172B45] block uppercase text-[10px] mb-1">Level 1: Basic</span>
-                <p className="text-[#788596]">Email and phone verification only. Total deposits limited to $2,000.</p>
+              <div className="border-t-2 border-[#E7E3E0] pt-4">
+                <span className="font-bold text-[#191719] block uppercase text-[10px] mb-1">Level 1: Basic</span>
+                <p className="text-[#777477]">Email and phone verification only. Total deposits limited to $2,000.</p>
               </div>
-              <div className="border-t-2 border-[#35B83A] pt-4">
-                <span className="font-bold text-[#35B83A] block uppercase text-[10px] mb-1">Level 2: Verified</span>
-                <p className="text-[#788596]">ID scan and selfie required. Unlocks standard withdrawals and higher limits.</p>
+              <div className="border-t-2 border-[#F36B0B] pt-4">
+                <span className="font-bold text-[#F36B0B] block uppercase text-[10px] mb-1">Level 2: Verified</span>
+                <p className="text-[#777477]">ID scan and selfie required. Unlocks standard withdrawals and higher limits.</p>
               </div>
-              <div className="border-t-2 border-[#35B83A] pt-4">
-                <span className="font-bold text-[#35B83A] block uppercase text-[10px] mb-1">Level 3: Full</span>
-                <p className="text-[#788596]">Proof of address and source of wealth required. No trading volume limits.</p>
+              <div className="border-t-2 border-[#F36B0B] pt-4">
+                <span className="font-bold text-[#F36B0B] block uppercase text-[10px] mb-1">Level 3: Full</span>
+                <p className="text-[#777477]">Proof of address and source of wealth required. No trading volume limits.</p>
               </div>
             </div>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               2. Security Checks
             </h2>
             <p>
@@ -78,7 +78,7 @@ export default function AmlKycPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               3. Activity Monitoring
             </h2>
             <p>
@@ -87,7 +87,7 @@ export default function AmlKycPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-[#172B45] border-b border-[#DDE8DF] pb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-[#191719] border-b border-[#E7E3E0] pb-2">
               4. No Third-Party Payments
             </h2>
             <p>
@@ -95,11 +95,11 @@ export default function AmlKycPolicyPage() {
             </p>
           </section>
 
-          <div className="pt-8 border-t border-[#DDE8DF] flex justify-between items-center text-xs">
-            <Link href="/terms/risk-disclosure" className="font-bold text-[#788596] hover:text-[#172B45]">
+          <div className="pt-8 border-t border-[#E7E3E0] flex justify-between items-center text-xs">
+            <Link href="/terms/risk-disclosure" className="font-bold text-[#777477] hover:text-[#191719]">
               Back: Risk Warning
             </Link>
-            <Link href="/terms/trading-rules" className="px-6 py-2 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#172B45] transition-colors">
+            <Link href="/terms/trading-rules" className="px-6 py-2 bg-[#F36B0B] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#191719] transition-colors">
               Next: Trading Rules
             </Link>
           </div>

@@ -14,12 +14,12 @@ import { Instrument } from '@/app/lib/instruments';
 import { cn } from '@/app/lib/utils';
 import { useTranslation } from '@/app/lib/i18n-context';
 import { clientCopy as c } from '@/app/lib/client-copy';
-import { 
-  TrendingUp, TrendingDown, Minus, Plus, AlertCircle, 
-  Zap, ShieldCheck, Calculator, Hash 
+import {
+  TrendingUp, TrendingDown, Minus, Plus, AlertCircle,
+  Zap, ShieldCheck, Calculator, Hash
 } from 'lucide-react';
 import {
-  CONTRACT_TYPES, ContractSide, ContractType, DurationUnit, 
+  CONTRACT_TYPES, ContractSide, ContractType, DurationUnit,
   isOfferable,
 } from '@/app/lib/synthetic/derived-contracts';
 import OrderConfirmationDialog from './OrderConfirmationDialog';
@@ -310,31 +310,31 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
   const selectedActionSide = pendingSide && availableSides.includes(pendingSide) ? pendingSide : availableSides[0];
 
   return (
-    <div className={cn("relative flex h-full min-h-0 w-full max-w-full min-w-0 flex-col overflow-hidden", isDark ? "bg-[#172B45] text-white" : "bg-white text-[#172B45]") }>
+    <div className={cn("relative flex h-full min-h-0 w-full max-w-full min-w-0 flex-col overflow-hidden", isDark ? "bg-[#191719] text-white" : "bg-white text-[#191719]") }>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain touch-pan-y p-3 pb-4 space-y-4 [scrollbar-width:thin]">
-        
+
         {/* TRADE TYPE */}
         {showTypeSelector && <div className="space-y-2">
-          <label htmlFor="derived-trade-type" className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">Trade type</label>
+          <label htmlFor="derived-trade-type" className="text-[9px] font-bold text-[#777477] uppercase tracking-[0.2em] block">Trade type</label>
           <div className="relative">
             <AppSelect
               id="derived-trade-type"
               value={activeType}
               disabled={accountMode === "REAL" && (catalogueLoading || availableTypes.length === 0)}
               onChange={event => { setActiveType(event.target.value as ContractType); setPendingSide(null); }}
-              className="w-full min-w-0 appearance-none rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] px-3 py-2.5 pr-10 text-sm font-semibold text-[#172B45] outline-none transition focus:border-[#2D7D34] focus:ring-2 focus:ring-[#2D7D34]/15"
+              className="w-full min-w-0 appearance-none rounded-xl border border-[#E7E3E0] bg-[#F8F4EF] px-3 py-2.5 pr-10 text-sm font-semibold text-[#191719] outline-none transition focus:border-[#2D7D34] focus:ring-2 focus:ring-[#2D7D34]/15"
             >
               {availableTypes.map(type => (
                 <option key={type.id} value={type.id}>{type.label}</option>
               ))}
             </AppSelect>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#788596]">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#777477]">
               <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                 <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
           </div>
-          <p className="text-[10px] leading-4 text-[#788596]">Choose the contract type to update the available trade options and quote.</p>
+          <p className="text-[10px] leading-4 text-[#777477]">Choose the contract type to update the available trade options and quote.</p>
         </div>}
 
         {/* DIGIT SELECTOR (Matches/Differs, Over/Under) */}
@@ -342,7 +342,7 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
           <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="flex items-center gap-2 mb-1">
               <Hash className="w-3 h-3 text-[#2D7D34]" />
-              <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">{c(locale, "targetDigit")}</label>
+              <label className="text-[9px] font-bold text-[#777477] uppercase tracking-[0.2em] block">{c(locale, "targetDigit")}</label>
             </div>
             <div className="grid grid-cols-5 gap-1">
               {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => (
@@ -351,9 +351,9 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
                   onClick={() => setSelectedDigit(d)}
                   className={cn(
                     "py-2.5 font-mono font-bold border transition-all rounded-lg text-xs",
-                    selectedDigit === d 
-                      ? "bg-[#2D7D34] border-[#2D7D34] text-white shadow-md" 
-                      : "bg-[#F0F8F2] border-[#DDE8DF] text-[#172B45] hover:border-[#2D7D34]/50"
+                    selectedDigit === d
+                      ? "bg-[#2D7D34] border-[#2D7D34] text-white shadow-md"
+                      : "bg-[#F8F4EF] border-[#E7E3E0] text-[#191719] hover:border-[#2D7D34]/50"
                   )}
                 >
                   {d}
@@ -365,15 +365,15 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
 
         {/* DURATION */}
         <div className="space-y-2">
-          <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em] block">{c(locale, "duration")}</label>
-          <div className="flex gap-1 p-1 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg">
+          <label className="text-[9px] font-bold text-[#777477] uppercase tracking-[0.2em] block">{c(locale, "duration")}</label>
+          <div className="flex gap-1 p-1 bg-[#F8F4EF] border border-[#E7E3E0] rounded-lg">
             {availableUnits.map(u => (
-              <button 
-                key={u.id} 
-                onClick={() => { setUnit(u.id); setDuration(u.min); }} 
+              <button
+                key={u.id}
+                onClick={() => { setUnit(u.id); setDuration(u.min); }}
                 className={cn(
-                  'flex-1 py-1.5 text-[8px] font-bold uppercase rounded-md transition-all', 
-                  unit === u.id ? 'bg-white text-[#2D7D34] shadow-sm' : 'text-[#788596]'
+                  'flex-1 py-1.5 text-[8px] font-bold uppercase rounded-md transition-all',
+                  unit === u.id ? 'bg-white text-[#2D7D34] shadow-sm' : 'text-[#777477]'
                 )}
               >
                 {u.label}
@@ -381,61 +381,61 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={() => setDuration(d => Math.max(durationRange.min, d - 1))} className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg hover:bg-[#F0F0F0]"><Minus className="w-3.5 h-3.5" /></button>
-            <div className="flex-grow p-3 bg-[#F0F8F2] border border-[#DDE8DF] text-center font-mono font-bold text-sm rounded-lg">
+            <button onClick={() => setDuration(d => Math.max(durationRange.min, d - 1))} className="p-3 bg-[#F8F4EF] border border-[#E7E3E0] rounded-lg hover:bg-[#F0F0F0]"><Minus className="w-3.5 h-3.5" /></button>
+            <div className="flex-grow p-3 bg-[#F8F4EF] border border-[#E7E3E0] text-center font-mono font-bold text-sm rounded-lg">
               {duration} {durationRange.label}
             </div>
-            <button onClick={() => setDuration(d => Math.min(durationRange.max, d + 1))} className="p-3 bg-[#F0F8F2] border border-[#DDE8DF] rounded-lg hover:bg-[#F0F0F0]"><Plus className="w-3.5 h-3.5" /></button>
+            <button onClick={() => setDuration(d => Math.min(durationRange.max, d + 1))} className="p-3 bg-[#F8F4EF] border border-[#E7E3E0] rounded-lg hover:bg-[#F0F0F0]"><Plus className="w-3.5 h-3.5" /></button>
           </div>
         </div>
 
         {/* STAKE */}
         <div className="space-y-2">
           <div className="flex justify-between items-baseline">
-            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-[0.2em]">{c(locale, "stakeUsd")}</label>
-            <span className="text-[8px] font-bold text-[#788596] uppercase opacity-50">BAL: ${formatNumber(balance)}</span>
+            <label className="text-[9px] font-bold text-[#777477] uppercase tracking-[0.2em]">{c(locale, "stakeUsd")}</label>
+            <span className="text-[8px] font-bold text-[#777477] uppercase opacity-50">BAL: ${formatNumber(balance)}</span>
           </div>
-          <input 
-            type="number" 
-            value={stake} 
-            onChange={e => setStake(Number(e.target.value))} 
-            className="w-full min-w-0 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] p-3 text-center font-mono text-lg font-bold outline-none focus:border-[#2D7D34]"
+          <input
+            type="number"
+            value={stake}
+            onChange={e => setStake(Number(e.target.value))}
+            className="w-full min-w-0 rounded-xl border border-[#E7E3E0] bg-[#F8F4EF] p-3 text-center font-mono text-lg font-bold outline-none focus:border-[#2D7D34]"
           />
         </div>
 
         {/* LIVE PRICE + SERVER QUOTE */}
-        <div className="w-full min-w-0 rounded-xl border border-[#DDE8DF] bg-[#F0F8F2] p-3 space-y-2.5">
+        <div className="w-full min-w-0 rounded-xl border border-[#E7E3E0] bg-[#F8F4EF] p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[8px] font-bold uppercase tracking-widest text-[#788596]">Derived price feed</p>
-              <p className="mt-1 font-mono text-base font-bold text-[#172B45]">
+              <p className="text-[8px] font-bold uppercase tracking-widest text-[#777477]">Derived price feed</p>
+              <p className="mt-1 font-mono text-base font-bold text-[#191719]">
                 {livePrice !== null && Number.isFinite(livePrice) ? livePrice.toFixed(2) : 'Waiting for tick'}
               </p>
             </div>
-            <span className={cn("rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wide", livePrice !== null && Number.isFinite(livePrice) ? "border-[#ABEFC6] bg-[#EAF7EB] text-[#2D7D34]" : "border-[#DDE8DF] bg-white text-[#788596]")}>
+            <span className={cn("rounded-full border px-2 py-1 text-[8px] font-bold uppercase tracking-wide", livePrice !== null && Number.isFinite(livePrice) ? "border-[#ABEFC6] bg-[#EAF7EB] text-[#2D7D34]" : "border-[#E7E3E0] bg-white text-[#777477]")}>
               {livePrice !== null && Number.isFinite(livePrice) ? "Engine connected" : "No live price"}
             </span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#777477]">
             <span>{accountMode === 'REAL' ? 'Provider quote' : 'House edge · server quote'}</span>
             <span>{isQuoteLoading ? '…' : accountMode === 'REAL' ? 'DERIV' : houseEdgePercent.toFixed(2) + '%'}</span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#777477]">
             <span>Gross multiplier</span>
-            <span className="font-mono text-[#172B45]">{isQuoteLoading || !quote ? '…' : multiplier.toFixed(2) + '×'}</span>
+            <span className="font-mono text-[#191719]">{isQuoteLoading || !quote ? '…' : multiplier.toFixed(2) + '×'}</span>
           </div>
-          <div className="flex justify-between text-[9px] font-bold uppercase text-[#788596]">
+          <div className="flex justify-between text-[9px] font-bold uppercase text-[#777477]">
             <span>{c(locale, "potentialProfit")}</span>
             <span className="text-[#2D7D34]">{isQuoteLoading || !quote ? '…' : '+' + formatNumber(potentialProfit)}</span>
           </div>
-          <div className="flex justify-between items-baseline border-t border-[#DDE8DF] pt-2">
-            <span className="text-[10px] font-bold uppercase text-[#172B45]">{c(locale, "totalPayout")}</span>
-            <span className="text-lg font-mono font-bold text-[#172B45]">{isQuoteLoading || !quote ? '…' : '$' + formatNumber(potentialPayout)}</span>
+          <div className="flex justify-between items-baseline border-t border-[#E7E3E0] pt-2">
+            <span className="text-[10px] font-bold uppercase text-[#191719]">{c(locale, "totalPayout")}</span>
+            <span className="text-lg font-mono font-bold text-[#191719]">{isQuoteLoading || !quote ? '…' : '$' + formatNumber(potentialPayout)}</span>
           </div>
         </div>
 
         {/* Readiness Checklist */}
-        {problem && <p role="status" className="text-[10px] leading-4 text-[#788596]">{problem.message || problem.label}</p>}
+        {problem && <p role="status" className="text-[10px] leading-4 text-[#777477]">{problem.message || problem.label}</p>}
 
         {message && (
           <div className={cn('p-3 text-[9px] font-bold uppercase border flex items-center gap-2 rounded-lg', message.kind === 'error' ? 'bg-[#C43D3D]/10 border-[#C43D3D] text-[#C43D3D]' : 'bg-[#2D7D34]/10 border-[#2D7D34] text-[#2D7D34]')}>
@@ -445,7 +445,7 @@ export default function DerivedTradeControls({ instrument, livePrice, balance, a
         )}
       </div>
 
-      <div className="shrink-0 border-t border-[#DDE8DF] bg-white">
+      <div className="shrink-0 border-t border-[#E7E3E0] bg-white">
         {accountMode === 'REAL' && !live.ready && (
           <div className="max-h-[24dvh] overflow-y-auto overscroll-y-contain touch-pan-y px-3 pt-2 [scrollbar-width:thin]">
             <LiveAccessPanel market="derived" status={live.status} loading={live.loading} error={live.error} onOptIn={live.setOptIn} />

@@ -166,9 +166,9 @@ export default function BackgroundAutomationHost() {
   };
 
   return <>
-    {settings?.backgroundEnabled && <div role="status" className="fixed bottom-4 right-4 z-[950] flex max-w-[min(92vw,390px)] items-center gap-3 rounded-xl border border-[#DDE8DF] bg-white px-4 py-3 shadow-xl">
+    {settings?.backgroundEnabled && <div role="status" className="fixed bottom-4 right-4 z-[950] flex max-w-[min(92vw,390px)] items-center gap-3 rounded-xl border border-[#E7E3E0] bg-white px-4 py-3 shadow-xl">
       <span className={"h-2.5 w-2.5 shrink-0 rounded-full " + (runnerActive ? 'bg-[#12B76A]' : 'bg-[#F79009]')} />
-      <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-[#172B45]">{runnerActive ? 'Background automations active' : 'Background mode enabled · engine paused'}</span><span className="block text-[10px] text-[#788596]">{workers.length} instrument worker(s) · {mode} · browser must remain open</span>{controlError && <span className="block text-[10px] text-[#B42318]">{controlError}</span>}</span>
+      <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-[#191719]">{runnerActive ? 'Background automations active' : 'Background mode enabled · engine paused'}</span><span className="block text-[10px] text-[#777477]">{workers.length} instrument worker(s) · {mode} · browser must remain open</span>{controlError && <span className="block text-[10px] text-[#B42318]">{controlError}</span>}</span>
       <button type="button" onClick={pauseAll} disabled={stopping} className="shrink-0 rounded-lg bg-[#B42318] px-3 py-2 text-[10px] font-semibold text-white disabled:opacity-50">{stopping ? 'Pausing…' : 'Pause all'}</button>
     </div>}
     {workers.map(worker => worker.marketType === 'derived'

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Varban Markets VPS SSH preflight and connection helper for macOS.
+# Skydale Global Market VPS SSH preflight and connection helper for macOS.
 # This script runs locally and does not change server configuration.
 set -Eeuo pipefail
 usage() {

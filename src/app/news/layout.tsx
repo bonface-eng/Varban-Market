@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Market News and Analysis",
-  description: "Read the latest market news and analysis from Varban Markets covering forex, crypto, commodities and the economic events that move global financial markets.",
+  description: "Read the latest market news and analysis from Skydale Global Market covering forex, crypto, commodities and the economic events that move global financial markets.",
   alternates: {
     canonical: "/news",
   },

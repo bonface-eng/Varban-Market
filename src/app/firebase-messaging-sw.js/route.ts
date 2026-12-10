@@ -14,7 +14,7 @@ export async function GET() {
     appId: firebaseConfig.appId,
   });
 
-  const script = `/* Varban Markets Firebase Cloud Messaging Service Worker */
+  const script = `/* Skydale Global Market Firebase Cloud Messaging Service Worker */
 importScripts('https://www.gstatic.com/firebasejs/11.4.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/11.4.0/firebase-messaging-compat.js');
 
@@ -33,8 +33,8 @@ try {
 
     return self.registration.showNotification(title, {
       body: body,
-      icon: '/assets/logo2.png',
-      badge: '/assets/logo2.png',
+      icon: '/assets/sgm-logo.svg',
+      badge: '/assets/sgm-logo.svg',
       tag: data.alertId ? 'price-alert-' + data.alertId : 'varban-price-alert',
       data: { link: rawLink, symbol: data.symbol || '', alertId: data.alertId || '' }
     });

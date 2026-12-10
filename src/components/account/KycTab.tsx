@@ -2,7 +2,7 @@
 
 /**
  * @fileOverview KYC verification flow: gate -> document details -> ID upload ->
- * liveness selfie -> review & submit. 
+ * liveness selfie -> review & submit.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -24,8 +24,8 @@ const CameraCaptureModal = dynamic(() => import('./CameraCaptureModal'), {
   loading: () => (
     <div className="fixed inset-0 z-[600] bg-black/80 flex items-center justify-center p-4">
       <div className="bg-white p-8 text-center space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#35B83A]" />
-        
+        <Loader2 className="w-8 h-8 animate-spin mx-auto text-[#F36B0B]" />
+
       </div>
     </div>
   )
@@ -45,11 +45,11 @@ const MAX_BYTES = 10 * 1024 * 1024;
 const STEPS = ['Details', 'ID document', 'Selfie', 'Review'];
 
 const inputCls =
-  'w-full h-11 rounded-lg px-3.5 bg-white border border-[#DDE8DF] text-sm text-[#172B45] focus:outline-none focus:border-[#35B83A] focus:ring-2 focus:ring-[#35B83A]/15';
+  'w-full h-11 rounded-lg px-3.5 bg-white border border-[#E7E3E0] text-sm text-[#191719] focus:outline-none focus:border-[#F36B0B] focus:ring-2 focus:ring-[#F36B0B]/15';
 const btnCls =
-  'h-10 rounded-lg px-4 bg-white border border-[#DDE8DF] text-xs font-semibold text-[#172B45] hover:border-[#B9E2BD] hover:bg-[#F2FAF3] hover:text-[#248F29] transition-colors flex items-center justify-center gap-2 disabled:opacity-40';
+  'h-10 rounded-lg px-4 bg-white border border-[#E7E3E0] text-xs font-semibold text-[#191719] hover:border-[#B9E2BD] hover:bg-[#F2FAF3] hover:text-[#D95800] transition-colors flex items-center justify-center gap-2 disabled:opacity-40';
 const primaryCls =
-  'h-10 rounded-lg px-5 bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors flex items-center justify-center gap-2 disabled:opacity-40';
+  'h-10 rounded-lg px-5 bg-[#F36B0B] text-white text-xs font-semibold hover:bg-[#D95800] transition-colors flex items-center justify-center gap-2 disabled:opacity-40';
 
 function validateFile(f: File, locale: LocaleCode): string | null {
   if (!ALLOWED.includes(f.type)) return c(locale, 'fileTypeError');
@@ -279,25 +279,25 @@ export default function KycTab() {
     const f = files[slot];
     const preview = slot === 'front' ? frontUrl : backUrl;
     return (
-      <div className="p-5 border border-[#DDE8DF] bg-[#F0F8F2] space-y-3">
+      <div className="p-5 border border-[#E7E3E0] bg-[#F8F4EF] space-y-3">
         <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-[#35B83A]" />
+          <FileText className="w-4 h-4 text-[#F36B0B]" />
           <h4 className="text-[11px] font-bold uppercase tracking-widest">{label}</h4>
         </div>
         {(f || (u.status === 'done' && u.name)) && (
           <div className="flex items-center gap-3">
-            {preview && <img src={preview} alt="" className="w-16 h-16 object-cover border border-[#DDE8DF]" />}
-            <div className="min-w-0 text-[11px] text-[#788596]">
-              <p className="truncate font-bold text-[#172B45]">{f?.name || u.name}</p>
+            {preview && <img src={preview} alt="" className="w-16 h-16 object-cover border border-[#E7E3E0]" />}
+            <div className="min-w-0 text-[11px] text-[#777477]">
+              <p className="truncate font-bold text-[#191719]">{f?.name || u.name}</p>
               <p>{((f?.size || u.size || 0) / 1024 / 1024).toFixed(2)} MB</p>
             </div>
           </div>
         )}
         {u.status === 'uploading' && (
-          <p className="text-[11px] text-[#35B83A] font-bold flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" />{c(locale, "uploading")}</p>
+          <p className="text-[11px] text-[#F36B0B] font-bold flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" />{c(locale, "uploading")}</p>
         )}
         {u.status === 'done' && (
-          <p className="text-[11px] text-[#35B83A] font-bold flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5" />{c(locale, "uploaded")}</p>
+          <p className="text-[11px] text-[#F36B0B] font-bold flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5" />{c(locale, "uploaded")}</p>
         )}
         {u.status === 'error' && (
           <div className="space-y-2">
@@ -322,10 +322,10 @@ export default function KycTab() {
   const statusBadge = (
     <div className={cn(
       'rounded-full px-3.5 py-1.5 border text-xs font-semibold flex items-center gap-1.5',
-      status === 'Verified' ? 'bg-[#E7F7E8] border-[#B9E5BC] text-[#248F29]' :
+      status === 'Verified' ? 'bg-[#F8F4EF] border-[#B9E5BC] text-[#D95800]' :
       status === 'Pending' ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]' :
       status === 'Rejected' ? 'bg-[#FDF2F3] border-[#F3D1D4] text-[#DC2626]' :
-      'bg-[#F0F8F2] border-[#DDE8DF] text-[#788596]'
+      'bg-[#F8F4EF] border-[#E7E3E0] text-[#777477]'
     )}>
       <ShieldCheck className="w-4 h-4" />
       <span>{c(locale, 'uploadStatus')}: {c(locale, status === 'Verified' ? 'verified' : status === 'Pending' ? 'verificationPending' : status === 'Rejected' ? 'rejectedStatus' : 'notSubmitted')}</span>
@@ -334,13 +334,13 @@ export default function KycTab() {
 
   let body: React.ReactNode;
   if (profileLoading || !profile) {
-    body = <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#788596]" /></div>;
+    body = <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#777477]" /></div>;
   } else if (done || status === 'Pending' || status === 'Verified') {
     body = (
       <div className="space-y-3 text-center py-8">
-        <CheckCircle2 className="w-12 h-12 text-[#35B83A] mx-auto mb-4" />
-        <h4 className="text-lg font-bold uppercase tracking-tight text-[#172B45]">{c(locale, status === "Verified" ? "verificationComplete" : "verificationPending")}</h4>
-        <p className="text-xs text-[#788596] leading-relaxed max-w-sm mx-auto">
+        <CheckCircle2 className="w-12 h-12 text-[#F36B0B] mx-auto mb-4" />
+        <h4 className="text-lg font-bold uppercase tracking-tight text-[#191719]">{c(locale, status === "Verified" ? "verificationComplete" : "verificationPending")}</h4>
+        <p className="text-xs text-[#777477] leading-relaxed max-w-sm mx-auto">
           {status === 'Verified'
             ? 'Your institutional identity has been successfully validated.'
             : 'Your documentation is currently undergoing review by our compliance team. Expected timeframe: 24-48 business hours.'}
@@ -350,10 +350,10 @@ export default function KycTab() {
   } else {
     body = (
       <div className="space-y-6">
-        <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-widest"><span className={draftSaveError ? 'text-[#C43D3D]' : 'text-[#788596]'} aria-live="polite">{draftSaveError || (draftSaving ? 'Saving progress…' : draftSavedAt ? `Progress saved ${new Date(draftSavedAt).toLocaleTimeString()}` : draftReady ? 'Progress autosave enabled' : 'Loading saved progress…')}</span></div>
+        <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-widest"><span className={draftSaveError ? 'text-[#C43D3D]' : 'text-[#777477]'} aria-live="polite">{draftSaveError || (draftSaving ? 'Saving progress…' : draftSavedAt ? `Progress saved ${new Date(draftSavedAt).toLocaleTimeString()}` : draftReady ? 'Progress autosave enabled' : 'Loading saved progress…')}</span></div>
         <ol className="flex gap-2 text-[10px] font-bold uppercase tracking-widest overflow-x-auto no-scrollbar">
           {STEPS.map((s, i) => (
-            <li key={s} className={cn('px-4 py-2 border whitespace-nowrap', i === step ? 'border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5' : i < step ? 'border-[#35B83A] text-[#35B83A]' : 'border-[#DDE8DF] text-[#788596]')}>
+            <li key={s} className={cn('px-4 py-2 border whitespace-nowrap', i === step ? 'border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5' : i < step ? 'border-[#F36B0B] text-[#F36B0B]' : 'border-[#E7E3E0] text-[#777477]')}>
               {i + 1}. {c(locale, i === 0 ? "kycStepDetails" : i === 1 ? "kycStepDocument" : i === 2 ? "kycStepSelfie" : "kycStepReview")}
             </li>
           ))}
@@ -367,7 +367,7 @@ export default function KycTab() {
                   key={d.id}
                   type="button"
                   onClick={() => setDocType(d.id)}
-                  className={cn('py-3 border text-[10px] font-bold uppercase tracking-widest transition-all', docType === d.id ? 'border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5' : 'border-[#DDE8DF] hover:bg-[#F0F8F2]')}
+                  className={cn('py-3 border text-[10px] font-bold uppercase tracking-widest transition-all', docType === d.id ? 'border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5' : 'border-[#E7E3E0] hover:bg-[#F8F4EF]')}
                 >
                   {c(locale, d.id === "passport" ? "passport" : d.id === "national_id" ? "nationalId" : "driversLicense")}
                 </button>
@@ -375,11 +375,11 @@ export default function KycTab() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <label className="block space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#788596]">{c(locale, "issuingCountry")}</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#777477]">{c(locale, "issuingCountry")}</span>
                 <input className={inputCls} value={country} onChange={(e) => setCountry(e.target.value)} placeholder={c(locale, "countryExample")} />
               </label>
               <label className="block space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#788596]">{c(locale, "documentNumber")}</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#777477]">{c(locale, "documentNumber")}</span>
                 <input className={inputCls} value={docNumber} onChange={(e) => setDocNumber(e.target.value)} placeholder={c(locale, "documentNumberHint")} />
               </label>
             </div>
@@ -393,7 +393,7 @@ export default function KycTab() {
               <UploadSlot slot="front" label={docType === 'passport' ? c(locale, 'photoPage') : c(locale, 'idFront')} />
               {needsBack && <UploadSlot slot="back" label={c(locale, "idBack")} />}
             </div>
-            <div className="flex gap-3 pt-4 border-t border-[#F0F8F2]">
+            <div className="flex gap-3 pt-4 border-t border-[#F8F4EF]">
               <button onClick={() => setStep(0)} className={btnCls}>{c(locale, "back")}</button>
               <button disabled={!docsOk} onClick={() => setStep(2)} className={primaryCls}>{c(locale, "continue")}</button>
             </div>
@@ -402,21 +402,21 @@ export default function KycTab() {
 
         {step === 2 && (
           <div className="space-y-6">
-            <div className="text-xs text-[#788596] leading-relaxed bg-[#F0F8F2] p-4 border-l-4 border-[#35B83A] space-y-2">
-              <p className="font-bold uppercase tracking-tight text-[#172B45]">{c(locale, "liveBiometricPrompt")}</p>
+            <div className="text-xs text-[#777477] leading-relaxed bg-[#F8F4EF] p-4 border-l-4 border-[#F36B0B] space-y-2">
+              <p className="font-bold uppercase tracking-tight text-[#191719]">{c(locale, "liveBiometricPrompt")}</p>
               <p>{c(locale, "cameraRequiredForKyc")}</p>
               <p>{c(locale, "liveChallengeChanges")}</p>
             </div>
             {(selfieUrl || uploads.selfie.status === 'done') && (
-              <div className="flex items-center gap-6 p-4 border border-[#35B83A] bg-[#35B83A]/5">
-                {selfieUrl ? <img src={selfieUrl} alt="Selfie" className="w-20 h-20 object-cover border border-[#DDE8DF]" /> : <div className="w-20 h-20 border border-[#DDE8DF] flex items-center justify-center text-[9px] text-[#788596]">Saved selfie</div>}
-                <div className="text-[10px] font-bold uppercase tracking-widest text-[#35B83A] flex items-center gap-2">
+              <div className="flex items-center gap-6 p-4 border border-[#F36B0B] bg-[#F36B0B]/5">
+                {selfieUrl ? <img src={selfieUrl} alt="Selfie" className="w-20 h-20 object-cover border border-[#E7E3E0]" /> : <div className="w-20 h-20 border border-[#E7E3E0] flex items-center justify-center text-[9px] text-[#777477]">Saved selfie</div>}
+                <div className="text-[10px] font-bold uppercase tracking-widest text-[#F36B0B] flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{(faceCheck?.challengeCompleted || (faceCheck?.blinkSeen && faceCheck?.turnSeen)) && !faceCheck?.livenessSkipped ? c(locale, "biometricReady") : c(locale, "cameraRequiredForKyc")}</span>
                 </div>
               </div>
             )}
-            <button onClick={() => setCameraOpen(true)} className={cn(btnCls, "w-full py-4 bg-[#172B45] text-white hover:bg-[#35B83A]")}>
+            <button onClick={() => setCameraOpen(true)} className={cn(btnCls, "w-full py-4 bg-[#191719] text-white hover:bg-[#F36B0B]")}>
               <Camera className="w-4 h-4 mr-2" />{uploads.selfie.status === 'done' ? c(locale, 'recaptureBiometrics') : c(locale, 'initializeSelfie')}
             </button>
             <div className="flex gap-3">
@@ -428,13 +428,13 @@ export default function KycTab() {
 
         {step === 3 && (
           <div className="space-y-6">
-            <div className="bg-[#F0F8F2] border border-[#DDE8DF] p-6 space-y-4">
-               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#172B45] border-b border-[#DDE8DF] pb-2">{c(locale, "transmissionSummary")}</h4>
+            <div className="bg-[#F8F4EF] border border-[#E7E3E0] p-6 space-y-4">
+               <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#191719] border-b border-[#E7E3E0] pb-2">{c(locale, "transmissionSummary")}</h4>
                <dl className="grid grid-cols-2 gap-y-4 text-[10px] font-bold uppercase tracking-widest">
-                  <div className="space-y-1"><dt className="text-[#788596]">{c(locale, "document")}</dt><dd className="text-[#172B45]">{c(locale, docType === "passport" ? "passport" : docType === "national_id" ? "nationalId" : "driversLicense")}</dd></div>
-                  <div className="space-y-1"><dt className="text-[#788596]">{c(locale, "country")}</dt><dd className="text-[#172B45]">{country}</dd></div>
-                  <div className="space-y-1"><dt className="text-[#788596]">{c(locale, "documentReference")}</dt><dd className="text-[#172B45] font-mono">{docNumber}</dd></div>
-                  <div className="space-y-1"><dt className="text-[#788596]">{c(locale, "selfieMode")}</dt><dd className="text-[#35B83A]">{faceCheck?.livenessSkipped ? c(locale, 'uploadMode').toUpperCase() : c(locale, 'liveBiometric').toUpperCase()}</dd></div>
+                  <div className="space-y-1"><dt className="text-[#777477]">{c(locale, "document")}</dt><dd className="text-[#191719]">{c(locale, docType === "passport" ? "passport" : docType === "national_id" ? "nationalId" : "driversLicense")}</dd></div>
+                  <div className="space-y-1"><dt className="text-[#777477]">{c(locale, "country")}</dt><dd className="text-[#191719]">{country}</dd></div>
+                  <div className="space-y-1"><dt className="text-[#777477]">{c(locale, "documentReference")}</dt><dd className="text-[#191719] font-mono">{docNumber}</dd></div>
+                  <div className="space-y-1"><dt className="text-[#777477]">{c(locale, "selfieMode")}</dt><dd className="text-[#F36B0B]">{faceCheck?.livenessSkipped ? c(locale, 'uploadMode').toUpperCase() : c(locale, 'liveBiometric').toUpperCase()}</dd></div>
                </dl>
             </div>
             {submitError && <div className="p-3 bg-[#C43D3D]/5 border border-[#C43D3D] text-[10px] font-bold uppercase text-[#C43D3D]">{submitError}</div>}
@@ -453,11 +453,11 @@ export default function KycTab() {
   return (
     <div className="max-w-3xl mx-auto">
       {cameraOpen && <CameraCaptureModal isOpen={cameraOpen} onClose={() => setCameraOpen(false)} onCapture={onSelfie} />}
-      <Card className="p-8 bg-white border-[#DDE8DF] shadow-sm space-y-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#F0F8F2] pb-6">
+      <Card className="p-8 bg-white border-[#E7E3E0] shadow-sm space-y-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#F8F4EF] pb-6">
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[#172B45]">{c(locale, "identityVerification")}</h3>
-            <p className="text-[11px] text-[#788596] mt-1 uppercase font-bold tracking-wider">{c(locale, "complianceSafety")}</p>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-[#191719]">{c(locale, "identityVerification")}</h3>
+            <p className="text-[11px] text-[#777477] mt-1 uppercase font-bold tracking-wider">{c(locale, "complianceSafety")}</p>
           </div>
           {statusBadge}
         </div>

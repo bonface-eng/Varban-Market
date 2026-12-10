@@ -23,7 +23,7 @@ export default function TradingViewTechnicalAnalysis({ symbol }: TechnicalAnalys
   };
 
   return (
-    <div className="h-[450px] w-full bg-white border border-[#DDE8DF] shadow-sm">
+    <div className="h-[450px] w-full bg-white border border-[#E7E3E0] shadow-sm">
       <TradingViewBase widgetName="technical-analysis" config={config} className="h-full w-full" />
     </div>
   );

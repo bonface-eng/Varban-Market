@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     for (let offset = 0; offset < targets.length; offset += 5) {
       const batch = targets.slice(offset, offset + 5);
       const results = await Promise.allSettled(batch.map(async target => {
-        const result = await sendResendEmail({ to: target.email, subject, html: `<div style="max-width:620px;margin:24px auto;padding:28px;font-family:Arial,sans-serif;color:#172B45;background:#fff;border:1px solid #e5e7eb"><p style="font-size:12px;font-weight:bold;letter-spacing:2px">VARBAN MARKETS</p><h2>${subject.replace(/[&<>"']/g, "")}</h2>${htmlMessage}<hr style="border:0;border-top:1px solid #eee;margin-top:28px"><p style="font-size:11px;color:#788596">Sent by Varban Markets administration.</p></div>` });
+        const result = await sendResendEmail({ to: target.email, subject, html: `<div style="max-width:620px;margin:24px auto;padding:28px;font-family:Arial,sans-serif;color:#191719;background:#fff;border:1px solid #e5e7eb"><p style="font-size:12px;font-weight:bold;letter-spacing:2px">SKYDALE GLOBAL MARKET</p><h2>${subject.replace(/[&<>"']/g, "")}</h2>${htmlMessage}<hr style="border:0;border-top:1px solid #eee;margin-top:28px"><p style="font-size:11px;color:#777477">Sent by Skydale Global Market administration.</p></div>` });
         return { uid: target.uid, email: target.email, resendId: result.id };
       }));
       sent += results.filter(result => result.status === "fulfilled").length;

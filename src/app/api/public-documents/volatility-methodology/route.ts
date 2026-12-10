@@ -39,7 +39,7 @@ export async function GET() {
   };
   const bullet = (text: string) => paragraph("- " + text, 8.5, 4.4);
   pdf.setFont("helvetica", "bold"); pdf.setFontSize(10); pdf.setTextColor(0, 85, 204);
-  pdf.text("VARBAN MARKETS", left, y); y += 18;
+  pdf.text("SKYDALE GLOBAL MARKET", left, y); y += 18;
   pdf.setFontSize(24); pdf.setTextColor(16, 42, 67);
   pdf.text("Synthetic Market Indices", left, y); y += 11;
   pdf.setFontSize(17); pdf.setTextColor(72, 101, 129);
@@ -48,7 +48,7 @@ export async function GET() {
   pdf.text("VSMI | " + methodologyMetadata.documentId + " | Version " + methodologyMetadata.version, left, y); y += 12;
   pdf.setDrawColor(217, 226, 236); pdf.rect(left, y, usable, 26);
   pdf.setFontSize(8); pdf.setTextColor(55, 65, 81);
-  pdf.text(["STATUS: Proposed production standard", "OWNER: Varban Markets - Index Methodology & Market Integrity", "SCOPE: Varban-generated synthetic reference-price series"], left + 4, y + 6);
+  pdf.text(["STATUS: Proposed production standard", "OWNER: Skydale Global Market - Index Methodology & Market Integrity", "SCOPE: Varban-generated synthetic reference-price series"], left + 4, y + 6);
   y += 34;
   paragraph("IMPORTANT: This is a public methodology design specification. It does not certify that the VSMI engine is deployed, independently audited, licensed or approved for real-money trading. Production activation requires all controls in Section 13.", 8.5);
   methodologySections.forEach((section) => {
@@ -83,7 +83,7 @@ export async function GET() {
   for (let page = 1; page <= pages; page++) {
     pdf.setPage(page); pdf.setDrawColor(217, 226, 236); pdf.line(left, 285, pageWidth - right, 285);
     pdf.setFont("helvetica", "normal"); pdf.setFontSize(7); pdf.setTextColor(98, 125, 152);
-    pdf.text("VARBAN MARKETS | VSMI-MTH-001 | VERSION 1.0", left, 290);
+    pdf.text("SKYDALE GLOBAL MARKET | VSMI-MTH-001 | VERSION 1.0", left, 290);
     pdf.text("Page " + page + " of " + pages, pageWidth - right, 290, { align: "right" });
   }
   const bytes = new Uint8Array(pdf.output("arraybuffer"));

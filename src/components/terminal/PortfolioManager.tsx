@@ -37,11 +37,11 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
     { id: 'HISTORY', label: c(locale, 'historyTitle'), icon: Clock }
   ];
 
-  const bgColor = isDark ? "bg-[#172B45]" : "bg-white";
-  const borderColor = isDark ? "border-white/10" : "border-[#DDE8DF]";
-  const headerBg = isDark ? "bg-[#0D0D0D]" : "bg-[#F0F8F2]";
-  const textColor = isDark ? "text-white" : "text-[#172B45]";
-  const mutedText = isDark ? "text-white/40" : "text-[#788596]";
+  const bgColor = isDark ? "bg-[#191719]" : "bg-white";
+  const borderColor = isDark ? "border-white/10" : "border-[#E7E3E0]";
+  const headerBg = isDark ? "bg-[#0D0D0D]" : "bg-[#F8F4EF]";
+  const textColor = isDark ? "text-white" : "text-[#191719]";
+  const mutedText = isDark ? "text-white/40" : "text-[#777477]";
 
   return (
     <div className={cn("h-full flex flex-col border-t overflow-hidden", bgColor, borderColor)}>
@@ -53,9 +53,9 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
             className={cn(
               "px-8 py-3.5 text-[9px] font-bold uppercase tracking-widest flex items-center gap-2 border-r transition-all whitespace-nowrap",
               borderColor,
-              activeTab === tab.id 
-                ? (isDark ? "bg-[#172B45] text-[#2D7D34] border-b-2 border-b-[#2D7D34]" : "bg-white text-[#2D7D34] border-b-2 border-b-[#2D7D34]") 
-                : (isDark ? "text-white/40 hover:bg-white/5" : "text-[#788596] hover:bg-[#F0F0F0]")
+              activeTab === tab.id
+                ? (isDark ? "bg-[#191719] text-[#2D7D34] border-b-2 border-b-[#2D7D34]" : "bg-white text-[#2D7D34] border-b-2 border-b-[#2D7D34]")
+                : (isDark ? "text-white/40 hover:bg-white/5" : "text-[#777477] hover:bg-[#F0F0F0]")
             )}
           >
             <tab.icon className="w-3.5 h-3.5" />
@@ -68,8 +68,8 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
         {activeTab === 'POSITIONS' && (
           <div className="min-w-[1100px]">
             <table className="w-full text-left border-collapse">
-              <thead className={cn("border-b sticky top-0 z-10 shadow-sm", isDark ? "bg-[#172B45]" : "bg-white", borderColor)}>
-                <tr className="text-[8px] font-bold uppercase tracking-widest text-[#788596]">
+              <thead className={cn("border-b sticky top-0 z-10 shadow-sm", isDark ? "bg-[#191719]" : "bg-white", borderColor)}>
+                <tr className="text-[8px] font-bold uppercase tracking-widest text-[#777477]">
                   <th className="p-4">Opened</th>
                   <th className="p-4">{c(locale, "historyReference")}</th>
                   <th className="p-4">{c(locale, "historyInstrument")}</th>
@@ -82,7 +82,7 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
                   <th className="p-4 text-center">{c(locale, "status")}</th>
                 </tr>
               </thead>
-              <tbody className={cn("divide-y text-[10px] font-mono", borderColor, isDark ? "divide-white/5" : "divide-[#F0F8F2]")}>
+              <tbody className={cn("divide-y text-[10px] font-mono", borderColor, isDark ? "divide-white/5" : "divide-[#F8F4EF]")}>
                 {(!positions || positions.length === 0) ? (
                   <tr>
                     <td colSpan={10} className="p-16 text-center">
@@ -93,7 +93,7 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
                     </td>
                   </tr>
                 ) : positions.map(pos => (
-                  <tr key={pos.id} className={cn("transition-colors", isDark ? "hover:bg-white/5" : "hover:bg-[#F0F8F2]")}>
+                  <tr key={pos.id} className={cn("transition-colors", isDark ? "hover:bg-white/5" : "hover:bg-[#F8F4EF]")}>
                     <td className={cn("p-4 whitespace-nowrap", mutedText)}>
                       {pos.timestamp || pos.openedAt ? formatDate(new Date(pos.timestamp || pos.openedAt)) : '---'}
                     </td>
@@ -118,7 +118,7 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
                        </div>
                     </td>
                     <td className="p-4 text-center">
-                      <button aria-label={c(locale, "closeTrade")} title={c(locale, "closeTrade")} onClick={() => onClosePosition?.(pos.id)} className="p-2 border border-[#DDE8DF] bg-white hover:bg-[#F0F8F2] text-[#C43D3D] transition-all rounded-lg">
+                      <button aria-label={c(locale, "closeTrade")} title={c(locale, "closeTrade")} onClick={() => onClosePosition?.(pos.id)} className="p-2 border border-[#E7E3E0] bg-white hover:bg-[#F8F4EF] text-[#C43D3D] transition-all rounded-lg">
                         <XCircle className="w-4 h-4" />
                       </button>
                     </td>
@@ -132,8 +132,8 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
         {activeTab === 'HISTORY' && (
            <div className="min-w-[1000px]">
              <table className="w-full text-left border-collapse">
-               <thead className={cn("border-b sticky top-0 z-10 shadow-sm", isDark ? "bg-[#172B45]" : "bg-white", borderColor)}>
-                 <tr className="text-[8px] font-bold uppercase tracking-widest text-[#788596]">
+               <thead className={cn("border-b sticky top-0 z-10 shadow-sm", isDark ? "bg-[#191719]" : "bg-white", borderColor)}>
+                 <tr className="text-[8px] font-bold uppercase tracking-widest text-[#777477]">
                    <th className="p-4">Settled At</th>
                    <th className="p-4">{c(locale, "instrument")}</th>
                    <th className="p-4">{c(locale, "historySide")}</th>
@@ -143,11 +143,11 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
                    <th className="p-4 text-center">{c(locale, "historyReference")}</th>
                  </tr>
                </thead>
-               <tbody className={cn("divide-y text-[10px] font-mono", borderColor, isDark ? "divide-white/5" : "divide-[#F0F8F2]")}>
+               <tbody className={cn("divide-y text-[10px] font-mono", borderColor, isDark ? "divide-white/5" : "divide-[#F8F4EF]")}>
                  {(!history || history.length === 0) ? (
                    <tr><td colSpan={7} className="p-16 text-center font-bold uppercase tracking-widest opacity-20">{c(locale, "archiveEmpty")}</td></tr>
                  ) : history.map(h => (
-                   <tr key={h.id} className={cn("transition-colors", isDark ? "hover:bg-white/5" : "hover:bg-[#F0F8F2]")}>
+                   <tr key={h.id} className={cn("transition-colors", isDark ? "hover:bg-white/5" : "hover:bg-[#F8F4EF]")}>
                      <td className={cn("p-4", mutedText)}>{h.timestamp ? new Date(h.timestamp).toLocaleString() : "---"}</td>
                      <td className={cn("p-4 font-bold", textColor)}>{h.instrument || '---'}</td>
                      <td className={cn("p-4 uppercase font-bold", textColor)}>{h.vector || '---'}</td>
@@ -164,16 +164,16 @@ export default function PortfolioManager({ positions, history, loading, onCloseP
            </div>
         )}
       </div>
-      
+
       {/* FOOTER BAR */}
       <div className={cn("h-8 border-t flex items-center px-4 shrink-0 justify-between", headerBg, borderColor)}>
-         <div className="flex items-center gap-4 text-[8px] font-bold uppercase tracking-widest text-[#788596]">
+         <div className="flex items-center gap-4 text-[8px] font-bold uppercase tracking-widest text-[#777477]">
             <div className="flex items-center gap-1.5">
                <ShieldCheck className="w-3 h-3 text-[#2D7D34]" />
                <span>{c(locale, "authorityVerified")}</span>
             </div>
          </div>
-         <span className="text-[8px] font-mono text-[#788596] uppercase">AUDIT-{auditId || "---"}</span>
+         <span className="text-[8px] font-mono text-[#777477] uppercase">AUDIT-{auditId || "---"}</span>
       </div>
     </div>
   );

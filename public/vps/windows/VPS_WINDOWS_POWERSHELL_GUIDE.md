@@ -1,8 +1,8 @@
-# Varban Markets VPS — Windows, PowerShell and CMD Operations Guide
+# Skydale Global Market VPS — Windows, PowerShell and CMD Operations Guide
 
-**Audience:** Customers and administrators using a Windows 10/11 workstation to manage a Windows Server VPS.  
-**Scope:** First connection, Remote Desktop, PowerShell execution, CMD launchers, connectivity tests, health reports, trading-workstation preparation, routine maintenance and incident response.  
-**Script directory:** public/vps/windows/  
+**Audience:** Customers and administrators using a Windows 10/11 workstation to manage a Windows Server VPS.
+**Scope:** First connection, Remote Desktop, PowerShell execution, CMD launchers, connectivity tests, health reports, trading-workstation preparation, routine maintenance and incident response.
+**Script directory:** public/vps/windows/
 **Revision:** 22 November 2026.
 
 > **Security notice:** These utilities are diagnostics and local convenience tools. They do not provision a VPS, create firewall rules, change administrator passwords, install trading software, submit trades or guarantee uptime. Use only the actual host, port, username and operating-system image issued for your VPS. Never put a password, API key, wallet seed, broker credential or private key in a script, command-line argument, RDP file or support ticket.
@@ -195,7 +195,7 @@ The health script is intentionally read-only. It does not enable RDP, alter fire
 
 ## 10. PowerShell execution policy and downloaded scripts
 
-Windows may mark downloaded files as originating from the internet. Review the script source before running it. If you obtained the files from the official Varban Markets site or repository, remove the downloaded-file marker only from the specific scripts you intend to run:
+Windows may mark downloaded files as originating from the internet. Review the script source before running it. If you obtained the files from the official Skydale Global Market site or repository, remove the downloaded-file marker only from the specific scripts you intend to run:
 
 ~~~powershell
 Unblock-File .\Test-VpsRdpConnectivity.ps1

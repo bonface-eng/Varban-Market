@@ -5,16 +5,16 @@ import AppSelect from '@/components/ui/app-select';
 import { useMemo, useState } from "react";
 import AuthedLayout from "@/components/layout/AuthedLayout";
 import { Card } from "@/components/ui/card";
-import { 
-  Shield, 
-  Search, 
-  Download, 
-  Lock, 
-  Eye, 
-  X, 
-  CheckCircle2, 
-  AlertTriangle, 
-  FileText 
+import {
+  Shield,
+  Search,
+  Download,
+  Lock,
+  Eye,
+  X,
+  CheckCircle2,
+  AlertTriangle,
+  FileText
 } from "lucide-react";
 import { useTranslation } from "@/app/lib/i18n-context";
 import { useCollection, useFirestore } from "@/firebase";
@@ -277,7 +277,7 @@ export default function AdminAuditLogsPage() {
   const getStatusBadgeClass = (status: string) => {
     const s = status.toLowerCase();
     if (s === "success" || s === "confirmed" || s === "approved" || s === "resolved" || s === "executed") {
-      return "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5";
+      return "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5";
     }
     if (s === "failed" || s === "rejected" || s === "error" || s === "blocked") {
       return "border-[#C43D3D] text-[#C43D3D] bg-[#C43D3D]/5";
@@ -286,14 +286,14 @@ export default function AdminAuditLogsPage() {
       return "border-[#C9A227] text-[#C9A227] bg-[#C9A227]/5";
     }
     if (status === "--") {
-      return "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]";
+      return "border-[#E7E3E0] text-[#777477] bg-[#F8F4EF]";
     }
-    return "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5";
+    return "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5";
   };
 
   return (
-    <AuthedLayout 
-      title="Audit Logs" 
+    <AuthedLayout
+      title="Audit Logs"
       subtitle="Immutable Security Event Log"
     >
       <div className="space-y-6">
@@ -304,13 +304,13 @@ export default function AdminAuditLogsPage() {
             { label: "PIN Lockouts", value: pinLockouts.length, hint: "Five failed attempts · 15-minute lock", icon: Lock },
             { label: "High Risk", value: criticalSecurityEvents.length, hint: "High and critical severity", icon: AlertTriangle },
           ].map((metric) => (
-            <div key={metric.label} className="border border-[#DDE8DF] bg-white p-4 shadow-sm">
+            <div key={metric.label} className="border border-[#E7E3E0] bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#788596]">{metric.label}</span>
-                <metric.icon className="w-4 h-4 text-[#788596]" />
+                <span className="text-[9px] font-bold uppercase tracking-widest text-[#777477]">{metric.label}</span>
+                <metric.icon className="w-4 h-4 text-[#777477]" />
               </div>
-              <p className="mt-2 text-2xl font-mono font-bold text-[#172B45]">{metric.value}</p>
-              <p className="mt-1 text-[10px] text-[#788596]">{metric.hint}</p>
+              <p className="mt-2 text-2xl font-mono font-bold text-[#191719]">{metric.value}</p>
+              <p className="mt-1 text-[10px] text-[#777477]">{metric.hint}</p>
             </div>
           ))}
         </div>
@@ -319,30 +319,30 @@ export default function AdminAuditLogsPage() {
           <div role="status" className="border border-[#C9A227]/40 bg-[#C9A227]/5 p-4 flex items-start gap-3">
             <AlertTriangle className="w-4 h-4 text-[#9A7510] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-bold text-[#172B45]">Administrator PIN lockouts have been recorded</p>
-              <p className="mt-1 text-[10px] text-[#788596]">{pinLockouts.length} lockout event(s) are present in the loaded audit window. Review Security Events and inspect the source IP and device information.</p>
-              <button onClick={() => { setSelectedFilter("Security Events"); setSearchQuery("lockout"); }} className="mt-2 text-[10px] font-bold text-[#35B83A] underline underline-offset-2">Review lockouts</button>
+              <p className="text-xs font-bold text-[#191719]">Administrator PIN lockouts have been recorded</p>
+              <p className="mt-1 text-[10px] text-[#777477]">{pinLockouts.length} lockout event(s) are present in the loaded audit window. Review Security Events and inspect the source IP and device information.</p>
+              <button onClick={() => { setSelectedFilter("Security Events"); setSearchQuery("lockout"); }} className="mt-2 text-[10px] font-bold text-[#F36B0B] underline underline-offset-2">Review lockouts</button>
             </div>
           </div>
         )}
 
         {/* Notice Banner */}
-        <div className="p-4 bg-[#35B83A]/5 border border-[#35B83A]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+        <div className="p-4 bg-[#F36B0B]/5 border border-[#F36B0B]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-[#35B83A]/10 border border-[#35B83A]/20 flex items-center justify-center shrink-0">
-              <Lock className="w-4 h-4 text-[#35B83A]" />
+            <div className="w-8 h-8 bg-[#F36B0B]/10 border border-[#F36B0B]/20 flex items-center justify-center shrink-0">
+              <Lock className="w-4 h-4 text-[#F36B0B]" />
             </div>
             <div>
-              <span className="text-[9px] font-bold text-[#35B83A] uppercase tracking-widest block">
+              <span className="text-[9px] font-bold text-[#F36B0B] uppercase tracking-widest block">
                 Cryptographic Audit Trail
               </span>
-              <p className="text-xs font-bold text-[#172B45]">
+              <p className="text-xs font-bold text-[#191719]">
                 This log is append-only. All admin actions are permanently recorded.
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-2 text-[10px] font-mono font-bold text-[#788596] uppercase tracking-wider self-end sm:self-auto">
-            <span className="w-2 h-2 rounded-full bg-[#35B83A] animate-pulse"></span>
+          <div className="flex items-center space-x-2 text-[10px] font-mono font-bold text-[#777477] uppercase tracking-wider self-end sm:self-auto">
+            <span className="w-2 h-2 rounded-full bg-[#F36B0B] animate-pulse"></span>
             <span>Immutable Ledger</span>
           </div>
         </div>
@@ -352,18 +352,18 @@ export default function AdminAuditLogsPage() {
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative max-w-md w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#788596]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#777477]" />
               <input
                 type="text"
                 placeholder="Search email, action, IP, device, route or event..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2.5 bg-white border border-[#DDE8DF] text-xs text-[#172B45] placeholder-[#788596] focus:outline-none focus:border-[#35B83A] shadow-sm"
+                className="w-full pl-9 pr-8 py-2.5 bg-white border border-[#E7E3E0] text-xs text-[#191719] placeholder-[#777477] focus:outline-none focus:border-[#F36B0B] shadow-sm"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#788596] hover:text-[#172B45]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#777477] hover:text-[#191719]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -373,10 +373,10 @@ export default function AdminAuditLogsPage() {
             {/* Export Action */}
             <div className="flex items-center space-x-3 self-end lg:self-auto">
               <div className="hidden sm:flex items-center space-x-2">
-                <span className="text-[10px] font-bold text-[#788596] uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-[#777477] uppercase tracking-widest">
                   Showing:
                 </span>
-                <span className="text-xs font-mono font-bold text-[#172B45]">
+                <span className="text-xs font-mono font-bold text-[#191719]">
                   {displayedLogs.length}
                 </span>
               </div>
@@ -386,8 +386,8 @@ export default function AdminAuditLogsPage() {
                 className={cn(
                   "px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest flex items-center space-x-2 transition-all shadow-sm",
                   displayedLogs.length > 0
-                    ? "bg-[#35B83A] text-white hover:bg-[#172B45]"
-                    : "bg-[#F0F8F2] text-[#788596] border border-[#DDE8DF] cursor-not-allowed"
+                    ? "bg-[#F36B0B] text-white hover:bg-[#191719]"
+                    : "bg-[#F8F4EF] text-[#777477] border border-[#E7E3E0] cursor-not-allowed"
                 )}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -397,8 +397,8 @@ export default function AdminAuditLogsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[9px] font-bold uppercase tracking-widest text-[#788596]">Severity:</span>
-            <AppSelect value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value as typeof severityFilter)} className="border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#172B45]">
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[#777477]">Severity:</span>
+            <AppSelect value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value as typeof severityFilter)} className="border border-[#E7E3E0] bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#191719]">
               <option value="all">All levels</option>
               <option value="warning">Warning</option>
               <option value="high">High</option>
@@ -407,8 +407,8 @@ export default function AdminAuditLogsPage() {
           </div>
 
           {/* Filter Category Buttons */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 border-b border-[#DDE8DF] pb-3">
-            <span className="text-[9px] font-bold uppercase tracking-widest text-[#788596] mr-2">
+          <div className="flex flex-wrap items-center gap-2 pt-1 border-b border-[#E7E3E0] pb-3">
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[#777477] mr-2">
               Domain Filter:
             </span>
             {FILTER_BUTTONS.map((category) => {
@@ -420,8 +420,8 @@ export default function AdminAuditLogsPage() {
                   className={cn(
                     "px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-all border",
                     isActive
-                      ? "bg-[#35B83A] text-white border-[#35B83A] shadow-sm"
-                      : "bg-white text-[#788596] border-[#DDE8DF] hover:border-[#35B83A] hover:text-[#35B83A]"
+                      ? "bg-[#F36B0B] text-white border-[#F36B0B] shadow-sm"
+                      : "bg-white text-[#777477] border-[#E7E3E0] hover:border-[#F36B0B] hover:text-[#F36B0B]"
                   )}
                 >
                   {category}
@@ -432,37 +432,37 @@ export default function AdminAuditLogsPage() {
         </div>
 
         {/* Audit Log Table */}
-        <Card className="bg-white border-[#DDE8DF] overflow-hidden shadow-sm">
+        <Card className="bg-white border-[#E7E3E0] overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[950px]">
               <thead>
-                <tr className="bg-[#F0F8F2] border-b border-[#DDE8DF]">
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider">
+                <tr className="bg-[#F8F4EF] border-b border-[#E7E3E0]">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider">
                     Timestamp
                   </th>
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider">
                     Admin Email
                   </th>
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider">
                     Action Type
                   </th>
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider">
                     Target User
                   </th>
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider">
                     Details
                   </th>
-                  <th className="p-4 text-[9px] font-bold text-[#788596] uppercase tracking-wider text-center">
+                  <th className="p-4 text-[9px] font-bold text-[#777477] uppercase tracking-wider text-center">
                     Status
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DDE8DF] text-xs">
+              <tbody className="divide-y divide-[#E7E3E0] text-xs">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="p-16 text-center text-[#788596] font-mono">
+                    <td colSpan={6} className="p-16 text-center text-[#777477] font-mono">
                       <div className="flex flex-col items-center justify-center space-y-3">
-                        <div className="w-6 h-6 border-2 border-[#35B83A] border-t-transparent animate-spin"></div>
+                        <div className="w-6 h-6 border-2 border-[#F36B0B] border-t-transparent animate-spin"></div>
                         <span className="text-[10px] uppercase tracking-widest font-bold">
                           Synchronizing Security Ledger...
                         </span>
@@ -473,13 +473,13 @@ export default function AdminAuditLogsPage() {
                   <tr>
                     <td colSpan={6} className="p-16 text-center">
                       <div className="flex flex-col items-center justify-center space-y-3">
-                        <div className="w-12 h-12 bg-[#F0F8F2] border border-[#DDE8DF] flex items-center justify-center text-[#788596]">
-                          <Shield className="w-6 h-6 text-[#788596]" />
+                        <div className="w-12 h-12 bg-[#F8F4EF] border border-[#E7E3E0] flex items-center justify-center text-[#777477]">
+                          <Shield className="w-6 h-6 text-[#777477]" />
                         </div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#172B45]">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#191719]">
                           No audit events recorded yet
                         </p>
-                        <p className="text-[10px] text-[#788596] max-w-sm">
+                        <p className="text-[10px] text-[#777477] max-w-sm">
                           {searchQuery || selectedFilter !== "All"
                             ? "No log entries match the selected filter criteria or search string."
                             : "All platform administrative and security operations will be logged here chronologically."}
@@ -497,34 +497,34 @@ export default function AdminAuditLogsPage() {
                     const status = getStatus(log);
 
                     return (
-                      <tr key={log.id} className="hover:bg-[#F0F8F2] transition-colors">
+                      <tr key={log.id} className="hover:bg-[#F8F4EF] transition-colors">
                         {/* Timestamp */}
-                        <td className="p-4 font-mono text-[10px] text-[#788596] whitespace-nowrap">
+                        <td className="p-4 font-mono text-[10px] text-[#777477] whitespace-nowrap">
                           {formattedTime}
                         </td>
 
                         {/* Admin Email */}
-                        <td className="p-4 font-mono text-xs text-[#172B45] font-medium">
+                        <td className="p-4 font-mono text-xs text-[#191719] font-medium">
                           {adminEmail}
                         </td>
 
                         {/* Action Type */}
                         <td className="p-4">
-                          <span className="inline-block px-2 py-0.5 bg-[#F0F8F2] border border-[#DDE8DF] text-[9px] font-mono font-bold uppercase tracking-tight text-[#172B45]">
+                          <span className="inline-block px-2 py-0.5 bg-[#F8F4EF] border border-[#E7E3E0] text-[9px] font-mono font-bold uppercase tracking-tight text-[#191719]">
                             {actionType}
                           </span>
                         </td>
 
                         {/* Target User */}
-                        <td className="p-4 font-mono text-xs text-[#788596]">
+                        <td className="p-4 font-mono text-xs text-[#777477]">
                           {targetUser}
                         </td>
 
                         {/* Details */}
                         <td className="p-4 max-w-xs">
                           <div className="flex items-center justify-between gap-2">
-                            <span 
-                              className="text-xs text-[#788596] truncate font-mono"
+                            <span
+                              className="text-xs text-[#777477] truncate font-mono"
                               title={details}
                             >
                               {details}
@@ -533,7 +533,7 @@ export default function AdminAuditLogsPage() {
                             {details !== "--" && (
                               <button
                                 onClick={() => setActiveModalLog(log)}
-                                className="text-[#788596] hover:text-[#35B83A] p-1 shrink-0"
+                                className="text-[#777477] hover:text-[#F36B0B] p-1 shrink-0"
                                 title="Inspect Details Payload"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -565,35 +565,35 @@ export default function AdminAuditLogsPage() {
 
       {/* Log Detail Modal */}
       {activeModalLog && (
-        <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-[#172B45]/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <Card className="w-full max-w-xl bg-white border-[#DDE8DF] shadow-2xl relative overflow-hidden">
-            <div className="p-3 border-b border-[#DDE8DF] flex justify-between items-center bg-[#F0F8F2]">
+        <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-[#191719]/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <Card className="w-full max-w-xl bg-white border-[#E7E3E0] shadow-2xl relative overflow-hidden">
+            <div className="p-3 border-b border-[#E7E3E0] flex justify-between items-center bg-[#F8F4EF]">
               <div className="flex items-center space-x-2">
-                <FileText className="w-4 h-4 text-[#35B83A]" />
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45]">
+                <FileText className="w-4 h-4 text-[#F36B0B]" />
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719]">
                   Audit Record Inspector
                 </h3>
               </div>
               <button
                 onClick={() => setActiveModalLog(null)}
-                className="text-[#788596] hover:text-[#172B45]"
+                className="text-[#777477] hover:text-[#191719]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-              <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[#DDE8DF]">
+              <div className="grid grid-cols-2 gap-4 pb-4 border-b border-[#E7E3E0]">
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">
                     Timestamp
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#172B45]">
+                  <span className="text-xs font-mono font-bold text-[#191719]">
                     {getFormattedTimestamp(activeModalLog.timestamp)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">
                     Status
                   </span>
                   <span
@@ -606,52 +606,52 @@ export default function AdminAuditLogsPage() {
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">
                     Admin Operator
                   </span>
-                  <span className="text-xs font-mono text-[#172B45]">
+                  <span className="text-xs font-mono text-[#191719]">
                     {getAdminEmail(activeModalLog)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">
                     Target User / Entity
                   </span>
-                  <span className="text-xs font-mono text-[#172B45]">
+                  <span className="text-xs font-mono text-[#191719]">
                     {getTargetUser(activeModalLog)}
                   </span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">
                     Action Type
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#35B83A] bg-[#35B83A]/5 border border-[#35B83A]/20 px-2 py-1 inline-block">
+                  <span className="text-xs font-mono font-bold text-[#F36B0B] bg-[#F36B0B]/5 border border-[#F36B0B]/20 px-2 py-1 inline-block">
                     {getActionType(activeModalLog)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">Severity</span>
-                  <span className="text-xs font-mono text-[#172B45]">{activeModalLog.severity || "info"}</span>
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">Severity</span>
+                  <span className="text-xs font-mono text-[#191719]">{activeModalLog.severity || "info"}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">Source IP</span>
-                  <span className="text-xs font-mono text-[#172B45]">{activeModalLog.sourceIp || "--"}</span>
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">Source IP</span>
+                  <span className="text-xs font-mono text-[#191719]">{activeModalLog.sourceIp || "--"}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">Device / Browser</span>
-                  <span className="text-xs font-mono text-[#172B45] break-all">{activeModalLog.userAgent || "--"}</span>
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">Device / Browser</span>
+                  <span className="text-xs font-mono text-[#191719] break-all">{activeModalLog.userAgent || "--"}</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-1">Request</span>
-                  <span className="text-xs font-mono text-[#172B45] break-all">{activeModalLog.httpMethod || ""} {activeModalLog.requestPath || "--"}</span>
+                  <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-1">Request</span>
+                  <span className="text-xs font-mono text-[#191719] break-all">{activeModalLog.httpMethod || ""} {activeModalLog.requestPath || "--"}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-[9px] font-bold text-[#788596] uppercase tracking-wider block mb-2">
+                <span className="text-[9px] font-bold text-[#777477] uppercase tracking-wider block mb-2">
                   Operation Payload / Details
                 </span>
-                <pre className="p-4 bg-[#F0F8F2] border border-[#DDE8DF] text-xs font-mono text-[#172B45] overflow-x-auto whitespace-pre-wrap break-all leading-relaxed">
+                <pre className="p-4 bg-[#F8F4EF] border border-[#E7E3E0] text-xs font-mono text-[#191719] overflow-x-auto whitespace-pre-wrap break-all leading-relaxed">
                   {(() => {
                     const raw = activeModalLog.details;
                     if (typeof raw === "object") {
@@ -672,10 +672,10 @@ export default function AdminAuditLogsPage() {
               </div>
             </div>
 
-            <div className="p-4 bg-[#F0F8F2] border-t border-[#DDE8DF] flex justify-end">
+            <div className="p-4 bg-[#F8F4EF] border-t border-[#E7E3E0] flex justify-end">
               <button
                 onClick={() => setActiveModalLog(null)}
-                className="px-5 py-2 bg-[#172B45] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#35B83A] transition-colors"
+                className="px-5 py-2 bg-[#191719] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#F36B0B] transition-colors"
               >
                 Close Inspector
               </button>

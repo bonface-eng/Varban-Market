@@ -30,7 +30,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[.92fr_1.08fr] lg:gap-12">
           <div className="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--text-muted)]">
-              <span className="h-2 w-2 rounded-full bg-[#35B83A]" aria-hidden="true" /> Varban Markets
+              <span className="h-2 w-2 rounded-full bg-[#F36B0B]" aria-hidden="true" /> Skydale Global Market
             </p>
             <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">Trade global markets with clarity</h1>
             <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-[var(--text-muted)] sm:text-base lg:mx-0">
@@ -88,7 +88,7 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1fr] lg:py-16">
         <div>
           <div className="mb-5 flex items-center gap-2 text-[var(--primary)]"><Globe2 size={18} aria-hidden="true" /><span className="text-xs font-semibold uppercase tracking-widest">Get started</span></div>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore Varban Markets</h2>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Explore Skydale Global Market</h2>
           <p className="mt-3 max-w-lg text-sm leading-6 text-[var(--text-muted)]">Find account, platform, funding, support and company information.</p>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
             {resources.map(([label, href]) => <Link key={href} href={href} className="text-sm font-medium text-[var(--text-muted)] underline decoration-[var(--border)] underline-offset-4 hover:text-[var(--primary)]">{label}</Link>)}
@@ -103,7 +103,7 @@ export default function HomePage() {
           <details className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <summary className="cursor-pointer text-sm font-semibold">Company and regulatory information</summary>
             <div className="mt-4 space-y-3 text-sm leading-6 text-[var(--text-muted)]">
-              <p>Review the company, licence and certificate information published by Varban Markets.</p>
+              <p>Review the company, licence and certificate information published by Skydale Global Market.</p>
               <div className="flex flex-wrap gap-x-5 gap-y-2"><Link className="font-semibold text-[var(--primary)] underline" href="/about">Company information</Link><Link className="font-semibold text-[var(--primary)] underline" href="/about/licenses">Licences and certificates</Link></div>
             </div>
           </details>

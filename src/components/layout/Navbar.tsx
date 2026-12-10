@@ -20,13 +20,13 @@ export default function Navbar() {
   const { t, locale, setLocale } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  
+
   const isStrict = pathname?.startsWith('/client') || pathname?.startsWith('/admin');
   if (isStrict) return null;
 
   const publicLinks = [
-    { 
-      label: t('landing.nav.trading'), 
+    {
+      label: t('landing.nav.trading'),
       href: "/how-it-works",
       hasDropdown: true,
       dropdownItems: {
@@ -51,8 +51,8 @@ export default function Navbar() {
         ]
       }
     },
-    { 
-      label: t('landing.nav.markets'), 
+    {
+      label: t('landing.nav.markets'),
       href: "/markets",
       hasDropdown: true,
       dropdownItems: {
@@ -71,8 +71,8 @@ export default function Navbar() {
         ]
       }
     },
-    { 
-      label: t('landing.nav.platforms'), 
+    {
+      label: t('landing.nav.platforms'),
       href: "/technology",
       hasDropdown: true,
       dropdownItems: {
@@ -94,8 +94,8 @@ export default function Navbar() {
         ]
       }
     },
-    { 
-      label: t('landing.nav.resources'), 
+    {
+      label: t('landing.nav.resources'),
       href: "/help",
       hasDropdown: true,
       dropdownItems: {
@@ -117,8 +117,8 @@ export default function Navbar() {
         ]
       }
     },
-    { 
-      label: t('landing.nav.company'), 
+    {
+      label: t('landing.nav.company'),
       href: "/about",
       hasDropdown: true,
       dropdownItems: {
@@ -154,14 +154,14 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="bg-white border-b border-[#DDE8DF] sticky top-0 z-[500] h-16 shrink-0 flex items-center shadow-none">
+    <nav className="bg-white border-b border-[#E7E3E0] sticky top-0 z-[500] h-16 shrink-0 flex items-center shadow-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center">
-              <Image 
-                src="/assets/logo2.png"
-                alt="Varban Markets"
+              <Image
+                src="/assets/sgm-logo.svg"
+                alt="Skydale Global Market"
                 width={100}
                 height={22}
                 style={{ height: 'auto' }}
@@ -172,7 +172,7 @@ export default function Navbar() {
 
             <div className="hidden lg:flex items-center space-x-5">
               {publicLinks.map((link) => (
-                <div 
+                <div
                   key={link.label}
                   className="relative group h-16 flex items-center"
                   onMouseEnter={() => link.hasDropdown && setActiveDropdown(link.label)}
@@ -182,31 +182,31 @@ export default function Navbar() {
                     href={link.href}
                     className={cn(
                       "text-[13px] font-medium transition-colors duration-200 flex items-center gap-1",
-                      pathname === link.href ? "text-[#248F29] font-semibold" : "text-[#263445] hover:text-[#248F29]"
+                      pathname === link.href ? "text-[#D95800] font-semibold" : "text-[#191719] hover:text-[#D95800]"
                     )}
                   >
                     {link.label}
-                    {link.hasDropdown && <ChevronDown className="w-3.5 h-3.5 text-[#788596]" />}
-                    {link.isExternal && <ArrowUpRight className="w-3 h-3 text-[#788596]" />}
+                    {link.hasDropdown && <ChevronDown className="w-3.5 h-3.5 text-[#777477]" />}
+                    {link.isExternal && <ArrowUpRight className="w-3 h-3 text-[#777477]" />}
                   </Link>
 
                   {link.hasDropdown && activeDropdown === link.label && (
                     <div className={cn(
-                      "absolute top-[calc(100%-8px)] left-0 bg-white border border-[#DDE8DF] shadow-xl animate-in fade-in slide-in-from-top-1 duration-150 z-[600] rounded-xl",
-                      link.dropdownItems!.sections.length === 1 ? "w-[240px] p-5 grid-cols-1" : 
+                      "absolute top-[calc(100%-8px)] left-0 bg-white border border-[#E7E3E0] shadow-xl animate-in fade-in slide-in-from-top-1 duration-150 z-[600] rounded-xl",
+                      link.dropdownItems!.sections.length === 1 ? "w-[240px] p-5 grid-cols-1" :
                       link.dropdownItems!.sections.length === 2 ? "w-[500px] p-7 grid-cols-2" : "w-[740px] p-7 grid-cols-3",
                       "grid gap-7"
                     )}>
                       {link.dropdownItems!.sections.map((section: any, sIdx: number) => (
                         <div key={sIdx} className="space-y-3">
                           {!section.hideTitle && (
-                            <span className="text-[10px] font-semibold text-[#788596] uppercase tracking-[0.09em] block border-b border-[#E7EFE8] pb-2">
+                            <span className="text-[10px] font-semibold text-[#777477] uppercase tracking-[0.09em] block border-b border-[#E7EFE8] pb-2">
                               {section.title}
                             </span>
                           )}
                           <div className="flex flex-col space-y-2.5">
                             {section.items.map((item: any, iIdx: number) => (
-                              <Link key={iIdx} href={item.href} className="text-[13px] font-medium text-[#263445] hover:text-[#248F29] transition-colors">
+                              <Link key={iIdx} href={item.href} className="text-[13px] font-medium text-[#191719] hover:text-[#D95800] transition-colors">
                                 {item.label}
                               </Link>
                             ))}
@@ -223,15 +223,15 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center space-x-3">
             <ThemeToggle variant="icon" />
             <div className="flex items-center space-x-2.5">
-              <Link 
-                href="/login" 
-                className="bg-white hover:bg-[#F0F8F2] border border-[#DDE8DF] text-[#172B45] text-xs font-semibold px-4 h-10 inline-flex items-center justify-center transition-colors rounded-lg"
+              <Link
+                href="/login"
+                className="bg-white hover:bg-[#F8F4EF] border border-[#E7E3E0] text-[#191719] text-xs font-semibold px-4 h-10 inline-flex items-center justify-center transition-colors rounded-lg"
               >
                 {t('auth.signIn')}
               </Link>
-              <Link 
-                href="/register" 
-                className="bg-[#35B83A] hover:bg-[#2CA331] text-white text-xs font-semibold px-5 h-10 inline-flex items-center justify-center transition-colors duration-200 rounded-lg"
+              <Link
+                href="/register"
+                className="bg-[#F36B0B] hover:bg-[#D95800] text-white text-xs font-semibold px-5 h-10 inline-flex items-center justify-center transition-colors duration-200 rounded-lg"
               >
                 {t('auth.register')}
               </Link>
@@ -240,9 +240,9 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle variant="icon" className="h-9 w-9" />
-            <button 
+            <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={t(isMobileMenuOpen ? "workspace.menu.closeNavigation" : "workspace.menu.openNavigation")} className="p-2 text-[#172B45] hover:bg-[#F0F8F2] transition-colors"
+              aria-label={t(isMobileMenuOpen ? "workspace.menu.closeNavigation" : "workspace.menu.openNavigation")} className="p-2 text-[#191719] hover:bg-[#F8F4EF] transition-colors"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -253,37 +253,37 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[1000] bg-white lg:hidden animate-in fade-in duration-200">
           <div className="flex flex-col h-full">
-            <div className="h-16 border-b border-[#DDE8DF] flex items-center justify-between px-4 shrink-0">
-              <Image 
-                src="/assets/logo2.png" 
-                alt="Varban Markets"
+            <div className="h-16 border-b border-[#E7E3E0] flex items-center justify-between px-4 shrink-0">
+              <Image
+                src="/assets/sgm-logo.svg"
+                alt="Skydale Global Market"
                 width={90}
                 height={20}
                 className="w-auto object-contain"
               />
-              <button 
+              <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                aria-label={t("workspace.menu.closeNavigation")} className="p-2 text-[#172B45]"
+                aria-label={t("workspace.menu.closeNavigation")} className="p-2 text-[#191719]"
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
             <div className="flex-grow overflow-y-auto public-page-scrollbar overscroll-contain touch-pan-y p-6 space-y-8">
               <div className="space-y-3">
-                <div className="p-3.5 bg-[#F0F8F2] border border-[#DDE8DF] flex justify-between items-center rounded-xl">
-                   <span className="text-xs font-medium text-[#788596]">{t('workspace.menu.selectLanguage')}</span>
-                   <AppSelect 
+                <div className="p-3.5 bg-[#F8F4EF] border border-[#E7E3E0] flex justify-between items-center rounded-xl">
+                   <span className="text-xs font-medium text-[#777477]">{t('workspace.menu.selectLanguage')}</span>
+                   <AppSelect
                       value={locale}
                       onChange={(e) => setLocale(e.target.value as LocaleCode)}
-                      className="w-auto min-w-[130px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-xs font-semibold text-[#172B45] outline-none"
+                      className="w-auto min-w-[130px] rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-xs font-semibold text-[#191719] outline-none"
                     >
                       {Object.entries(LANGUAGE_LABELS).map(([code, label]) => (
                         <option key={code} value={code}>{label}</option>
                       ))}
                     </AppSelect>
                 </div>
-                <div className="p-3.5 bg-[#F0F8F2] border border-[#DDE8DF] flex justify-between items-center gap-3 rounded-xl">
-                  <span className="text-xs font-medium text-[#788596]">Theme</span>
+                <div className="p-3.5 bg-[#F8F4EF] border border-[#E7E3E0] flex justify-between items-center gap-3 rounded-xl">
+                  <span className="text-xs font-medium text-[#777477]">Theme</span>
                   <ThemeToggle variant="segmented" className="w-[180px]" />
                 </div>
               </div>
@@ -292,7 +292,7 @@ export default function Navbar() {
                 {publicLinks.map((link) => (
                   <div key={link.label}>
                     <div
-                      className="text-sm font-semibold text-[#172B45] flex items-center justify-between"
+                      className="text-sm font-semibold text-[#191719] flex items-center justify-between"
                       onClick={() => !link.hasDropdown && setIsMobileMenuOpen(false)}
                     >
                       {link.hasDropdown ? (
@@ -300,24 +300,24 @@ export default function Navbar() {
                       ) : (
                         <Link href={link.href} className="w-full">{link.label}</Link>
                       )}
-                      {link.isExternal && <ArrowUpRight className="w-4 h-4 text-[#788596]" />}
+                      {link.isExternal && <ArrowUpRight className="w-4 h-4 text-[#777477]" />}
                     </div>
                     {link.hasDropdown && (
                       <div className="mt-3 pl-4 flex flex-col space-y-4 border-l-2 border-[#E7EFE8]">
                         {link.dropdownItems!.sections.map((section: any, sIdx: number) => (
                           <div key={sIdx}>
                             {!section.hideTitle && (
-                              <span className="text-[10px] font-semibold text-[#788596] uppercase tracking-[0.09em] mb-2 block">
+                              <span className="text-[10px] font-semibold text-[#777477] uppercase tracking-[0.09em] mb-2 block">
                                 {section.title}
                               </span>
                             )}
                             <div className="flex flex-col space-y-2.5">
                               {section.items.map((item: any, iIdx: number) => (
-                                <Link 
-                                  key={iIdx} 
-                                  href={item.href} 
-                                  onClick={() => setIsMobileMenuOpen(false)} 
-                                  className="text-[13px] font-medium text-[#263445] hover:text-[#248F29]"
+                                <Link
+                                  key={iIdx}
+                                  href={item.href}
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                  className="text-[13px] font-medium text-[#191719] hover:text-[#D95800]"
                                 >
                                   {item.label}
                                 </Link>
@@ -331,17 +331,17 @@ export default function Navbar() {
                 ))}
               </nav>
               <div className="flex flex-col gap-3 pt-4 pb-12">
-                <Link 
-                  href="/register" 
+                <Link
+                  href="/register"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center text-xs font-semibold bg-[#35B83A] hover:bg-[#2CA331] text-white rounded-lg"
+                  className="w-full h-11 inline-flex items-center justify-center text-xs font-semibold bg-[#F36B0B] hover:bg-[#D95800] text-white rounded-lg"
                 >
                   {t('auth.register')}
                 </Link>
-                <Link 
-                  href="/login" 
+                <Link
+                  href="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full h-11 inline-flex items-center justify-center text-xs font-semibold bg-white border border-[#DDE8DF] text-[#172B45] rounded-lg"
+                  className="w-full h-11 inline-flex items-center justify-center text-xs font-semibold bg-white border border-[#E7E3E0] text-[#191719] rounded-lg"
                 >
                   {t('auth.signIn')}
                 </Link>

@@ -58,21 +58,21 @@ export default function AlertsTab() {
     } finally { setSavingKey(null); }
   };
 
-  if (loading) return <div className="p-12 text-center text-[#788596]">{c(locale, 'syncAlerts')}</div>;
+  if (loading) return <div className="p-12 text-center text-[#777477]">{c(locale, 'syncAlerts')}</div>;
 
   return <div className="mx-auto max-w-3xl py-4">
-    <Card className="space-y-5 border-[#DDE8DF] bg-white p-6 shadow-sm sm:p-8">
-      <div><h3 className="text-sm font-semibold text-[#172B45]">{c(locale, "alertPreferencesTitle")}</h3><p className="mt-1 text-sm leading-6 text-[#788596]">{c(locale, "alertPreferencesDesc")}</p></div>
+    <Card className="space-y-5 border-[#E7E3E0] bg-white p-6 shadow-sm sm:p-8">
+      <div><h3 className="text-sm font-semibold text-[#191719]">{c(locale, "alertPreferencesTitle")}</h3><p className="mt-1 text-sm leading-6 text-[#777477]">{c(locale, "alertPreferencesDesc")}</p></div>
       <div className="divide-y divide-[#F0F0F0]">
         {ALERT_ITEMS.map(item => {
           const checked = preferences[item.key] ?? true;
           return <div key={item.key} className="flex items-center justify-between gap-4 py-4">
-            <div><p className="text-sm font-medium text-[#172B45]">{c(locale, item.labelKey)}</p><p className="mt-1 text-xs leading-5 text-[#788596]">{c(locale, item.descriptionKey)}</p></div>
-            <label className="flex shrink-0 items-center gap-2"><span className="sr-only">{item.labelKey}</span><input type="checkbox" checked={checked} disabled={savingKey !== null} onChange={e=>toggleAlert(item.key,e.target.checked)} className="h-5 w-5 accent-[#172B45]" />{savingKey === item.key && <Loader2 className="h-4 w-4 animate-spin text-[#788596]" />}</label>
+            <div><p className="text-sm font-medium text-[#191719]">{c(locale, item.labelKey)}</p><p className="mt-1 text-xs leading-5 text-[#777477]">{c(locale, item.descriptionKey)}</p></div>
+            <label className="flex shrink-0 items-center gap-2"><span className="sr-only">{item.labelKey}</span><input type="checkbox" checked={checked} disabled={savingKey !== null} onChange={e=>toggleAlert(item.key,e.target.checked)} className="h-5 w-5 accent-[#191719]" />{savingKey === item.key && <Loader2 className="h-4 w-4 animate-spin text-[#777477]" />}</label>
           </div>;
         })}
       </div>
-      {message && <p role="status" className="flex items-center gap-2 border-t border-[#F0F0F0] pt-4 text-xs text-[#788596]"><CheckCircle2 className="h-4 w-4 shrink-0" />{c(locale, message)}</p>}
+      {message && <p role="status" className="flex items-center gap-2 border-t border-[#F0F0F0] pt-4 text-xs text-[#777477]"><CheckCircle2 className="h-4 w-4 shrink-0" />{c(locale, message)}</p>}
     </Card>
   </div>;
 }

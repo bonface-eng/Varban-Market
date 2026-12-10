@@ -38,7 +38,7 @@ test('Forex and Derived execution actions are separated and borderless', () => {
   assert.match(forex, /BUY/);
   assert.match(forex, /SELL/);
   assert.doesNotMatch(forex, /data-trade-action="true"/);
-  assert.match(forex, /border-0 bg-\[#F0F8F2\]/);
+  assert.match(forex, /border-0 bg-\[#F8F4EF\]/);
   assert.doesNotMatch(forex, /after:bg-\[#2D7D34\]/);
   assert.match(derived, /data-trade-review="true"/);
   assert.doesNotMatch(derived, /data-trade-action="true"/);
@@ -111,6 +111,6 @@ test('shared mobile sheets and selfie capture use centered, width-constrained mo
   assert.match(bottomSheet, /items-center justify-center p-4/);
   assert.match(bottomSheet, /w-\[calc\(100vw-2rem\)\] max-w-2xl/);
   assert.match(drawer, /items-center justify-center overflow-hidden p-4/);
-  assert.match(liveness, /items-center justify-center bg-\[#172B45\]\/80 p-4/);
+  assert.match(liveness, /items-center justify-center bg-\[#191719\]\/80 p-4/);
   assert.match(liveness, /w-\[calc\(100vw-2rem\)\] max-w-md/);
 });

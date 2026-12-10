@@ -87,7 +87,7 @@ function TerminalContent() {
   const closed = allClosed.filter(p => p.kind !== 'DERIVED');
   const tradeMonitor = useTradeEngine(db, user?.uid, open, pending);
   const monitorLabel = tradeMonitor.status === 'monitoring' ? 'Position monitoring active' : tradeMonitor.status === 'backgrounded' ? 'Tab in background · monitoring may be throttled' : tradeMonitor.status === 'stale' ? 'Market quote stale · exits delayed' : tradeMonitor.status === 'unavailable' ? 'Market quote unavailable · exits paused' : tradeMonitor.status === 'checking' ? 'Checking market quotes…' : 'No positions to monitor';
-  const monitorTone = tradeMonitor.status === 'monitoring' ? 'text-[#35B83A] bg-[#EAF7EB] border-[#ABEFC6]' : tradeMonitor.status === 'stale' || tradeMonitor.status === 'unavailable' ? 'text-[#B42318] bg-[#FEF3F2] border-[#FECDCA]' : 'text-[#263445] bg-white border-[#DDE8DF]';
+  const monitorTone = tradeMonitor.status === 'monitoring' ? 'text-[#F36B0B] bg-[#EAF7EB] border-[#ABEFC6]' : tradeMonitor.status === 'stale' || tradeMonitor.status === 'unavailable' ? 'text-[#B42318] bg-[#FEF3F2] border-[#FECDCA]' : 'text-[#191719] bg-white border-[#E7E3E0]';
   const [showMonitorNotice, setShowMonitorNotice] = useState(true);
   useEffect(() => {
     if (tradeMonitor.status === 'idle') { setShowMonitorNotice(false); return; }
@@ -276,22 +276,22 @@ function TerminalContent() {
   }
 
   return (
-    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#172B45]">
-      <header className="h-16 border-b border-[#DDE8DF] bg-white flex items-center justify-between shrink-0 z-[100] px-4">
+    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#191719]">
+      <header className="h-16 border-b border-[#E7E3E0] bg-white flex items-center justify-between shrink-0 z-[100] px-4">
         <div className="flex items-center space-x-3.5">
-          <button onClick={() => setIsMobileMenuOpen(true)} className="rounded-lg p-1.5 xl:hidden text-[#172B45] hover:bg-[#F0F8F2]"><Menu className="w-5 h-5" /></button>
+          <button onClick={() => setIsMobileMenuOpen(true)} className="rounded-lg p-1.5 xl:hidden text-[#191719] hover:bg-[#F8F4EF]"><Menu className="w-5 h-5" /></button>
           <Link href="/client/dashboard" className="shrink-0">
-            <Image src="/assets/logo2.png" alt="Varban" width={92} height={22} className="w-auto h-5 object-contain" priority />
+            <Image src="/assets/sgm-logo.svg" alt="Varban" width={92} height={22} className="w-auto h-5 object-contain" priority />
           </Link>
-          <div className="h-6 w-px bg-[#DDE8DF]"></div>
-          <span className="hidden md:block text-sm font-semibold text-[#172B45] whitespace-nowrap">{m(locale, "standardTerminal")}</span>
-          <div className="h-6 w-px bg-[#DDE8DF] hidden md:block"></div>
+          <div className="h-6 w-px bg-[#E7E3E0]"></div>
+          <span className="hidden md:block text-sm font-semibold text-[#191719] whitespace-nowrap">{m(locale, "standardTerminal")}</span>
+          <div className="h-6 w-px bg-[#E7E3E0] hidden md:block"></div>
 
-          <Link href="/client/automations?tab=backtest" className="hidden md:inline-flex shrink-0 items-center rounded-lg border border-[#DDE8DF] px-3 py-1.5 text-xs font-medium text-[#263445] hover:border-[#35B83A] hover:bg-[#F2FAF3] hover:text-[#248F29]">{c(locale, "backtestStrategies")}</Link>
+          <Link href="/client/automations?tab=backtest" className="hidden md:inline-flex shrink-0 items-center rounded-lg border border-[#E7E3E0] px-3 py-1.5 text-xs font-medium text-[#191719] hover:border-[#F36B0B] hover:bg-[#F2FAF3] hover:text-[#D95800]">{c(locale, "backtestStrategies")}</Link>
           <div className="hidden lg:flex items-center space-x-6 px-3">
             <div className="flex flex-col">
-              <span className="text-[11px] text-[#788596] font-medium">{m(locale, "livePrice")}</span>
-              <span className={cn("text-xs font-mono font-bold transition-colors", (marketData[activeInst.symbol]?.percent || 0) >= 0 ? "text-[#248F29]" : "text-[#DC2626]")}>
+              <span className="text-[11px] text-[#777477] font-medium">{m(locale, "livePrice")}</span>
+              <span className={cn("text-xs font-mono font-bold transition-colors", (marketData[activeInst.symbol]?.percent || 0) >= 0 ? "text-[#D95800]" : "text-[#DC2626]")}>
                 {(ticketReferencePrice || marketData[activeInst.symbol]?.price || 0) > 0 ? (ticketReferencePrice || marketData[activeInst.symbol].price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 5 }) : 'Waiting for feed...'}
               </span>
             </div>
@@ -299,11 +299,11 @@ function TerminalContent() {
         </div>
 
         <div className="flex items-center space-x-4">
-          <div className="hidden xl:flex items-center bg-[#F7FBF8] border border-[#DDE8DF] py-1 px-3 space-x-3 rounded-xl">
+          <div className="hidden xl:flex items-center bg-[#F7FBF8] border border-[#E7E3E0] py-1 px-3 space-x-3 rounded-xl">
             <div className="relative flex items-center justify-center min-w-[96px]">
-              <ClockIcon className="w-3.5 h-3.5 text-[#35B83A] mr-1.5" />
+              <ClockIcon className="w-3.5 h-3.5 text-[#F36B0B] mr-1.5" />
               <div className="relative flex items-center justify-center">
-                <span className="text-xs font-mono font-semibold text-[#172B45] tabular-nums mr-1">{currentTime}</span>
+                <span className="text-xs font-mono font-semibold text-[#191719] tabular-nums mr-1">{currentTime}</span>
                 <AppSelect
                   value={activeTimezone}
                   onChange={async (e) => {
@@ -322,11 +322,11 @@ function TerminalContent() {
                   <option value="UTC+1">UTC +01:00 (CET)</option>
                   <option value="UTC+8">UTC +08:00 (HKT)</option>
                 </AppSelect>
-                <ChevronDown className="w-2.5 h-2.5 text-[#788596]" />
+                <ChevronDown className="w-2.5 h-2.5 text-[#777477]" />
               </div>
             </div>
 
-            <div className="w-px h-4 bg-[#DDE8DF]"></div>
+            <div className="w-px h-4 bg-[#E7E3E0]"></div>
 
             <div className="relative flex items-center justify-center min-w-[64px]">
               <div className="w-4 h-3 overflow-hidden rounded-xs mr-1.5 shrink-0 border border-black/10">
@@ -337,7 +337,7 @@ function TerminalContent() {
                 />
               </div>
               <div className="relative flex items-center justify-center">
-                <span className="text-[11px] font-semibold uppercase text-[#172B45] mr-1">
+                <span className="text-[11px] font-semibold uppercase text-[#191719] mr-1">
                   {LANGUAGE_INITIALS[locale]}
                 </span>
                 <AppSelect
@@ -349,7 +349,7 @@ function TerminalContent() {
                     <option key={code} value={code}>{label}</option>
                   ))}
                 </AppSelect>
-                <ChevronDown className="w-2.5 h-2.5 text-[#788596]" />
+                <ChevronDown className="w-2.5 h-2.5 text-[#777477]" />
               </div>
             </div>
           </div>
@@ -357,23 +357,23 @@ function TerminalContent() {
           <button
             type="button"
             onClick={() => setIsProfileDropdownOpen(v => !v)}
-            className="flex items-center gap-2.5 rounded-xl border border-[#DDE8DF] bg-white px-3 py-1.5 text-left transition hover:border-[#B9E2BD] hover:bg-[#F7FBF8]"
+            className="flex items-center gap-2.5 rounded-xl border border-[#E7E3E0] bg-white px-3 py-1.5 text-left transition hover:border-[#B9E2BD] hover:bg-[#F7FBF8]"
           >
-            <span className="hidden rounded-md bg-[#F0F8F2] px-2 py-0.5 text-[10px] font-semibold text-[#64748B] sm:inline">USD</span>
+            <span className="hidden rounded-md bg-[#F8F4EF] px-2 py-0.5 text-[10px] font-semibold text-[#64748B] sm:inline">USD</span>
             <div>
-              <span className="block text-[11px] font-medium leading-tight text-[#788596]">{accountMode === 'REAL' ? 'Live' : 'Demo'}</span>
-              <span className="block text-xs font-bold leading-tight text-[#172B45] tabular-nums">
+              <span className="block text-[11px] font-medium leading-tight text-[#777477]">{accountMode === 'REAL' ? 'Live' : 'Demo'}</span>
+              <span className="block text-xs font-bold leading-tight text-[#191719] tabular-nums">
                 ${formatNumber(balance, { minimumFractionDigits: 2 })}
               </span>
             </div>
-            <ChevronDown className="h-3.5 w-3.5 text-[#788596]" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#777477]" />
           </button>
 
           <button
             data-profile-trigger
             aria-label="Account menu"
             onClick={() => setIsProfileDropdownOpen(v => !v)}
-            className="w-9 h-9 rounded-full bg-[#35B83A] hover:bg-[#2CA331] text-white flex items-center justify-center font-semibold text-xs overflow-hidden transition-colors"
+            className="w-9 h-9 rounded-full bg-[#F36B0B] hover:bg-[#D95800] text-white flex items-center justify-center font-semibold text-xs overflow-hidden transition-colors"
           >
             <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
           </button>
@@ -400,8 +400,8 @@ function TerminalContent() {
             <ResizablePanel defaultSize={75} minSize={40}>
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={70} minSize={30}>
-                  <div className="h-full w-full bg-[#F0F8F2] relative">
-                    <div className="absolute left-3 top-3 z-[80] rounded-xl border border-[#DDE8DF] bg-white/95 px-3 shadow-sm"><MarketSelector activeSymbol={activeInst.symbol} onSelect={setActiveInst} livePrices={marketData} /></div>
+                  <div className="h-full w-full bg-[#F8F4EF] relative">
+                    <div className="absolute left-3 top-3 z-[80] rounded-xl border border-[#E7E3E0] bg-white/95 px-3 shadow-sm"><MarketSelector activeSymbol={activeInst.symbol} onSelect={setActiveInst} livePrices={marketData} /></div>
                     <TradingViewChart symbol={activeInst.symbol} referencePrice={ticketReferencePrice ?? marketData[activeInst.symbol]?.price ?? null} />
                   </div>
                 </ResizablePanel>
@@ -423,8 +423,8 @@ function TerminalContent() {
             <ResizableHandle withHandle />
 
             <ResizablePanel defaultSize={25} minSize={20}>
-              <div className="h-full w-full border-l border-[#DDE8DF] bg-white flex flex-col overflow-hidden">
-                <div className="flex border-b border-[#DDE8DF] shrink-0">
+              <div className="h-full w-full border-l border-[#E7E3E0] bg-white flex flex-col overflow-hidden">
+                <div className="flex border-b border-[#E7E3E0] shrink-0">
                    {[
                      { id: 'TRADE', label: 'Order Ticket', icon: MousePointer2 },
                      { id: 'STATS', label: 'Market Data', icon: Layout }
@@ -434,7 +434,7 @@ function TerminalContent() {
                       onClick={() => setActiveRightTab(tab.id as any)}
                       className={cn(
                         "flex-1 py-3 text-[8px] font-bold uppercase tracking-widest border-b-2 transition-all flex flex-col items-center gap-1",
-                        activeRightTab === tab.id ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-transparent text-[#788596] hover:bg-[#F0F8F2]"
+                        activeRightTab === tab.id ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : "border-transparent text-[#777477] hover:bg-[#F8F4EF]"
                       )}
                      >
                        <tab.icon className="w-3.5 h-3.5" />
@@ -458,8 +458,8 @@ function TerminalContent() {
                       />
                    ) : (
                       <div className="p-6 space-y-6">
-                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] border-b border-[#F0F8F2] pb-2">{m(locale, "technicalAnalysis")}</h3>
-                         <div className="p-4 bg-[#F0F8F2] border border-[#DDE8DF] text-[9px] uppercase font-bold text-[#788596]">
+                         <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] border-b border-[#F8F4EF] pb-2">{m(locale, "technicalAnalysis")}</h3>
+                         <div className="p-4 bg-[#F8F4EF] border border-[#E7E3E0] text-[9px] uppercase font-bold text-[#777477]">
                             Live market telemetry is synchronized with the Varban global relay.
                          </div>
                       </div>
@@ -473,7 +473,7 @@ function TerminalContent() {
 
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[400] xl:hidden">
-          <div className="absolute inset-0 bg-[#172B45]/60 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)}></div>
+          <div className="absolute inset-0 bg-[#191719]/60 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)}></div>
           <div className="absolute left-0 top-0 bottom-0 w-[280px] bg-white animate-in slide-in-from-left duration-300">
             <AuthedSidebar isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
           </div>

@@ -21,9 +21,9 @@ interface MarketSelectorProps {
   compact?: boolean;
 }
 
-export default function MarketSelector({ 
-  activeSymbol, 
-  onSelect, 
+export default function MarketSelector({
+  activeSymbol,
+  onSelect,
   livePrices,
   allowedCategories,
   compact = false,
@@ -32,14 +32,14 @@ export default function MarketSelector({
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
 
-  const activeInst = useMemo(() => 
+  const activeInst = useMemo(() =>
     AVAILABLE_INSTRUMENTS.find(i => i.symbol === activeSymbol) || AVAILABLE_INSTRUMENTS[0]
   , [activeSymbol]);
 
   const filtered = useMemo(() => {
     return AVAILABLE_INSTRUMENTS.filter(i => {
       const catMatch = !allowedCategories || allowedCategories.includes(i.category);
-      const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) || 
+      const searchMatch = i.symbol.toLowerCase().includes(search.toLowerCase()) ||
                           i.name.toLowerCase().includes(search.toLowerCase());
       return catMatch && searchMatch && i.executionEnabled !== false;
     });
@@ -50,10 +50,10 @@ export default function MarketSelector({
 
   return (
     <div className="relative flex items-center">
-      <button 
+      <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center bg-transparent hover:bg-[#F0F8F2]/50 transition-colors group",
+          "flex items-center bg-transparent hover:bg-[#F8F4EF]/50 transition-colors group",
           compact ? "h-10 w-full min-w-0 max-w-full gap-2" : "h-14 min-w-[200px] space-x-3"
         )}
       >
@@ -64,20 +64,20 @@ export default function MarketSelector({
         ) : (
           <MarketIcon symbol={activeInst.symbol} size="sm" />
         )}
-        
+
         <div className="text-left min-w-0 flex-1">
           <div className="flex items-center gap-1">
             <span className={cn(
               "text-[10px] font-bold uppercase tracking-widest block leading-none truncate",
-              isSynthetic ? "text-[#2D7D34]" : "text-[#172B45]"
+              isSynthetic ? "text-[#2D7D34]" : "text-[#191719]"
             )}>
               {isSynthetic ? `${activeInst.name}` : activeInst.symbol}
             </span>
-            <ChevronDown className={cn("w-3 h-3 text-[#788596] transition-transform", isOpen && "rotate-180")} />
+            <ChevronDown className={cn("w-3 h-3 text-[#777477] transition-transform", isOpen && "rotate-180")} />
           </div>
           <span className={cn(
             "text-[8px] font-bold uppercase tracking-widest block mt-1 truncate",
-            isSynthetic ? "text-[#2D7D34]" : "text-[#788596]"
+            isSynthetic ? "text-[#2D7D34]" : "text-[#777477]"
           )}>
             {isSynthetic ? "Synthetic Node v4.2" : activeInst.name}
           </span>
@@ -86,23 +86,23 @@ export default function MarketSelector({
 
       {isOpen && (
         <div className={cn(
-          "absolute top-full left-0 bg-white border border-[#DDE8DF] shadow-2xl z-[600] animate-in fade-in slide-in-from-top-1 duration-200 rounded-2xl overflow-hidden mt-2",
+          "absolute top-full left-0 bg-white border border-[#E7E3E0] shadow-2xl z-[600] animate-in fade-in slide-in-from-top-1 duration-200 rounded-2xl overflow-hidden mt-2",
           compact ? "w-[min(400px,calc(100vw-1.5rem))] max-h-[min(70dvh,560px)]" : "w-[min(400px,calc(100vw-2rem))] max-h-[min(70vh,560px)]"
         )}>
-          <div className="p-4 border-b border-[#DDE8DF] bg-white">
+          <div className="p-4 border-b border-[#E7E3E0] bg-white">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
-              <input 
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777477]" />
+              <input
                 autoFocus
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder={c(locale, "searchRegistry")}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#F0F8F2] border border-[#DDE8DF] text-xs focus:outline-none focus:border-[#2D7D34] rounded-xl"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#F8F4EF] border border-[#E7E3E0] text-xs focus:outline-none focus:border-[#2D7D34] rounded-xl"
               />
             </div>
           </div>
 
-          <div className="max-h-[min(56dvh,440px)] overflow-y-auto overscroll-contain no-scrollbar divide-y divide-[#F0F8F2] bg-white">
+          <div className="max-h-[min(56dvh,440px)] overflow-y-auto overscroll-contain no-scrollbar divide-y divide-[#F8F4EF] bg-white">
             {filtered.map(inst => {
               const live = livePrices[inst.symbol];
               const instVol = inst.symbol.replace(/\D/g, '');
@@ -113,7 +113,7 @@ export default function MarketSelector({
                   key={inst.symbol}
                   onClick={() => { onSelect(inst); setIsOpen(false); }}
                   className={cn(
-                    "w-full p-4 flex items-center justify-between hover:bg-[#F0F8F2] transition-colors group",
+                    "w-full p-4 flex items-center justify-between hover:bg-[#F8F4EF] transition-colors group",
                     activeSymbol === inst.symbol && "bg-[#2D7D34]/5"
                   )}
                 >
@@ -126,8 +126,8 @@ export default function MarketSelector({
                       <MarketIcon symbol={inst.symbol} size="sm" />
                     )}
                     <div className="text-left">
-                      <span className="text-xs font-mono font-bold text-[#172B45] group-hover:text-[#2D7D34] transition-colors uppercase">{inst.symbol}</span>
-                      <span className="text-[9px] text-[#788596] uppercase block">{inst.name}</span>
+                      <span className="text-xs font-mono font-bold text-[#191719] group-hover:text-[#2D7D34] transition-colors uppercase">{inst.symbol}</span>
+                      <span className="text-[9px] text-[#777477] uppercase block">{inst.name}</span>
                     </div>
                   </div>
                   <div className="text-right">

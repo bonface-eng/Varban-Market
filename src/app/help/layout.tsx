@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Help Centre",
-  description: "Browse the Varban Markets Help Centre for guides on opening an account, verification, funding, using the trading terminal and keeping your account secure.",
+  description: "Browse the Skydale Global Market Help Centre for guides on opening an account, verification, funding, using the trading terminal and keeping your account secure.",
   alternates: {
     canonical: "/help",
   },

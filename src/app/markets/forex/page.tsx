@@ -10,12 +10,12 @@ import AppSelect from "@/components/ui/app-select";
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ArrowRight, 
-  Zap, 
-  Clock, 
-  ShieldCheck, 
-  ChevronDown, 
+import {
+  ArrowRight,
+  Zap,
+  Clock,
+  ShieldCheck,
+  ChevronDown,
   Info,
   MousePointer2,
   Lock,
@@ -192,11 +192,11 @@ export default function ForexMarketPage() {
   return (
     <AuthedLayout ownHeading title="Forex Markets" subtitle="Global Currency Pair Registry">
       <div className="space-y-0 pb-20">
-        
+
         {/* HERO SECTION */}
-        <section className="relative w-full h-[500px] bg-[#172B45] overflow-hidden flex items-center mb-12">
+        <section className="relative w-full h-[500px] bg-[#191719] overflow-hidden flex items-center mb-12">
           <div className="absolute inset-0 z-0">
-            <Image 
+            <Image
               src={placeholderImages.forex_hero.url}
               alt="Forex Trading"
               fill
@@ -213,17 +213,17 @@ export default function ForexMarketPage() {
                 Online forex trading <br /> for international markets
               </h1>
               <p className="text-sm md:text-lg text-white/80 max-w-xl leading-relaxed font-medium">
-                Trade forex with 50% lower spreads than the industry average. Experience why professional traders choose Varban Markets for high-volume execution.
+                Trade forex with 50% lower spreads than the industry average. Experience why professional traders choose Skydale Global Market for high-volume execution.
               </p>
               <div className="flex flex-row items-center gap-3 pt-2">
-                <Link 
-                  href="/register" 
-                  className="rounded-lg bg-[#35B83A] hover:bg-[#2CA331] text-white px-8 py-3.5 text-sm font-semibold transition-colors"
+                <Link
+                  href="/register"
+                  className="rounded-lg bg-[#F36B0B] hover:bg-[#D95800] text-white px-8 py-3.5 text-sm font-semibold transition-colors"
                 >
                   Register
                 </Link>
-                <Link 
-                  href="/login" 
+                <Link
+                  href="/login"
                   className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-3.5 text-sm font-semibold transition-colors backdrop-blur-sm"
                 >
                   Sign in
@@ -236,24 +236,24 @@ export default function ForexMarketPage() {
         {/* VALUE PROPS GRID */}
         <section className="max-w-7xl mx-auto px-6 mb-20">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl p-8 bg-white border border-[#DDE8DF] space-y-3 hover:border-[#35B83A]/50 transition-all group">
-              <BarChart2 className="w-7 h-7 text-[#35B83A]" />
-              <h3 className="text-base font-semibold text-[#172B45]">Tightest spreads</h3>
-              <p className="text-sm text-[#788596] leading-relaxed">
+            <div className="rounded-xl p-8 bg-white border border-[#E7E3E0] space-y-3 hover:border-[#F36B0B]/50 transition-all group">
+              <BarChart2 className="w-7 h-7 text-[#F36B0B]" />
+              <h3 className="text-base font-semibold text-[#191719]">Tightest spreads</h3>
+              <p className="text-sm text-[#777477] leading-relaxed">
                 Trade on 28 major and minor pairs with pricing optimized for institutional liquidity.
               </p>
             </div>
-            <div className="rounded-xl p-8 bg-white border border-[#DDE8DF] space-y-3 hover:border-[#35B83A]/50 transition-all group">
-              <Zap className="w-7 h-7 text-[#35B83A]" />
-              <h3 className="text-base font-semibold text-[#172B45]">Reliable execution</h3>
-              <p className="text-sm text-[#788596] leading-relaxed">
+            <div className="rounded-xl p-8 bg-white border border-[#E7E3E0] space-y-3 hover:border-[#F36B0B]/50 transition-all group">
+              <Zap className="w-7 h-7 text-[#F36B0B]" />
+              <h3 className="text-base font-semibold text-[#191719]">Reliable execution</h3>
+              <p className="text-sm text-[#777477] leading-relaxed">
                 Deterministic price matching under 45ms across Varban Terminal and mobile nodes.
               </p>
             </div>
-            <div className="rounded-xl p-8 bg-white border border-[#DDE8DF] space-y-3 hover:border-[#35B83A]/50 transition-all group">
-              <Clock className="w-7 h-7 text-[#35B83A]" />
-              <h3 className="text-base font-semibold text-[#172B45]">Instant clearing</h3>
-              <p className="text-sm text-[#788596] leading-relaxed">
+            <div className="rounded-xl p-8 bg-white border border-[#E7E3E0] space-y-3 hover:border-[#F36B0B]/50 transition-all group">
+              <Clock className="w-7 h-7 text-[#F36B0B]" />
+              <h3 className="text-base font-semibold text-[#191719]">Instant clearing</h3>
+              <p className="text-sm text-[#777477] leading-relaxed">
                 Withdraw funds promptly even on weekends using secure payment protocols.
               </p>
             </div>
@@ -263,14 +263,14 @@ export default function ForexMarketPage() {
         {/* SPREADS TABLE SECTION */}
         <section className="max-w-7xl mx-auto px-6 mb-20">
           <div className="mb-8 space-y-1.5">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#172B45] font-display">Varban forex instruments</h2>
-            <p className="text-sm text-[#788596]">Instruments currently registered for Varban terminal execution</p>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#191719] font-display">Varban forex instruments</h2>
+            <p className="text-sm text-[#777477]">Instruments currently registered for Varban terminal execution</p>
           </div>
 
-          <Card className="border-[#DDE8DF] overflow-hidden rounded-xl">
+          <Card className="border-[#E7E3E0] overflow-hidden rounded-xl">
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader className="bg-[#F0F8F2]">
+                <TableHeader className="bg-[#F8F4EF]">
                   <TableRow>
                     <TableHead className="text-[10px] font-bold uppercase tracking-wider">Symbol</TableHead>
                     <TableHead className="text-right text-[10px] font-bold uppercase tracking-wider">Live reference price</TableHead>
@@ -283,20 +283,20 @@ export default function ForexMarketPage() {
                     const symbol = `${pair.symbol.slice(0,3)}/${pair.symbol.slice(3)}`;
                     const quote = liveQuotes[symbol];
                     return (
-                    <TableRow key={pair.symbol} className="hover:bg-[#F0F8F2] transition-colors group">
+                    <TableRow key={pair.symbol} className="hover:bg-[#F8F4EF] transition-colors group">
                       <TableCell>
                         <div className="flex items-center space-x-4">
                           <MarketIcon symbol={symbol} size="md" />
                           <div>
-                            <span className="font-mono font-bold text-xs text-[#172B45] block">{symbol}</span>
-                            <span className="text-[9px] text-[#788596] uppercase font-bold">{pair.base} / {pair.quote}</span>
+                            <span className="font-mono font-bold text-xs text-[#191719] block">{symbol}</span>
+                            <span className="text-[9px] text-[#777477] uppercase font-bold">{pair.base} / {pair.quote}</span>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="text-right font-mono text-xs font-semibold text-[#172B45]"><div>{quote ? quote.price.toFixed(pair.symbol.endsWith("JPY") ? 3 : 5) : "Feed unavailable"}</div>{quote?.status === "Closed" && <div className="mt-1 text-[9px] font-sans font-semibold uppercase tracking-wide text-[#A16207]">Markets closed Â· last price</div>}</TableCell>
-                      <TableCell className={cn("text-right font-mono text-xs font-semibold", quote?.status === "Closed" ? "text-[#788596]" : quote ? quote.changePercent >= 0 ? "text-[#35B83A]" : "text-[#C43D3D]" : "text-[#788596]")}>{quote?.status === "Closed" ? "â€”" : quote ? `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%` : "Provider quote unavailable"}</TableCell>
+                      <TableCell className="text-right font-mono text-xs font-semibold text-[#191719]"><div>{quote ? quote.price.toFixed(pair.symbol.endsWith("JPY") ? 3 : 5) : "Feed unavailable"}</div>{quote?.status === "Closed" && <div className="mt-1 text-[9px] font-sans font-semibold uppercase tracking-wide text-[#A16207]">Markets closed Â· last price</div>}</TableCell>
+                      <TableCell className={cn("text-right font-mono text-xs font-semibold", quote?.status === "Closed" ? "text-[#777477]" : quote ? quote.changePercent >= 0 ? "text-[#F36B0B]" : "text-[#C43D3D]" : "text-[#777477]")}>{quote?.status === "Closed" ? "â€”" : quote ? `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%` : "Provider quote unavailable"}</TableCell>
                       <TableCell className="text-right">
-                        {EXECUTABLE_FOREX_SYMBOLS.has(pair.symbol) ? <Link href={`/terminal?symbol=${pair.symbol}`} className="inline-flex items-center px-4 py-1.5 bg-[#35B83A] text-white text-[9px] font-bold uppercase tracking-widest hover:bg-[#172B45] transition-all">Trade</Link> : <span className="text-[9px] text-[#788596]">Reference</span>}
+                        {EXECUTABLE_FOREX_SYMBOLS.has(pair.symbol) ? <Link href={`/terminal?symbol=${pair.symbol}`} className="inline-flex items-center px-4 py-1.5 bg-[#F36B0B] text-white text-[9px] font-bold uppercase tracking-widest hover:bg-[#191719] transition-all">Trade</Link> : <span className="text-[9px] text-[#777477]">Reference</span>}
                       </TableCell>
                     </TableRow>
                     );
@@ -305,7 +305,7 @@ export default function ForexMarketPage() {
               </Table>
             </div>
           </Card>
-          <p className="text-[10px] text-[#788596] mt-4 leading-relaxed">{quotesLoading ? "Loading provider quotesâ€¦" : `Quotes last checked ${quotesUpdatedAt ? new Date(quotesUpdatedAt).toLocaleTimeString() : "â€”"}.`} Closed markets show the providerâ€™s last available reference price and suppress the ended sessionâ€™s percentage change. Prices are third-party reference quotes, not Varban executable bid/ask prices.</p>
+          <p className="text-[10px] text-[#777477] mt-4 leading-relaxed">{quotesLoading ? "Loading provider quotesâ€¦" : `Quotes last checked ${quotesUpdatedAt ? new Date(quotesUpdatedAt).toLocaleTimeString() : "â€”"}.`} Closed markets show the providerâ€™s last available reference price and suppress the ended sessionâ€™s percentage change. Prices are third-party reference quotes, not Varban executable bid/ask prices.</p>
         </section>
 
 
@@ -313,31 +313,31 @@ export default function ForexMarketPage() {
         <section className="max-w-7xl mx-auto px-6 mb-24" id="currency-pairs">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8">
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#35B83A]">TradingView market universe</span>
-              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Explore currency pairs</h2>
-              <p className="text-sm text-[#788596] max-w-2xl">Browse a curated reference set of major, minor and exotic pairs. Use the full TradingView screener below for its complete, continuously maintained Forex market universe.</p>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F36B0B]">TradingView market universe</span>
+              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Explore currency pairs</h2>
+              <p className="text-sm text-[#777477] max-w-2xl">Browse a curated reference set of major, minor and exotic pairs. Use the full TradingView screener below for its complete, continuously maintained Forex market universe.</p>
             </div>
-            <a href="https://www.tradingview.com/markets/currencies/rates-all/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-[#35B83A] hover:text-[#172B45]">
+            <a href="https://www.tradingview.com/markets/currencies/rates-all/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-[#F36B0B] hover:text-[#191719]">
               View TradingView full pair directory <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
-          <div className="border border-[#DDE8DF] bg-white">
-            <div className="p-4 md:p-5 border-b border-[#DDE8DF] space-y-4">
+          <div className="border border-[#E7E3E0] bg-white">
+            <div className="p-4 md:p-5 border-b border-[#E7E3E0] space-y-4">
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="Currency pair category">
                 {(["All", "Major", "Minor", "Exotic"] as const).map((group) => (
                   <button key={group} type="button" role="tab" aria-selected={pairGroup === group} onClick={() => setPairGroup(group)}
-                    className={cn("min-h-9 px-4 border text-[10px] font-bold uppercase tracking-wider transition-colors", pairGroup === group ? "border-[#172B45] bg-[#172B45] text-white" : "border-[#DDE8DF] bg-white text-[#788596] hover:border-[#172B45] hover:text-[#172B45]")}>
+                    className={cn("min-h-9 px-4 border text-[10px] font-bold uppercase tracking-wider transition-colors", pairGroup === group ? "border-[#191719] bg-[#191719] text-white" : "border-[#E7E3E0] bg-white text-[#777477] hover:border-[#191719] hover:text-[#191719]")}>
                     {group === "All" ? "Curated set" : group === "Minor" ? "Minor & crosses" : group + " pairs"}
                     <span className="ml-2 opacity-70">{group === "All" ? TRADINGVIEW_FOREX_PAIRS.length : TRADINGVIEW_FOREX_PAIRS.filter(p => p.group === group).length}</span>
                   </button>
                 ))}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-[1fr_240px] gap-3">
-                <label className="flex items-center gap-3 border border-[#DDE8DF] px-3 h-11 focus-within:border-[#35B83A]">
-                  <Search className="w-4 h-4 text-[#788596]" />
-                  <input value={pairSearch} onChange={(event) => setPairSearch(event.target.value)} placeholder="Search symbol or currency" aria-label="Search currency pairs" className="w-full outline-none text-sm text-[#172B45] placeholder:text-[#788596]" />
+                <label className="flex items-center gap-3 border border-[#E7E3E0] px-3 h-11 focus-within:border-[#F36B0B]">
+                  <Search className="w-4 h-4 text-[#777477]" />
+                  <input value={pairSearch} onChange={(event) => setPairSearch(event.target.value)} placeholder="Search symbol or currency" aria-label="Search currency pairs" className="w-full outline-none text-sm text-[#191719] placeholder:text-[#777477]" />
                 </label>
-                <AppSelect value={pairRegion} onChange={(event) => setPairRegion(event.target.value)} aria-label="Filter by region" className="h-11 border border-[#DDE8DF] bg-white px-3 text-sm text-[#172B45] outline-none focus:border-[#35B83A]">
+                <AppSelect value={pairRegion} onChange={(event) => setPairRegion(event.target.value)} aria-label="Filter by region" className="h-11 border border-[#E7E3E0] bg-white px-3 text-sm text-[#191719] outline-none focus:border-[#F36B0B]">
                   <option value="All">All regions</option>
                   <option value="Americas">Americas</option>
                   <option value="Europe">Europe</option>
@@ -346,30 +346,30 @@ export default function ForexMarketPage() {
                 </AppSelect>
               </div>
             </div>
-            <div className="flex items-center justify-between px-4 md:px-5 py-3 bg-[#F0F8F2] border-b border-[#DDE8DF]">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#788596]">Currency instrument</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#788596]">{visiblePairs.length} pairs</span>
+            <div className="flex items-center justify-between px-4 md:px-5 py-3 bg-[#F8F4EF] border-b border-[#E7E3E0]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#777477]">Currency instrument</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#777477]">{visiblePairs.length} pairs</span>
             </div>
             {visiblePairs.length ? (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
                 {visiblePairs.map((pair) => {
                   const canTrade = EXECUTABLE_FOREX_SYMBOLS.has(pair.symbol);
                   return (
-                    <div key={pair.symbol} className="min-w-0 flex items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-r border-[#DDE8DF] hover:bg-[#F0F8F2] transition-colors">
+                    <div key={pair.symbol} className="min-w-0 flex items-center justify-between gap-3 px-4 md:px-5 py-4 border-b border-r border-[#E7E3E0] hover:bg-[#F8F4EF] transition-colors">
                       <div className="min-w-0">
-                        <div className="font-mono text-sm font-bold tracking-wide text-[#172B45]">{pair.symbol.slice(0,3)}/{pair.symbol.slice(3)}</div>
-                        <div className="mt-1 text-[10px] text-[#788596] truncate">{pair.base} / {pair.quote}</div>
-                        <div className="mt-1 text-[9px] uppercase tracking-wider text-[#788596]">{pair.group} Â· {pair.region}</div>
+                        <div className="font-mono text-sm font-bold tracking-wide text-[#191719]">{pair.symbol.slice(0,3)}/{pair.symbol.slice(3)}</div>
+                        <div className="mt-1 text-[10px] text-[#777477] truncate">{pair.base} / {pair.quote}</div>
+                        <div className="mt-1 text-[9px] uppercase tracking-wider text-[#777477]">{pair.group} Â· {pair.region}</div>
                       </div>
                       <div className="shrink-0 flex flex-col items-end gap-1.5">
                         {canTrade ? (
-                          <Link href={"/terminal?symbol=" + pair.symbol} className="inline-flex items-center gap-1.5 bg-[#172B45] px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white hover:bg-[#263445]">
+                          <Link href={"/terminal?symbol=" + pair.symbol} className="inline-flex items-center gap-1.5 bg-[#191719] px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white hover:bg-[#191719]">
                             Trade <ArrowRight className="w-3 h-3" />
                           </Link>
                         ) : (
-                          <span className="text-[9px] font-semibold uppercase tracking-wide text-[#788596]">Chart reference</span>
+                          <span className="text-[9px] font-semibold uppercase tracking-wide text-[#777477]">Chart reference</span>
                         )}
-                        <a href={"https://www.tradingview.com/symbols/" + pair.symbol + "/"} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#35B83A] hover:text-[#172B45]">
+                        <a href={"https://www.tradingview.com/symbols/" + pair.symbol + "/"} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#F36B0B] hover:text-[#191719]">
                           TradingView <ExternalLink className="w-2.5 h-2.5" />
                         </a>
                       </div>
@@ -378,9 +378,9 @@ export default function ForexMarketPage() {
                 })}
               </div>
             ) : (
-              <div className="px-6 py-14 text-center text-sm text-[#788596]">No currency pairs match your filters.</div>
+              <div className="px-6 py-14 text-center text-sm text-[#777477]">No currency pairs match your filters.</div>
             )}
-            <div className="px-4 md:px-5 py-4 bg-[#F0F8F2] text-[10px] leading-relaxed text-[#788596]">
+            <div className="px-4 md:px-5 py-4 bg-[#F8F4EF] text-[10px] leading-relaxed text-[#777477]">
               Reference directory only. A listed pair is not necessarily enabled for Varban execution. The Trade action is shown only for pairs currently present in the Varban Forex instrument registry. TradingView symbols, feeds and regional coverage may vary by provider.
             </div>
           </div>
@@ -389,19 +389,19 @@ export default function ForexMarketPage() {
 
         <section className="max-w-7xl mx-auto px-6 mb-24" id="crypto-markets">
           <div className="mb-8 space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#35B83A]">Digital asset markets</span>
-            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Cryptocurrency markets</h2>
-            <p className="max-w-3xl text-sm text-[#788596]">Browse major digital assets with provider-sourced reference prices. Prices are shown only when the quote is fresh; availability here does not imply Varban execution is enabled.</p>
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F36B0B]">Digital asset markets</span>
+            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Cryptocurrency markets</h2>
+            <p className="max-w-3xl text-sm text-[#777477]">Browse major digital assets with provider-sourced reference prices. Prices are shown only when the quote is fresh; availability here does not imply Varban execution is enabled.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border-l border-t border-[#DDE8DF] bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border-l border-t border-[#E7E3E0] bg-white">
             {CRYPTO_ASSETS.map((asset) => {
               const quote = liveQuotes[asset.symbol];
-              return <div key={asset.symbol} className="flex items-center justify-between gap-3 p-5 border-r border-b border-[#DDE8DF]">
+              return <div key={asset.symbol} className="flex items-center justify-between gap-3 p-5 border-r border-b border-[#E7E3E0]">
                 <div className="flex items-center gap-3 min-w-0">
                   <MarketIcon symbol={asset.symbol} size="lg" />
-                  <div className="min-w-0"><div className="text-sm font-bold text-[#172B45]">{asset.name}</div><div className="text-[10px] text-[#788596] font-mono">{asset.code}/USD</div></div>
+                  <div className="min-w-0"><div className="text-sm font-bold text-[#191719]">{asset.name}</div><div className="text-[10px] text-[#777477] font-mono">{asset.code}/USD</div></div>
                 </div>
-                <div className="text-right shrink-0"><div className="font-mono text-xs font-semibold text-[#172B45]">{quote ? quote.price.toLocaleString(undefined, { maximumFractionDigits: quote.price < 1 ? 6 : 2 }) : "â€”"}</div><div className={cn("mt-1 text-[10px] font-semibold", quote?.status === "Closed" ? "text-[#A16207]" : quote ? quote.changePercent >= 0 ? "text-[#35B83A]" : "text-[#C43D3D]" : "text-[#788596]")}>{quote?.status === "Closed" ? "Markets closed" : quote ? `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%` : "Quote unavailable"}</div></div>
+                <div className="text-right shrink-0"><div className="font-mono text-xs font-semibold text-[#191719]">{quote ? quote.price.toLocaleString(undefined, { maximumFractionDigits: quote.price < 1 ? 6 : 2 }) : "â€”"}</div><div className={cn("mt-1 text-[10px] font-semibold", quote?.status === "Closed" ? "text-[#A16207]" : quote ? quote.changePercent >= 0 ? "text-[#F36B0B]" : "text-[#C43D3D]" : "text-[#777477]")}>{quote?.status === "Closed" ? "Markets closed" : quote ? `${quote.changePercent >= 0 ? "+" : ""}${quote.changePercent.toFixed(2)}%` : "Quote unavailable"}</div></div>
               </div>;
             })}
           </div>
@@ -409,11 +409,11 @@ export default function ForexMarketPage() {
 
         <section className="max-w-7xl mx-auto px-6 mb-24" id="tradingview-forex-screener">
           <div className="mb-8 space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#35B83A]">Live third-party market directory</span>
-            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Full TradingView Forex screener</h2>
-            <p className="max-w-3xl text-sm text-[#788596]">This official TradingView screener provides the broader Forex market list and lets you sort and inspect available currency instruments. Quotes and symbols are supplied by TradingView and its data providers, not by Varban's execution venue.</p>
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F36B0B]">Live third-party market directory</span>
+            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Full TradingView Forex screener</h2>
+            <p className="max-w-3xl text-sm text-[#777477]">This official TradingView screener provides the broader Forex market list and lets you sort and inspect available currency instruments. Quotes and symbols are supplied by TradingView and its data providers, not by Varban's execution venue.</p>
           </div>
-          <div className="h-[680px] min-h-[560px] overflow-hidden border border-[#DDE8DF] bg-white">
+          <div className="h-[680px] min-h-[560px] overflow-hidden border border-[#E7E3E0] bg-white">
             <TradingViewBase widgetName="screener" className="h-full w-full" config={{
               market: "forex",
               defaultColumn: "overview",
@@ -426,55 +426,55 @@ export default function ForexMarketPage() {
               height: "100%"
             }} />
           </div>
-          <p className="mt-3 text-[10px] leading-relaxed text-[#788596]">TradingView widget data availability may differ by instrument, source and region. Displaying a symbol here does not make it executable through Varban.</p>
+          <p className="mt-3 text-[10px] leading-relaxed text-[#777477]">TradingView widget data availability may differ by instrument, source and region. Displaying a symbol here does not make it executable through Varban.</p>
         </section>
 
         {/* MARKET CONDITIONS SECTION */}
-        <section className="bg-white border-y border-[#DDE8DF] py-24 mb-24">
+        <section className="bg-white border-y border-[#E7E3E0] py-24 mb-24">
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20">
             <div className="space-y-12">
               <div className="space-y-4">
-                <h3 className="text-xl font-bold uppercase tracking-tight text-[#172B45]">Forex market conditions</h3>
-                <p className="text-sm text-[#788596] leading-relaxed">
+                <h3 className="text-xl font-bold uppercase tracking-tight text-[#191719]">Forex market conditions</h3>
+                <p className="text-sm text-[#777477] leading-relaxed">
                   The forex market is the world's largest financial marketplace, with over 5.5 trillion USD traded daily. Join a trusted international platform and experience 50% lower spreads across all majors.
                 </p>
               </div>
               <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#35B83A]">Trading Hours</h4>
-                <p className="text-xs text-[#788596] leading-relaxed font-medium uppercase">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-[#F36B0B]">Trading Hours</h4>
+                <p className="text-xs text-[#777477] leading-relaxed font-medium uppercase">
                   Forex market trading hours are from Sunday 21:05 GMT to Friday 20:59 GMT. Synthetic indices remain active 24/7/365.
                 </p>
               </div>
               <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[#35B83A]">Dynamic Margins</h4>
-                <p className="text-xs text-[#788596] leading-relaxed font-medium uppercase">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-[#F36B0B]">Dynamic Margins</h4>
+                <p className="text-xs text-[#777477] leading-relaxed font-medium uppercase">
                   Leverage impacts margin requirements. Adjusting leverage will alter the margin needed. As market conditions shift, so do margin requirements.
                 </p>
               </div>
             </div>
 
-            <div className="bg-[#F0F8F2] p-12 border border-[#DDE8DF] space-y-8">
-              <h3 className="text-xl font-bold uppercase tracking-tight text-[#172B45]">Why choose Varban?</h3>
+            <div className="bg-[#F8F4EF] p-12 border border-[#E7E3E0] space-y-8">
+              <h3 className="text-xl font-bold uppercase tracking-tight text-[#191719]">Why choose Varban?</h3>
               <div className="space-y-8">
                 <div className="flex gap-4">
-                  <ShieldCheck className="w-6 h-6 text-[#35B83A] shrink-0" />
+                  <ShieldCheck className="w-6 h-6 text-[#F36B0B] shrink-0" />
                   <div>
-                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] mb-1">Fund Security</h5>
-                    <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold">Negative Balance Protection and segregated client accounts in Tier-1 banks.</p>
+                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] mb-1">Fund Security</h5>
+                    <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold">Negative Balance Protection and segregated client accounts in Tier-1 banks.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <MousePointer2 className="w-6 h-6 text-[#35B83A] shrink-0" />
+                  <MousePointer2 className="w-6 h-6 text-[#F36B0B] shrink-0" />
                   <div>
-                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] mb-1">Stable Spreads</h5>
-                    <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold">Trade the forex CFD market with the most stable spreads on EURUSD, GBPUSD, and USDJPY.</p>
+                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] mb-1">Stable Spreads</h5>
+                    <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold">Trade the forex CFD market with the most stable spreads on EURUSD, GBPUSD, and USDJPY.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <Zap className="w-6 h-6 text-[#35B83A] shrink-0" />
+                  <Zap className="w-6 h-6 text-[#F36B0B] shrink-0" />
                   <div>
-                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] mb-1">Fast Execution</h5>
-                    <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold">Execution speeds under 45ms across all available trading terminal nodes.</p>
+                    <h5 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] mb-1">Fast Execution</h5>
+                    <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold">Execution speeds under 45ms across all available trading terminal nodes.</p>
                   </div>
                 </div>
               </div>
@@ -485,8 +485,8 @@ export default function ForexMarketPage() {
         {/* EDUCATIONAL SECTION */}
         <section className="max-w-7xl mx-auto px-6 mb-24">
           <div className="text-center mb-16 space-y-2">
-            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Master the art of FX trading</h2>
-            <p className="text-xs text-[#788596] uppercase tracking-[0.2em] font-bold">Curated Intelligence for Professional Growth</p>
+            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Master the art of FX trading</h2>
+            <p className="text-xs text-[#777477] uppercase tracking-[0.2em] font-bold">Curated Intelligence for Professional Growth</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -496,8 +496,8 @@ export default function ForexMarketPage() {
               { title: "Understanding spreads â€” a look at fees", image: "/assets/platform.jpg" },
               { title: "Forex signals: Can they be trusted?", image: "/assets/pro.jpg" }
             ].map((guide, idx) => (
-              <Link key={guide.title} href="/help" className="group block bg-white border border-[#DDE8DF] p-2 hover:shadow-xl transition-all">
-                <div className="aspect-[4/3] bg-[#F0F8F2] overflow-hidden mb-4 relative">
+              <Link key={guide.title} href="/help" className="group block bg-white border border-[#E7E3E0] p-2 hover:shadow-xl transition-all">
+                <div className="aspect-[4/3] bg-[#F8F4EF] overflow-hidden mb-4 relative">
                   <Image
                     src={guide.image}
                     alt={guide.title}
@@ -508,8 +508,8 @@ export default function ForexMarketPage() {
                   <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
                 </div>
                 <div className="p-3">
-                  <h4 className="text-xs font-bold text-[#172B45] leading-relaxed group-hover:text-[#35B83A] transition-colors uppercase tracking-tight">{guide.title}</h4>
-                  <div className="mt-4 flex items-center text-[9px] font-bold text-[#788596] uppercase tracking-widest border-t border-[#F0F8F2] pt-3">
+                  <h4 className="text-xs font-bold text-[#191719] leading-relaxed group-hover:text-[#F36B0B] transition-colors uppercase tracking-tight">{guide.title}</h4>
+                  <div className="mt-4 flex items-center text-[9px] font-bold text-[#777477] uppercase tracking-widest border-t border-[#F8F4EF] pt-3">
                     Read Guide <ArrowRight className="ml-1 w-3 h-3 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -520,7 +520,7 @@ export default function ForexMarketPage() {
 
         {/* CTA BANNER */}
         <section className="max-w-7xl mx-auto px-6">
-          <div className="bg-[#35B83A] text-white p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-12 shadow-2xl relative overflow-hidden">
+          <div className="bg-[#F36B0B] text-white p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-12 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
             <div className="space-y-6 text-center md:text-left relative z-10">
               <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">Start trading <br /> with Varban.</h2>
@@ -529,8 +529,8 @@ export default function ForexMarketPage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 relative z-10 w-full md:w-auto">
-              <Link href="/register" className="bg-white text-[#35B83A] px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#172B45] hover:text-white transition-all text-center">Open Account</Link>
-              <Link href="/login" className="bg-[#172B45]/20 backdrop-blur-md border border-white/20 text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 transition-all text-center">Sign in</Link>
+              <Link href="/register" className="bg-white text-[#F36B0B] px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#191719] hover:text-white transition-all text-center">Open Account</Link>
+              <Link href="/login" className="bg-[#191719]/20 backdrop-blur-md border border-white/20 text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 transition-all text-center">Sign in</Link>
             </div>
           </div>
         </section>

@@ -29,7 +29,7 @@ export default function ProfessionalAccountsPage() {
         { label: "Maximum leverage", value: "1:400" },
         { label: "Order execution", value: "Instant" }
       ],
-      color: "border-t-[#35B83A]"
+      color: "border-t-[#F36B0B]"
     },
     {
       title: "Zero",
@@ -41,7 +41,7 @@ export default function ProfessionalAccountsPage() {
         { label: "Maximum leverage", value: "1:400" },
         { label: "Order execution", value: "Market" }
       ],
-      color: "border-t-[#35B83A]"
+      color: "border-t-[#F36B0B]"
     },
     {
       title: "Raw Spread",
@@ -53,7 +53,7 @@ export default function ProfessionalAccountsPage() {
         { label: "Maximum leverage", value: "1:400" },
         { label: "Order execution", value: "Market" }
       ],
-      color: "border-t-[#172B45]"
+      color: "border-t-[#191719]"
     }
   ];
 
@@ -74,31 +74,31 @@ export default function ProfessionalAccountsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen text-[#172B45] pb-24">
+    <div className="bg-[#F8F4EF] min-h-screen text-[#191719] pb-24">
       {/* 1. FULL WIDTH BANNER HERO */}
-      <section className="relative h-[450px] md:h-[550px] bg-[#172B45] overflow-hidden flex items-center">
+      <section className="relative h-[450px] md:h-[550px] bg-[#191719] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={placeholderImages.pro_hero.url} 
-            alt="Professional Accounts" 
-            fill 
-            className="object-cover opacity-50" 
+          <Image
+            src={placeholderImages.pro_hero.url}
+            alt="Professional Accounts"
+            fill
+            className="object-cover opacity-50"
             priority
             sizes="100vw"
             data-ai-hint={placeholderImages.pro_hero.hint}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#172B45] via-[#172B45]/70 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#191719] via-[#191719]/70 to-transparent"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
           <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
-            <span className="text-xs font-semibold text-[#35B83A] uppercase tracking-[0.2em] block">Institutional Series</span>
+            <span className="text-xs font-semibold text-[#F36B0B] uppercase tracking-[0.2em] block">Institutional Series</span>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-display leading-[1.1]">Professional <br /> accounts</h1>
             <p className="text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
               Accounts that meet the needs of the most experienced traders. Low spread or spread-free accounts with execution to suit day-traders and algotraders.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link href="/register" className="rounded-lg bg-[#35B83A] hover:bg-[#2CA331] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center">
+              <Link href="/register" className="rounded-lg bg-[#F36B0B] hover:bg-[#D95800] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center">
                 Open Pro Account
               </Link>
               <Link href="/login" className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm px-8 py-3.5 text-sm font-semibold transition-colors text-center">
@@ -113,23 +113,23 @@ export default function ProfessionalAccountsPage() {
         {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
           {accountTiers.map((tier, i) => (
-            <Card key={i} className={`p-8 border-[#DDE8DF] bg-white flex flex-col justify-between border-t-4 ${tier.color.replace("#35B83A", "#35B83A")}`}>
+            <Card key={i} className={`p-8 border-[#E7E3E0] bg-white flex flex-col justify-between border-t-4 ${tier.color.replace("#F36B0B", "#F36B0B")}`}>
               <div className="space-y-5">
                 <div>
-                  <h2 className="text-xl font-bold tracking-tight text-[#172B45]">{tier.title}</h2>
-                  <p className="text-sm text-[#788596] mt-1.5 leading-relaxed">{tier.subtitle}</p>
+                  <h2 className="text-xl font-bold tracking-tight text-[#191719]">{tier.title}</h2>
+                  <p className="text-sm text-[#777477] mt-1.5 leading-relaxed">{tier.subtitle}</p>
                 </div>
                 <div className="space-y-3 pt-2">
                   {tier.features.map((feat, idx) => (
                     <div key={idx} className="flex justify-between items-baseline border-b border-[#E7EFE8] pb-2.5">
-                      <span className="text-xs font-medium text-[#788596]">{feat.label}</span>
-                      <span className="text-xs font-mono font-semibold text-[#172B45]">{feat.value}</span>
+                      <span className="text-xs font-medium text-[#777477]">{feat.label}</span>
+                      <span className="text-xs font-mono font-semibold text-[#191719]">{feat.value}</span>
                     </div>
                   ))}
                 </div>
               </div>
               <div className="mt-8">
-                 <Link href="/register" className="w-full py-2.5 rounded-lg bg-[#35B83A] text-white text-xs font-semibold flex items-center justify-center hover:bg-[#2CA331] transition-colors">Select {tier.title}</Link>
+                 <Link href="/register" className="w-full py-2.5 rounded-lg bg-[#F36B0B] text-white text-xs font-semibold flex items-center justify-center hover:bg-[#D95800] transition-colors">Select {tier.title}</Link>
               </div>
             </Card>
           ))}
@@ -138,13 +138,13 @@ export default function ProfessionalAccountsPage() {
         {/* Technical Specification Table */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-6">
-            <TableIcon className="w-5 h-5 text-[#35B83A]" />
-            <h2 className="text-xl font-bold tracking-tight text-[#172B45]">Technical matrix</h2>
+            <TableIcon className="w-5 h-5 text-[#F36B0B]" />
+            <h2 className="text-xl font-bold tracking-tight text-[#191719]">Technical matrix</h2>
           </div>
-          
-          <Card className="bg-white border-[#DDE8DF] overflow-hidden rounded-xl">
+
+          <Card className="bg-white border-[#E7E3E0] overflow-hidden rounded-xl">
             <Table>
-              <TableHeader className="bg-[#F0F8F2]">
+              <TableHeader className="bg-[#F8F4EF]">
                 <TableRow>
                   <TableHead className="w-1/4 text-[10px] font-bold uppercase tracking-widest">Parameters</TableHead>
                   <TableHead className="text-center text-[10px] font-bold uppercase tracking-widest">Pro</TableHead>
@@ -154,19 +154,19 @@ export default function ProfessionalAccountsPage() {
               </TableHeader>
               <TableBody>
                 {comparisonRows.map((row, i) => (
-                  <TableRow key={i} className="hover:bg-[#F0F8F2] transition-colors">
-                    <TableCell className="font-bold text-[#788596] uppercase tracking-tighter text-[10px]">{row.label}</TableCell>
-                    <TableCell className="text-center font-bold text-[#172B45] text-xs">{row.pro}</TableCell>
-                    <TableCell className="text-center font-bold text-[#172B45] text-xs">{row.zero}</TableCell>
-                    <TableCell className="text-center font-bold text-[#172B45] text-xs">{row.raw}</TableCell>
+                  <TableRow key={i} className="hover:bg-[#F8F4EF] transition-colors">
+                    <TableCell className="font-bold text-[#777477] uppercase tracking-tighter text-[10px]">{row.label}</TableCell>
+                    <TableCell className="text-center font-bold text-[#191719] text-xs">{row.pro}</TableCell>
+                    <TableCell className="text-center font-bold text-[#191719] text-xs">{row.zero}</TableCell>
+                    <TableCell className="text-center font-bold text-[#191719] text-xs">{row.raw}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </Card>
           <div className="flex items-start gap-2 mt-6">
-            <Info className="w-3.5 h-3.5 text-[#35B83A] shrink-0 mt-0.5" />
-            <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-medium">
+            <Info className="w-3.5 h-3.5 text-[#F36B0B] shrink-0 mt-0.5" />
+            <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-medium">
               Â¹ Spreads are dynamic and fluctuate based on market liquidity and volatility. Top 30 instruments on Zero account have 0 spread for 95% of the trading day. Fixed commissions are applied per lot per side.
             </p>
           </div>
@@ -175,14 +175,14 @@ export default function ProfessionalAccountsPage() {
         {/* Professional Execution Notice */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
-            <div className="border-l-4 border-[#35B83A] pl-8 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-[#172B45]">Instant vs Market Execution</h3>
-              <p className="text-xs text-[#788596] leading-relaxed font-medium uppercase tracking-tight">
-                Our Pro account offers <span className="text-[#172B45] font-bold">Instant Execution</span>, ensuring your order is filled at the price you see or not at all. Zero and Raw Spread accounts utilize <span className="text-[#172B45] font-bold">Market Execution</span>, where orders are filled at the best available market price with no requotes.
+            <div className="border-l-4 border-[#F36B0B] pl-8 space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-[#191719]">Instant vs Market Execution</h3>
+              <p className="text-xs text-[#777477] leading-relaxed font-medium uppercase tracking-tight">
+                Our Pro account offers <span className="text-[#191719] font-bold">Instant Execution</span>, ensuring your order is filled at the price you see or not at all. Zero and Raw Spread accounts utilize <span className="text-[#191719] font-bold">Market Execution</span>, where orders are filled at the best available market price with no requotes.
               </p>
             </div>
-            
-            <div className="p-8 bg-[#172B45] text-white space-y-6 shadow-2xl relative overflow-hidden">
+
+            <div className="p-8 bg-[#191719] text-white space-y-6 shadow-2xl relative overflow-hidden">
                <div className="relative z-10 space-y-4">
                   <div className="flex items-center gap-2 text-[#C9A227]">
                     <Clock className="w-5 h-5" />
@@ -196,14 +196,14 @@ export default function ProfessionalAccountsPage() {
             </div>
           </div>
 
-          <Card className="p-10 bg-white border-[#DDE8DF] space-y-6">
-            <ShieldCheck className="w-12 h-12 text-[#35B83A]" />
+          <Card className="p-10 bg-white border-[#E7E3E0] space-y-6">
+            <ShieldCheck className="w-12 h-12 text-[#F36B0B]" />
             <h4 className="text-xl font-bold uppercase tracking-tight">Institutional Standards</h4>
-            <p className="text-xs text-[#788596] leading-relaxed uppercase font-bold tracking-tight">
+            <p className="text-xs text-[#777477] leading-relaxed uppercase font-bold tracking-tight">
               All professional accounts feature Negative Balance Protection, ensuring you can never lose more than your initial deposit. Algotraders enjoy unrestricted API access and zero execution requotes on all market-execution tiers.
             </p>
             <div className="pt-4">
-               <Link href="/about/contact" className="text-[10px] font-bold uppercase tracking-widest text-[#35B83A] flex items-center gap-2">
+               <Link href="/about/contact" className="text-[10px] font-bold uppercase tracking-widest text-[#F36B0B] flex items-center gap-2">
                  Speak with an Institutional Account Manager <Zap className="w-3.5 h-3.5" />
                </Link>
             </div>

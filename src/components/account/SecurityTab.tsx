@@ -45,7 +45,7 @@ export default function SecurityTab() {
   const [otpCode, setOtpCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [passwordBusy, setPasswordBusy] = useState(false);
-  
+
   const [dialog, setDialog] = useState<{ status: DialogStatus; title: string; message: string }>({
     status: null,
     title: '',
@@ -79,22 +79,22 @@ export default function SecurityTab() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <StatusDialog 
-        status={dialog.status} 
-        title={dialog.title} 
-        message={dialog.message} 
+      <StatusDialog
+        status={dialog.status}
+        title={dialog.title}
+        message={dialog.message}
         onClose={() => setDialog({ ...dialog, status: null })}
         actionLabel={(dialog as any).onAction ? 'Confirm Command' : undefined}
         onAction={(dialog as any).onAction}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="p-6 bg-white border-[#DDE8DF] space-y-5">
+        <Card className="p-6 bg-white border-[#E7E3E0] space-y-5">
           <div className="flex items-center gap-2.5 border-b border-[#E7EFE8] pb-3.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E7F7E8] text-[#35B83A]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F8F4EF] text-[#F36B0B]">
               <Key className="w-4 h-4" />
             </span>
-            <h3 className="text-sm font-semibold text-[#172B45]">{c(locale, "securityCredentials")}</h3>
+            <h3 className="text-sm font-semibold text-[#191719]">{c(locale, "securityCredentials")}</h3>
           </div>
           <div className="space-y-4">
             {needsUpgrade && (
@@ -106,24 +106,24 @@ export default function SecurityTab() {
               </div>
             )}
             <div>
-              <span className="text-xs font-medium text-[#788596] block mb-2">{c(locale, "passwordSync")}</span>
-              {!otpRequested ? <button onClick={handlePasswordReset} disabled={passwordBusy} className="w-full h-10 rounded-lg bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors disabled:opacity-50">{passwordBusy ? "Sending…" : "Send password change OTP"}</button> : <div className="space-y-3 rounded-xl border border-[#DDE8DF] p-4">
-                <label className="block"><span className="mb-1 block text-xs font-medium text-[#788596]">Email verification code</span><input value={otpCode} onChange={e=>setOtpCode(e.target.value.replace(/\D/g,"").slice(0,6))} inputMode="numeric" maxLength={6} placeholder="000000" className="w-full rounded-lg border border-[#DDE8DF] p-2.5 text-center font-mono tracking-[0.4em] focus:border-[#35B83A] focus:outline-none"/></label>
-                <label className="block"><span className="mb-1 block text-xs font-medium text-[#788596]">New password</span><input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={10} className="w-full rounded-lg border border-[#DDE8DF] p-2.5 text-xs focus:border-[#35B83A] focus:outline-none"/></label>
-                <button onClick={handleConfirmPassword} disabled={passwordBusy||otpCode.length!==6||!newPassword} className="w-full h-10 rounded-lg bg-[#35B83A] text-xs font-semibold text-white hover:bg-[#2CA331] disabled:opacity-50">{passwordBusy ? "Updating…" : "Verify code and change password"}</button>
-                <button onClick={handlePasswordReset} disabled={passwordBusy} className="w-full py-1.5 text-xs font-medium text-[#788596] hover:text-[#172B45]">Resend code</button>
+              <span className="text-xs font-medium text-[#777477] block mb-2">{c(locale, "passwordSync")}</span>
+              {!otpRequested ? <button onClick={handlePasswordReset} disabled={passwordBusy} className="w-full h-10 rounded-lg bg-[#F36B0B] text-white text-xs font-semibold hover:bg-[#D95800] transition-colors disabled:opacity-50">{passwordBusy ? "Sending…" : "Send password change OTP"}</button> : <div className="space-y-3 rounded-xl border border-[#E7E3E0] p-4">
+                <label className="block"><span className="mb-1 block text-xs font-medium text-[#777477]">Email verification code</span><input value={otpCode} onChange={e=>setOtpCode(e.target.value.replace(/\D/g,"").slice(0,6))} inputMode="numeric" maxLength={6} placeholder="000000" className="w-full rounded-lg border border-[#E7E3E0] p-2.5 text-center font-mono tracking-[0.4em] focus:border-[#F36B0B] focus:outline-none"/></label>
+                <label className="block"><span className="mb-1 block text-xs font-medium text-[#777477]">New password</span><input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={10} className="w-full rounded-lg border border-[#E7E3E0] p-2.5 text-xs focus:border-[#F36B0B] focus:outline-none"/></label>
+                <button onClick={handleConfirmPassword} disabled={passwordBusy||otpCode.length!==6||!newPassword} className="w-full h-10 rounded-lg bg-[#F36B0B] text-xs font-semibold text-white hover:bg-[#D95800] disabled:opacity-50">{passwordBusy ? "Updating…" : "Verify code and change password"}</button>
+                <button onClick={handlePasswordReset} disabled={passwordBusy} className="w-full py-1.5 text-xs font-medium text-[#777477] hover:text-[#191719]">Resend code</button>
               </div>}
             </div>
-            <p className="text-xs text-[#788596] leading-relaxed bg-[#F7FBF8] rounded-xl p-3.5 border border-[#DDE8DF]">
+            <p className="text-xs text-[#777477] leading-relaxed bg-[#F7FBF8] rounded-xl p-3.5 border border-[#E7E3E0]">
               {c(locale, 'sessionSecurityNote')}
             </p>
           </div>
         </Card>
 
-        <Card className="p-8 bg-white border-[#DDE8DF] space-y-6 shadow-sm">
-          <div className="flex items-center gap-3 border-b border-[#F0F8F2] pb-4">
-            <Smartphone className="w-5 h-5 text-[#35B83A]" />
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45]">{c(locale, "identityCheckSms")}</h3>
+        <Card className="p-8 bg-white border-[#E7E3E0] space-y-6 shadow-sm">
+          <div className="flex items-center gap-3 border-b border-[#F8F4EF] pb-4">
+            <Smartphone className="w-5 h-5 text-[#F36B0B]" />
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719]">{c(locale, "identityCheckSms")}</h3>
           </div>
           {profileError && <p role="alert" className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs text-[#B42318]">{profileError}</p>}
           <PhoneVerification

@@ -29,7 +29,7 @@ export default function AdminKycApprovalsPage() {
   const [activeFilter, setActiveFilter] = useState('Pending');
   const [searchQuery, setSearchQuery] = useState('');
   const [inspectUser, setInspectUser] = useState<any | null>(null);
-  
+
   const loadEntities = async () => {
     if (!db) return;
     setLoading(true);
@@ -82,9 +82,9 @@ export default function AdminKycApprovalsPage() {
   const getStatusBadge = (status?: string) => {
     switch (status) {
       case "Pending": return "border-[#FDE68A] text-[#B45309] bg-[#FFFBEB]";
-      case "Verified": return "border-[#35B83A]/30 text-[#248F29] bg-[#E7F7E8]";
+      case "Verified": return "border-[#F36B0B]/30 text-[#D95800] bg-[#F8F4EF]";
       case "Rejected": return "border-[#F3D1D4] text-[#DC2626] bg-[#FDF2F3]";
-      default: return "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]";
+      default: return "border-[#E7E3E0] text-[#777477] bg-[#F8F4EF]";
     }
   };
 
@@ -93,15 +93,15 @@ export default function AdminKycApprovalsPage() {
       <div className={cn("grid gap-6 items-start", inspectUser ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]" : "grid-cols-1")}>
       <div className="space-y-6 min-w-0">
         {loadError && <div role="alert" className="rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] p-3 text-xs text-[#DC2626]">KYC queue unavailable: {loadError}</div>}
-        <Card className="p-4 bg-white border-[#DDE8DF] flex flex-col md:flex-row items-center justify-between gap-4">
+        <Card className="p-4 bg-white border-[#E7E3E0] flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
             {['All', 'Pending', 'Verified', 'Rejected'].map(f => (
-              <button 
-                key={f} 
-                onClick={() => setActiveFilter(f)} 
+              <button
+                key={f}
+                onClick={() => setActiveFilter(f)}
                 className={cn(
-                  "flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold border transition-colors", 
-                  activeFilter === f ? "bg-[#35B83A] text-white border-[#35B83A]" : "text-[#788596] border-[#DDE8DF] hover:bg-[#F7FBF8] hover:text-[#172B45]"
+                  "flex-1 md:flex-none px-4 py-2 rounded-lg text-xs font-semibold border transition-colors",
+                  activeFilter === f ? "bg-[#F36B0B] text-white border-[#F36B0B]" : "text-[#777477] border-[#E7E3E0] hover:bg-[#F7FBF8] hover:text-[#191719]"
                 )}
               >
                 {f}
@@ -109,20 +109,20 @@ export default function AdminKycApprovalsPage() {
             ))}
           </div>
           <div className="relative max-w-sm w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
-            <input 
-              value={searchQuery} 
-              onChange={e => setSearchQuery(e.target.value)} 
-              placeholder="Filter entities..." 
-              className="w-full rounded-lg pl-9 pr-4 py-2 bg-[#F7FBF8] border border-[#DDE8DF] text-xs text-[#172B45] focus:outline-none focus:border-[#35B83A]" 
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777477]" />
+            <input
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Filter entities..."
+              className="w-full rounded-lg pl-9 pr-4 py-2 bg-[#F7FBF8] border border-[#E7E3E0] text-xs text-[#191719] focus:outline-none focus:border-[#F36B0B]"
             />
           </div>
         </Card>
 
-        <Card className="bg-white border-[#DDE8DF] overflow-hidden">
+        <Card className="bg-white border-[#E7E3E0] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
-              <thead className="bg-[#F7FBF8] border-b border-[#DDE8DF] text-xs font-semibold text-[#788596]">
+              <thead className="bg-[#F7FBF8] border-b border-[#E7E3E0] text-xs font-semibold text-[#777477]">
                 <tr>
                   <th className="p-4">Entity profile</th>
                   <th className="p-4">Contact email</th>
@@ -134,29 +134,29 @@ export default function AdminKycApprovalsPage() {
                 {loading ? (
                   <tr>
                     <td colSpan={4} className="p-20 text-center">
-                      <Loader2 className="w-7 h-7 text-[#35B83A] animate-spin mx-auto mb-2" />
-                      <span className="text-xs font-medium text-[#788596]">Loading verification requests...</span>
+                      <Loader2 className="w-7 h-7 text-[#F36B0B] animate-spin mx-auto mb-2" />
+                      <span className="text-xs font-medium text-[#777477]">Loading verification requests...</span>
                     </td>
                   </tr>
                 ) : filteredUsers.length === 0 ? (
-                  <tr><td colSpan={4} className="p-16 text-center text-[#788596] text-sm">No verification requests match this filter.</td></tr>
+                  <tr><td colSpan={4} className="p-16 text-center text-[#777477] text-sm">No verification requests match this filter.</td></tr>
                 ) : filteredUsers.map(u => (
                   <tr key={u.id} className="hover:bg-[#F7FBF8] transition-colors">
                     <td className="p-4">
-                      <span className="font-semibold block text-[#172B45]">{u.full_name || "Unnamed Entity"}</span>
+                      <span className="font-semibold block text-[#191719]">{u.full_name || "Unnamed Entity"}</span>
                       {u.incomplete > 0 && <span className="text-[11px] font-medium text-[#DC2626] block">Profile incomplete</span>}
-                      <span className="text-[11px] text-[#788596] font-mono">{u.id.slice(0, 12).toUpperCase()}</span>
+                      <span className="text-[11px] text-[#777477] font-mono">{u.id.slice(0, 12).toUpperCase()}</span>
                     </td>
-                    <td className="p-4 font-mono text-[#788596] lowercase">{u.email}</td>
+                    <td className="p-4 font-mono text-[#777477] lowercase">{u.email}</td>
                     <td className="p-4 text-center">
                       <span className={cn("inline-flex rounded-full px-2.5 py-0.5 border text-[11px] font-semibold", getStatusBadge(u.verification_status))}>
                         {u.verification_status || "Not Verified"}
                       </span>
                     </td>
                     <td className="p-4 text-center">
-                      <button 
-                        onClick={() => setInspectUser(u)} 
-                        className="rounded-lg bg-[#E7F7E8] hover:bg-[#35B83A] hover:text-white px-3 py-1.5 text-xs font-semibold text-[#248F29] transition-colors"
+                      <button
+                        onClick={() => setInspectUser(u)}
+                        className="rounded-lg bg-[#F8F4EF] hover:bg-[#F36B0B] hover:text-white px-3 py-1.5 text-xs font-semibold text-[#D95800] transition-colors"
                       >
                         Review Evidence
                       </button>

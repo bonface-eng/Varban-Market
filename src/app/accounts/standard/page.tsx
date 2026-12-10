@@ -63,15 +63,15 @@ export default function StandardAccountsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen text-[#172B45] pb-24">
+    <div className="bg-[#F8F4EF] min-h-screen text-[#191719] pb-24">
       {/* 1. FULL WIDTH BANNER HERO */}
-      <section className="relative h-[450px] md:h-[550px] bg-[#172B45] overflow-hidden flex items-center">
+      <section className="relative h-[450px] md:h-[550px] bg-[#191719] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://www.stonex.com/en/-/media/project/gain-capital/stonex/stonex-pro/feature/liquidity-solutions/multi-asset-liquidity.png?h=396&iar=0&w=588" 
-            alt="City skyline representing Varban Markets Standard trading accounts" 
-            fill 
-            className="object-cover opacity-50 grayscale" 
+          <Image
+            src="https://www.stonex.com/en/-/media/project/gain-capital/stonex/stonex-pro/feature/liquidity-solutions/multi-asset-liquidity.png?h=396&iar=0&w=588"
+            alt="City skyline representing Skydale Global Market Standard trading accounts"
+            fill
+            className="object-cover opacity-50 grayscale"
             priority
             sizes="100vw"
             data-ai-hint="modern skyscraper"
@@ -81,13 +81,13 @@ export default function StandardAccountsPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
           <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
-            <span className="text-xs font-semibold text-[#35B83A] uppercase tracking-[0.2em] block">Trading Accounts</span>
+            <span className="text-xs font-semibold text-[#F36B0B] uppercase tracking-[0.2em] block">Trading Accounts</span>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-display leading-[1.1]">Standard <br /> accounts</h1>
             <p className="text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
               Feature-rich, commission-free trading accounts that suit the needs of today&apos;s traders. Experience the advantages of our most popular account.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link href="/register" className="rounded-lg bg-[#35B83A] hover:bg-[#2CA331] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center">
+              <Link href="/register" className="rounded-lg bg-[#F36B0B] hover:bg-[#D95800] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center">
                 Open Account
               </Link>
               <Link href="/login" className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm px-8 py-3.5 text-sm font-semibold transition-colors text-center">
@@ -102,17 +102,17 @@ export default function StandardAccountsPage() {
         {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {accountHighlights.map((acc, i) => (
-            <Card key={i} className={`p-8 border-[#DDE8DF] bg-white flex flex-col justify-between ${acc.primary ? 'border-t-4 border-t-[#35B83A]' : 'border-t-4 border-t-[#172B45]'}`}>
+            <Card key={i} className={`p-8 border-[#E7E3E0] bg-white flex flex-col justify-between ${acc.primary ? 'border-t-4 border-t-[#F36B0B]' : 'border-t-4 border-t-[#191719]'}`}>
               <div className="space-y-5">
                 <div>
-                  <h2 className="text-2xl font-bold tracking-tight text-[#172B45]">{acc.title}</h2>
-                  <p className="text-sm text-[#788596] mt-1">{acc.subtitle}</p>
+                  <h2 className="text-2xl font-bold tracking-tight text-[#191719]">{acc.title}</h2>
+                  <p className="text-sm text-[#777477] mt-1">{acc.subtitle}</p>
                 </div>
                 <div className="space-y-3">
                   {acc.features.map((feat, idx) => (
                     <div key={idx} className="flex justify-between items-baseline border-b border-[#E7EFE8] pb-2.5">
-                      <span className="text-xs font-medium text-[#788596]">{feat.label}</span>
-                      <span className="text-xs font-semibold text-[#172B45] text-right max-w-[180px]">{feat.value}</span>
+                      <span className="text-xs font-medium text-[#777477]">{feat.label}</span>
+                      <span className="text-xs font-semibold text-[#191719] text-right max-w-[180px]">{feat.value}</span>
                     </div>
                   ))}
                 </div>
@@ -124,53 +124,53 @@ export default function StandardAccountsPage() {
         {/* Technical Specification Table */}
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-6">
-            <TableIcon className="w-5 h-5 text-[#35B83A]" />
-            <h2 className="text-xl font-bold tracking-tight text-[#172B45]">Detailed comparison</h2>
+            <TableIcon className="w-5 h-5 text-[#F36B0B]" />
+            <h2 className="text-xl font-bold tracking-tight text-[#191719]">Detailed comparison</h2>
           </div>
-          
-          <Card className="bg-white border-[#DDE8DF] overflow-hidden rounded-xl">
+
+          <Card className="bg-white border-[#E7E3E0] overflow-hidden rounded-xl">
             <Table>
               <TableHeader className="bg-[#F7FBF8]">
                 <TableRow>
-                  <TableHead className="w-1/3 text-xs font-semibold text-[#788596]">Parameters</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-[#788596]">Standard</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-[#788596]">Standard Cent</TableHead>
+                  <TableHead className="w-1/3 text-xs font-semibold text-[#777477]">Parameters</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-[#777477]">Standard</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-[#777477]">Standard Cent</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {comparisonRows.map((row, i) => (
                   <TableRow key={i} className="hover:bg-[#F7FBF8] transition-colors">
-                    <TableCell className="font-medium text-[#788596] text-xs">{row.label}</TableCell>
-                    <TableCell className="text-center font-semibold text-[#172B45] text-xs">{row.standard}</TableCell>
-                    <TableCell className="text-center font-semibold text-[#172B45] text-xs">{row.cent}</TableCell>
+                    <TableCell className="font-medium text-[#777477] text-xs">{row.label}</TableCell>
+                    <TableCell className="text-center font-semibold text-[#191719] text-xs">{row.standard}</TableCell>
+                    <TableCell className="text-center font-semibold text-[#191719] text-xs">{row.cent}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </Card>
-          <p className="text-[10px] text-[#788596] mt-4 italic font-medium">Â¹ Spreads are dynamic and depend on market conditions. Refer to the terminal for live pricing.</p>
+          <p className="text-[10px] text-[#777477] mt-4 italic font-medium">Â¹ Spreads are dynamic and depend on market conditions. Refer to the terminal for live pricing.</p>
         </div>
 
         {/* Technical Data Blocks: Lot Size Limitations */}
         <div className="space-y-12">
-          <div className="border-b-2 border-[#172B45] pb-4">
+          <div className="border-b-2 border-[#191719] pb-4">
             <h2 className="text-2xl font-bold uppercase tracking-tight flex items-center gap-3">
-              <Clock className="w-6 h-6 text-[#35B83A]" />
+              <Clock className="w-6 h-6 text-[#F36B0B]" />
               Trade Limitations & Lot Sizes
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="space-y-6">
-              <div className="p-6 bg-white border border-[#DDE8DF] border-l-4 border-l-[#35B83A]">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45] mb-4">Nighttime Trades (21:00 - 06:59 GMT+0)</h3>
-                <p className="text-xs text-[#788596] leading-relaxed mb-6">
+              <div className="p-6 bg-white border border-[#E7E3E0] border-l-4 border-l-[#F36B0B]">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719] mb-4">Nighttime Trades (21:00 - 06:59 GMT+0)</h3>
+                <p className="text-xs text-[#777477] leading-relaxed mb-6">
                   Maximum lot sizes available per position for all account types during nighttime hours:
                 </p>
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <span className="text-[9px] font-bold text-[#172B45] uppercase tracking-widest block border-b border-[#F0F8F2] pb-1">Indices</span>
-                    <ul className="text-[10px] text-[#788596] space-y-1 font-mono">
+                    <span className="text-[9px] font-bold text-[#191719] uppercase tracking-widest block border-b border-[#F8F4EF] pb-1">Indices</span>
+                    <ul className="text-[10px] text-[#777477] space-y-1 font-mono">
                       <li>AUS200, DE30, FR40, US30 â€” 100 lots</li>
                       <li>JP225 â€” 1000 lots</li>
                       <li>HK50 â€” 160 lots</li>
@@ -180,8 +180,8 @@ export default function StandardAccountsPage() {
                     </ul>
                   </div>
                   <div className="space-y-2">
-                    <span className="text-[9px] font-bold text-[#172B45] uppercase tracking-widest block border-b border-[#F0F8F2] pb-1">Commodities & Metals</span>
-                    <ul className="text-[10px] text-[#788596] space-y-1 font-mono">
+                    <span className="text-[9px] font-bold text-[#191719] uppercase tracking-widest block border-b border-[#F8F4EF] pb-1">Commodities & Metals</span>
+                    <ul className="text-[10px] text-[#777477] space-y-1 font-mono">
                       <li>UKOIL, XNGUSD, XAGUSD, XCUUSD â€” 20 lots</li>
                       <li>XAUUSD â€” 200 lots</li>
                       <li>XNIUSD â€” 10 lots</li>
@@ -192,25 +192,25 @@ export default function StandardAccountsPage() {
             </div>
 
             <div className="space-y-8">
-              <div className="p-6 bg-white border border-[#DDE8DF] border-l-4 border-l-[#35B83A]">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45] mb-4">Daytime Trades (7:00 - 20:59 GMT+0)</h3>
-                <div className="space-y-4 text-[10px] font-mono text-[#788596]">
-                  <div className="flex justify-between items-center py-2 border-b border-[#F0F8F2]">
-                    <span className="font-bold text-[#172B45]">Standard Max Lot</span>
+              <div className="p-6 bg-white border border-[#E7E3E0] border-l-4 border-l-[#F36B0B]">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719] mb-4">Daytime Trades (7:00 - 20:59 GMT+0)</h3>
+                <div className="space-y-4 text-[10px] font-mono text-[#777477]">
+                  <div className="flex justify-between items-center py-2 border-b border-[#F8F4EF]">
+                    <span className="font-bold text-[#191719]">Standard Max Lot</span>
                     <span>200 Lots</span>
                   </div>
-                  <div className="flex justify-between items-center py-2 border-b border-[#F0F8F2]">
-                    <span className="font-bold text-[#172B45]">USDJPY (MT5)</span>
+                  <div className="flex justify-between items-center py-2 border-b border-[#F8F4EF]">
+                    <span className="font-bold text-[#191719]">USDJPY (MT5)</span>
                     <span>300 Lots</span>
                   </div>
-                  <div className="flex justify-between items-center py-2 border-b border-[#F0F8F2]">
-                    <span className="font-bold text-[#172B45]">USOIL</span>
+                  <div className="flex justify-between items-center py-2 border-b border-[#F8F4EF]">
+                    <span className="font-bold text-[#191719]">USOIL</span>
                     <span>50 Lots</span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-6 bg-[#172B45] text-white shadow-xl relative overflow-hidden">
+              <div className="p-6 bg-[#191719] text-white shadow-xl relative overflow-hidden">
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-center gap-2 text-[#C9A227]">
                     <AlertTriangle className="w-4 h-4" />
@@ -234,10 +234,10 @@ export default function StandardAccountsPage() {
         </div>
 
         {/* CTA Footer */}
-        <div className="mt-20 p-12 bg-white border border-[#DDE8DF] text-center space-y-6 shadow-sm">
-          <ShieldCheck className="w-12 h-12 text-[#35B83A] mx-auto" />
+        <div className="mt-20 p-12 bg-white border border-[#E7E3E0] text-center space-y-6 shadow-sm">
+          <ShieldCheck className="w-12 h-12 text-[#F36B0B] mx-auto" />
           <h3 className="text-xl font-bold uppercase tracking-tight">Ready to trade the Standard?</h3>
-          <p className="text-xs text-[#788596] max-w-md mx-auto uppercase font-bold tracking-widest">Open an account, or practise first on a demo account.</p>
+          <p className="text-xs text-[#777477] max-w-md mx-auto uppercase font-bold tracking-widest">Open an account, or practise first on a demo account.</p>
           <div className="pt-4">
           </div>
           <InfoCtas className="justify-center" />

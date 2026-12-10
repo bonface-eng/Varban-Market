@@ -128,21 +128,21 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
   };
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen text-[#172B45] pb-24">
+    <div className="bg-[#F8F4EF] min-h-screen text-[#191719] pb-24">
       {/* 1. FULL WIDTH BANNER HERO */}
-      <section className="relative h-[300px] md:h-[380px] bg-[#172B45] overflow-hidden flex items-center">
+      <section className="relative h-[300px] md:h-[380px] bg-[#191719] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src={`https://mdb.ad-hoc-news.de/bild/bild-2672536_1200_0.webp`} 
-            alt={inst.name} 
-            fill 
-            className="object-cover opacity-40 grayscale" 
+          <Image
+            src={`https://mdb.ad-hoc-news.de/bild/bild-2672536_1200_0.webp`}
+            alt={inst.name}
+            fill
+            className="object-cover opacity-40 grayscale"
             priority
             sizes="100vw"
             data-ai-hint="trading graph"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F0F8F2] via-transparent to-transparent"></div>
-          <div className="absolute inset-0 bg-[#172B45]/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F8F4EF] via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-[#191719]/50"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
@@ -151,20 +151,20 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Registry</span>
             </Link>
-            
+
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-center space-x-5">
                 <MarketIcon symbol={inst.symbol} size="lg" className="border-2 border-white/20" />
                 <div>
                   <h1 className="text-3xl md:text-5xl font-bold tracking-tight font-display leading-tight">{inst.name}</h1>
                   <div className="flex items-center gap-3 mt-1.5">
-                    <span className="text-xs font-mono font-semibold bg-[#35B83A] px-2.5 py-0.5 rounded-md">{inst.symbol}</span>
+                    <span className="text-xs font-mono font-semibold bg-[#F36B0B] px-2.5 py-0.5 rounded-md">{inst.symbol}</span>
                     <span className="text-xs font-medium text-white/75">{inst.category}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-10 rounded-xl bg-[#172B45]/75 backdrop-blur-md p-5 border border-white/15">
+              <div className="flex items-center gap-10 rounded-xl bg-[#191719]/75 backdrop-blur-md p-5 border border-white/15">
                 <div className="text-right">
                   <span className="text-[11px] font-medium text-white/65 block mb-1">Live feed</span>
                   <span className="text-2xl font-mono font-bold">
@@ -173,7 +173,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] font-medium text-white/65 block mb-1">24h change</span>
-                  <span className={cn("text-lg font-mono font-bold", livePercent !== null && livePercent >= 0 ? "text-[#35B83A]" : "text-[#F87171]")}>
+                  <span className={cn("text-lg font-mono font-bold", livePercent !== null && livePercent >= 0 ? "text-[#F36B0B]" : "text-[#F87171]")}>
                     {livePercent !== null ? (livePercent >= 0 ? "+" : "") + livePercent + "%" : "---"}
                   </span>
                 </div>
@@ -189,60 +189,60 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
             <div role="alert" className="rounded-xl border border-[#F3D1D4] bg-[#FDF2F3] px-4 py-3 text-xs text-[#DC2626] flex justify-between items-center gap-3">
               <span>{errorStatus}</span>
               {!user ? (
-                <Link href="/login" className="shrink-0 inline-flex items-center gap-1 underline text-[#172B45]">
+                <Link href="/login" className="shrink-0 inline-flex items-center gap-1 underline text-[#191719]">
                   <LogIn className="w-3 h-3" /><span>Log in</span>
                 </Link>
               ) : (
-                <button type="button" onClick={() => setErrorStatus(null)} className="shrink-0 underline text-[#172B45]">Dismiss</button>
+                <button type="button" onClick={() => setErrorStatus(null)} className="shrink-0 underline text-[#191719]">Dismiss</button>
               )}
             </div>
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
-              <div className="rounded-xl bg-white border border-[#DDE8DF] p-4">
+              <div className="rounded-xl bg-white border border-[#E7E3E0] p-4">
                 <TradingViewChart symbol={inst.symbol} />
               </div>
 
-              <div className="rounded-xl bg-white border border-[#DDE8DF] p-7">
-                <h3 className="text-sm font-semibold text-[#172B45] border-b border-[#DDE8DF] pb-3.5 mb-5">
+              <div className="rounded-xl bg-white border border-[#E7E3E0] p-7">
+                <h3 className="text-sm font-semibold text-[#191719] border-b border-[#E7E3E0] pb-3.5 mb-5">
                   {t('trading.specs')}
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
                   <div>
-                    <span className="text-[#788596] block text-xs font-medium mb-1">Market domain</span>
-                    <span className="font-semibold text-[#172B45]">{inst.marketType}</span>
+                    <span className="text-[#777477] block text-xs font-medium mb-1">Market domain</span>
+                    <span className="font-semibold text-[#191719]">{inst.marketType}</span>
                   </div>
                   <div>
-                    <span className="text-[#788596] block text-xs font-medium mb-1">Execution node</span>
-                    <span className="font-mono font-semibold text-[#172B45]">${inst.minStake} USD min</span>
+                    <span className="text-[#777477] block text-xs font-medium mb-1">Execution node</span>
+                    <span className="font-mono font-semibold text-[#191719]">${inst.minStake} USD min</span>
                   </div>
                   <div>
-                    <span className="text-[#788596] block text-xs font-medium mb-1">Settlement</span>
-                    <span className="font-semibold text-[#172B45]">{inst.settlementMethod}</span>
+                    <span className="text-[#777477] block text-xs font-medium mb-1">Settlement</span>
+                    <span className="font-semibold text-[#191719]">{inst.settlementMethod}</span>
                   </div>
                   <div>
-                    <span className="text-[#788596] block text-xs font-medium mb-1">Availability</span>
-                    <span className="font-semibold text-[#248F29]">{t('common.active')}</span>
+                    <span className="text-[#777477] block text-xs font-medium mb-1">Availability</span>
+                    <span className="font-semibold text-[#D95800]">{t('common.active')}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div>
-              <div className="rounded-xl bg-white border border-[#DDE8DF] p-7 space-y-6">
-                <h3 className="text-sm font-semibold text-[#172B45] border-b border-[#DDE8DF] pb-3.5">
+              <div className="rounded-xl bg-white border border-[#E7E3E0] p-7 space-y-6">
+                <h3 className="text-sm font-semibold text-[#191719] border-b border-[#E7E3E0] pb-3.5">
                   {t('trading.setup')}
                 </h3>
 
                 {tradeResult && (
-                  <div className="rounded-xl bg-[#E7F7E8] border border-[#35B83A]/30 p-4 text-xs text-[#248F29] flex flex-col space-y-2">
+                  <div className="rounded-xl bg-[#F8F4EF] border border-[#F36B0B]/30 p-4 text-xs text-[#D95800] flex flex-col space-y-2">
                     <div className="flex items-center space-x-2 font-semibold">
                       <Check className="w-4 h-4" />
                       <span>{t('trading.orderConfirmed')}</span>
                     </div>
-                    <p className="text-[#788596] text-xs font-mono leading-relaxed">{t('trading.confirmedRef')} REF: {tradeResult}</p>
-                    <button onClick={() => setTradeResult(null)} className="text-xs font-semibold text-[#172B45] text-left underline underline-offset-4">
+                    <p className="text-[#777477] text-xs font-mono leading-relaxed">{t('trading.confirmedRef')} REF: {tradeResult}</p>
+                    <button onClick={() => setTradeResult(null)} className="text-xs font-semibold text-[#191719] text-left underline underline-offset-4">
                       {t('common.dismiss')}
                     </button>
                   </div>
@@ -250,7 +250,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
 
                 <form onSubmit={handleReview} className="space-y-5">
                   <div>
-                    <label className="text-xs font-semibold text-[#263445] block mb-2">
+                    <label className="text-xs font-semibold text-[#191719] block mb-2">
                       {t('trading.direction')}
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -260,8 +260,8 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                         className={cn(
                           "rounded-lg text-xs font-semibold py-3 border transition-colors",
                           direction === "BUY"
-                            ? "bg-[#35B83A] text-white border-[#35B83A]"
-                            : "bg-white text-[#248F29] border-[#DDE8DF] hover:bg-[#F7FBF8]"
+                            ? "bg-[#F36B0B] text-white border-[#F36B0B]"
+                            : "bg-white text-[#D95800] border-[#E7E3E0] hover:bg-[#F7FBF8]"
                         )}
                       >
                         BUY
@@ -273,7 +273,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                           "rounded-lg text-xs font-semibold py-3 border transition-colors",
                           direction === "SELL"
                             ? "bg-[#DC2626] text-white border-[#DC2626]"
-                            : "bg-white text-[#DC2626] border-[#DDE8DF] hover:bg-[#FDF2F3]"
+                            : "bg-white text-[#DC2626] border-[#E7E3E0] hover:bg-[#FDF2F3]"
                         )}
                       >
                         SELL
@@ -282,7 +282,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-[#263445] block mb-2">
+                    <label className="text-xs font-semibold text-[#191719] block mb-2">
                       Execution Stake (USD)
                     </label>
                     <input
@@ -291,19 +291,19 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                       max={inst.maxStake}
                       value={stake}
                       onChange={(e) => setStake(Number(e.target.value))}
-                      className="w-full rounded-lg text-sm font-mono font-semibold px-3.5 py-2.5 bg-[#F7FBF8] border border-[#DDE8DF] outline-none focus:border-[#35B83A]"
+                      className="w-full rounded-lg text-sm font-mono font-semibold px-3.5 py-2.5 bg-[#F7FBF8] border border-[#E7E3E0] outline-none focus:border-[#F36B0B]"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-semibold text-[#263445] block mb-2">
+                    <label className="text-xs font-semibold text-[#191719] block mb-2">
                       Contract Duration
                     </label>
                     <AppSelect
                       value={duration}
                       onChange={(e) => setDuration(e.target.value)}
-                      className="w-full rounded-lg text-xs font-semibold px-3.5 py-2.5 bg-[#F7FBF8] border border-[#DDE8DF] outline-none focus:border-[#35B83A] appearance-none"
+                      className="w-full rounded-lg text-xs font-semibold px-3.5 py-2.5 bg-[#F7FBF8] border border-[#E7E3E0] outline-none focus:border-[#F36B0B] appearance-none"
                     >
                       {inst.durationOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -313,13 +313,13 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                     </AppSelect>
                   </div>
 
-                  <div className="rounded-xl bg-[#F7FBF8] border border-[#DDE8DF] p-4 space-y-2.5">
+                  <div className="rounded-xl bg-[#F7FBF8] border border-[#E7E3E0] p-4 space-y-2.5">
                     <div className="flex justify-between items-center">
-                      <span className="text-xs font-medium text-[#788596]">Potential profit (85%):</span>
-                      <span className="font-mono font-bold text-base text-[#248F29]">+${potentialProfit}</span>
+                      <span className="text-xs font-medium text-[#777477]">Potential profit (85%):</span>
+                      <span className="font-mono font-bold text-base text-[#D95800]">+${potentialProfit}</span>
                     </div>
                     <div className="flex justify-between items-center border-t border-[#E7EFE8] pt-2.5">
-                      <span className="text-xs font-medium text-[#788596]">Total exposure:</span>
+                      <span className="text-xs font-medium text-[#777477]">Total exposure:</span>
                       <span className="font-mono font-bold text-base text-[#DC2626]">${stake}.00</span>
                     </div>
                   </div>
@@ -334,29 +334,29 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
                 </form>
 
                 {isReviewing && user && (
-                  <div className="rounded-xl border border-[#35B83A]/30 bg-[#F7FBF8] p-5 space-y-4 animate-in slide-in-from-top-2 duration-300">
-                    <div className="flex items-center space-x-2 text-[#35B83A]">
+                  <div className="rounded-xl border border-[#F36B0B]/30 bg-[#F7FBF8] p-5 space-y-4 animate-in slide-in-from-top-2 duration-300">
+                    <div className="flex items-center space-x-2 text-[#F36B0B]">
                       <ShieldAlert className="w-4 h-4 shrink-0" />
-                      <span className="text-xs font-semibold text-[#172B45]">{t('trading.riskPreVerify')}</span>
+                      <span className="text-xs font-semibold text-[#191719]">{t('trading.riskPreVerify')}</span>
                     </div>
-                    
-                    <div className="text-xs space-y-2 text-[#788596]">
-                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#172B45] font-medium">Instrument</span> <span className="font-mono font-semibold">{inst.symbol}</span></div>
-                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#172B45] font-medium">Vector</span> <span className={cn("font-semibold", direction === 'BUY' ? 'text-[#248F29]' : 'text-[#DC2626]')}>{direction}</span></div>
-                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#172B45] font-medium">Stake</span> <span className="font-mono font-semibold">${stake}.00 USD</span></div>
+
+                    <div className="text-xs space-y-2 text-[#777477]">
+                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#191719] font-medium">Instrument</span> <span className="font-mono font-semibold">{inst.symbol}</span></div>
+                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#191719] font-medium">Vector</span> <span className={cn("font-semibold", direction === 'BUY' ? 'text-[#D95800]' : 'text-[#DC2626]')}>{direction}</span></div>
+                      <div className="flex justify-between border-b border-[#E7EFE8] pb-1.5"><span className="text-[#191719] font-medium">Stake</span> <span className="font-mono font-semibold">${stake}.00 USD</span></div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         onClick={handleConfirmTrade}
                         disabled={isProcessing}
-                        className="rounded-lg bg-[#35B83A] text-white text-xs font-semibold py-2.5 hover:bg-[#2CA331] transition-colors"
+                        className="rounded-lg bg-[#F36B0B] text-white text-xs font-semibold py-2.5 hover:bg-[#D95800] transition-colors"
                       >
                         {isProcessing ? "Executing..." : t('trading.confirm')}
                       </button>
                       <button
                         onClick={() => setIsReviewing(false)}
-                        className="rounded-lg bg-white border border-[#DDE8DF] text-[#172B45] text-xs font-semibold py-2.5 text-center hover:bg-[#F0F8F2]"
+                        className="rounded-lg bg-white border border-[#E7E3E0] text-[#191719] text-xs font-semibold py-2.5 text-center hover:bg-[#F8F4EF]"
                       >
                         {t('trading.cancel')}
                       </button>

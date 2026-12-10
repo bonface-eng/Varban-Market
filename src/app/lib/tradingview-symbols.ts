@@ -1,6 +1,6 @@
 /**
  * @fileOverview Centralized TradingView Symbol Mapping.
- * Maps internal Varban Markets symbols to official TradingView symbols.
+ * Maps internal Skydale Global Market symbols to official TradingView symbols.
  */
 
 export const TV_SYMBOL_MAP: Record<string, string> = {

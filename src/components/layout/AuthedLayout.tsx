@@ -80,7 +80,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
   const shortAccountId = rawAccountId.length > 14 ? rawAccountId.slice(0, 14).toUpperCase() : rawAccountId;
 
   return (
-    <div className="relative flex h-[100dvh] min-h-0 overflow-hidden bg-white text-[#172B45] dark:bg-[#0B121B] dark:text-[#EDF4F0]">
+    <div className="relative flex h-[100dvh] min-h-0 overflow-hidden bg-white text-[#191719] dark:bg-[#0B121B] dark:text-[#EDF4F0]">
       <DeviceSessionTracker user={user} />
       {!isAdminPath && <MobilePermissionAudit />}
 
@@ -103,7 +103,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
               }
             }}
             className={cn(
-              "group/sidebar absolute inset-y-0 left-0 z-[300] hidden h-full overflow-hidden border-r border-[#DDE8DF] bg-white transition-[width] duration-200 ease-out dark:border-[#1E3044] dark:bg-[#101B28] lg:block",
+              "group/sidebar absolute inset-y-0 left-0 z-[300] hidden h-full overflow-hidden border-r border-[#E7E3E0] bg-white transition-[width] duration-200 ease-out dark:border-[#1E3044] dark:bg-[#101B28] lg:block",
               isSidebarExpanded ? "w-64 shadow-sm" : "w-[68px]"
             )}
           >
@@ -117,7 +117,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
       )}
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between gap-2 border-b border-[#DDE8DF] bg-white px-3 shadow-none dark:border-[#1E3044] dark:bg-[#101B28] sm:px-5 lg:px-6">
+        <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between gap-2 border-b border-[#E7E3E0] bg-white px-3 shadow-none dark:border-[#1E3044] dark:bg-[#101B28] sm:px-5 lg:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             {/* Top-left Menu button on mobile & tablet */}
             <button
@@ -125,18 +125,18 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
               aria-label={t("workspace.menu.openNavigation")}
               aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE8DF] bg-white text-[#172B45] transition hover:bg-[#F0F8F2] dark:border-[#1E3044] dark:bg-[#101B28] dark:text-[#EDF4F0] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E7E3E0] bg-white text-[#191719] transition hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:bg-[#101B28] dark:text-[#EDF4F0] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <Link href="/client/dashboard" className={cn("hidden shrink-0 items-center gap-3 md:flex", !isAIWorkspace && "lg:hidden")}>
-              <Image src="/assets/logo2.png" alt="Varban Markets" width={96} height={22} className="h-5 w-auto object-contain" priority />
-              <span className="hidden h-5 w-px bg-[#DDE8DF] sm:block" aria-hidden="true" />
+              <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={96} height={22} className="h-5 w-auto object-contain" priority />
+              <span className="hidden h-5 w-px bg-[#E7E3E0] sm:block" aria-hidden="true" />
             </Link>
 
             <div className="hidden min-w-0 md:block">
-              <h1 className="truncate text-base font-semibold tracking-tight text-[#172B45] sm:text-[17px]">{title}</h1>
+              <h1 className="truncate text-base font-semibold tracking-tight text-[#191719] sm:text-[17px]">{title}</h1>
             </div>
 
             {/* Mobile (< md): Account Selector + Balance beside top-left menu button */}
@@ -176,7 +176,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
               data-profile-trigger
               aria-label="Account menu"
               onClick={() => setIsProfileDropdownOpen(v => !v)}
-              className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#35B83A] text-xs font-semibold text-white shadow-none transition hover:bg-[#2CA331] hover:ring-2 hover:ring-[#35B83A]/25"
+              className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#F36B0B] text-xs font-semibold text-white shadow-none transition hover:bg-[#D95800] hover:ring-2 hover:ring-[#F36B0B]/25"
             >
               <ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" />
             </button>
@@ -193,7 +193,7 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
           </div>
         </header>
 
-        <main ref={workspaceScrollRef} data-workspace-scroll className={cn("min-h-0 min-w-0 flex-1 bg-[#F0F8F2]", isAIWorkspace ? "overflow-hidden p-0" : "workspace-page-scroll overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y p-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:p-6 lg:pb-7")}>
+        <main ref={workspaceScrollRef} data-workspace-scroll className={cn("min-h-0 min-w-0 flex-1 bg-[#F8F4EF]", isAIWorkspace ? "overflow-hidden p-0" : "workspace-page-scroll overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y p-4 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:p-6 lg:pb-7")}>
           <div data-workspace-content className={isAIWorkspace ? "h-full min-h-0 w-full max-w-none" : "mx-auto min-h-full w-full max-w-7xl"}>
             <h1 className="sr-only md:hidden">{title}</h1>
             {children}
@@ -205,8 +205,8 @@ export default function AuthedLayout({ children, title, subtitle }: { children: 
 
       {isMobileMenuOpen && (
         <div role="dialog" aria-modal="true" aria-label="Workspace navigation" className="fixed inset-0 z-[400] lg:hidden">
-          <div className="absolute inset-0 bg-[#172B45]/45 backdrop-blur-xs" onClick={() => setIsMobileMenuOpen(false)} />
-          <div className="absolute left-0 top-0 bottom-0 w-[min(85vw,288px)] border-r border-[#DDE8DF] bg-white shadow-2xl animate-in slide-in-from-left duration-200 dark:border-[#1E3044] dark:bg-[#101B28]">
+          <div className="absolute inset-0 bg-[#191719]/45 backdrop-blur-xs" onClick={() => setIsMobileMenuOpen(false)} />
+          <div className="absolute left-0 top-0 bottom-0 w-[min(85vw,288px)] border-r border-[#E7E3E0] bg-white shadow-2xl animate-in slide-in-from-left duration-200 dark:border-[#1E3044] dark:bg-[#101B28]">
             {isAdminPath ? (
               <AdminSidebar isMobile onLinkClick={() => setIsMobileMenuOpen(false)} onClose={() => setIsMobileMenuOpen(false)} />
             ) : (

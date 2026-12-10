@@ -64,19 +64,19 @@ export default function AdminAutomationPricingPage() {
         <Card className="border-[#DDE3EC] bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#788596]">Commercial controls</p>
-              <h2 className="mt-2 text-base font-semibold text-[#172B45]">Automation marketplace paywall</h2>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#788596]">Set a one-time USD price for each strategy. Traders purchase access using their real wallet balance. An active entitlement is required by the execution engine.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777477]">Commercial controls</p>
+              <h2 className="mt-2 text-base font-semibold text-[#191719]">Automation marketplace paywall</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-[#777477]">Set a one-time USD price for each strategy. Traders purchase access using their real wallet balance. An active entitlement is required by the execution engine.</p>
             </div>
-            <label className="flex min-h-11 items-center gap-3 border border-[#DDE8DF] px-4 py-2 text-sm font-semibold text-[#263445]">
-              <input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} className="h-4 w-4 accent-[#172B45]" />
+            <label className="flex min-h-11 items-center gap-3 border border-[#E7E3E0] px-4 py-2 text-sm font-semibold text-[#191719]">
+              <input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} className="h-4 w-4 accent-[#191719]" />
               Enable paywall
             </label>
           </div>
           <div className="mt-5 grid gap-3 border-t border-[#E7EFE8] pt-4 sm:grid-cols-3">
-            <div><p className="text-[10px] uppercase tracking-wider text-[#788596]">Billing model</p><p className="mt-1 text-sm font-semibold text-[#172B45]">One-time per strategy</p></div>
-            <div><p className="text-[10px] uppercase tracking-wider text-[#788596]">Payment source</p><p className="mt-1 text-sm font-semibold text-[#172B45]">Real wallet balance</p></div>
-            <div><p className="text-[10px] uppercase tracking-wider text-[#788596]">Currency</p><p className="mt-1 text-sm font-semibold text-[#172B45]">USD</p></div>
+            <div><p className="text-[10px] uppercase tracking-wider text-[#777477]">Billing model</p><p className="mt-1 text-sm font-semibold text-[#191719]">One-time per strategy</p></div>
+            <div><p className="text-[10px] uppercase tracking-wider text-[#777477]">Payment source</p><p className="mt-1 text-sm font-semibold text-[#191719]">Real wallet balance</p></div>
+            <div><p className="text-[10px] uppercase tracking-wider text-[#777477]">Currency</p><p className="mt-1 text-sm font-semibold text-[#191719]">USD</p></div>
           </div>
         </Card>
 
@@ -85,29 +85,29 @@ export default function AdminAutomationPricingPage() {
 
         <Card className="overflow-hidden border-[#DDE3EC] bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7EFE8] p-4 sm:p-5">
-            <div><h3 className="text-sm font-semibold text-[#172B45]">Strategy price list</h3><p className="mt-1 text-xs text-[#788596]">{templates.length} automation strategies available for configuration</p></div>
-            <button type="button" onClick={() => void load()} disabled={loading || saving} className="inline-flex min-h-9 items-center gap-2 border border-[#DDE8DF] px-3 text-xs font-semibold text-[#263445] hover:bg-[#F7FBF7] disabled:opacity-50"><RefreshCw className="h-3.5 w-3.5" /> Refresh</button>
+            <div><h3 className="text-sm font-semibold text-[#191719]">Strategy price list</h3><p className="mt-1 text-xs text-[#777477]">{templates.length} automation strategies available for configuration</p></div>
+            <button type="button" onClick={() => void load()} disabled={loading || saving} className="inline-flex min-h-9 items-center gap-2 border border-[#E7E3E0] px-3 text-xs font-semibold text-[#191719] hover:bg-[#F7FBF7] disabled:opacity-50"><RefreshCw className="h-3.5 w-3.5" /> Refresh</button>
           </div>
-          {loading ? <div className="p-12 text-center text-sm text-[#788596]"><Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" />Loading pricing catalogue…</div> : (
+          {loading ? <div className="p-12 text-center text-sm text-[#777477]"><Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin" />Loading pricing catalogue…</div> : (
             <div className="divide-y divide-[#E7EFE8]">
               {templates.map(item => (
                 <div key={item.id} className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_130px_150px] sm:items-center sm:px-5">
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#172B45]">{item.name}</p>
-                    <p className="mt-1 text-[11px] text-[#788596]">{item.category} · {item.markets.map(market => market === "standard" ? "Markets" : "Derived").join(" / ")}</p>
+                    <p className="text-sm font-semibold text-[#191719]">{item.name}</p>
+                    <p className="mt-1 text-[11px] text-[#777477]">{item.category} · {item.markets.map(market => market === "standard" ? "Markets" : "Derived").join(" / ")}</p>
                   </div>
-                  <label className="flex items-center gap-2 text-xs font-medium text-[#263445]"><input type="checkbox" checked={item.enabled} onChange={event => setTemplates(rows => rows.map(row => row.id === item.id ? { ...row, enabled: event.target.checked } : row))} className="h-4 w-4 accent-[#172B45]" /> Available</label>
-                  <label className="block"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[#788596]">Price (USD)</span><input type="number" min="0" max="1000" step="0.01" value={item.priceUsd} onChange={event => setTemplates(rows => rows.map(row => row.id === item.id ? { ...row, priceUsd: Number(event.target.value) } : row))} className="min-h-10 w-full border border-[#DDE8DF] px-3 text-sm text-[#172B45] outline-none focus:border-[#263445]" /></label>
+                  <label className="flex items-center gap-2 text-xs font-medium text-[#191719]"><input type="checkbox" checked={item.enabled} onChange={event => setTemplates(rows => rows.map(row => row.id === item.id ? { ...row, enabled: event.target.checked } : row))} className="h-4 w-4 accent-[#191719]" /> Available</label>
+                  <label className="block"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-[#777477]">Price (USD)</span><input type="number" min="0" max="1000" step="0.01" value={item.priceUsd} onChange={event => setTemplates(rows => rows.map(row => row.id === item.id ? { ...row, priceUsd: Number(event.target.value) } : row))} className="min-h-10 w-full border border-[#E7E3E0] px-3 text-sm text-[#191719] outline-none focus:border-[#191719]" /></label>
                 </div>
               ))}
             </div>
           )}
           <div className="flex flex-col-reverse gap-2 border-t border-[#E7EFE8] bg-[#F7FBF7] p-4 sm:flex-row sm:justify-end sm:px-5">
-            <button type="button" onClick={() => void load()} disabled={loading || saving} className="min-h-10 border border-[#DDE8DF] bg-white px-4 text-xs font-semibold text-[#263445]">Discard changes</button>
-            <button type="button" onClick={() => void save()} disabled={loading || saving || templates.length === 0} className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#172B45] px-5 text-xs font-semibold text-white hover:bg-[#263445] disabled:opacity-50">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save pricing</button>
+            <button type="button" onClick={() => void load()} disabled={loading || saving} className="min-h-10 border border-[#E7E3E0] bg-white px-4 text-xs font-semibold text-[#191719]">Discard changes</button>
+            <button type="button" onClick={() => void save()} disabled={loading || saving || templates.length === 0} className="inline-flex min-h-10 items-center justify-center gap-2 bg-[#191719] px-5 text-xs font-semibold text-white hover:bg-[#191719] disabled:opacity-50">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save pricing</button>
           </div>
         </Card>
-        <p className="text-xs leading-5 text-[#788596]">Turning off the paywall blocks new purchases. Existing paid entitlements remain valid. Set a strategy to unavailable to block new purchases; existing owners keep access.</p>
+        <p className="text-xs leading-5 text-[#777477]">Turning off the paywall blocks new purchases. Existing paid entitlements remain valid. Set a strategy to unavailable to block new purchases; existing owners keep access.</p>
       </div>
     </AuthedLayout>
   );

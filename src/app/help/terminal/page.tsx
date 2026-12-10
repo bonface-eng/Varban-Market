@@ -21,19 +21,19 @@ const steps = [
 export default function TerminalDocPage() {
   return <AuthedLayout title="Trading Terminal guide" subtitle="Learn the chart, order ticket and trade lifecycle step by step">
     <div className="mx-auto max-w-4xl space-y-6">
-      <Link href="/help" className="inline-flex items-center gap-2 text-sm font-medium text-[#788596] hover:text-[#172B45]"><ArrowLeft className="h-4 w-4" /> Back to Help Center</Link>
-      <Card className="space-y-3 rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm sm:p-7">
-        <h2 className="text-lg font-semibold text-[#172B45]">How to place your first trade</h2>
-        <p className="text-sm leading-6 text-[#788596]">Take time to learn the order ticket before submitting an order. The exact controls and settlement rules can differ by instrument and contract type, so use the terms displayed in the live ticket.</p>
-        <div className="flex items-start gap-3 rounded-xl border border-[#DDE8DF] bg-[#F7FBF7] p-4"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#788596]" /><p className="text-sm leading-6 text-[#788596]">Trading involves risk and you can lose your stake. Potential returns are not guaranteed. Start in Demo mode and never risk money you cannot afford to lose.</p></div>
+      <Link href="/help" className="inline-flex items-center gap-2 text-sm font-medium text-[#777477] hover:text-[#191719]"><ArrowLeft className="h-4 w-4" /> Back to Help Center</Link>
+      <Card className="space-y-3 rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm sm:p-7">
+        <h2 className="text-lg font-semibold text-[#191719]">How to place your first trade</h2>
+        <p className="text-sm leading-6 text-[#777477]">Take time to learn the order ticket before submitting an order. The exact controls and settlement rules can differ by instrument and contract type, so use the terms displayed in the live ticket.</p>
+        <div className="flex items-start gap-3 rounded-xl border border-[#E7E3E0] bg-[#F7FBF7] p-4"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#777477]" /><p className="text-sm leading-6 text-[#777477]">Trading involves risk and you can lose your stake. Potential returns are not guaranteed. Start in Demo mode and never risk money you cannot afford to lose.</p></div>
       </Card>
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[#172B45]">Step-by-step walkthrough</h2>
-        {steps.map(([title, description], index) => <Card key={title} className="flex gap-4 rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DDE8DF] bg-[#F7FBF7] text-xs font-semibold text-[#263445]">{index + 1}</span><div><h3 className="text-sm font-semibold text-[#172B45]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#788596]">{description}</p></div></Card>)}
+        <h2 className="text-base font-semibold text-[#191719]">Step-by-step walkthrough</h2>
+        {steps.map(([title, description], index) => <Card key={title} className="flex gap-4 rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E7E3E0] bg-[#F7FBF7] text-xs font-semibold text-[#191719]">{index + 1}</span><div><h3 className="text-sm font-semibold text-[#191719]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#777477]">{description}</p></div></Card>)}
       </section>
-      <Card className="rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm sm:p-7">
-        <h2 className="flex items-center gap-2 text-base font-semibold text-[#172B45]"><CheckCircle2 className="h-4 w-4" /> Final order checklist</h2>
-        <ul className="mt-4 space-y-2 text-sm text-[#788596]">{["Instrument matches the chart","Feed status is current","Direction and settlement condition understood","Stake and duration checked","Account mode confirmed","Potential loss understood"].map(item => <li key={item} className="flex gap-2"><span className="text-[#788596]">•</span>{item}</li>)}</ul>
+      <Card className="rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm sm:p-7">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-[#191719]"><CheckCircle2 className="h-4 w-4" /> Final order checklist</h2>
+        <ul className="mt-4 space-y-2 text-sm text-[#777477]">{["Instrument matches the chart","Feed status is current","Direction and settlement condition understood","Stake and duration checked","Account mode confirmed","Potential loss understood"].map(item => <li key={item} className="flex gap-2"><span className="text-[#777477]">•</span>{item}</li>)}</ul>
       </Card>
     </div>
   </AuthedLayout>;

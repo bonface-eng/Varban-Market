@@ -49,7 +49,7 @@ export default function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[550] flex items-center justify-center bg-[#172B45]/45 p-3 backdrop-blur-sm animate-in fade-in duration-150 sm:p-5"
+      className="fixed inset-0 z-[550] flex items-center justify-center bg-[#191719]/45 p-3 backdrop-blur-sm animate-in fade-in duration-150 sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !disableDismiss) {
           onClose();
@@ -61,25 +61,25 @@ export default function ModalDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'flex max-h-[min(90dvh,780px)] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-[#DDE8DF] bg-white shadow-2xl animate-in zoom-in-95 duration-150 dark:border-[#1E3044] dark:bg-[#101B28] sm:w-full',
+          'flex max-h-[min(90dvh,780px)] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-[#E7E3E0] bg-white shadow-2xl animate-in zoom-in-95 duration-150 dark:border-[#1E3044] dark:bg-[#101B28] sm:w-full',
           maxWidthClass
         )}
       >
-        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#DDE8DF] px-5 py-4 dark:border-[#1E3044] sm:px-6">
+        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#E7E3E0] px-5 py-4 dark:border-[#1E3044] sm:px-6">
           <div className="min-w-0">
             {eyebrow && (
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#788596] dark:text-[#8FA3B8]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#777477] dark:text-[#8FA3B8]">
                 {eyebrow}
               </p>
             )}
             <h2
               id={titleId}
-              className="mt-0.5 truncate text-base font-bold tracking-tight text-[#172B45] dark:text-[#EDF4F0] sm:text-lg"
+              className="mt-0.5 truncate text-base font-bold tracking-tight text-[#191719] dark:text-[#EDF4F0] sm:text-lg"
             >
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-1 text-xs leading-relaxed text-[#788596] dark:text-[#8FA3B8]">
+              <p className="mt-1 text-xs leading-relaxed text-[#777477] dark:text-[#8FA3B8]">
                 {subtitle}
               </p>
             )}
@@ -89,7 +89,7 @@ export default function ModalDialog({
             onClick={onClose}
             disabled={disableDismiss}
             aria-label={`Close ${title}`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDE8DF] bg-[#F7FBF8] text-[#263445] transition hover:bg-[#E7F7E8] hover:text-[#248F29] disabled:opacity-40 dark:border-[#1E3044] dark:bg-[#152334] dark:text-[#CBD5E1]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E7E3E0] bg-[#F7FBF8] text-[#191719] transition hover:bg-[#F8F4EF] hover:text-[#D95800] disabled:opacity-40 dark:border-[#1E3044] dark:bg-[#152334] dark:text-[#CBD5E1]"
           >
             <X className="h-4 w-4" />
           </button>

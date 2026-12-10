@@ -22,7 +22,7 @@ export default function EconomicCalendar() {
   };
 
   return (
-    <div className="h-full w-full bg-white border border-[#DDE8DF] shadow-sm">
+    <div className="h-full w-full bg-white border border-[#E7E3E0] shadow-sm">
       <TradingViewBase widgetName="events" config={config} className="h-full w-full" />
     </div>
   );

@@ -62,8 +62,8 @@ const s = (v: any) => (typeof v === "string" && v.trim() ? v.trim() : "--");
 function Field({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[9px] font-bold uppercase tracking-widest text-[#788596]">{label}</dt>
-      <dd className="text-xs text-[#172B45] break-words">{value}</dd>
+      <dt className="text-[9px] font-bold uppercase tracking-widest text-[#777477]">{label}</dt>
+      <dd className="text-xs text-[#191719] break-words">{value}</dd>
     </div>
   );
 }
@@ -71,7 +71,7 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-3">
-      <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] border-b border-[#DDE8DF] pb-1">{title}</h4>
+      <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] border-b border-[#E7E3E0] pb-1">{title}</h4>
       {children}
     </section>
   );
@@ -231,7 +231,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
   const yn = (v: any) => (v === true ? "Yes" : v === false ? "No" : "--");
 
   const verdictStyle: Record<MatchVerdict, string> = {
-    match: "border-[#35B83A]/30 bg-[#E7F7E8] text-[#248F29]",
+    match: "border-[#F36B0B]/30 bg-[#F8F4EF] text-[#D95800]",
     review: "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]",
     mismatch: "border-[#F3D1D4] bg-[#FDF2F3] text-[#DC2626]",
   };
@@ -243,7 +243,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
 
   return (
     <div role="dialog" aria-modal="false" aria-label={`KYC review for ${name}`}
-      className="fixed inset-0 z-[400] bg-white overflow-y-auto lg:static lg:z-auto lg:rounded-xl lg:border lg:border-[#DDE8DF] lg:max-h-[calc(100vh-8rem)]">
+      className="fixed inset-0 z-[400] bg-white overflow-y-auto lg:static lg:z-auto lg:rounded-xl lg:border lg:border-[#E7E3E0] lg:max-h-[calc(100vh-8rem)]">
       <AdminConfirmDialog
         open={mode === "confirmApprove" || mode === "confirmReject"}
         title={mode === "confirmApprove" ? "Approve identity verification?" : "Reject identity verification?"}
@@ -257,13 +257,13 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
         onConfirm={() => submit(mode === "confirmApprove" ? "Approved" : "Rejected")}
       />
 
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 p-4 bg-[#F7FBF8] border-b border-[#DDE8DF]">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-2 p-4 bg-[#F7FBF8] border-b border-[#E7E3E0]">
         <div className="flex items-center gap-2 min-w-0">
-          <ShieldCheck className="w-5 h-5 text-[#35B83A] shrink-0" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#172B45] truncate">{name}</h3>
-          <span className="rounded-full text-[11px] font-semibold border border-[#DDE8DF] px-2.5 py-0.5 bg-white text-[#263445]">{decided === "Approved" ? "Verified" : decided === "Rejected" ? "Rejected" : userStatus}</span>
+          <ShieldCheck className="w-5 h-5 text-[#F36B0B] shrink-0" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#191719] truncate">{name}</h3>
+          <span className="rounded-full text-[11px] font-semibold border border-[#E7E3E0] px-2.5 py-0.5 bg-white text-[#191719]">{decided === "Approved" ? "Verified" : decided === "Rejected" ? "Rejected" : userStatus}</span>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close review panel" className="p-1.5 rounded-lg text-[#788596] hover:bg-white hover:text-[#172B45]">
+        <button type="button" onClick={onClose} aria-label="Close review panel" className="p-1.5 rounded-lg text-[#777477] hover:bg-white hover:text-[#191719]">
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
@@ -271,7 +271,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
       <div className="p-4 sm:p-6 space-y-6">
         {banner && (
           <div role={banner.kind === "error" ? "alert" : "status"}
-            className={cn("p-3 text-xs border flex items-start gap-2", banner.kind === "error" ? "border-[#C43D3D] bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#35B83A] bg-[#35B83A]/5 text-[#35B83A]")}>
+            className={cn("p-3 text-xs border flex items-start gap-2", banner.kind === "error" ? "border-[#C43D3D] bg-[#C43D3D]/5 text-[#C43D3D]" : "border-[#F36B0B] bg-[#F36B0B]/5 text-[#F36B0B]")}>
             {banner.kind === "error" ? <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" /> : <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />}
             <span>{banner.text}</span>
           </div>
@@ -304,11 +304,11 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
 
         <Section title="Submission">
           {subsLoading ? (
-            <div role="status" className="flex items-center gap-2 text-xs text-[#788596]"><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading submissions...</div>
+            <div role="status" className="flex items-center gap-2 text-xs text-[#777477]"><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading submissions...</div>
           ) : subsError ? (
             <p role="alert" className="text-xs text-[#C43D3D]">{subsError}</p>
           ) : !sub ? (
-            <p className="text-xs text-[#788596]">
+            <p className="text-xs text-[#777477]">
               {isLegacy
                 ? "This user is marked Pending but has no submission record (legacy request). There are no documents to review, so they cannot be approved. You can reject with a reason so they resubmit."
                 : "This user has no KYC submissions."}
@@ -316,9 +316,9 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
           ) : (
             <>
               {subs.length > 1 && (
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-[#788596]">
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-[#777477]">
                   Submission
-                  <AppSelect value={selectedId ?? ""} onChange={e => setSelectedId(e.target.value)} className="mt-1 block w-full border border-[#DDE8DF] bg-white p-2 text-xs normal-case tracking-normal font-normal text-[#172B45]">
+                  <AppSelect value={selectedId ?? ""} onChange={e => setSelectedId(e.target.value)} className="mt-1 block w-full border border-[#E7E3E0] bg-white p-2 text-xs normal-case tracking-normal font-normal text-[#191719]">
                     {subs.map(x => <option key={x.id} value={x.id}>{fmt(x.createdAt)} - {x.status}</option>)}
                   </AppSelect>
                 </label>
@@ -338,7 +338,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
                 <KycDocPreview label="ID back" storageKey={sub.backKey} obj={back} optionalMissingText={isPassport ? "Not required for a passport." : "Not provided."} />
               </div>
 
-              <div className={cn("p-3 border text-xs space-y-1", fcConcern ? "border-[#C9A227] bg-[#C9A227]/10" : "border-[#DDE8DF] bg-[#F0F8F2]")}>
+              <div className={cn("p-3 border text-xs space-y-1", fcConcern ? "border-[#C9A227] bg-[#C9A227]/10" : "border-[#E7E3E0] bg-[#F8F4EF]")}>
                 <p className="font-bold uppercase tracking-wider text-[10px]">Reported by the applicant&apos;s browser (advisory)</p>
                 {!fc ? <p>No liveness data was submitted.</p> : (
                   <>
@@ -350,7 +350,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
                     )}
                     <p>Face found: {yn(fc.faceFound)} | {fc.challengeType === "mediapipe_face_landmarker" ? "MediaPipe movement challenge" : "Legacy blink check"}: {yn(hasCompletedLiveness(fc))} | Head movement seen: {yn(fc.turnSeen)} | Liveness skipped: {yn(fc.livenessSkipped)}</p>
                     {Array.isArray(fc.actionsCompleted) && <p>Completed actions: {fc.actionsCompleted.join(", ") || "--"}</p>}
-                    <p className="text-[#788596]">Checked {fmt(fc.checkedAt)}. These values are computed on the applicant&apos;s device and can be faked; do not rely on them.</p>
+                    <p className="text-[#777477]">Checked {fmt(fc.checkedAt)}. These values are computed on the applicant&apos;s device and can be faked; do not rely on them.</p>
                   </>
                 )}
               </div>
@@ -360,9 +360,9 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
 
         {sub && (
           <Section title="Face comparison">
-            <p className="text-[11px] text-[#788596]">Runs in this admin browser using the submitted ID image and live selfie. The comparison is a decision aid, not proof of identity. Complete it before approving; a mismatch blocks approval.</p>
+            <p className="text-[11px] text-[#777477]">Runs in this admin browser using the submitted ID image and live selfie. The comparison is a decision aid, not proof of identity. Complete it before approving; a mismatch blocks approval.</p>
             <button type="button" onClick={runCompare} disabled={!canCompare}
-              className="px-4 py-2 border border-[#172B45] text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#172B45] hover:text-white">
+              className="px-4 py-2 border border-[#191719] text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#191719] hover:text-white">
               {cmpBusy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <ScanFace className="w-4 h-4" aria-hidden="true" />}
               {cmpBusy ? "Comparing..." : "Compare selfie with ID photo"}
             </button>
@@ -370,7 +370,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
               <p className="text-xs text-[#8a6d10]">The ID front is a PDF, so it cannot be compared automatically. Compare the faces by eye.</p>
             )}
             {!canCompare && !cmpBusy && !(front.state === "ready" && !isImageObject(front)) && (
-              <p className="text-[11px] text-[#788596]">Available once the ID front and selfie images have loaded.</p>
+              <p className="text-[11px] text-[#777477]">Available once the ID front and selfie images have loaded.</p>
             )}
             {cmpMsg && <p role="alert" className="text-xs text-[#8a6d10] border border-[#C9A227] bg-[#C9A227]/10 p-3">{cmpMsg}</p>}
             {front.state === "ready" && !isImageObject(front) && selfie.state === "ready" && (
@@ -385,7 +385,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
                 <p>{cmp.method === "manual" ? "You confirmed that you visually compared the face on the PDF identity document with the live selfie. Continue checking the document details and authenticity." : `${verdictText[cmp.verdict]} Lower distance means more similar; about 0.5 or below is a strong match and above 0.6 is a mismatch.`}</p>
               </div>
             )}
-            <p className="text-[11px] text-[#788596]">
+            <p className="text-[11px] text-[#777477]">
               This is a decision aid, not proof of identity. Always check the documents yourself: expiry date, signs of tampering, and that the name and date of birth match the profile. A mismatch blocks approval; an inconclusive result requires careful manual review.
             </p>
           </Section>
@@ -393,9 +393,9 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
 
         <Section title="Decision">
           {decided ? (
-            <p className="text-xs text-[#788596]">Decision recorded. Close this panel or pick another applicant.</p>
+            <p className="text-xs text-[#777477]">Decision recorded. Close this panel or pick another applicant.</p>
           ) : !actionable ? (
-            <p className="text-xs text-[#788596]">
+            <p className="text-xs text-[#777477]">
               {subsLoading ? "Loading..." : sub ? `This submission is ${sub.status}; only Pending submissions can be decided.` : "Nothing to decide."}
             </p>
           ) : (
@@ -404,7 +404,7 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <button type="button" onClick={() => setMode("confirmApprove")} disabled={!canApprove}
-                      className="w-full py-2.5 rounded-lg bg-[#35B83A] text-white text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#2CA331] transition-colors">
+                      className="w-full py-2.5 rounded-lg bg-[#F36B0B] text-white text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#D95800] transition-colors">
                       <Check className="w-4 h-4" aria-hidden="true" /> Approve
                     </button>
                     {!canApprove && (
@@ -423,32 +423,32 @@ export default function KycReviewPanel({ db, admin, target, onClose, onDecided }
               {(mode === "reject" || mode === "confirmReject") && (
                 <div className="space-y-3">
                   <fieldset disabled={mode === "confirmReject"}>
-                    <legend className="text-[10px] font-bold uppercase tracking-widest text-[#788596] mb-2">Common reasons</legend>
+                    <legend className="text-[10px] font-bold uppercase tracking-widest text-[#777477] mb-2">Common reasons</legend>
                     <div className="flex flex-wrap gap-2">
                       {REJECT_REASONS.map(r => {
                         const on = chosen.includes(r);
                         return (
                           <button key={r} type="button" aria-pressed={on}
                             onClick={() => setChosen(c => on ? c.filter(x => x !== r) : [...c, r])}
-                            className={cn("px-2 py-1 border text-[11px]", on ? "bg-[#172B45] text-white border-[#172B45]" : "border-[#DDE8DF] hover:bg-[#F0F8F2]")}>
+                            className={cn("px-2 py-1 border text-[11px]", on ? "bg-[#191719] text-white border-[#191719]" : "border-[#E7E3E0] hover:bg-[#F8F4EF]")}>
                             {r}
                           </button>
                         );
                       })}
                     </div>
-                    <label className="block mt-3 text-[10px] font-bold uppercase tracking-widest text-[#788596]">
+                    <label className="block mt-3 text-[10px] font-bold uppercase tracking-widest text-[#777477]">
                       Additional details
                       <textarea value={freeText} onChange={e => setFreeText(e.target.value)} rows={3} maxLength={500}
-                        className="mt-1 block w-full border border-[#DDE8DF] p-2 text-xs normal-case tracking-normal font-normal text-[#172B45]" />
+                        className="mt-1 block w-full border border-[#E7E3E0] p-2 text-xs normal-case tracking-normal font-normal text-[#191719]" />
                     </label>
                   </fieldset>
-                  <p className={cn("text-[11px]", reasonOk ? "text-[#788596]" : "text-[#C43D3D]")}>
+                  <p className={cn("text-[11px]", reasonOk ? "text-[#777477]" : "text-[#C43D3D]")}>
                     {reasonOk ? "The applicant will see this reason." : `A reason of at least ${MIN_REASON} characters is required (${reason.length}/${MIN_REASON}).`}
                   </p>
                   {mode === "reject" ? (
                     <div className="flex gap-2">
                       <button type="button" disabled={!reasonOk} onClick={() => setMode("confirmReject")} className="px-4 py-2 bg-[#C43D3D] text-white text-[10px] font-bold uppercase tracking-widest disabled:opacity-40 disabled:cursor-not-allowed">Continue</button>
-                      <button type="button" onClick={() => setMode("idle")} className="px-4 py-2 border border-[#DDE8DF] text-[10px] font-bold uppercase tracking-widest">Cancel</button>
+                      <button type="button" onClick={() => setMode("idle")} className="px-4 py-2 border border-[#E7E3E0] text-[10px] font-bold uppercase tracking-widest">Cancel</button>
                     </div>
                   ) : null}
                 </div>

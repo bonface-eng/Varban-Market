@@ -39,12 +39,12 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
   };
 
   return (
-    <div className="bg-white h-full flex flex-col border-t border-[#DDE8DF] overflow-hidden">
+    <div className="bg-white h-full flex flex-col border-t border-[#E7E3E0] overflow-hidden">
       {/* Sub-Header */}
-      <div className="px-6 py-3 bg-[#F0F8F2] border-b border-[#DDE8DF] flex items-center justify-between">
+      <div className="px-6 py-3 bg-[#F8F4EF] border-b border-[#E7E3E0] flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Zap className="w-3.5 h-3.5 text-[#2D7D34]" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#172B45]">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#191719]">
             Synthetic Hub: {instrument.symbol}
           </span>
         </div>
@@ -55,7 +55,7 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
               onClick={() => setActiveMode(m as DerivedMode)}
               className={cn(
                 "px-3 py-1 text-[8px] font-bold uppercase tracking-widest border transition-all",
-                activeMode === m ? "bg-[#172B45] text-white border-[#172B45]" : "bg-white text-[#788596] border-[#DDE8DF]"
+                activeMode === m ? "bg-[#191719] text-white border-[#191719]" : "bg-white text-[#777477] border-[#E7E3E0]"
               )}
             >
               {m.replace('_', ' ')}
@@ -68,15 +68,15 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
         {/* Left: Settings */}
         <div className="md:col-span-4 space-y-6">
           <div className="space-y-2">
-            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-widest block">Contract Duration</label>
+            <label className="text-[9px] font-bold text-[#777477] uppercase tracking-widest block">Contract Duration</label>
             <div className="grid grid-cols-3 gap-1">
                {['5 ticks', '10 ticks', '1m', '5m', '15m'].map(d => (
-                 <button 
+                 <button
                   key={d}
                   onClick={() => setDuration(d)}
                   className={cn(
                     "py-2 text-[9px] font-bold uppercase border transition-all",
-                    duration === d ? "bg-[#172B45] text-white border-[#172B45]" : "bg-[#F0F8F2] text-[#788596] border-[#DDE8DF]"
+                    duration === d ? "bg-[#191719] text-white border-[#191719]" : "bg-[#F8F4EF] text-[#777477] border-[#E7E3E0]"
                   )}
                  >
                    {d}
@@ -86,12 +86,12 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
           </div>
 
           <div className="space-y-2">
-            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-widest block">Stake Amount (USD)</label>
-            <input 
+            <label className="text-[9px] font-bold text-[#777477] uppercase tracking-widest block">Stake Amount (USD)</label>
+            <input
               type="number"
               value={stake}
               onChange={(e) => setStake(Number(e.target.value))}
-              className="w-full p-4 bg-[#F0F8F2] border border-[#DDE8DF] font-mono text-xl font-bold focus:border-[#2D7D34] outline-none"
+              className="w-full p-4 bg-[#F8F4EF] border border-[#E7E3E0] font-mono text-xl font-bold focus:border-[#2D7D34] outline-none"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
         <div className="md:col-span-8 flex flex-col justify-center space-y-6">
           {activeMode === 'RISE_FALL' ? (
             <div className="grid grid-cols-2 gap-4">
-              <button 
+              <button
                 onClick={() => handleTrade('RISE')}
                 className="group p-8 border-2 border-[#2D7D34] bg-white hover:bg-[#2D7D34] transition-all flex flex-col items-center justify-center space-y-4"
               >
@@ -118,12 +118,12 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
                   <TrendingUp className="w-6 h-6 text-[#2D7D34] group-hover:text-white" />
                 </div>
                 <div className="text-center">
-                  <span className="text-sm font-bold uppercase tracking-widest text-[#172B45] group-hover:text-white block">Rise</span>
-                  <span className="text-[9px] text-[#788596] group-hover:text-white/70 uppercase">Prediction: High</span>
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#191719] group-hover:text-white block">Rise</span>
+                  <span className="text-[9px] text-[#777477] group-hover:text-white/70 uppercase">Prediction: High</span>
                 </div>
               </button>
 
-              <button 
+              <button
                 onClick={() => handleTrade('FALL')}
                 className="group p-8 border-2 border-[#C43D3D] bg-white hover:bg-[#C43D3D] transition-all flex flex-col items-center justify-center space-y-4"
               >
@@ -131,40 +131,40 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
                   <TrendingDown className="w-6 h-6 text-[#C43D3D] group-hover:text-white" />
                 </div>
                 <div className="text-center">
-                  <span className="text-sm font-bold uppercase tracking-widest text-[#172B45] group-hover:text-white block">Fall</span>
-                  <span className="text-[9px] text-[#788596] group-hover:text-white/70 uppercase">Prediction: Low</span>
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#191719] group-hover:text-white block">Fall</span>
+                  <span className="text-[9px] text-[#777477] group-hover:text-white/70 uppercase">Prediction: Low</span>
                 </div>
               </button>
             </div>
           ) : (
             <div className="space-y-6">
               <div className="text-center space-y-1">
-                <span className="text-[10px] font-bold text-[#788596] uppercase tracking-[0.3em]">Last Digit Prediction</span>
-                <p className="text-xs text-[#172B45] uppercase font-medium">Predict if the last digit of the price will be Even or Odd</p>
+                <span className="text-[10px] font-bold text-[#777477] uppercase tracking-[0.3em]">Last Digit Prediction</span>
+                <p className="text-xs text-[#191719] uppercase font-medium">Predict if the last digit of the price will be Even or Odd</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <button 
+                <button
                   onClick={() => { setPrediction('EVEN'); handleTrade('EVEN'); }}
-                  className="py-12 border border-[#DDE8DF] bg-[#F0F8F2] hover:border-[#2D7D34] hover:bg-white transition-all text-center space-y-2"
+                  className="py-12 border border-[#E7E3E0] bg-[#F8F4EF] hover:border-[#2D7D34] hover:bg-white transition-all text-center space-y-2"
                 >
-                  <span className="text-3xl font-mono font-bold text-[#172B45]">2, 4, 6...</span>
+                  <span className="text-3xl font-mono font-bold text-[#191719]">2, 4, 6...</span>
                   <span className="block text-[10px] font-bold uppercase text-[#2D7D34] tracking-widest">Even</span>
                 </button>
-                <button 
+                <button
                   onClick={() => { setPrediction('ODD'); handleTrade('ODD'); }}
-                  className="py-12 border border-[#DDE8DF] bg-[#F0F8F2] hover:border-[#2D7D34] hover:bg-white transition-all text-center space-y-2"
+                  className="py-12 border border-[#E7E3E0] bg-[#F8F4EF] hover:border-[#2D7D34] hover:bg-white transition-all text-center space-y-2"
                 >
-                  <span className="text-3xl font-mono font-bold text-[#172B45]">1, 3, 5...</span>
+                  <span className="text-3xl font-mono font-bold text-[#191719]">1, 3, 5...</span>
                   <span className="block text-[10px] font-bold uppercase text-[#2D7D34] tracking-widest">Odd</span>
                 </button>
               </div>
             </div>
           )}
 
-          <div className="flex items-center gap-3 bg-[#F0F8F2] p-4 border border-[#DDE8DF]">
+          <div className="flex items-center gap-3 bg-[#F8F4EF] p-4 border border-[#E7E3E0]">
              <ShieldCheck className="w-4 h-4 text-[#2D7D34]" />
-             <p className="text-[9px] text-[#788596] uppercase font-bold leading-relaxed">
+             <p className="text-[9px] text-[#777477] uppercase font-bold leading-relaxed">
                Deterministic tick verification active. This contract is governed by the Varban Synthetic Index algorithm v4.2.
              </p>
           </div>

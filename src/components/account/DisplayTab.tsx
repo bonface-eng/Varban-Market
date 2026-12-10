@@ -29,7 +29,7 @@ export default function DisplayTab() {
   const { user } = useUser();
   const db = useFirestore();
   const { setLocale, locale } = useTranslation();
-  
+
   const [form, setForm] = useState({
     currency: 'USD',
     language: 'ENGLISH',
@@ -37,7 +37,7 @@ export default function DisplayTab() {
   });
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
-  
+
   const [dialog, setDialog] = useState<{ status: DialogStatus; title: string; message: string }>({
     status: null,
     title: '',
@@ -69,7 +69,7 @@ export default function DisplayTab() {
   const handleSave = async () => {
     if (!user?.uid || !db || isSaving) return;
     setIsSaving(true);
-    
+
     try {
       await setDoc(doc(db, 'users', user.uid), {
         currency: form.currency,
@@ -99,30 +99,30 @@ export default function DisplayTab() {
     }
   };
 
-  if (loading) return <div className="p-12 text-center text-[#788596] font-mono animate-pulse">{c(locale, "accessingPreferences")}</div>;
+  if (loading) return <div className="p-12 text-center text-[#777477] font-mono animate-pulse">{c(locale, "accessingPreferences")}</div>;
 
   return (
     <div className="max-w-2xl mx-auto py-4">
-      <StatusDialog 
-        status={dialog.status} 
-        title={dialog.title} 
-        message={dialog.message} 
-        onClose={() => setDialog({ ...dialog, status: null })} 
+      <StatusDialog
+        status={dialog.status}
+        title={dialog.title}
+        message={dialog.message}
+        onClose={() => setDialog({ ...dialog, status: null })}
       />
 
-      <Card className="bg-white border-[#DDE8DF] p-10 shadow-sm space-y-10">
-        <div className="space-y-0 divide-y divide-[#F0F8F2]">
+      <Card className="bg-white border-[#E7E3E0] p-10 shadow-sm space-y-10">
+        <div className="space-y-0 divide-y divide-[#F8F4EF]">
           {/* CURRENCY SELECTOR */}
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-4">
-              <DollarSign className="w-4 h-4 text-[#788596]" />
-              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "currency").toUpperCase()}</span>
+              <DollarSign className="w-4 h-4 text-[#777477]" />
+              <span className="text-[11px] font-bold text-[#191719] uppercase tracking-widest">{c(locale, "currency").toUpperCase()}</span>
             </div>
             <div className="relative group">
-              <AppSelect 
-                value={form.currency} 
+              <AppSelect
+                value={form.currency}
                 onChange={(e) => setForm({...form, currency: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-[10px] font-bold text-[#191719] uppercase tracking-widest outline-none cursor-pointer"
               >
                 <option value="USD">USD</option>
                 <option value="KES">KES</option>
@@ -135,21 +135,21 @@ export default function DisplayTab() {
                 <option value="NGN">NGN</option>
                 <option value="GHS">GHS</option>
               </AppSelect>
-              
+
             </div>
           </div>
 
           {/* LANGUAGE SELECTOR */}
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-4">
-              <Globe className="w-4 h-4 text-[#788596]" />
-              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "language").toUpperCase()}</span>
+              <Globe className="w-4 h-4 text-[#777477]" />
+              <span className="text-[11px] font-bold text-[#191719] uppercase tracking-widest">{c(locale, "language").toUpperCase()}</span>
             </div>
             <div className="relative group">
-              <AppSelect 
-                value={form.language} 
+              <AppSelect
+                value={form.language}
                 onChange={(e) => setForm({...form, language: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-[10px] font-bold text-[#191719] uppercase tracking-widest outline-none cursor-pointer"
               >
                 <option value="ENGLISH">ENGLISH</option>
                 <option value="FRENCH">FRANÇAIS</option>
@@ -157,44 +157,44 @@ export default function DisplayTab() {
                 <option value="PORTUGUESE">PORTUGUÊS</option>
                 <option value="CHINESE">简体中文</option>
               </AppSelect>
-              
+
             </div>
           </div>
 
           {/* TIMEZONE SELECTOR */}
           <div className="flex flex-wrap items-center justify-between gap-3 py-6">
             <div className="flex items-center gap-4">
-              <Clock className="w-4 h-4 text-[#788596]" />
-              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">{c(locale, "timezone").toUpperCase()}</span>
+              <Clock className="w-4 h-4 text-[#777477]" />
+              <span className="text-[11px] font-bold text-[#191719] uppercase tracking-widest">{c(locale, "timezone").toUpperCase()}</span>
             </div>
             <div className="relative group">
-              <AppSelect 
-                value={form.timezone} 
+              <AppSelect
+                value={form.timezone}
                 onChange={(e) => setForm({...form, timezone: e.target.value})}
-                className="w-auto min-w-[120px] rounded-lg border border-[#DDE8DF] bg-white px-3 py-2 text-[10px] font-bold text-[#172B45] uppercase tracking-widest outline-none cursor-pointer"
+                className="w-auto min-w-[120px] rounded-lg border border-[#E7E3E0] bg-white px-3 py-2 text-[10px] font-bold text-[#191719] uppercase tracking-widest outline-none cursor-pointer"
               >
                 {TIMEZONES.map(tz => (
                   <option key={tz.value} value={tz.value}>{tz.label}</option>
                 ))}
               </AppSelect>
-              
+
             </div>
           </div>
 
           {/* THEME SWITCHER */}
           <div className="flex flex-wrap items-center justify-between gap-3 py-6">
             <div className="flex items-center gap-4">
-              <SunMoon className="w-4 h-4 text-[#788596]" />
-              <span className="text-[11px] font-bold text-[#172B45] uppercase tracking-widest">THEME</span>
+              <SunMoon className="w-4 h-4 text-[#777477]" />
+              <span className="text-[11px] font-bold text-[#191719] uppercase tracking-widest">THEME</span>
             </div>
             <ThemeToggle variant="segmented" className="w-full sm:w-auto min-w-[210px]" />
           </div>
         </div>
 
-        <button 
+        <button
           onClick={handleSave}
           disabled={isSaving}
-          className="w-full bg-[#172B45] text-white py-5 text-[11px] font-bold uppercase tracking-[0.25em] transition-all hover:bg-[#161616] disabled:opacity-40 shadow-md"
+          className="w-full bg-[#191719] text-white py-5 text-[11px] font-bold uppercase tracking-[0.25em] transition-all hover:bg-[#161616] disabled:opacity-40 shadow-md"
         >
           {isSaving ? "SYNCING..." : "SAVE SETTINGS"}
         </button>

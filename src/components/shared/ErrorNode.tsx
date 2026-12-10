@@ -21,8 +21,8 @@ interface ErrorNodeProps {
 export default function ErrorNode({ error, reset, context = "System" }: ErrorNodeProps) {
   const { locale } = useTranslation();
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-6 bg-[#F0F8F2]">
-      <Card className="max-w-xl w-full bg-white border-[#DDE8DF] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+    <div className="min-h-screen w-full flex items-center justify-center p-6 bg-[#F8F4EF]">
+      <Card className="max-w-xl w-full bg-white border-[#E7E3E0] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
         <div className="p-8 md:p-10 text-center space-y-6">
           {/* Status Indicator */}
           <div className="relative flex justify-center">
@@ -32,36 +32,36 @@ export default function ErrorNode({ error, reset, context = "System" }: ErrorNod
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-medium text-[#788596] block">
+            <span className="text-xs font-medium text-[#777477] block">
               {m(locale, "errorConnection")}: {context}
             </span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#172B45] font-display">
+            <h2 className="text-2xl font-bold tracking-tight text-[#191719] font-display">
               {m(locale, "errorTitle")}
             </h2>
-            <p className="text-sm text-[#788596] leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm text-[#777477] leading-relaxed max-w-sm mx-auto">
               {m(locale, "errorBody")}
             </p>
           </div>
 
           {/* Trace ID */}
           {error.digest && (
-            <div className="px-3.5 py-2.5 rounded-lg bg-[#F0F8F2] border border-[#DDE8DF] inline-block">
-              <span className="text-[10px] font-medium text-[#788596] block mb-0.5">{m(locale, "auditCode")}</span>
-              <code className="text-xs font-mono font-semibold text-[#172B45]">{error.digest}</code>
+            <div className="px-3.5 py-2.5 rounded-lg bg-[#F8F4EF] border border-[#E7E3E0] inline-block">
+              <span className="text-[10px] font-medium text-[#777477] block mb-0.5">{m(locale, "auditCode")}</span>
+              <code className="text-xs font-mono font-semibold text-[#191719]">{error.digest}</code>
             </div>
           )}
 
           {/* Actions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <button 
+            <button
               onClick={() => reset()}
-              className="w-full h-11 rounded-lg bg-[#35B83A] text-white text-xs font-semibold hover:bg-[#2CA331] transition-colors flex items-center justify-center gap-2"
+              className="w-full h-11 rounded-lg bg-[#F36B0B] text-white text-xs font-semibold hover:bg-[#D95800] transition-colors flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Try again
             </button>
             <Link href="/client/dashboard" className="w-full">
-              <button className="w-full h-11 rounded-lg bg-white border border-[#DDE8DF] text-[#172B45] text-xs font-semibold hover:bg-[#F0F8F2] transition-colors flex items-center justify-center gap-2">
+              <button className="w-full h-11 rounded-lg bg-white border border-[#E7E3E0] text-[#191719] text-xs font-semibold hover:bg-[#F8F4EF] transition-colors flex items-center justify-center gap-2">
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 Back to Dashboard
               </button>
@@ -69,12 +69,12 @@ export default function ErrorNode({ error, reset, context = "System" }: ErrorNod
           </div>
         </div>
 
-        <div className="bg-[#F7FBF8] border-t border-[#DDE8DF] py-3.5 px-6 flex justify-between items-center">
-          <Link href="/about/contact" className="text-xs font-medium text-[#788596] hover:text-[#248F29] flex items-center gap-1.5">
+        <div className="bg-[#F7FBF8] border-t border-[#E7E3E0] py-3.5 px-6 flex justify-between items-center">
+          <Link href="/about/contact" className="text-xs font-medium text-[#777477] hover:text-[#D95800] flex items-center gap-1.5">
             <Mail className="w-3.5 h-3.5" />
             <span>{m(locale, "contactSupportAction")}</span>
           </Link>
-          <span className="text-[11px] font-medium text-[#788596]">
+          <span className="text-[11px] font-medium text-[#777477]">
             {m(locale, "safetySystem")}
           </span>
         </div>

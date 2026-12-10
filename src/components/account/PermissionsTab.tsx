@@ -165,63 +165,63 @@ export default function PermissionsTab() {
     unsupported: 'Not supported', unknown: 'Checking…',
   }[status]);
 
-  if (authLoading || loading) return <div className="mx-auto max-w-3xl py-12 text-center text-sm text-[#788596]">Loading saved device preferences…</div>;
+  if (authLoading || loading) return <div className="mx-auto max-w-3xl py-12 text-center text-sm text-[#777477]">Loading saved device preferences…</div>;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-4">
-      <Card className="space-y-4 border-[#DDE8DF] bg-white p-6 shadow-sm">
+      <Card className="space-y-4 border-[#E7E3E0] bg-white p-6 shadow-sm">
         <div className="flex items-start gap-3 border-b border-[#F0F0F0] pb-4">
-          <Zap className="mt-0.5 h-5 w-5 text-[#35B83A]" />
+          <Zap className="mt-0.5 h-5 w-5 text-[#F36B0B]" />
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-[#172B45]">{tx('Trading permissions')}</h3>
-            <p className="mt-1 text-sm leading-6 text-[#788596]">{tx('Manage your opt-in status for real-money execution across all market domains.')}</p>
+            <h3 className="text-sm font-semibold text-[#191719]">{tx('Trading permissions')}</h3>
+            <p className="mt-1 text-sm leading-6 text-[#777477]">{tx('Manage your opt-in status for real-money execution across all market domains.')}</p>
           </div>
-          {isAdmin && <span className="rounded bg-[#35B83A] px-2 py-0.5 text-[8px] font-bold uppercase text-white tracking-widest">Admin</span>}
+          {isAdmin && <span className="rounded bg-[#F36B0B] px-2 py-0.5 text-[8px] font-bold uppercase text-white tracking-widest">Admin</span>}
         </div>
         <div className="divide-y divide-[#F0F0F0]">
-          <div className="flex items-center justify-between py-4"><div><p className="text-sm font-semibold text-[#172B45]">Standard Markets</p><p className="text-xs text-[#788596]">Forex, Crypto and Equities live trading status</p></div><span className={cn("border px-3 py-1 text-[10px] font-bold uppercase rounded-lg", liveStandard.status?.optedIn ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]")}>{liveStandard.status?.optedIn ? "Active" : "Not Enabled"}</span></div>
-          <div className="flex items-center justify-between py-4"><div><p className="text-sm font-semibold text-[#172B45]">Derived Markets</p><p className="text-xs text-[#788596]">Synthetic Index live trading status</p></div><span className={cn("border px-3 py-1 text-[10px] font-bold uppercase rounded-lg", liveDerived.status?.optedIn ? "border-[#35B83A] text-[#35B83A] bg-[#35B83A]/5" : "border-[#DDE8DF] text-[#788596] bg-[#F0F8F2]")}>{liveDerived.status?.optedIn ? "Active" : "Not Enabled"}</span></div>
+          <div className="flex items-center justify-between py-4"><div><p className="text-sm font-semibold text-[#191719]">Standard Markets</p><p className="text-xs text-[#777477]">Forex, Crypto and Equities live trading status</p></div><span className={cn("border px-3 py-1 text-[10px] font-bold uppercase rounded-lg", liveStandard.status?.optedIn ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : "border-[#E7E3E0] text-[#777477] bg-[#F8F4EF]")}>{liveStandard.status?.optedIn ? "Active" : "Not Enabled"}</span></div>
+          <div className="flex items-center justify-between py-4"><div><p className="text-sm font-semibold text-[#191719]">Derived Markets</p><p className="text-xs text-[#777477]">Synthetic Index live trading status</p></div><span className={cn("border px-3 py-1 text-[10px] font-bold uppercase rounded-lg", liveDerived.status?.optedIn ? "border-[#F36B0B] text-[#F36B0B] bg-[#F36B0B]/5" : "border-[#E7E3E0] text-[#777477] bg-[#F8F4EF]")}>{liveDerived.status?.optedIn ? "Active" : "Not Enabled"}</span></div>
         </div>
-        <p className="rounded-lg border border-[#DDE8DF] bg-[#F0F8F2] p-3 text-[10px] font-bold uppercase leading-relaxed text-[#788596]">Live trading can be enabled directly from the trade terminal after accepting the risk disclosure.</p>
+        <p className="rounded-lg border border-[#E7E3E0] bg-[#F8F4EF] p-3 text-[10px] font-bold uppercase leading-relaxed text-[#777477]">Live trading can be enabled directly from the trade terminal after accepting the risk disclosure.</p>
       </Card>
 
-      <Card className="space-y-5 border-[#DDE8DF] bg-white p-5 shadow-sm sm:p-6">
+      <Card className="space-y-5 border-[#E7E3E0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex items-start gap-3 border-b border-[#F0F0F0] pb-4">
-          <ShieldCheck className="mt-0.5 h-5 w-5 text-[#263445]" />
+          <ShieldCheck className="mt-0.5 h-5 w-5 text-[#191719]" />
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold text-[#172B45]">{tx('Device permissions')}</h3>
-            <p className="mt-1 text-sm leading-6 text-[#788596]">Choose which optional device capabilities Varban may request on this browser. These preferences are saved in your account per device; browser permission grants are controlled separately by your browser.</p>
-            <p className="mt-1 text-[10px] font-medium text-[#788596]">Device reference: {deviceId ? deviceId.slice(0, 8).toUpperCase() : 'Unavailable'}{savedAt ? ` · Saved ${new Date(savedAt).toLocaleString()}` : ' · Not saved yet'}</p>
+            <h3 className="text-sm font-semibold text-[#191719]">{tx('Device permissions')}</h3>
+            <p className="mt-1 text-sm leading-6 text-[#777477]">Choose which optional device capabilities Varban may request on this browser. These preferences are saved in your account per device; browser permission grants are controlled separately by your browser.</p>
+            <p className="mt-1 text-[10px] font-medium text-[#777477]">Device reference: {deviceId ? deviceId.slice(0, 8).toUpperCase() : 'Unavailable'}{savedAt ? ` · Saved ${new Date(savedAt).toLocaleString()}` : ' · Not saved yet'}</p>
           </div>
-          <button type="button" onClick={() => void refresh()} aria-label="Refresh browser permissions" className="rounded-lg border border-[#DDE8DF] p-2 text-[#788596] hover:bg-[#F7FBF7]"><RefreshCw className="h-4 w-4" /></button>
+          <button type="button" onClick={() => void refresh()} aria-label="Refresh browser permissions" className="rounded-lg border border-[#E7E3E0] p-2 text-[#777477] hover:bg-[#F7FBF7]"><RefreshCw className="h-4 w-4" /></button>
         </div>
         <div className="divide-y divide-[#F0F0F0]">
           {ITEMS.map(({ key, label, description, Icon }) => (
             <div key={key} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
               <div className="flex min-w-0 flex-1 items-start gap-3">
-                <span className="rounded-lg bg-[#F3F4F6] p-2 text-[#263445]"><Icon className="h-4 w-4" /></span>
+                <span className="rounded-lg bg-[#F3F4F6] p-2 text-[#191719]"><Icon className="h-4 w-4" /></span>
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2"><p className="text-sm font-semibold text-[#172B45]">{tx(label)}</p><span className="rounded-full border border-[#DDE8DF] px-2 py-0.5 text-[10px] font-medium text-[#788596]">{statusLabel(browserStates[key])}</span><span className={cn("text-[10px] font-semibold", preferences[key] ? "text-[#35B83A]" : "text-[#788596]")}>{preferences[key] ? 'Preference on' : 'Preference off'}</span></div>
-                  <p className="mt-1 text-xs leading-5 text-[#788596]">{tx(description)}</p>
+                  <div className="flex flex-wrap items-center gap-2"><p className="text-sm font-semibold text-[#191719]">{tx(label)}</p><span className="rounded-full border border-[#E7E3E0] px-2 py-0.5 text-[10px] font-medium text-[#777477]">{statusLabel(browserStates[key])}</span><span className={cn("text-[10px] font-semibold", preferences[key] ? "text-[#F36B0B]" : "text-[#777477]")}>{preferences[key] ? 'Preference on' : 'Preference off'}</span></div>
+                  <p className="mt-1 text-xs leading-5 text-[#777477]">{tx(description)}</p>
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-3">
-                <label className="flex items-center gap-2 text-xs font-medium text-[#263445]"><input type="checkbox" checked={preferences[key]} onChange={e => setPreferences(current => ({ ...current, [key]: e.target.checked }))} className="h-4 w-4 accent-[#172B45]" />Allow request</label>
-                <button type="button" disabled={busy !== null || browserStates[key] === 'granted'} onClick={() => void request(key)} className="min-h-9 rounded-lg border border-[#DDE8DF] px-3 py-2 text-xs font-semibold text-[#172B45] hover:bg-[#F7FBF7] disabled:cursor-not-allowed disabled:opacity-50">
+                <label className="flex items-center gap-2 text-xs font-medium text-[#191719]"><input type="checkbox" checked={preferences[key]} onChange={e => setPreferences(current => ({ ...current, [key]: e.target.checked }))} className="h-4 w-4 accent-[#191719]" />Allow request</label>
+                <button type="button" disabled={busy !== null || browserStates[key] === 'granted'} onClick={() => void request(key)} className="min-h-9 rounded-lg border border-[#E7E3E0] px-3 py-2 text-xs font-semibold text-[#191719] hover:bg-[#F7FBF7] disabled:cursor-not-allowed disabled:opacity-50">
                   {busy === key ? 'Requesting…' : browserStates[key] === 'granted' ? 'Granted' : 'Request'}
                 </button>
               </div>
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => void save()} disabled={saving || !deviceId} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#172B45] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#273449] disabled:opacity-50">
+        <button type="button" onClick={() => void save()} disabled={saving || !deviceId} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#191719] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#273449] disabled:opacity-50">
           {saving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving…</> : <><CheckCircle2 className="h-4 w-4" /> Save device preferences</>}
         </button>
         {notice && <p role="status" className="rounded-lg border border-[#D1EADF] bg-[#F0FDF4] p-3 text-xs leading-5 text-[#166534]">{notice}</p>}
         {error && <p role="alert" className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3 text-xs leading-5 text-[#991B1B]">{error}</p>}
         <div className="border-t border-[#F0F0F0] pt-4">
-          <p className="text-xs leading-5 text-[#788596]">Saving a preference does not override browser-level permission controls. A browser may still block access, and you can revoke any grant in browser or device settings. No permission is requested automatically.</p>
-          <a href="https://support.google.com/chrome/answer/2693767" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#263445] underline underline-offset-4">Browser permission help <ExternalLink className="h-3 w-3" /></a>
+          <p className="text-xs leading-5 text-[#777477]">Saving a preference does not override browser-level permission controls. A browser may still block access, and you can revoke any grant in browser or device settings. No permission is requested automatically.</p>
+          <a href="https://support.google.com/chrome/answer/2693767" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#191719] underline underline-offset-4">Browser permission help <ExternalLink className="h-3 w-3" /></a>
         </div>
       </Card>
     </div>

@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     }
 
     key = `system/health-check/varban-${randomUUID()}.txt`;
-    const expected = `Varban Markets R2 check ${Date.now()}`;
+    const expected = `Skydale Global Market R2 check ${Date.now()}`;
     const bytes = new TextEncoder().encode(expected);
 
     await r2Client.send(new PutObjectCommand({

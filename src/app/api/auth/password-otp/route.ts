@@ -35,7 +35,7 @@ async function issue(uid: string, email: string, purpose: "reset" | "change") {
     if (previous && now - Number(previous.createdAt || 0) < 60_000) throw new Error("Please wait before requesting another verification code.");
     tx.set(ref, { uid, email, purpose, codeHash: hash(pepper() + ":" + code), expiresAt: now + 10 * 60_000, attempts: 0, used: false, createdAt: now });
   });
-  await sendResendEmail({ to: email, subject: purpose === "reset" ? "Your Varban Markets password reset code" : "Confirm your password change", html: brandedEmail(purpose === "reset" ? "Password reset code" : "Password change verification", `Your one-time verification code is ${code}. It expires in 10 minutes and can only be used once.`, undefined, undefined, "Never share this code. Varban Markets support will never ask you for it.") });
+  await sendResendEmail({ to: email, subject: purpose === "reset" ? "Your Skydale Global Market password reset code" : "Confirm your password change", html: brandedEmail(purpose === "reset" ? "Password reset code" : "Password change verification", `Your one-time verification code is ${code}. It expires in 10 minutes and can only be used once.`, undefined, undefined, "Never share this code. Skydale Global Market support will never ask you for it.") });
 }
 export async function POST(req: NextRequest) {
   try {

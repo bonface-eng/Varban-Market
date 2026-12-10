@@ -4,13 +4,13 @@ import { readFileSync } from "node:fs";
 
 const read = path => readFileSync(path, "utf8");
 
-test("shared palette follows the Mile-inspired green, navy, white, and soft-green workspace system", () => {
+test("shared palette follows the Urban Orange, charcoal, white, and cream workspace system", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /--vm-accent: #35B83A/);
-  assert.match(css, /--vm-primary: #172B45/);
+  assert.match(css, /--vm-accent: #F36B0B/);
+  assert.match(css, /--vm-primary: #191719/);
   assert.match(css, /--vm-surface: #FFFFFF/);
-  assert.match(css, /--vm-surface-muted: #F0F8F2/);
-  assert.match(css, /--vm-border: #DDE8DF/);
+  assert.match(css, /--vm-surface-muted: #F8F4EF/);
+  assert.match(css, /--vm-border: #E7E3E0/);
 });
 
 test("dark theme remaps shared light surfaces, text, borders, and status colors across routes", () => {
@@ -45,7 +45,7 @@ test("authenticated shell keeps hover-expandable desktop sidebar, simplified mob
   assert.match(layout, /w-64/);
   assert.match(layout, /onMouseEnter=\{\(\) => setIsSidebarHovered\(true\)\}/);
   assert.match(layout, /onMouseLeave=\{\(\) => setIsSidebarHovered\(false\)\}/);
-  assert.match(layout, /bg-\[#F0F8F2\]/);
+  assert.match(layout, /bg-\[#F8F4EF\]/);
   assert.doesNotMatch(layout, /ClockIcon/);
   assert.doesNotMatch(layout, /flagcdn\.com/);
   assert.doesNotMatch(layout, /href="\/client\/wallet\?tab=deposit"/);
@@ -57,7 +57,7 @@ test("authenticated shell keeps hover-expandable desktop sidebar, simplified mob
 
   assert.match(sidebar, /aria-label="Workspace navigation"/);
   assert.match(sidebar, /aria-current=\{isActive \? "page" : undefined\}/);
-  assert.match(sidebar, /bg-\[#E7F7E8\] text-\[#248F29\]/);
+  assert.match(sidebar, /bg-\[#F8F4EF\] text-\[#D95800\]/);
   assert.match(sidebar, /<span>Online<\/span>/);
   assert.match(sidebar, /href="\/help"/);
   assert.match(sidebar, /href:\s*"\/client\/history"/);
@@ -122,11 +122,11 @@ test("dashboard actions, equity range controls, and quick actions navigate to ex
   assert.match(modal, /backdrop-blur-sm/);
 });
 
-test("shared inputs remain white on the tinted workspace and expose the green focus ring", () => {
+test("shared inputs remain white on the tinted workspace and expose the orange focus ring", () => {
   const input = read("src/components/ui/input.tsx");
   const navbar = read("src/components/layout/Navbar.tsx");
   assert.match(input, /bg-white/);
   assert.match(input, /focus-visible:ring-ring/);
   assert.match(navbar, /h-16/);
-  assert.match(navbar, /bg-\[#35B83A\]/);
+  assert.match(navbar, /bg-\[#F36B0B\]/);
 });

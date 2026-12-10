@@ -215,46 +215,46 @@ function DerivedTerminalContent() {
   }
 
   return (
-    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#172B45]">
-      <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between border-b border-[#DDE8DF] bg-white px-4 md:px-6">
+    <div className="flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-white text-[#191719]">
+      <header className="relative z-[200] flex h-16 shrink-0 items-center justify-between border-b border-[#E7E3E0] bg-white px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <button onClick={() => setIsMobileMenuOpen(true)} aria-label={c(locale, "openNavigation")} className="rounded-lg p-2 text-[#263445] hover:bg-[#F0F8F2] xl:hidden"><Menu className="h-5 w-5" /></button>
-          <Link href="/client/dashboard" className="shrink-0"><Image src="/assets/logo2.png" alt="Varban Markets" width={95} height={22} className="h-5 w-auto object-contain" priority /></Link>
-          <div className="hidden border-l border-[#DDE8DF] pl-4 md:block">
-            <h1 className="text-sm font-semibold text-[#172B45]">Derived Terminal</h1>
-            <p className="text-[11px] text-[#788596]">Synthetic and derived markets</p>
+          <button onClick={() => setIsMobileMenuOpen(true)} aria-label={c(locale, "openNavigation")} className="rounded-lg p-2 text-[#191719] hover:bg-[#F8F4EF] xl:hidden"><Menu className="h-5 w-5" /></button>
+          <Link href="/client/dashboard" className="shrink-0"><Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={95} height={22} className="h-5 w-auto object-contain" priority /></Link>
+          <div className="hidden border-l border-[#E7E3E0] pl-4 md:block">
+            <h1 className="text-sm font-semibold text-[#191719]">Derived Terminal</h1>
+            <p className="text-[11px] text-[#777477]">Synthetic and derived markets</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
           <button
             type="button"
             onClick={()=>setIsProfileDropdownOpen(v=>!v)}
-            className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[#DDE8DF] bg-white px-3 py-1.5 text-left transition hover:border-[#B9E2BD] hover:bg-[#F7FBF8]"
+            className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[#E7E3E0] bg-white px-3 py-1.5 text-left transition hover:border-[#B9E2BD] hover:bg-[#F7FBF8]"
           >
-            <span className="rounded-md bg-[#F0F8F2] px-2 py-0.5 text-[10px] font-semibold text-[#64748B]">USD</span>
+            <span className="rounded-md bg-[#F8F4EF] px-2 py-0.5 text-[10px] font-semibold text-[#64748B]">USD</span>
             <div>
-              <p className="text-[11px] font-medium leading-tight text-[#788596]">{accountMode === 'REAL' ? 'Live' : 'Demo'}</p>
-              <p className="text-xs font-bold leading-tight text-[#172B45] tabular-nums">${formatNumber(balance,{minimumFractionDigits:2})}</p>
+              <p className="text-[11px] font-medium leading-tight text-[#777477]">{accountMode === 'REAL' ? 'Live' : 'Demo'}</p>
+              <p className="text-xs font-bold leading-tight text-[#191719] tabular-nums">${formatNumber(balance,{minimumFractionDigits:2})}</p>
             </div>
           </button>
           <div className="hidden items-center gap-2 xl:flex">
-            <AppSelect aria-label={c(locale,"languageLabel")} value={locale} onChange={e=>setLocale(e.target.value as LocaleCode)} className="min-h-9 max-w-[100px] rounded-lg border border-[#DDE8DF] bg-white px-2.5 py-1.5 text-xs">{Object.entries(LANGUAGE_LABELS).map(([code,label])=><option key={code} value={code}>{label}</option>)}</AppSelect>
-            <AppSelect aria-label={c(locale,"timezoneLabel")} value={activeTimezone} onChange={async e=>{if(user&&db){const {doc,setDoc}=await import('firebase/firestore');await setDoc(doc(db,"users",user.uid),{preferences:{timezone:e.target.value}},{merge:true});}}} className="min-h-9 max-w-[108px] rounded-lg border border-[#DDE8DF] bg-white px-2.5 py-1.5 text-xs"><option value="UTC-8">UTC -08:00</option><option value="UTC-5">UTC -05:00</option><option value="UTC+0">UTC +00:00</option><option value="UTC+1">UTC +01:00</option><option value="UTC+8">UTC +08:00</option></AppSelect>
+            <AppSelect aria-label={c(locale,"languageLabel")} value={locale} onChange={e=>setLocale(e.target.value as LocaleCode)} className="min-h-9 max-w-[100px] rounded-lg border border-[#E7E3E0] bg-white px-2.5 py-1.5 text-xs">{Object.entries(LANGUAGE_LABELS).map(([code,label])=><option key={code} value={code}>{label}</option>)}</AppSelect>
+            <AppSelect aria-label={c(locale,"timezoneLabel")} value={activeTimezone} onChange={async e=>{if(user&&db){const {doc,setDoc}=await import('firebase/firestore');await setDoc(doc(db,"users",user.uid),{preferences:{timezone:e.target.value}},{merge:true});}}} className="min-h-9 max-w-[108px] rounded-lg border border-[#E7E3E0] bg-white px-2.5 py-1.5 text-xs"><option value="UTC-8">UTC -08:00</option><option value="UTC-5">UTC -05:00</option><option value="UTC+0">UTC +00:00</option><option value="UTC+1">UTC +01:00</option><option value="UTC+8">UTC +08:00</option></AppSelect>
           </div>
-          <button onClick={()=>setIsProfileDropdownOpen(v=>!v)} aria-label={c(locale,"openProfile")} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#35B83A] hover:bg-[#2CA331] text-xs font-semibold text-white transition-colors"><ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" /></button>
+          <button onClick={()=>setIsProfileDropdownOpen(v=>!v)} aria-label={c(locale,"openProfile")} className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#F36B0B] hover:bg-[#D95800] text-xs font-semibold text-white transition-colors"><ProfileAvatar user={user} profile={profile} className="h-full w-full rounded-full object-cover" /></button>
           <ProfileDropdown user={user} profile={profile} accountMode={accountMode} demoBalance={demoBalance} isOpen={isProfileDropdownOpen} onClose={()=>setIsProfileDropdownOpen(false)} onSelectMode={setAccountMode}/>
         </div>
       </header>
-      <div aria-label="Derived market toolbar" className="z-[100] flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[#DDE8DF] bg-white px-4 md:px-6">
+      <div aria-label="Derived market toolbar" className="z-[100] flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-[#E7E3E0] bg-white px-4 md:px-6">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="hidden text-xs font-medium text-[#788596] sm:inline">Market</span>
-          <AppSelect aria-label="Derived market" value={activeInst.symbol} onChange={e => { const item = derivedInstruments.find(i => i.symbol === e.target.value); if (item) setActiveInst(item); }} disabled={catalogueLoading || derivedInstruments.length === 0} className="min-h-9 max-w-[min(70vw,280px)] rounded-lg border border-[#DDE8DF] bg-white px-3 py-1.5 text-xs font-semibold text-[#263445] disabled:opacity-50">
+          <span className="hidden text-xs font-medium text-[#777477] sm:inline">Market</span>
+          <AppSelect aria-label="Derived market" value={activeInst.symbol} onChange={e => { const item = derivedInstruments.find(i => i.symbol === e.target.value); if (item) setActiveInst(item); }} disabled={catalogueLoading || derivedInstruments.length === 0} className="min-h-9 max-w-[min(70vw,280px)] rounded-lg border border-[#E7E3E0] bg-white px-3 py-1.5 text-xs font-semibold text-[#191719] disabled:opacity-50">
             {derivedInstruments.map(item => <option key={item.symbol} value={item.symbol}>{item.name} ({item.symbol})</option>)}
             {catalogueLoading && <option value={activeInst.symbol}>Loading Deriv catalogue…</option>}
           </AppSelect>
-          {catalogueLoading && <span className="hidden text-xs text-[#788596] sm:inline">Updating market list…</span>}
+          {catalogueLoading && <span className="hidden text-xs text-[#777477] sm:inline">Updating market list…</span>}
         </div>
-        <Link href="/client/derived-history" className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[#DDE8DF] px-3 text-xs font-semibold text-[#263445] hover:bg-[#F0F8F2]">Contract history</Link>
+        <Link href="/client/derived-history" className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[#E7E3E0] px-3 text-xs font-semibold text-[#191719] hover:bg-[#F8F4EF]">Contract history</Link>
       </div>
       <div className="flex min-h-0 flex-1 overflow-hidden relative">
         <div className="group/sidebar relative z-30 hidden xl:block h-full w-16 shrink-0 overflow-hidden transition-[width] duration-300 ease-out hover:w-64 focus-within:w-64"><AuthedSidebar className="h-full w-full"/></div>
@@ -263,37 +263,37 @@ function DerivedTerminalContent() {
             <ResizablePanel defaultSize={75} minSize={40}>
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={68} minSize={32}>
-                  <div className="flex h-full min-h-0 flex-col bg-[#F0F8F2]">
+                  <div className="flex h-full min-h-0 flex-col bg-[#F8F4EF]">
                     <div className="min-h-0 flex-1 p-1"><SyntheticChart activeInst={activeInst} ticks={ticks} loading={syntheticLoading} contractLines={contractLines} lastTick={lastTick} feedStatus={feedStatus} source={accountMode === 'REAL' ? 'DERIV' : 'SYNTHETIC'} onSelectMarket={setActiveInst} showRangeSelector={false} initialRange="all" appearance={chartAppearance}/></div>
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
                 <ResizablePanel defaultSize={32} minSize={18}>
-                  <section aria-label="Contract activity" className="h-full min-h-0 overflow-y-auto border-t border-[#DDE8DF] bg-white p-3">
+                  <section aria-label="Contract activity" className="h-full min-h-0 overflow-y-auto border-t border-[#E7E3E0] bg-white p-3">
                     <div className="mb-2 flex items-center justify-between">
                       <h3 className="text-[10px] font-bold uppercase tracking-widest">Contract activity</h3>
-                      <span className="text-[9px] font-semibold text-[#788596]">{ledger.open.length} open · {ledger.history.length} settled</span>
+                      <span className="text-[9px] font-semibold text-[#777477]">{ledger.open.length} open · {ledger.history.length} settled</span>
                     </div>
-                    {ledger.open.length===0&&ledger.history.length===0?<p className="rounded-lg bg-[#F8FAFD] p-4 text-center text-[10px] text-[#788596]">{c(locale,"emptyContractActivity")}</p>:<div className="divide-y divide-[#E7EFE8]">{[...ledger.open.map(item=>({...item,__open:true})),...ledger.history.slice(0,12).map(item=>({...item,__open:false}))].slice(0,20).map((item:any)=><div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2.5"><div className="flex justify-between gap-2 text-[10px]"><b>{item.symbol||activeInst.symbol} · {item.side||item.type||"Contract"}</b><span className={item.__open?"text-[#35B83A]":"text-[#35B83A]"}>{item.__open?"OPEN":"SETTLED"}</span></div><div className="mt-1 text-[9px] text-[#788596]">{contractTerm(item)}</div><div className="mt-1 text-[9px] text-[#788596]">Executed: {contractDateTime(item.entryTime??item.entryAt??item.openedAt??item.timestamp)}</div><div className="text-[9px] text-[#788596]">Stake: $ {Number(item.stake||0).toFixed(2)}</div></div>)}</div>}
+                    {ledger.open.length===0&&ledger.history.length===0?<p className="rounded-lg bg-[#F8FAFD] p-4 text-center text-[10px] text-[#777477]">{c(locale,"emptyContractActivity")}</p>:<div className="divide-y divide-[#E7EFE8]">{[...ledger.open.map(item=>({...item,__open:true})),...ledger.history.slice(0,12).map(item=>({...item,__open:false}))].slice(0,20).map((item:any)=><div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-2.5"><div className="flex justify-between gap-2 text-[10px]"><b>{item.symbol||activeInst.symbol} · {item.side||item.type||"Contract"}</b><span className={item.__open?"text-[#F36B0B]":"text-[#F36B0B]"}>{item.__open?"OPEN":"SETTLED"}</span></div><div className="mt-1 text-[9px] text-[#777477]">{contractTerm(item)}</div><div className="mt-1 text-[9px] text-[#777477]">Executed: {contractDateTime(item.entryTime??item.entryAt??item.openedAt??item.timestamp)}</div><div className="text-[9px] text-[#777477]">Stake: $ {Number(item.stake||0).toFixed(2)}</div></div>)}</div>}
                   </section>
                 </ResizablePanel>
               </ResizablePanelGroup>
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize={25} minSize={22}>
-              <div className="flex h-full min-w-0 flex-col overflow-hidden border-l border-[#DDE8DF] bg-white">
-                <div className="grid shrink-0 grid-cols-2 border-b border-[#DDE8DF]">
-                  {([{id:"TRADE",label:"Trade",icon:FilePenLine},{id:"STATS",label:"Last digits",icon:BarChart2}] as const).map(tab=><button key={tab.id} type="button" onClick={()=>setActiveRightTab(tab.id)} className={cn("flex flex-col items-center gap-1 border-b-2 py-3 text-[8px] font-bold uppercase tracking-wide",activeRightTab===tab.id?"border-[#35B83A] bg-[#35B83A]/5 text-[#35B83A]":"border-transparent text-[#788596] hover:bg-[#F0F8F2]")}><tab.icon className="h-3.5 w-3.5"/>{tab.label}</button>)}
+              <div className="flex h-full min-w-0 flex-col overflow-hidden border-l border-[#E7E3E0] bg-white">
+                <div className="grid shrink-0 grid-cols-2 border-b border-[#E7E3E0]">
+                  {([{id:"TRADE",label:"Trade",icon:FilePenLine},{id:"STATS",label:"Last digits",icon:BarChart2}] as const).map(tab=><button key={tab.id} type="button" onClick={()=>setActiveRightTab(tab.id)} className={cn("flex flex-col items-center gap-1 border-b-2 py-3 text-[8px] font-bold uppercase tracking-wide",activeRightTab===tab.id?"border-[#F36B0B] bg-[#F36B0B]/5 text-[#F36B0B]":"border-transparent text-[#777477] hover:bg-[#F8F4EF]")}><tab.icon className="h-3.5 w-3.5"/>{tab.label}</button>)}
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto">
-                  {activeRightTab==="TRADE"?<><div><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price??null} balance={balance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={ledger.place} confirmationPresentation="sidebar"/></div></>:activeRightTab==="STATS"?<div className="p-3"><div className="mb-3"><h3 className="text-xs font-bold">Last Digit Intelligence</h3><p className="text-[10px] text-[#788596]">Live distribution across the observed tick sample</p></div><DigitStats symbol={activeInst.symbol} livePrice={lastTick?.price??null} ticks={ticks}/></div>: null}
+                  {activeRightTab==="TRADE"?<><div><DerivedTradeControls instrument={activeInst} livePrice={lastTick?.price??null} balance={balance} accountMode={accountMode} entryTick={lastTick?.tick} onExecute={ledger.place} confirmationPresentation="sidebar"/></div></>:activeRightTab==="STATS"?<div className="p-3"><div className="mb-3"><h3 className="text-xs font-bold">Last Digit Intelligence</h3><p className="text-[10px] text-[#777477]">Live distribution across the observed tick sample</p></div><DigitStats symbol={activeInst.symbol} livePrice={lastTick?.price??null} ticks={ticks}/></div>: null}
                 </div>
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>
         </main>
       </div>
-      {isMobileMenuOpen&&<div className="fixed inset-0 z-[400] xl:hidden"><button aria-label="Close navigation" className="absolute inset-0 bg-[#172B45]/50" onClick={()=>setIsMobileMenuOpen(false)}/><div className="absolute bottom-0 left-0 top-0 w-[min(280px,86vw)] overflow-y-auto bg-white shadow-2xl"><AuthedSidebar isMobile onLinkClick={()=>setIsMobileMenuOpen(false)}/></div></div>}
+      {isMobileMenuOpen&&<div className="fixed inset-0 z-[400] xl:hidden"><button aria-label="Close navigation" className="absolute inset-0 bg-[#191719]/50" onClick={()=>setIsMobileMenuOpen(false)}/><div className="absolute bottom-0 left-0 top-0 w-[min(280px,86vw)] overflow-y-auto bg-white shadow-2xl"><AuthedSidebar isMobile onLinkClick={()=>setIsMobileMenuOpen(false)}/></div></div>}
 
     </div>
   );

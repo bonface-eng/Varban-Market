@@ -30,7 +30,7 @@ export interface CompanyProfile {
 
 export const DEFAULT_COMPANY: CompanyProfile = {
   legalName: "Varban Markets Ltd",
-  brandName: "Varban Markets",
+  brandName: "Skydale Global Market",
   registrationNumber: "SD-8422-X",
   regulator: "Seychelles Financial Services Authority (FSA)",
   licenseNumber: "SD042",

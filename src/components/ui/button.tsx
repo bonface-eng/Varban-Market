@@ -4,17 +4,17 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/app/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35B83A] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "border border-[#35B83A] bg-[#35B83A] text-white hover:border-[#2CA331] hover:bg-[#2CA331]",
+        default: "border border-[#F36B0B] bg-[#F36B0B] text-white hover:border-[#D95800] hover:bg-[#D95800]",
         destructive: "border border-[#DC2626] bg-[#DC2626] text-white hover:border-[#B91C1C] hover:bg-[#B91C1C]",
-        outline: "border border-[#DDE8DF] bg-white text-[#172B45] hover:bg-[#F0F8F2] hover:border-[#CBE0CE]",
-        secondary: "border border-[#DDE8DF] bg-[#F0F8F2] text-[#172B45] hover:bg-[#E4F2E7]",
-        ghost: "text-[#263445] hover:bg-[#F0F8F2] hover:text-[#248F29]",
-        link: "text-[#248F29] underline-offset-4 hover:underline",
-        brand: "border border-[#35B83A] bg-[#35B83A] text-white hover:border-[#2CA331] hover:bg-[#2CA331]",
+        outline: "border border-[#E7E3E0] bg-white text-[#191719] hover:bg-[#F8F4EF] hover:border-[#CBE0CE]",
+        secondary: "border border-[#E7E3E0] bg-[#F8F4EF] text-[#191719] hover:bg-[#E4F2E7]",
+        ghost: "text-[#191719] hover:bg-[#F8F4EF] hover:text-[#D95800]",
+        link: "text-[#D95800] underline-offset-4 hover:underline",
+        brand: "border border-[#F36B0B] bg-[#F36B0B] text-white hover:border-[#D95800] hover:bg-[#D95800]",
       },
       size: {
         default: "h-10 px-4 py-2",

@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Webhook team does not match this project." }, { status: 403 });
   }
   if (projectId !== EXPECTED_PROJECT_ID) {
-    return NextResponse.json({ error: "Webhook project does not match Varban Markets." }, { status: 403 });
+    return NextResponse.json({ error: "Webhook project does not match Skydale Global Market." }, { status: 403 });
   }
 
   try {

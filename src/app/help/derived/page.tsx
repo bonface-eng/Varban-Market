@@ -21,19 +21,19 @@ const steps = [
 export default function DerivedGuidePage() {
   return <AuthedLayout title="Derived Hub guide" subtitle="A practical walkthrough from choosing an index to reviewing settled contracts">
     <div className="mx-auto max-w-4xl space-y-6">
-      <Link href="/help" className="inline-flex items-center gap-2 text-sm font-medium text-[#788596] hover:text-[#172B45]"><ArrowLeft className="h-4 w-4" /> Back to Help Center</Link>
-      <Card className="space-y-3 rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm sm:p-7">
-        <h2 className="text-lg font-semibold text-[#172B45]">Before your first Derived trade</h2>
-        <p className="text-sm leading-6 text-[#788596]">Start in Demo mode, learn the contract rules and check the live feed. Digit frequency is historical description of the sample on screen; it does not predict the next digit or improve the odds of a particular outcome.</p>
-        <div className="flex items-start gap-3 rounded-xl border border-[#DDE8DF] bg-[#F7FBF7] p-4"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#788596]" /><p className="text-sm leading-6 text-[#788596]">Trading can result in the loss of your full stake. Never trade money needed for essentials, and do not treat potential payouts as guaranteed income.</p></div>
+      <Link href="/help" className="inline-flex items-center gap-2 text-sm font-medium text-[#777477] hover:text-[#191719]"><ArrowLeft className="h-4 w-4" /> Back to Help Center</Link>
+      <Card className="space-y-3 rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm sm:p-7">
+        <h2 className="text-lg font-semibold text-[#191719]">Before your first Derived trade</h2>
+        <p className="text-sm leading-6 text-[#777477]">Start in Demo mode, learn the contract rules and check the live feed. Digit frequency is historical description of the sample on screen; it does not predict the next digit or improve the odds of a particular outcome.</p>
+        <div className="flex items-start gap-3 rounded-xl border border-[#E7E3E0] bg-[#F7FBF7] p-4"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#777477]" /><p className="text-sm leading-6 text-[#777477]">Trading can result in the loss of your full stake. Never trade money needed for essentials, and do not treat potential payouts as guaranteed income.</p></div>
       </Card>
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[#172B45]">Step-by-step walkthrough</h2>
-        {steps.map(([title, description], index) => <Card key={title} className="flex gap-4 rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DDE8DF] bg-[#F7FBF7] text-xs font-semibold text-[#263445]">{index + 1}</span><div><h3 className="text-sm font-semibold text-[#172B45]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#788596]">{description}</p></div></Card>)}
+        <h2 className="text-base font-semibold text-[#191719]">Step-by-step walkthrough</h2>
+        {steps.map(([title, description], index) => <Card key={title} className="flex gap-4 rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E7E3E0] bg-[#F7FBF7] text-xs font-semibold text-[#191719]">{index + 1}</span><div><h3 className="text-sm font-semibold text-[#191719]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#777477]">{description}</p></div></Card>)}
       </section>
-      <Card className="rounded-2xl border-[#DDE8DF] bg-white p-5 shadow-sm sm:p-7">
-        <h2 className="flex items-center gap-2 text-base font-semibold text-[#172B45]"><CheckCircle2 className="h-4 w-4" /> Before you submit</h2>
-        <ul className="mt-4 space-y-2 text-sm text-[#788596]">{["Correct index and contract type selected","Direction, digit or threshold checked","Stake and duration reviewed","Demo or Real mode confirmed","Feed status is current","You understand the maximum amount at risk"].map(item => <li key={item} className="flex gap-2"><span className="text-[#788596]">•</span>{item}</li>)}</ul>
+      <Card className="rounded-2xl border-[#E7E3E0] bg-white p-5 shadow-sm sm:p-7">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-[#191719]"><CheckCircle2 className="h-4 w-4" /> Before you submit</h2>
+        <ul className="mt-4 space-y-2 text-sm text-[#777477]">{["Correct index and contract type selected","Direction, digit or threshold checked","Stake and duration reviewed","Demo or Real mode confirmed","Feed status is current","You understand the maximum amount at risk"].map(item => <li key={item} className="flex gap-2"><span className="text-[#777477]">•</span>{item}</li>)}</ul>
       </Card>
     </div>
   </AuthedLayout>;

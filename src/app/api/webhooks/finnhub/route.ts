@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-finnhub-secret');
-  
+
   // Set FINNHUB_WEBHOOK_SECRET in the Vercel project settings.
   const VALID_SECRET = process.env.FINNHUB_WEBHOOK_SECRET;
 
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     console.log(`[Webhook Received] Finnhub Event: ${payload.type || 'unknown'}`);
 
     // REQUIRED: Return 2xx status code instantly to acknowledge receipt
-    return NextResponse.json({ 
+    return NextResponse.json({
       status: 'acknowledged',
       timestamp: Date.now()
     }, { status: 200 });
@@ -42,5 +42,5 @@ export async function POST(req: NextRequest) {
  * Handle GET requests (ping) from Finnhub if they perform health checks
  */
 export async function GET() {
-  return NextResponse.json({ status: 'active', platform: 'Varban Markets' }, { status: 200 });
+  return NextResponse.json({ status: 'active', platform: 'Skydale Global Market' }, { status: 200 });
 }

@@ -37,41 +37,41 @@ export default function AccountIdentityCard() {
   };
 
   return (
-    <section aria-label="Varban Markets account card" className="relative overflow-hidden rounded-xl border border-[#DDE8DF] bg-white p-5 text-[#172B45] sm:p-6">
+    <section aria-label="Skydale Global Market account card" className="relative overflow-hidden rounded-xl border border-[#E7E3E0] bg-white p-5 text-[#191719] sm:p-6">
       <div className="relative flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#248F29]">Varban Markets</p>
-          <p className="mt-0.5 text-xs text-[#788596]">Client account summary</p>
+          <p className="text-xs font-semibold text-[#D95800]">Skydale Global Market</p>
+          <p className="mt-0.5 text-xs text-[#777477]">Client account summary</p>
         </div>
-        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E7F7E8] text-[#35B83A]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F8F4EF] text-[#F36B0B]">
           <CreditCard className="h-5 w-5" />
         </span>
       </div>
       <div className="relative mt-5">
-        <p className="text-xs font-medium text-[#788596]">Account number</p>
+        <p className="text-xs font-medium text-[#777477]">Account number</p>
         <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-          <p className="font-mono text-xl font-bold tracking-tight text-[#172B45] sm:text-2xl">{loading ? "•••• ••••••••" : identity?.accountNumber || "Not available"}</p>
-          {identity?.accountNumber && <button type="button" onClick={() => copy(identity.accountNumber, "account")} aria-label="Copy account number" className="rounded-lg border border-[#DDE8DF] bg-[#F7FBF8] p-2 text-[#64748B] transition hover:border-[#B9E2BD] hover:bg-[#E7F7E8] hover:text-[#248F29]">{copied === "account" ? <Check className="h-4 w-4 text-[#35B83A]"/> : <Copy className="h-4 w-4"/>}</button>}
+          <p className="font-mono text-xl font-bold tracking-tight text-[#191719] sm:text-2xl">{loading ? "•••• ••••••••" : identity?.accountNumber || "Not available"}</p>
+          {identity?.accountNumber && <button type="button" onClick={() => copy(identity.accountNumber, "account")} aria-label="Copy account number" className="rounded-lg border border-[#E7E3E0] bg-[#F7FBF8] p-2 text-[#64748B] transition hover:border-[#B9E2BD] hover:bg-[#F8F4EF] hover:text-[#D95800]">{copied === "account" ? <Check className="h-4 w-4 text-[#F36B0B]"/> : <Copy className="h-4 w-4"/>}</button>}
         </div>
       </div>
       <div className="relative mt-5 grid gap-4 border-t border-[#E7EFE8] pt-4 sm:grid-cols-[0.7fr_1.3fr]">
         <div>
-          <p className="text-[11px] font-medium text-[#788596]">Referral code</p>
+          <p className="text-[11px] font-medium text-[#777477]">Referral code</p>
           <div className="mt-1 flex items-center gap-2">
-            <span className="font-mono text-sm font-semibold text-[#172B45]">{loading ? "••••••••" : identity?.referralCode || "—"}</span>
-            {identity?.referralCode && <button type="button" onClick={() => copy(identity.referralCode, "code")} aria-label="Copy referral code" className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F0F8F2] hover:text-[#248F29]">{copied === "code" ? <Check className="h-3.5 w-3.5 text-[#35B83A]"/> : <Copy className="h-3.5 w-3.5"/>}</button>}
+            <span className="font-mono text-sm font-semibold text-[#191719]">{loading ? "••••••••" : identity?.referralCode || "—"}</span>
+            {identity?.referralCode && <button type="button" onClick={() => copy(identity.referralCode, "code")} aria-label="Copy referral code" className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F8F4EF] hover:text-[#D95800]">{copied === "code" ? <Check className="h-3.5 w-3.5 text-[#F36B0B]"/> : <Copy className="h-3.5 w-3.5"/>}</button>}
           </div>
         </div>
         <div className="min-w-0">
-          <p className="text-[11px] font-medium text-[#788596]">Personal referral link</p>
+          <p className="text-[11px] font-medium text-[#777477]">Personal referral link</p>
           <div className="mt-1 flex items-center gap-2">
-            <span className="min-w-0 flex-1 truncate text-xs text-[#263445]">{identity?.referralUrl || (loading ? "Generating secure account details…" : "—")}</span>
-            {identity?.referralUrl && <button type="button" onClick={() => copy(identity.referralUrl, "url")} aria-label="Copy referral link" className="rounded-lg border border-[#DDE8DF] bg-[#F7FBF8] p-2 text-[#64748B] hover:border-[#B9E2BD] hover:bg-[#E7F7E8] hover:text-[#248F29]">{copied === "url" ? <Check className="h-4 w-4 text-[#35B83A]"/> : <Share2 className="h-4 w-4"/>}</button>}
+            <span className="min-w-0 flex-1 truncate text-xs text-[#191719]">{identity?.referralUrl || (loading ? "Generating secure account details…" : "—")}</span>
+            {identity?.referralUrl && <button type="button" onClick={() => copy(identity.referralUrl, "url")} aria-label="Copy referral link" className="rounded-lg border border-[#E7E3E0] bg-[#F7FBF8] p-2 text-[#64748B] hover:border-[#B9E2BD] hover:bg-[#F8F4EF] hover:text-[#D95800]">{copied === "url" ? <Check className="h-4 w-4 text-[#F36B0B]"/> : <Share2 className="h-4 w-4"/>}</button>}
           </div>
         </div>
       </div>
       {error && <p role="alert" className="relative mt-3 text-xs text-[#DC2626]">{error}</p>}
-      {loading && <Loader2 className="absolute bottom-5 right-5 h-4 w-4 animate-spin text-[#35B83A]"/>}
+      {loading && <Loader2 className="absolute bottom-5 right-5 h-4 w-4 animate-spin text-[#F36B0B]"/>}
     </section>
   );
 }

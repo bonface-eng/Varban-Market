@@ -72,48 +72,48 @@ export default function SignInSuccessPage() {
 
   if (loading || !user || !user.emailVerified || !setupReady) {
     return (
-      <main className="flex min-h-[100dvh] items-center justify-center bg-[#F0F8F2] px-5">
-        <div className="max-w-md text-center"><p className="text-xs font-semibold text-[#788596]" role="status">{setupError ? "Your account needs one more setup step." : "Verifying your session and preparing your account…"}</p>{setupError && <><p role="alert" className="mt-3 text-sm text-[#DC2626]">{setupError}</p><button type="button" onClick={() => setRetry(value => value + 1)} className="mt-4 rounded-lg bg-[#35B83A] hover:bg-[#2CA331] px-5 py-2.5 text-sm font-semibold text-white">Retry setup</button></>}</div>
+      <main className="flex min-h-[100dvh] items-center justify-center bg-[#F8F4EF] px-5">
+        <div className="max-w-md text-center"><p className="text-xs font-semibold text-[#777477]" role="status">{setupError ? "Your account needs one more setup step." : "Verifying your session and preparing your account…"}</p>{setupError && <><p role="alert" className="mt-3 text-sm text-[#DC2626]">{setupError}</p><button type="button" onClick={() => setRetry(value => value + 1)} className="mt-4 rounded-lg bg-[#F36B0B] hover:bg-[#D95800] px-5 py-2.5 text-sm font-semibold text-white">Retry setup</button></>}</div>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-[#F0F8F2] px-4 py-8">
-      <section className="my-auto w-full max-w-[440px] rounded-2xl border border-[#DDE8DF] bg-white px-6 py-8 text-center shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:px-10 sm:py-10">
-        <Link href="/client/dashboard" aria-label="Varban Markets dashboard" className="mx-auto mb-7 flex w-fit">
-          <Image src="/assets/logo2.png" alt="Varban Markets" width={180} height={52} priority className="h-auto w-[150px] object-contain sm:w-[170px]" />
+    <main className="flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-[#F8F4EF] px-4 py-8">
+      <section className="my-auto w-full max-w-[440px] rounded-2xl border border-[#E7E3E0] bg-white px-6 py-8 text-center shadow-[0_12px_36px_rgba(23,43,69,0.06)] sm:px-10 sm:py-10">
+        <Link href="/client/dashboard" aria-label="Skydale Global Market dashboard" className="mx-auto mb-7 flex w-fit">
+          <Image src="/assets/sgm-logo.svg" alt="Skydale Global Market" width={180} height={52} priority className="h-auto w-[150px] object-contain sm:w-[170px]" />
         </Link>
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F7E8]">
-          <Check aria-hidden="true" className="h-7 w-7 stroke-[2.5] text-[#35B83A]" />
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F4EF]">
+          <Check aria-hidden="true" className="h-7 w-7 stroke-[2.5] text-[#F36B0B]" />
         </div>
-        <p className="mb-1.5 text-xs font-semibold text-[#248F29]">Authenticated</p>
-        <h1 className="text-2xl font-bold tracking-tight text-[#172B45]">Sign-in successful</h1>
-        <p className="mx-auto mt-2 max-w-[320px] text-sm leading-6 text-[#788596]">
+        <p className="mb-1.5 text-xs font-semibold text-[#D95800]">Authenticated</p>
+        <h1 className="text-2xl font-bold tracking-tight text-[#191719]">Sign-in successful</h1>
+        <p className="mx-auto mt-2 max-w-[320px] text-sm leading-6 text-[#777477]">
           Your identity has been verified and your trading account is ready.
         </p>
-        <div className="mt-6 rounded-xl border border-[#DDE8DF] bg-[#F7FBF8] p-4 text-left">
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#788596]">Account status</p>
+        <div className="mt-6 rounded-xl border border-[#E7E3E0] bg-[#F7FBF8] p-4 text-left">
+          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-[#777477]">Account status</p>
           <div className="flex items-center justify-between gap-3 py-2 text-xs">
-            <span className="text-[#788596]">Authentication</span>
-            <span className="flex items-center gap-1.5 font-semibold text-[#172B45]"><Check className="h-3.5 w-3.5 text-[#35B83A]" />Verified session</span>
+            <span className="text-[#777477]">Authentication</span>
+            <span className="flex items-center gap-1.5 font-semibold text-[#191719]"><Check className="h-3.5 w-3.5 text-[#F36B0B]" />Verified session</span>
           </div>
           <div className="my-1 h-px bg-[#E7EFE8]" />
           <div className="flex items-center justify-between gap-3 py-2 text-xs">
-            <span className="text-[#788596]">Security</span>
-            <span className="flex items-center gap-1.5 font-semibold text-[#172B45]"><ShieldCheck className="h-3.5 w-3.5 text-[#35B83A]" />Secure</span>
+            <span className="text-[#777477]">Security</span>
+            <span className="flex items-center gap-1.5 font-semibold text-[#191719]"><ShieldCheck className="h-3.5 w-3.5 text-[#F36B0B]" />Secure</span>
           </div>
           <div className="my-1 h-px bg-[#E7EFE8]" />
           <div className="flex items-center justify-between gap-3 py-2 text-xs">
-            <span className="text-[#788596]">Account</span>
-            <span className="max-w-[190px] truncate text-right font-semibold text-[#172B45]">{user.email}</span>
+            <span className="text-[#777477]">Account</span>
+            <span className="max-w-[190px] truncate text-right font-semibold text-[#191719]">{user.email}</span>
           </div>
         </div>
-        <button type="button" onClick={continueToPlatform} className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#35B83A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2CA331]">
+        <button type="button" onClick={continueToPlatform} className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#F36B0B] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D95800]">
           Continue to terminal <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>
-        <p className="mt-4 text-xs leading-5 text-[#788596]">Your session is protected. Never share your login credentials.</p>
-        <Link href="/client/dashboard" className="mt-4 inline-flex text-xs font-semibold text-[#248F29] hover:underline">Open dashboard</Link>
+        <p className="mt-4 text-xs leading-5 text-[#777477]">Your session is protected. Never share your login credentials.</p>
+        <Link href="/client/dashboard" className="mt-4 inline-flex text-xs font-semibold text-[#D95800] hover:underline">Open dashboard</Link>
       </section>
     </main>
   );

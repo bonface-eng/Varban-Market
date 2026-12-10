@@ -88,7 +88,7 @@ export default function AppSelect({
           aria-haspopup="menu"
           aria-required={required}
           className={cn(
-            "inline-flex min-h-10 w-full items-center justify-between gap-3 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[#35B83A]/25 disabled:cursor-not-allowed disabled:opacity-50",
+            "inline-flex min-h-10 w-full items-center justify-between gap-3 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[#F36B0B]/25 disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...buttonProps}
@@ -100,17 +100,17 @@ export default function AppSelect({
       <DropdownMenuContent
         align={menuAlign}
         side={menuSide}
-        className="max-h-72 min-w-[var(--anchor-width)] max-w-[min(90vw,26rem)] overflow-y-auto border-[#DDE8DF] p-1.5"
+        className="max-h-72 min-w-[var(--anchor-width)] max-w-[min(90vw,26rem)] overflow-y-auto border-[#E7E3E0] p-1.5"
       >
         {options.map((option, index) => (
           <DropdownMenuItem
             key={option.value + ":" + index}
             disabled={option.disabled}
             onClick={() => choose(option.value)}
-            className="flex min-h-9 items-center justify-between gap-3 px-3 py-2 text-left text-xs font-medium normal-case tracking-normal text-[#263445] focus:bg-[#E7F7E8] focus:text-[#248F29]"
+            className="flex min-h-9 items-center justify-between gap-3 px-3 py-2 text-left text-xs font-medium normal-case tracking-normal text-[#191719] focus:bg-[#F8F4EF] focus:text-[#D95800]"
           >
             <span className="min-w-0 flex-1">{option.label}</span>
-            {option.value === selectedValue && <Check className="h-3.5 w-3.5 shrink-0 text-[#35B83A]" />}
+            {option.value === selectedValue && <Check className="h-3.5 w-3.5 shrink-0 text-[#F36B0B]" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

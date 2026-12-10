@@ -44,7 +44,7 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
         method: 'POST',
         body: JSON.stringify({ phoneNumber })
       });
-      
+
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error);
 
@@ -67,7 +67,7 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
         method: 'POST',
         body: JSON.stringify({ phoneNumber, code: otpCode })
       });
-      
+
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error);
 
@@ -83,23 +83,23 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
   if (isVerified) {
     return (
       <>
-      <div className="p-5 border border-[#35B83A] bg-[#35B83A]/5 flex items-center justify-between rounded-xl">
+      <div className="p-5 border border-[#F36B0B] bg-[#F36B0B]/5 flex items-center justify-between rounded-xl">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#35B83A] flex items-center justify-center text-white">
+          <div className="w-8 h-8 rounded-full bg-[#F36B0B] flex items-center justify-center text-white">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-[10px] font-bold text-[#35B83A] uppercase tracking-widest block">{copy(locale, "phoneVerified")}</span>
-            <span className="text-xs font-mono font-bold text-[#172B45]">{phoneNumber}</span>
+            <span className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-widest block">{copy(locale, "phoneVerified")}</span>
+            <span className="text-xs font-mono font-bold text-[#191719]">{phoneNumber}</span>
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className="text-[8px] font-bold uppercase tracking-widest text-[#35B83A] bg-white border border-[#35B83A] px-2 py-1">{copy(locale, "securePhoneActive")}</span>
+          <span className="text-[8px] font-bold uppercase tracking-widest text-[#F36B0B] bg-white border border-[#F36B0B] px-2 py-1">{copy(locale, "securePhoneActive")}</span>
           {!confirmDisable ? (
-            <button type="button" onClick={() => setConfirmDisable(true)} className="text-[9px] font-bold uppercase tracking-wider text-[#788596] underline underline-offset-2 hover:text-[#C43D3D]">Disable verification</button>
+            <button type="button" onClick={() => setConfirmDisable(true)} className="text-[9px] font-bold uppercase tracking-wider text-[#777477] underline underline-offset-2 hover:text-[#C43D3D]">Disable verification</button>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="text-[9px] text-[#788596]">Turn off?</span>
+              <span className="text-[9px] text-[#777477]">Turn off?</span>
               <button type="button" disabled={loading} onClick={async () => {
                 setLoading(true); setError(null);
                 try {
@@ -111,7 +111,7 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
                   setError(err?.message || 'Could not disable phone verification.');
                 } finally { setLoading(false); }
               }} className="text-[9px] font-bold uppercase text-[#C43D3D] disabled:opacity-50">{loading ? 'Disabling…' : 'Confirm'}</button>
-              <button type="button" disabled={loading} onClick={() => setConfirmDisable(false)} className="text-[9px] font-bold uppercase text-[#788596]">Keep</button>
+              <button type="button" disabled={loading} onClick={() => setConfirmDisable(false)} className="text-[9px] font-bold uppercase text-[#777477]">Keep</button>
             </div>
           )}
         </div>
@@ -126,59 +126,59 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
       {!otpSent ? (
         <div className="space-y-4">
           <div className="space-y-2">
-            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-widest block">{copy(locale, "registeredPhone")}</label>
+            <label className="text-[9px] font-bold text-[#777477] uppercase tracking-widest block">{copy(locale, "registeredPhone")}</label>
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-grow">
-                <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#788596]" />
-                <input 
+                <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#777477]" />
+                <input
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   placeholder="+44 7000 000000"
-                  className="w-full p-3 pl-10 border border-[#DDE8DF] text-xs font-mono outline-none focus:border-[#35B83A] bg-white rounded-xl"
+                  className="w-full p-3 pl-10 border border-[#E7E3E0] text-xs font-mono outline-none focus:border-[#F36B0B] bg-white rounded-xl"
                 />
               </div>
-              <button 
+              <button
                 type="button"
                 onClick={handleSendOtp}
                 disabled={loading || !phoneNumber}
-                className="w-full sm:w-auto px-6 py-3 bg-[#172B45] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#35B83A] disabled:opacity-40 transition-all shadow-sm rounded-xl"
+                className="w-full sm:w-auto px-6 py-3 bg-[#191719] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#F36B0B] disabled:opacity-40 transition-all shadow-sm rounded-xl"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Verify"}
               </button>
             </div>
           </div>
-          <p className="text-[9px] text-[#788596] uppercase font-bold leading-relaxed">
+          <p className="text-[9px] text-[#777477] uppercase font-bold leading-relaxed">
             {copy(locale, "sendSmsNote")}
           </p>
         </div>
       ) : (
         <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="p-4 bg-[#35B83A]/5 border border-[#35B83A]/20 flex items-center justify-between rounded-xl">
-            <span className="text-[10px] font-bold text-[#35B83A] uppercase">{copy(locale, "codeSentTo", { phone: phoneNumber })}</span>
-            <button 
+          <div className="p-4 bg-[#F36B0B]/5 border border-[#F36B0B]/20 flex items-center justify-between rounded-xl">
+            <span className="text-[10px] font-bold text-[#F36B0B] uppercase">{copy(locale, "codeSentTo", { phone: phoneNumber })}</span>
+            <button
               type="button"
-              onClick={() => setOtpSent(false)} 
-              className="text-[9px] font-bold uppercase underline text-[#788596] hover:text-[#172B45]"
+              onClick={() => setOtpSent(false)}
+              className="text-[9px] font-bold uppercase underline text-[#777477] hover:text-[#191719]"
             >
               Change Number
             </button>
           </div>
-          
+
           <div className="space-y-2">
-            <label className="text-[9px] font-bold text-[#788596] uppercase tracking-widest block">{copy(locale, "enterCode")}</label>
+            <label className="text-[9px] font-bold text-[#777477] uppercase tracking-widest block">{copy(locale, "enterCode")}</label>
             <div className="flex flex-col sm:flex-row gap-2">
-              <input 
+              <input
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="000000"
-                className="flex-grow p-4 border-2 border-[#172B45] text-2xl font-mono font-bold tracking-[0.5em] text-center outline-none rounded-xl bg-[#F0F8F2]"
+                className="flex-grow p-4 border-2 border-[#191719] text-2xl font-mono font-bold tracking-[0.5em] text-center outline-none rounded-xl bg-[#F8F4EF]"
                 maxLength={6}
               />
-              <button 
+              <button
                 type="button"
                 onClick={handleVerifyOtp}
                 disabled={loading || otpCode.length < 6}
-                className="w-full sm:w-auto px-8 py-4 bg-[#35B83A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#172B45] disabled:opacity-40 transition-all shadow-lg rounded-xl"
+                className="w-full sm:w-auto px-8 py-4 bg-[#F36B0B] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#191719] disabled:opacity-40 transition-all shadow-lg rounded-xl"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Confirm"}
               </button>
@@ -186,12 +186,12 @@ export default function PhoneVerification({ currentPhone, isVerified: initialVer
           </div>
 
           <div className="flex justify-between items-center">
-            <p className="text-[9px] text-[#788596] uppercase font-bold">{copy(locale, "expiresIn")}</p>
-            <button 
+            <p className="text-[9px] text-[#777477] uppercase font-bold">{copy(locale, "expiresIn")}</p>
+            <button
               type="button"
               disabled={resendTimer > 0 || loading}
               onClick={handleSendOtp}
-              className="text-[9px] font-bold uppercase text-[#35B83A] disabled:text-[#788596]"
+              className="text-[9px] font-bold uppercase text-[#F36B0B] disabled:text-[#777477]"
             >
               {resendTimer > 0 ? copy(locale, "resendIn", { seconds: resendTimer }) : copy(locale, "resendCode")}
             </button>

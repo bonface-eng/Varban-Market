@@ -69,7 +69,7 @@ export default function MobileBottomNav({ embedded = false, className }: MobileB
             href={item.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'group flex h-full min-w-0 flex-col items-center justify-center gap-0.5 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#35B83A]',
+              'group flex h-full min-w-0 flex-col items-center justify-center gap-0.5 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F36B0B]',
               active
                 ? 'text-[var(--primary)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]'

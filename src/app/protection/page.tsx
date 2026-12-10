@@ -9,14 +9,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  ShieldCheck, 
-  Lock, 
-  Database, 
-  FileCheck, 
-  ShieldAlert, 
-  Activity, 
-  Server, 
+import {
+  ShieldCheck,
+  Lock,
+  Database,
+  FileCheck,
+  ShieldAlert,
+  Activity,
+  Server,
   LifeBuoy
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -77,15 +77,15 @@ export default function ClientProtectionPage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen text-[#172B45] pb-24">
+    <div className="bg-[#F8F4EF] min-h-screen text-[#191719] pb-24">
       {/* 1. FULL WIDTH BANNER HERO */}
-      <section className="relative h-[450px] md:h-[550px] bg-[#172B45] overflow-hidden flex items-center">
+      <section className="relative h-[450px] md:h-[550px] bg-[#191719] overflow-hidden flex items-center">
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://www.observatoire-e-commerce-francais.fr/content/uploads/2024/03/securite-des-paiements-en-ligne-3A-ce-que-vous-devez-savoir.jpg" 
-            alt="Padlock over a secure trading account dashboard" 
-            fill 
-            className="object-cover opacity-60 grayscale" 
+          <Image
+            src="https://www.observatoire-e-commerce-francais.fr/content/uploads/2024/03/securite-des-paiements-en-ligne-3A-ce-que-vous-devez-savoir.jpg"
+            alt="Padlock over a secure trading account dashboard"
+            fill
+            className="object-cover opacity-60 grayscale"
             priority
             data-ai-hint="network security center"
           />
@@ -94,13 +94,13 @@ export default function ClientProtectionPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
           <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
-            <span className="text-xs font-semibold text-[#35B83A] uppercase tracking-[0.2em] block">Security Architecture</span>
+            <span className="text-xs font-semibold text-[#F36B0B] uppercase tracking-[0.2em] block">Security Architecture</span>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-display leading-[1.1]">Account security &amp; <br /> client protection</h1>
             <p className="text-sm md:text-base text-white/80 max-w-xl leading-relaxed">
               We are committed to providing a secure trading environment, with enhanced account safety, fund protection and 24/7 technical support.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link href="/register" className="rounded-lg bg-[#35B83A] hover:bg-[#2CA331] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center min-w-[200px]">
+              <Link href="/register" className="rounded-lg bg-[#F36B0B] hover:bg-[#D95800] text-white px-8 py-3.5 text-sm font-semibold transition-colors text-center min-w-[200px]">
                 Open Secure Account
               </Link>
               <Link href="/about/contact" className="rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-sm px-8 py-3.5 text-sm font-semibold transition-colors text-center min-w-[200px]">
@@ -116,13 +116,13 @@ export default function ClientProtectionPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
            <div className="lg:col-span-8">
               <p className="text-sm md:text-base text-[#333333] leading-relaxed font-medium">
-                We understand the concern for investment scams and risks for traders, which is why your peace of mind is our top priority. At Varban Markets, youâ€™ll benefit from state-of-the-art security measures to ensure that your account, financial information and personal details remain protected at all times. From advanced encryption technologies to stringent authentication protocols, we continuously strive to uphold the highest standards of account security so you can trade with confidence.
+                We understand the concern for investment scams and risks for traders, which is why your peace of mind is our top priority. At Skydale Global Market, youâ€™ll benefit from state-of-the-art security measures to ensure that your account, financial information and personal details remain protected at all times. From advanced encryption technologies to stringent authentication protocols, we continuously strive to uphold the highest standards of account security so you can trade with confidence.
               </p>
            </div>
            <div className="lg:col-span-4 space-y-8">
-              <div className="p-6 bg-white border border-[#DDE8DF] border-l-4 border-l-[#35B83A]">
-                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#172B45] mb-3">Your Trusted Broker</h4>
-                 <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight">
+              <div className="p-6 bg-white border border-[#E7E3E0] border-l-4 border-l-[#F36B0B]">
+                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] mb-3">Your Trusted Broker</h4>
+                 <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight">
                     Varban Markets Ltd is registered in Seychelles with an office in the United Kingdom. We offer multiple account security options to protect your domain.
                  </p>
               </div>
@@ -131,24 +131,24 @@ export default function ClientProtectionPage() {
       </section>
 
       {/* 3. PLATFORM PROTECTION GRID */}
-      <section className="bg-white border-y border-[#DDE8DF] py-24">
+      <section className="bg-white border-y border-[#E7E3E0] py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="mb-16 space-y-4">
-            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Platform protection</h2>
-            <p className="text-sm text-[#788596] max-w-2xl font-bold uppercase tracking-tight">
+            <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Platform protection</h2>
+            <p className="text-sm text-[#777477] max-w-2xl font-bold uppercase tracking-tight">
               Our specialized security node monitors all infrastructure 24/7 to prevent unauthorized access and maintain market integrity.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {platformProtections.map((p, i) => (
-              <Card key={i} className="p-10 bg-white border-[#DDE8DF] space-y-6 shadow-sm hover:border-[#35B83A] transition-all group">
-                <div className="w-12 h-12 bg-[#F0F8F2] flex items-center justify-center text-[#35B83A] group-hover:bg-[#35B83A] group-hover:text-white transition-colors">
+              <Card key={i} className="p-10 bg-white border-[#E7E3E0] space-y-6 shadow-sm hover:border-[#F36B0B] transition-all group">
+                <div className="w-12 h-12 bg-[#F8F4EF] flex items-center justify-center text-[#F36B0B] group-hover:bg-[#F36B0B] group-hover:text-white transition-colors">
                   <p.icon className="w-6 h-6" />
                 </div>
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#172B45]">{p.title}</h3>
-                  <p className="text-[10px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight opacity-70">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#191719]">{p.title}</h3>
+                  <p className="text-[10px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight opacity-70">
                     {p.desc}
                   </p>
                 </div>
@@ -164,36 +164,36 @@ export default function ClientProtectionPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-12">
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Payment protection</h2>
-              <div className="h-1 w-20 bg-[#35B83A]"></div>
+              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Payment protection</h2>
+              <div className="h-1 w-20 bg-[#F36B0B]"></div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {paymentProtections.map((item, idx) => (
                 <div key={idx} className="space-y-3">
-                  <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#172B45] flex items-center gap-2">
-                    <item.icon className="w-4 h-4 text-[#35B83A]" />
+                  <h4 className="text-[11px] font-bold uppercase tracking-widest text-[#191719] flex items-center gap-2">
+                    <item.icon className="w-4 h-4 text-[#F36B0B]" />
                     {item.title}
                   </h4>
-                  <p className="text-[10px] text-[#788596] uppercase font-bold leading-relaxed opacity-70">
+                  <p className="text-[10px] text-[#777477] uppercase font-bold leading-relaxed opacity-70">
                     {item.desc}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="relative aspect-video lg:aspect-square bg-[#172B45] overflow-hidden border border-[#DDE8DF] shadow-2xl">
-            <Image 
-              src="https://www.observatoire-e-commerce-francais.fr/content/uploads/2024/03/securite-des-paiements-en-ligne-3A-ce-que-vous-devez-savoir.jpg" 
-              alt="Secure card and crypto payment options for funding a trading wallet" 
-              fill 
-              className="object-cover opacity-50 grayscale transition-transform duration-1000 hover:scale-105" 
+          <div className="relative aspect-video lg:aspect-square bg-[#191719] overflow-hidden border border-[#E7E3E0] shadow-2xl">
+            <Image
+              src="https://www.observatoire-e-commerce-francais.fr/content/uploads/2024/03/securite-des-paiements-en-ligne-3A-ce-que-vous-devez-savoir.jpg"
+              alt="Secure card and crypto payment options for funding a trading wallet"
+              fill
+              className="object-cover opacity-50 grayscale transition-transform duration-1000 hover:scale-105"
               data-ai-hint="credit card protection"
             />
             <div className="absolute inset-0 flex items-center justify-center p-12">
-              <div className="bg-white/95 backdrop-blur-md p-10 border border-[#DDE8DF] shadow-2xl text-center space-y-4">
-                 <ShieldCheck className="w-10 h-10 text-[#35B83A] mx-auto" />
-                 <h4 className="text-lg font-bold uppercase tracking-tight text-[#172B45]">Deterministic Settlement</h4>
-                 <p className="text-[10px] text-[#788596] font-bold uppercase leading-relaxed">
+              <div className="bg-white/95 backdrop-blur-md p-10 border border-[#E7E3E0] shadow-2xl text-center space-y-4">
+                 <ShieldCheck className="w-10 h-10 text-[#F36B0B] mx-auto" />
+                 <h4 className="text-lg font-bold uppercase tracking-tight text-[#191719]">Deterministic Settlement</h4>
+                 <p className="text-[10px] text-[#777477] font-bold uppercase leading-relaxed">
                    Verified payment clearing nodes ensure that capital movement is logged in the immutable ledger within seconds of authorization.
                  </p>
               </div>
@@ -204,41 +204,41 @@ export default function ClientProtectionPage() {
         {/* Trading Protection */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
-             <div className="relative aspect-video rounded-xl overflow-hidden border border-[#DDE8DF]">
-                <Image 
-                  src="https://media.marketmaker.cc/images/blog/tbricks-overview.png" 
-                  alt="Trader reviewing risk figures before confirming an order" 
-                  fill 
+             <div className="relative aspect-video rounded-xl overflow-hidden border border-[#E7E3E0]">
+                <Image
+                  src="https://media.marketmaker.cc/images/blog/tbricks-overview.png"
+                  alt="Trader reviewing risk figures before confirming an order"
+                  fill
                   className="object-cover"
                   data-ai-hint="trading screen"
                 />
-                <div className="absolute inset-0 bg-[#35B83A]/10"></div>
+                <div className="absolute inset-0 bg-[#F36B0B]/10"></div>
              </div>
           </div>
           <div className="lg:col-span-7 space-y-8 order-1 lg:order-2">
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#172B45] font-display">Trading protection</h2>
-              <p className="text-sm text-[#788596] uppercase font-bold tracking-tight">Shield your strategy with bespoke risk features.</p>
+              <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Trading protection</h2>
+              <p className="text-sm text-[#777477] uppercase font-bold tracking-tight">Shield your strategy with bespoke risk features.</p>
             </div>
             <div className="space-y-8">
               <div className="flex gap-6 items-start">
-                <div className="shrink-0 w-12 h-12 border border-[#DDE8DF] bg-white flex items-center justify-center text-[#35B83A] shadow-sm">
+                <div className="shrink-0 w-12 h-12 border border-[#E7E3E0] bg-white flex items-center justify-center text-[#F36B0B] shadow-sm">
                    <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
-                   <h4 className="text-sm font-bold uppercase tracking-widest text-[#172B45] mb-1">Negative Balance Protection</h4>
-                   <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight opacity-70">
+                   <h4 className="text-sm font-bold uppercase tracking-widest text-[#191719] mb-1">Negative Balance Protection</h4>
+                   <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight opacity-70">
                      Enjoy risk, with a safety net. We prevent losses from exceeding your committed stake, no matter the market volatility or liquidity gaps.
                    </p>
                 </div>
               </div>
               <div className="flex gap-6 items-start">
-                <div className="shrink-0 w-12 h-12 border border-[#DDE8DF] bg-white flex items-center justify-center text-[#35B83A] shadow-sm">
+                <div className="shrink-0 w-12 h-12 border border-[#E7E3E0] bg-white flex items-center justify-center text-[#F36B0B] shadow-sm">
                    <Activity className="w-6 h-6" />
                 </div>
                 <div>
-                   <h4 className="text-sm font-bold uppercase tracking-widest text-[#172B45] mb-1">Reliable Execution Node</h4>
-                   <p className="text-[11px] text-[#788596] leading-relaxed uppercase font-bold tracking-tight opacity-70">
+                   <h4 className="text-sm font-bold uppercase tracking-widest text-[#191719] mb-1">Reliable Execution Node</h4>
+                   <p className="text-[11px] text-[#777477] leading-relaxed uppercase font-bold tracking-tight opacity-70">
                      Trade without interruptions with cutting-edge technology ensuring platform stability, rapid execution, and deterministic price matching.
                    </p>
                 </div>
@@ -249,7 +249,7 @@ export default function ClientProtectionPage() {
       </section>
 
       {/* 5. STEPS TO PROTECT YOURSELF */}
-      <section className="bg-[#172B45] text-white py-24">
+      <section className="bg-[#191719] text-white py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-3xl font-bold uppercase tracking-tight font-display">Take steps to protect yourself</h2>
@@ -258,21 +258,21 @@ export default function ClientProtectionPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
-              { 
-                title: "Keep your area private", 
-                desc: "Never share access tokens or personal identity documents. Do not permit unauthorized entities to use your identity to create accounts." 
+              {
+                title: "Keep your area private",
+                desc: "Never share access tokens or personal identity documents. Do not permit unauthorized entities to use your identity to create accounts."
               },
-              { 
-                title: "Consolidated activity", 
-                desc: "Only conduct financial activities within the Varban Markets Workspace. Avoid transferring funds to unknown accounts outside of authorized gateways." 
+              {
+                title: "Consolidated activity",
+                desc: "Only conduct financial activities within the Skydale Global Market Workspace. Avoid transferring funds to unknown accounts outside of authorized gateways."
               },
-              { 
-                title: "Vigilance & verification", 
-                desc: "Be vigilant towards suspicious links. Reach out directly to our 24/7 technical desk via live chat or email for any security concerns." 
+              {
+                title: "Vigilance & verification",
+                desc: "Be vigilant towards suspicious links. Reach out directly to our 24/7 technical desk via live chat or email for any security concerns."
               }
             ].map((step, i) => (
               <div key={i} className="space-y-4 border-l border-white/10 pl-8">
-                 <div className="w-8 h-8 rounded-full bg-[#35B83A] flex items-center justify-center text-[10px] font-bold">0{i+1}</div>
+                 <div className="w-8 h-8 rounded-full bg-[#F36B0B] flex items-center justify-center text-[10px] font-bold">0{i+1}</div>
                  <h4 className="text-xs font-bold uppercase tracking-widest text-white">{step.title}</h4>
                  <p className="text-[10px] text-[#94A3B8] uppercase font-bold tracking-tight leading-relaxed opacity-80">
                    {step.desc}
@@ -292,7 +292,7 @@ export default function ClientProtectionPage() {
 
       {/* 6. CTA BANNER */}
       <section className="max-w-7xl mx-auto px-6 mt-24">
-        <div className="bg-[#35B83A] text-white p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-12 shadow-2xl relative overflow-hidden">
+        <div className="bg-[#F36B0B] text-white p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-12 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
           <div className="space-y-6 text-center md:text-left relative z-10">
             <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">
@@ -303,10 +303,10 @@ export default function ClientProtectionPage() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 relative z-10 w-full md:w-auto">
-            <Link href="/register" className="bg-white text-[#35B83A] px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#172B45] hover:text-white transition-all text-center">
+            <Link href="/register" className="bg-white text-[#F36B0B] px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#191719] hover:text-white transition-all text-center">
               Register Now
             </Link>
-            <Link href="/help" className="bg-[#172B45]/20 backdrop-blur-md border border-white/20 text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 transition-all text-center">
+            <Link href="/help" className="bg-[#191719]/20 backdrop-blur-md border border-white/20 text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 transition-all text-center">
               Security FAQ
             </Link>
           </div>
@@ -314,7 +314,7 @@ export default function ClientProtectionPage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-6 mt-12">
-        <p className="text-[9px] text-[#788596] uppercase leading-relaxed font-bold max-w-4xl">
+        <p className="text-[9px] text-[#777477] uppercase leading-relaxed font-bold max-w-4xl">
           Â¹ Automatic approval applies to domestic and crypto withdrawal gateways where immediate network verification is possible. Bank wire transfers are subject to standard international clearing cycles.
         </p>
       </div>

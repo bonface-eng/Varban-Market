@@ -184,16 +184,16 @@ export default function CreatePriceAlertModal({
 
   return (
     <div
-      className="fixed inset-0 z-[600] flex items-center justify-center bg-[#172B45]/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[600] flex items-center justify-center bg-[#191719]/60 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-price-alert-title"
     >
-      <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden border border-[#DDE8DF] bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#DDE8DF] bg-[#F0F8F2] px-5 py-3.5">
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden border border-[#E7E3E0] bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#E7E3E0] bg-[#F8F4EF] px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <Bell className="h-4 w-4 text-[#35B83A]" aria-hidden="true" />
-            <h2 id="create-price-alert-title" className="text-xs font-bold uppercase tracking-widest text-[#172B45]">
+            <Bell className="h-4 w-4 text-[#F36B0B]" aria-hidden="true" />
+            <h2 id="create-price-alert-title" className="text-xs font-bold uppercase tracking-widest text-[#191719]">
               New Price Alert
             </h2>
           </div>
@@ -201,7 +201,7 @@ export default function CreatePriceAlertModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="flex h-9 w-9 items-center justify-center text-[#788596] transition-colors hover:bg-[#DDE8DF] hover:text-[#172B45]"
+            className="flex h-9 w-9 items-center justify-center text-[#777477] transition-colors hover:bg-[#E7E3E0] hover:text-[#191719]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -210,7 +210,7 @@ export default function CreatePriceAlertModal({
         <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
                 Tracked Instrument
               </label>
               <AppSelect
@@ -221,7 +221,7 @@ export default function CreatePriceAlertModal({
                   setLivePrice(null);
                   setTargetPriceInput("");
                 }}
-                className="min-h-11 w-full border border-[#DDE8DF] bg-white px-3 text-sm font-medium text-[#172B45] focus:border-[#35B83A] focus:outline-none disabled:bg-[#F0F8F2]"
+                className="min-h-11 w-full border border-[#E7E3E0] bg-white px-3 text-sm font-medium text-[#191719] focus:border-[#F36B0B] focus:outline-none disabled:bg-[#F8F4EF]"
               >
                 {AVAILABLE_INSTRUMENTS.map((inst) => (
                   <option key={inst.symbol} value={inst.symbol}>
@@ -232,14 +232,14 @@ export default function CreatePriceAlertModal({
             </div>
 
             <div>
-              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
                 Current Market Price
               </span>
-              <div className="flex min-h-11 items-center justify-between border border-[#DDE8DF] bg-[#F0F8F2] px-3">
-                <span className="font-mono text-sm font-bold tabular-nums text-[#172B45]">
+              <div className="flex min-h-11 items-center justify-between border border-[#E7E3E0] bg-[#F8F4EF] px-3">
+                <span className="font-mono text-sm font-bold tabular-nums text-[#191719]">
                   {priceLoading ? "Fetching…" : livePrice ? formatAlertPrice(livePrice, symbol) : "Unavailable"}
                 </span>
-                <span className="text-[11px] font-medium text-[#788596]">
+                <span className="text-[11px] font-medium text-[#777477]">
                   {inferAlertMarketType(symbol) === "DERIVED" ? "Derived" : "Spot"}
                 </span>
               </div>
@@ -247,7 +247,7 @@ export default function CreatePriceAlertModal({
           </div>
 
           <div>
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
               Trigger Condition
             </span>
             <div className="grid grid-cols-3 gap-1.5 bg-[#F3F4F6] p-1">
@@ -265,8 +265,8 @@ export default function CreatePriceAlertModal({
                   className={cn(
                     "min-h-10 px-2 text-xs font-semibold transition-colors whitespace-nowrap",
                     condition === opt.id
-                      ? "bg-white text-[#172B45] shadow-sm border border-[#DDE8DF]"
-                      : "text-[#788596] hover:text-[#172B45]"
+                      ? "bg-white text-[#191719] shadow-sm border border-[#E7E3E0]"
+                      : "text-[#777477] hover:text-[#191719]"
                   )}
                 >
                   {opt.label}
@@ -277,7 +277,7 @@ export default function CreatePriceAlertModal({
 
           <div>
             <div className="mb-1.5 flex items-center justify-between gap-2">
-              <label htmlFor="target-price-input" className="text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+              <label htmlFor="target-price-input" className="text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
                 Target Price
               </label>
               {livePrice && (
@@ -287,7 +287,7 @@ export default function CreatePriceAlertModal({
                       key={pct}
                       type="button"
                       onClick={() => applyPercentOffset(pct)}
-                      className="border border-[#DDE8DF] bg-[#F0F8F2] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#263445] hover:border-[#35B83A] hover:text-[#35B83A]"
+                      className="border border-[#E7E3E0] bg-[#F8F4EF] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#191719] hover:border-[#F36B0B] hover:text-[#F36B0B]"
                     >
                       {pct > 0 ? `+${pct}%` : `${pct}%`}
                     </button>
@@ -304,33 +304,33 @@ export default function CreatePriceAlertModal({
               value={targetPriceInput}
               onChange={(e) => setTargetPriceInput(e.target.value)}
               placeholder="Enter target price"
-              className="min-h-11 w-full border border-[#DDE8DF] bg-white px-3 font-mono text-base font-bold tabular-nums text-[#172B45] focus:border-[#35B83A] focus:outline-none"
+              className="min-h-11 w-full border border-[#E7E3E0] bg-white px-3 font-mono text-base font-bold tabular-nums text-[#191719] focus:border-[#F36B0B] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 border-t border-[#F0F0F0] pt-4 sm:grid-cols-2">
-            <label className="flex min-h-11 cursor-pointer items-center justify-between border border-[#DDE8DF] px-3 py-2">
+            <label className="flex min-h-11 cursor-pointer items-center justify-between border border-[#E7E3E0] px-3 py-2">
               <div>
-                <span className="block text-xs font-semibold text-[#172B45]">Recurring Alert</span>
-                <span className="block text-[11px] text-[#788596]">Re-arm after cooldown</span>
+                <span className="block text-xs font-semibold text-[#191719]">Recurring Alert</span>
+                <span className="block text-[11px] text-[#777477]">Re-arm after cooldown</span>
               </div>
               <input
                 type="checkbox"
                 checked={repeat}
                 onChange={(e) => setRepeat(e.target.checked)}
-                className="h-4 w-4 accent-[#35B83A]"
+                className="h-4 w-4 accent-[#F36B0B]"
               />
             </label>
 
             {repeat ? (
               <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
                   Cooldown Interval
                 </label>
                 <AppSelect
                   value={cooldownSeconds}
                   onChange={(e) => setCooldownSeconds(Number(e.target.value))}
-                  className="min-h-11 w-full border border-[#DDE8DF] bg-white px-3 text-xs font-medium text-[#172B45]"
+                  className="min-h-11 w-full border border-[#E7E3E0] bg-white px-3 text-xs font-medium text-[#191719]"
                 >
                   <option value={60}>1 minute</option>
                   <option value={300}>5 minutes</option>
@@ -339,40 +339,40 @@ export default function CreatePriceAlertModal({
                 </AppSelect>
               </div>
             ) : (
-              <div className="flex min-h-11 items-center border border-[#DDE8DF] bg-[#F0F8F2] px-3 text-xs text-[#788596]">
+              <div className="flex min-h-11 items-center border border-[#E7E3E0] bg-[#F8F4EF] px-3 text-xs text-[#777477]">
                 Triggers once and marks alert completed.
               </div>
             )}
           </div>
 
           <div className="space-y-2 border-t border-[#F0F0F0] pt-4">
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
               Delivery Channels
             </span>
             <div className="grid grid-cols-2 gap-3">
-              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-[#DDE8DF] px-3">
+              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-[#E7E3E0] px-3">
                 <input
                   type="checkbox"
                   checked={pushEnabled}
                   onChange={(e) => setPushEnabled(e.target.checked)}
-                  className="h-4 w-4 accent-[#35B83A]"
+                  className="h-4 w-4 accent-[#F36B0B]"
                 />
-                <span className="text-xs font-medium text-[#172B45]">Firebase Push</span>
+                <span className="text-xs font-medium text-[#191719]">Firebase Push</span>
               </label>
-              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-[#DDE8DF] px-3">
+              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 border border-[#E7E3E0] px-3">
                 <input
                   type="checkbox"
                   checked={inAppEnabled}
                   onChange={(e) => setInAppEnabled(e.target.checked)}
-                  className="h-4 w-4 accent-[#35B83A]"
+                  className="h-4 w-4 accent-[#F36B0B]"
                 />
-                <span className="text-xs font-medium text-[#172B45]">In-App Feed</span>
+                <span className="text-xs font-medium text-[#191719]">In-App Feed</span>
               </label>
             </div>
 
             {pushEnabled && pushPermission !== "granted" && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border border-[#DDE8DF] bg-[#F0F8F2] px-3 py-2.5 text-xs">
-                <span className="text-[#263445]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border border-[#E7E3E0] bg-[#F8F4EF] px-3 py-2.5 text-xs">
+                <span className="text-[#191719]">
                   {pushPermission === "denied"
                     ? "Browser notifications are blocked in site settings."
                     : "Allow browser notifications to receive push alerts."}
@@ -382,7 +382,7 @@ export default function CreatePriceAlertModal({
                     type="button"
                     disabled={enablingPush}
                     onClick={handleEnablePush}
-                    className="min-h-9 border border-[#35B83A] bg-white px-3 text-xs font-semibold text-[#35B83A] hover:bg-[#35B83A] hover:text-white disabled:opacity-50"
+                    className="min-h-9 border border-[#F36B0B] bg-white px-3 text-xs font-semibold text-[#F36B0B] hover:bg-[#F36B0B] hover:text-white disabled:opacity-50"
                   >
                     {enablingPush ? "Enabling…" : "Enable Push"}
                   </button>
@@ -390,7 +390,7 @@ export default function CreatePriceAlertModal({
               </div>
             )}
             {pushEnabled && pushPermission === "granted" && (
-              <p className="flex items-center gap-1.5 text-xs text-[#35B83A]">
+              <p className="flex items-center gap-1.5 text-xs text-[#F36B0B]">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Browser notification permission granted on this device.
               </p>
@@ -398,7 +398,7 @@ export default function CreatePriceAlertModal({
           </div>
 
           <div>
-            <label htmlFor="alert-note-input" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#788596]">
+            <label htmlFor="alert-note-input" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#777477]">
               Alert Note (Optional)
             </label>
             <input
@@ -408,7 +408,7 @@ export default function CreatePriceAlertModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g., Key daily resistance breakout"
-              className="min-h-10 w-full border border-[#DDE8DF] bg-white px-3 text-xs text-[#172B45] focus:border-[#35B83A] focus:outline-none"
+              className="min-h-10 w-full border border-[#E7E3E0] bg-white px-3 text-xs text-[#191719] focus:border-[#F36B0B] focus:outline-none"
             />
           </div>
 
@@ -418,18 +418,18 @@ export default function CreatePriceAlertModal({
             </p>
           )}
 
-          <div className="flex items-center justify-end gap-3 border-t border-[#DDE8DF] pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-[#E7E3E0] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 border border-[#DDE8DF] bg-white px-5 text-xs font-semibold uppercase tracking-wider text-[#263445] hover:bg-[#F7FBF7]"
+              className="min-h-11 border border-[#E7E3E0] bg-white px-5 text-xs font-semibold uppercase tracking-wider text-[#191719] hover:bg-[#F7FBF7]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-11 items-center gap-2 bg-[#35B83A] px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#2CA331] disabled:opacity-60"
+              className="flex min-h-11 items-center gap-2 bg-[#F36B0B] px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#D95800] disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{submitting ? "Saving…" : "Create Alert"}</span>

@@ -13,7 +13,7 @@ import LocalizedText from "@/components/marketing/LocalizedText";
 
 export const metadata: Metadata = {
   title: "Technology & Infrastructure | Performance Architecture",
-  description: "Explore the low-latency infrastructure powering Varban Markets. See how our execution engine, price aggregation and data infrastructure work.",
+  description: "Explore the low-latency infrastructure powering Skydale Global Market. See how our execution engine, price aggregation and data infrastructure work.",
   alternates: {
     canonical: '/technology',
   },
@@ -28,32 +28,32 @@ export default function TechnologyArchitecturePage() {
   ];
 
   return (
-    <div className="bg-[#F0F8F2] min-h-screen py-16 text-[#172B45]">
+    <div className="bg-[#F8F4EF] min-h-screen py-16 text-[#191719]">
       <div className="max-w-4xl auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Page Header */}
-        <div className="border-b border-[#DDE8DF] pb-8 mb-12">
-          <span className="text-[10px] font-bold text-[#788596] uppercase tracking-[0.2em] block mb-2"><LocalizedText copyKey="platformInfrastructure" /></span>
+        <div className="border-b border-[#E7E3E0] pb-8 mb-12">
+          <span className="text-[10px] font-bold text-[#777477] uppercase tracking-[0.2em] block mb-2"><LocalizedText copyKey="platformInfrastructure" /></span>
           <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight font-display">
             <LocalizedText copyKey="technologyReliability" />
           </h1>
-          <p className="text-sm text-[#788596] mt-4 leading-relaxed max-w-2xl">
+          <p className="text-sm text-[#777477] mt-4 leading-relaxed max-w-2xl">
             <LocalizedText copyKey="technologyIntro" />
           </p>
         </div>
 
         {/* MT5 Integrated Image Section */}
-        <div className="mb-16 relative aspect-video bg-[#172B45] border border-[#DDE8DF] shadow-2xl overflow-hidden group">
-          <Image 
-            src={placeholderImages.mt5_hero.url} 
-            alt="Varban Markets trading platform showing charts and account tools" 
-            fill 
+        <div className="mb-16 relative aspect-video bg-[#191719] border border-[#E7E3E0] shadow-2xl overflow-hidden group">
+          <Image
+            src={placeholderImages.mt5_hero.url}
+            alt="Skydale Global Market trading platform showing charts and account tools"
+            fill
             className="object-cover opacity-60 transition-transform duration-[2000ms] group-hover:scale-110"
             data-ai-hint={placeholderImages.mt5_hero.hint}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
           <div className="absolute bottom-8 left-8">
-             <span className="text-[10px] font-bold text-[#35B83A] uppercase tracking-[0.4em] block mb-1"><LocalizedText copyKey="webTerminal" /></span>
+             <span className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-[0.4em] block mb-1"><LocalizedText copyKey="webTerminal" /></span>
              <h3 className="text-xl font-bold text-white uppercase tracking-tight"><LocalizedText copyKey="chartsOrderWallet" /></h3>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function TechnologyArchitecturePage() {
         <div className="space-y-16">
           <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-4">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-[#35B83A]"><LocalizedText copyKey="ourApproach" /></h2>
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#F36B0B]"><LocalizedText copyKey="ourApproach" /></h2>
             </div>
             <div className="md:col-span-8 text-sm text-[#333333] leading-relaxed space-y-6">
               <p>
@@ -75,13 +75,13 @@ export default function TechnologyArchitecturePage() {
           </section>
 
           {/* Pillars List */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 pt-12 border-t border-[#DDE8DF]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 pt-12 border-t border-[#E7E3E0]">
             {techPillars.map((pillar, i) => (
               <div key={i} className="space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-wider border-l-2 border-[#35B83A] pl-4">
+                <h3 className="text-sm font-bold uppercase tracking-wider border-l-2 border-[#F36B0B] pl-4">
                   <LocalizedText copyKey={pillar.titleKey} />
                 </h3>
-                <p className="text-xs text-[#788596] leading-relaxed pl-4">
+                <p className="text-xs text-[#777477] leading-relaxed pl-4">
                   <LocalizedText copyKey={pillar.textKey} />
                 </p>
               </div>
@@ -89,12 +89,12 @@ export default function TechnologyArchitecturePage() {
           </div>
 
           {/* Security Notice */}
-          <div className="bg-white border border-[#DDE8DF] p-8 md:p-12 space-y-6">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#172B45]"><LocalizedText copyKey="systemIntegrity" /></h4>
-            <p className="text-xs text-[#788596] leading-relaxed">
+          <div className="bg-white border border-[#E7E3E0] p-8 md:p-12 space-y-6">
+            <h4 className="text-xs font-bold uppercase tracking-widest text-[#191719]"><LocalizedText copyKey="systemIntegrity" /></h4>
+            <p className="text-xs text-[#777477] leading-relaxed">
               <LocalizedText copyKey="integrityText" />
             </p>
-            <div className="pt-4 border-t border-[#F0F8F2] flex flex-col sm:flex-row gap-4">
+            <div className="pt-4 border-t border-[#F8F4EF] flex flex-col sm:flex-row gap-4">
               <Link href="/register" className="btn-institutional-primary">
                 Open Your Account
               </Link>
@@ -112,8 +112,8 @@ export default function TechnologyArchitecturePage() {
         </div>
 
         {/* Bottom Footer Notice */}
-        <div className="mt-20 pt-8 border-t border-[#DDE8DF] text-center">
-          <p className="text-[10px] text-[#788596] uppercase tracking-widest font-bold">
+        <div className="mt-20 pt-8 border-t border-[#E7E3E0] text-center">
+          <p className="text-[10px] text-[#777477] uppercase tracking-widest font-bold">
             Varban Markets Ltd &bull; Seychelles
           </p>
         </div>

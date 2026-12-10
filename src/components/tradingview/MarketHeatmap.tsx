@@ -40,7 +40,7 @@ export default function MarketHeatmap({ type }: MarketHeatmapProps) {
   const widgetName = type === 'crypto' ? 'crypto-coins-heatmap' : 'forex-cross-rates';
 
   return (
-    <div className="h-full w-full bg-white border border-[#DDE8DF] shadow-sm overflow-hidden">
+    <div className="h-full w-full bg-white border border-[#E7E3E0] shadow-sm overflow-hidden">
       <TradingViewBase widgetName={widgetName} config={config} className="h-full w-full" />
     </div>
   );
