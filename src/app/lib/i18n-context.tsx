@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * @fileOverview High-Performance Localization Context Provider for Varban Workspace.
+ * @fileOverview High-Performance Localization Context Provider for SGM Workspace.
  * Hardened deep-null guards to prevent runtime crashes during key lookup.
  */
 

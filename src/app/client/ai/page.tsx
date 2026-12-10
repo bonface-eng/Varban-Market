@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { MessageSquare, Image as ImageIcon, LayoutDashboard, LifeBuoy, Menu, X } from 'lucide-react';
 
 const workspaceItems = [
-  { label: 'Varban Assistant', href: '#ai-assistant', icon: MessageSquare },
+  { label: 'SGM Assistant', href: '#ai-assistant', icon: MessageSquare },
   { label: 'Image analysis', href: '#ai-image-analysis', icon: ImageIcon },
   { label: 'Conversation', href: '#ai-conversation', icon: MessageSquare },
   { label: 'Contact support', href: '#ai-support', icon: LifeBuoy },
@@ -33,11 +33,11 @@ export default function ClientAIPage() {
   );
 
   return (
-    <AuthedLayout title="Varban Assistant" subtitle="Your Skydale Global Market assistant">
+    <AuthedLayout title="SGM Assistant" subtitle="Your Skydale Global Market assistant">
       <div className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-none border-0 bg-white text-[#191719] lg:min-h-0 lg:flex-row">
         <div className="relative z-30 shrink-0 lg:hidden">
           <div className="flex items-center justify-between border-b border-[#E7E3E0] bg-white px-3 py-2.5">
-            <span className="text-sm font-semibold text-[#111111]">Varban Assistant</span>
+            <span className="text-sm font-semibold text-[#111111]">SGM Assistant</span>
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Close AI workspace menu' : 'Open AI workspace menu'}
@@ -65,7 +65,7 @@ export default function ClientAIPage() {
           <Link href="/client/dashboard" className="mb-4 flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#525252] transition-colors hover:bg-[#F3F4F6] hover:text-[#111111]">
             <LayoutDashboard size={16} aria-hidden="true" /> Back to dashboard
           </Link>
-          <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[.18em] text-[#737373]">Varban Assistant</p>
+          <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[.18em] text-[#737373]">SGM Assistant</p>
           {navigation()}
           <div className="mt-5 rounded-xl border border-[#E7E3E0] bg-[#F7FBF7] p-3">
             <p className="text-xs font-semibold text-[#111111]">Conversations</p>

@@ -72,7 +72,7 @@ export function normalizeHistoricalInterval(interval: string): string | null {
 
 
 /**
- * Normalizes different API responses into the Varban Institutional Format.
+ * Normalizes different API responses into the SGM Institutional Format.
  */
 export const fetchLivePrice = async (symbol: string): Promise<PriceSnapshot> => {
   try {

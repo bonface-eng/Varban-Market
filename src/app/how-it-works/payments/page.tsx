@@ -60,7 +60,7 @@ export default function PaymentsPage() {
             priority
             data-ai-hint="digital vault"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/55"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-center text-white space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -92,7 +92,7 @@ export default function PaymentsPage() {
             className="object-cover opacity-90 transition-transform duration-[2000ms] group-hover:scale-110"
             data-ai-hint="payment processing"
           />
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#191719]/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-[#191719]/40"></div>
           <div className="absolute bottom-8 left-8 bg-white/90 backdrop-blur-md border border-[#E7E3E0] px-6 py-4 shadow-xl">
              <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[#F36B0B]" />

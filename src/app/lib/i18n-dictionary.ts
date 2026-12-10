@@ -81,21 +81,21 @@ export const DICTIONARY = {
         indices: 'Indices',
         commodities: 'Commodities',
         terminals: 'Trading Terminals',
-        web: 'Varban Terminal (Web)',
-        desktop: 'Varban for Desktop',
-        mobile: 'Varban App (iOS/Android)',
+        web: 'SGM Terminal (Web)',
+        desktop: 'SGM for Desktop',
+        mobile: 'SGM App (iOS/Android)',
         mt5: 'MetaTrader 5 Mobile',
         analysis: 'Analysis',
         intelligence: 'Market Intelligence',
         calendar: 'Economic Calendar',
         about: 'About us',
-        why: 'Why Varban',
+        why: 'Why SGM',
         blog: 'Blog',
         corporate: 'Corporate',
         regulation: 'Regulation',
         legal: 'Legal documents',
         solutions: 'Solutions',
-        rewards: 'Varban Rewards'
+        rewards: 'SGM Rewards'
       },
       footer: {
         tools: 'Trading Tools',
@@ -120,7 +120,7 @@ export const DICTIONARY = {
         }
       },
       heroTitle: 'Trade online with a leading broker',
-      heroSubtitle: 'Trade with a reliable licensed broker. Experience Varban\'s leading online trading platform with tight spreads and fast execution.',
+      heroSubtitle: 'Trade with a reliable licensed broker. Experience SGM\'s leading online trading platform with tight spreads and fast execution.',
       demoBtn: 'Sign in',
       activeInstruments: 'Active Instruments',
       viewAllSymbols: 'View All 150+ Symbols',
@@ -163,9 +163,9 @@ export const DICTIONARY = {
       backToHome: 'Back to Home'
     },
     chat: {
-      title: 'Varban Assistant',
+      title: 'SGM Assistant',
       placeholder: 'Type your message',
-      starter: 'Hi there 👋 I\'m the Varban AI Assistant. You can log in for tailored support, or just ask me a question to get started.',
+      starter: 'Hi there 👋 I\'m the SGM AI Assistant. You can log in for tailored support, or just ask me a question to get started.',
       typing: 'Assistant is typing...',
       error: 'I encountered a synchronization error. Please refer to our Help Center.',
       started: 'Chat started at'
@@ -359,21 +359,21 @@ export const DICTIONARY = {
         indices: 'Indices',
         commodities: 'Matières premières',
         terminals: 'Terminaux de trading',
-        web: 'Terminal Varban (Web)',
-        desktop: 'Varban pour Desktop',
-        mobile: 'App Varban (iOS/Android)',
+        web: 'Terminal SGM (Web)',
+        desktop: 'SGM pour Desktop',
+        mobile: 'App SGM (iOS/Android)',
         mt5: 'MetaTrader 5 Mobile',
         analysis: 'Analyse',
         intelligence: 'Intelligence Marché',
         calendar: 'Calendrier économique',
         about: 'À propos',
-        why: 'Pourquoi Varban',
+        why: 'Pourquoi SGM',
         blog: 'Blog',
         corporate: 'Entreprise',
         regulation: 'Réglementation',
         legal: 'Documents légaux',
         solutions: 'Solutions',
-        rewards: 'Récompenses Varban'
+        rewards: 'Récompenses SGM'
       },
       footer: {
         tools: 'Outils de trading',
@@ -398,7 +398,7 @@ export const DICTIONARY = {
         }
       },
       heroTitle: 'Tradez en ligne avec un courtier leader',
-      heroSubtitle: 'Trade avec un courtier fiable et agréé. Découvrez la plateforme de trading leader de Varban avec des spreads serrés et une exécution rapide.',
+      heroSubtitle: 'Trade avec un courtier fiable et agréé. Découvrez la plateforme de trading leader de SGM avec des spreads serrés et une exécution rapide.',
       demoBtn: 'Se connecter',
       activeInstruments: 'Instruments Actifs',
       viewAllSymbols: 'Voir les 150+ symboles',
@@ -441,9 +441,9 @@ export const DICTIONARY = {
       backToHome: 'Retour à l\'accueil'
     },
     chat: {
-      title: 'Assistant Varban',
+      title: 'Assistant SGM',
       placeholder: 'Tapez votre message',
-      starter: 'Bonjour 👋 Je suis l\'assistant IA de Varban. Vous pouvez vous connecter pour un support personnalisé, ou simplement me poser une question.',
+      starter: 'Bonjour 👋 Je suis l\'assistant IA de SGM. Vous pouvez vous connecter pour un support personnalisé, ou simplement me poser une question.',
       typing: 'L\'assistant écrit...',
       error: 'J\'ai rencontré une erreur de synchronisation. Veuillez consulter notre centre d\'aide.',
       started: 'Chat commencé à'
@@ -637,21 +637,21 @@ export const DICTIONARY = {
         indices: 'Índices',
         commodities: 'Materias primas',
         terminals: 'Terminales de trading',
-        web: 'Terminal Varban (Web)',
-        desktop: 'Varban para Desktop',
-        mobile: 'App Varban (iOS/Android)',
+        web: 'Terminal SGM (Web)',
+        desktop: 'SGM para Desktop',
+        mobile: 'App SGM (iOS/Android)',
         mt5: 'MetaTrader 5 Mobile',
         analysis: 'Análisis',
         intelligence: 'Inteligencia de mercado',
         calendar: 'Calendario económico',
         about: 'Sobre nosotros',
-        why: 'Por qué Varban',
+        why: 'Por qué SGM',
         blog: 'Blog',
         corporate: 'Corporativo',
         regulation: 'Regulación',
         legal: 'Documentos legales',
         solutions: 'Soluciones',
-        rewards: 'Recompesas Varban'
+        rewards: 'Recompesas SGM'
       },
       footer: {
         tools: 'Herramientas de trading',
@@ -676,7 +676,7 @@ export const DICTIONARY = {
         }
       },
       heroTitle: 'Opere en línea con un bróker líder',
-      heroSubtitle: 'Opere con un bróker fiable y con licencia. Experimente la plataforma de Varban con spreads ajustados y ejecución rápida.',
+      heroSubtitle: 'Opere con un bróker fiable y con licencia. Experimente la plataforma de SGM con spreads ajustados y ejecución rápida.',
       demoBtn: 'Iniciar sesión',
       activeInstruments: 'Instrumentos Activos',
       viewAllSymbols: 'Ver los 150+ símbolos',
@@ -719,9 +719,9 @@ export const DICTIONARY = {
       backToHome: 'Volver al Inicio'
     },
     chat: {
-      title: 'Asistente Varban',
+      title: 'Asistente SGM',
       placeholder: 'Escribe tu mensaje',
-      starter: 'Hola 👋 Soy el asistente de IA de Varban. Puedes iniciar sesión para soporte personalizado o simplemente hacerme una pregunta.',
+      starter: 'Hola 👋 Soy el asistente de IA de SGM. Puedes iniciar sesión para soporte personalizado o simplemente hacerme una pregunta.',
       typing: 'El asistente está escribiendo...',
       error: 'He encontrado un error de sincronización. Consulta nuestro centro de ayuda.',
       started: 'Chat iniciado a las'
@@ -915,21 +915,21 @@ export const DICTIONARY = {
         indices: 'Índices',
         commodities: 'Commodities',
         terminals: 'Terminais de trading',
-        web: 'Terminal Varban (Web)',
-        desktop: 'Varban para Desktop',
-        mobile: 'App Varban (iOS/Android)',
+        web: 'Terminal SGM (Web)',
+        desktop: 'SGM para Desktop',
+        mobile: 'App SGM (iOS/Android)',
         mt5: 'MetaTrader 5 Mobile',
         analysis: 'Análise',
         intelligence: 'Inteligência de mercado',
         calendar: 'Calendário económico',
         about: 'Sobre nós',
-        why: 'Por que Varban',
+        why: 'Por que SGM',
         blog: 'Blog',
         corporate: 'Corporativo',
         regulation: 'Regulamentação',
         legal: 'Documentos legais',
         solutions: 'Solutions',
-        rewards: 'Recompesas Varban'
+        rewards: 'Recompesas SGM'
       },
       footer: {
         tools: 'Ferramentas de trading',
@@ -997,9 +997,9 @@ export const DICTIONARY = {
       backToHome: 'Voltar ao Início'
     },
     chat: {
-      title: 'Assistente Varban',
+      title: 'Assistente SGM',
       placeholder: 'Digite sua mensagem',
-      starter: 'Olá 👋 Sou o assistente de IA da Varban. Você pode fazer login para suporte personalizado ou apenas me fazer uma pergunta.',
+      starter: 'Olá 👋 Sou o assistente de IA da SGM. Você pode fazer login para suporte personalizado ou apenas me fazer uma pergunta.',
       typing: 'O assistente está digitando...',
       error: 'Encontrei um erro de sincronização. Consulte nossa central de ajuda.',
       started: 'Chat iniciado às'
@@ -1193,21 +1193,21 @@ export const DICTIONARY = {
         indices: '指数',
         commodities: '大宗商品',
         terminals: '交易终端',
-        web: 'Varban Web端',
-        desktop: 'Varban 桌面端',
-        mobile: 'Varban 移动端',
+        web: 'SGM Web端',
+        desktop: 'SGM 桌面端',
+        mobile: 'SGM 移动端',
         mt5: 'MetaTrader 5 移动端',
         analysis: '市场分析',
         intelligence: '市场情报',
         calendar: '财经日历',
         about: '关于我们',
-        why: '为什么选择Varban',
+        why: '为什么选择SGM',
         blog: '博客新闻',
         corporate: '企业信息',
         regulation: '监管信息',
         legal: '法律文件',
         solutions: '解决方案',
-        rewards: 'Varban奖励'
+        rewards: 'SGM奖励'
       },
       footer: {
         tools: '交易工具',
@@ -1232,7 +1232,7 @@ export const DICTIONARY = {
         }
       },
       heroTitle: '在全领先的经纪商进行在线交易',
-      heroSubtitle: '与可靠的持牌经纪商交易。体验Varban领先的在线交易平台，享受极低点差和快速执行。',
+      heroSubtitle: '与可靠的持牌经纪商交易。体验SGM领先的在线交易平台，享受极低点差和快速执行。',
       demoBtn: '登录',
       activeInstruments: '热门交易品种',
       viewAllSymbols: '查看所有 150+ 品种',
@@ -1275,9 +1275,9 @@ export const DICTIONARY = {
       backToHome: '返回首页'
     },
     chat: {
-      title: 'Varban 助手',
+      title: 'SGM 助手',
       placeholder: '输入您的消息',
-      starter: '您好 👋 我是 Varban 助手。您可以登录以获取个性化支持，或者直接向我提问。',
+      starter: '您好 👋 我是 SGM 助手。您可以登录以获取个性化支持，或者直接向我提问。',
       typing: '助手正在输入...',
       error: '同步出错。请参考我们的帮助中心。',
       started: '聊天开始于'

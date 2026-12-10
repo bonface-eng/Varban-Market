@@ -27,13 +27,13 @@ export default function DesktopInstallGuide() {
     {
       id: "01",
       title: "Procurement",
-      desc: "Download the official Varban Desktop installer (.EXE) from our authorized distribution node. Ensure your connection is stable to prevent package corruption.",
-      action: { label: "Download Installer", href: "/downloads/VarbanTerminal_Setup.exe" }
+      desc: "Download the official Skydale Global Market Desktop installer (.EXE) from our authorized distribution node. Ensure your connection is stable to prevent package corruption.",
+      action: { label: "Download Installer", href: "/downloads/SGMTerminal_Setup.exe" }
     },
     {
       id: "02",
       title: "System Execution",
-      desc: "Locate 'VarbanTerminal_Setup.exe' in your downloads directory and run the application. The installer will initialize the local matching engine components.",
+      desc: "Locate 'SGMTerminal_Setup.exe' in your downloads directory and run the application. The installer will initialize the local matching engine components.",
     },
     {
       id: "03",
@@ -43,7 +43,7 @@ export default function DesktopInstallGuide() {
     {
       id: "04",
       title: "Identity Handshake",
-      desc: "Launch the terminal and log in using your existing Varban credentials. All balances, watchlists, and open positions will synchronize instantly via our secure cloud relay.",
+      desc: "Launch the terminal and log in using your existing Skydale Global Market credentials. All balances, watchlists, and open positions will synchronize instantly via our secure cloud relay.",
     },
     {
       id: "05",
@@ -76,7 +76,7 @@ export default function DesktopInstallGuide() {
             Installation Guide
           </h1>
           <p className="text-sm text-[#777477] leading-relaxed max-w-2xl font-medium">
-            Follow these instructions to provision the Varban Terminal on your Windows workstation. This native application provides the lowest latency connection to our execution nodes.
+            Follow these instructions to provision the Skydale Global Market Terminal on your Windows workstation. This native application provides the lowest latency connection to our execution nodes.
           </p>
         </div>
 

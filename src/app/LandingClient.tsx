@@ -17,7 +17,7 @@ const resources = [
   ["Client protection", "/protection"], ["Web terminal", "/client/terminal"],
   ["Desktop platform", "/platforms/desktop"], ["Mobile platform", "/platforms/mobile"],
   ["Market news", "/client/news"], ["Economic calendar", "/client/calendar"],
-  ["Help centre", "/help"], ["About Varban", "/about"],
+  ["Help centre", "/help"], ["About Skydale Global Market", "/about"],
   ["Contact", "/about/contact"], ["Licences", "/about/licenses"],
   ["Press", "/about/press"], ["Partners", "/client/referral"],
   ["Terms", "/terms"], ["Risk disclosure", "/risk-disclosure"],

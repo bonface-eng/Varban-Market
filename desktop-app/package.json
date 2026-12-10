@@ -1,7 +1,7 @@
 {
   "name": "varban-terminal-desktop",
   "version": "1.0.1",
-  "description": "Varban Markets Institutional Desktop Terminal",
+  "description": "Skydale Global Market Desktop Terminal",
   "main": "main.js",
   "author": "Varban Markets Ltd",
   "license": "Proprietary",
@@ -19,14 +19,14 @@
   },
   "build": {
     "appId": "com.varbanmarkets.terminal",
-    "productName": "Varban Terminal",
+    "productName": "Skydale Global Market Terminal",
     "copyright": "Copyright © 2024 Varban Markets Ltd",
     "win": {
       "target": [
         "nsis"
       ],
       "icon": "build/icon.ico",
-      "artifactName": "VarbanTerminal_Setup.${ext}"
+      "artifactName": "SkydaleGlobalMarket_Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,

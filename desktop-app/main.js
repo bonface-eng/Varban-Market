@@ -17,7 +17,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 768,
     backgroundColor: '#FFFFFF',
-    title: "Varban Markets - Institutional Desktop Terminal",
+    title: "Skydale Global Market - Desktop Terminal",
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,

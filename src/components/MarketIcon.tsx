@@ -76,7 +76,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
   // 1. COMMODITIES (GOLD, SILVER, OIL)
   if (base === 'XAU' || base === 'GOLD') {
     return (
-      <div className={cn(dimensions[size], "rounded-full bg-gradient-to-br from-[#FFD700] via-[#C9A227] to-[#B8860B] flex items-center justify-center text-white text-[7px] md:text-[9px] font-bold border border-white/20 shadow-sm shrink-0", className)}>
+      <div className={cn(dimensions[size], "rounded-full bg-[#C9A227] flex items-center justify-center text-white text-[7px] md:text-[9px] font-bold border border-white/20 shadow-sm shrink-0", className)}>
         AU
       </div>
     );
@@ -84,7 +84,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
 
   if (base === 'XAG' || base === 'SILV') {
     return (
-      <div className={cn(dimensions[size], "rounded-full bg-gradient-to-br from-[#E2E8F0] via-[#94A3B8] to-[#475569] flex items-center justify-center text-white text-[7px] md:text-[9px] font-bold border border-white/20 shadow-sm shrink-0", className)}>
+      <div className={cn(dimensions[size], "rounded-full bg-[#94A3B8] flex items-center justify-center text-white text-[7px] md:text-[9px] font-bold border border-white/20 shadow-sm shrink-0", className)}>
         AG
       </div>
     );
@@ -98,7 +98,7 @@ export const MarketIcon: React.FC<MarketIconProps> = ({ symbol, className, size 
     );
   }
 
-  // 2. ORIGINAL GLOBAL INDEX MARKS. These are Varban-designed glyphs,
+  // 2. ORIGINAL GLOBAL INDEX MARKS. These are SGM-designed glyphs,
   // not exchange trademarks or copied index-provider artwork.
   const indexMarks: Record<string, { label: string; Icon: React.ElementType; tone: string }> = {
     US30: { label: '30', Icon: Landmark, tone: 'text-slate-800 bg-slate-100' },

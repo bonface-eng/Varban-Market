@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ accepted: false }, { status: 400 });
     }
     await logApiEvent({
-      integration: "Varban internal API",
+      integration: "SGM internal API",
       operation: requestPath,
       message: `Authenticated client request returned HTTP ${statusCode}.`,
       severity: statusCode >= 500 ? "error" : "warning",

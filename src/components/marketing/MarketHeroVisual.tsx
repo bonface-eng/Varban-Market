@@ -24,7 +24,6 @@ export default function MarketHeroVisual() {
     <div ref={ref} className="market-hero-visual" data-active={active} role="img" aria-label="Illustrated currency chart with candlesticks and market network">
       <svg className="market-hero-svg" viewBox="0 0 620 500" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="chart-fill" x1="90" y1="90" x2="480" y2="410" gradientUnits="userSpaceOnUse"><stop stopColor="var(--primary)" stopOpacity=".22" /><stop offset="1" stopColor="var(--primary)" stopOpacity="0" /></linearGradient>
           <filter id="panel-shadow" x="20" y="15" width="580" height="480" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16" /></filter>
         </defs>
         <ellipse cx="318" cy="430" rx="220" ry="32" fill="#10243B" opacity=".12" filter="url(#panel-shadow)" />
@@ -33,7 +32,7 @@ export default function MarketHeroVisual() {
         <text x="80" y="78" fill="var(--text)" fontSize="15" fontWeight="700">EUR/USD</text>
         <text x="80" y="101" fill="var(--text-muted)" fontSize="11">Market movement · illustrative</text>
         <text x="475" y="78" fill="var(--text-muted)" fontSize="10">1D</text>
-        <path d="M83 328L134 300L182 310L225 251L276 268L321 222L370 237L416 174L459 189L520 123V385H83V328Z" fill="url(#chart-fill)" />
+        <path d="M83 328L134 300L182 310L225 251L276 268L321 222L370 237L416 174L459 189L520 123V385H83V328Z" fill="var(--primary)" fillOpacity=".12" />
         <g aria-hidden="true">
           <path d="M118 230V323M222 205V284M274 184V266M378 151V225M430 119V204" stroke="var(--success)" strokeWidth="2" />
           <path d="M170 212V301M326 163V250M482 104V177" stroke="var(--danger)" strokeWidth="2" />

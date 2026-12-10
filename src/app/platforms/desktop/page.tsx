@@ -2,7 +2,7 @@
 'use client';
 
 /**
- * @fileOverview Varban for Desktop Platform Page.
+ * @fileOverview Skydale Global Market for Desktop.
  * Features native application download and institutional performance showcase.
  */
 
@@ -71,13 +71,13 @@ export default function DesktopPlatformPage() {
             </h1>
 
             <p className="text-sm md:text-base text-[#777477] max-w-xl leading-relaxed">
-              Varban for Desktop is engineered for the serious trader. Built as a native Windows application, it delivers unparalleled speed, stability, and advanced charting capabilities not possible in a web browser.
+              Skydale Global Market for Desktop is engineered for the serious trader. Built as a native Windows application, it delivers unparalleled speed, stability, and advanced charting capabilities not possible in a web browser.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <a
-                href="/downloads/VarbanTerminal_Setup.exe"
-                download="VarbanTerminal_Setup.exe"
+                href="/downloads/SGMTerminal_Setup.exe"
+                download="SGMTerminal_Setup.exe"
                 className="rounded-lg bg-[#F36B0B] hover:bg-[#D95800] text-white px-7 py-3.5 text-sm font-semibold transition-colors flex items-center justify-center gap-2.5"
               >
                 <Download className="w-4 h-4" />
@@ -105,12 +105,12 @@ export default function DesktopPlatformPage() {
             <div className="relative aspect-[16/10] bg-[#F8F4EF] border border-[#E7E3E0] shadow-2xl rounded-sm overflow-hidden transition-transform duration-1000 group-hover:scale-[1.02]">
               <Image
                 src={placeholderImages.terminal_showcase.url}
-                alt="Varban Desktop Terminal"
+                alt="Skydale Global Market Desktop Terminal"
                 fill
                 className="object-cover"
                 data-ai-hint="desktop trading app"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent"></div>
+              <div className="absolute inset-0 bg-white/10"></div>
             </div>
             {/* Visual elements representing detachment */}
             <div className="absolute -bottom-8 -right-8 w-48 h-32 bg-white border border-[#E7E3E0] shadow-2xl p-4 hidden md:block animate-in slide-in-from-bottom-4 duration-1000 delay-300">
@@ -171,7 +171,7 @@ export default function DesktopPlatformPage() {
                 <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#191719]">Deterministic Installation</h4>
               </div>
               <p className="text-[11px] text-[#777477] leading-relaxed font-medium">
-                The Varban Terminal for Windows is digitally signed by Varban Markets Ltd. Always ensure the "Publisher" in the Windows SmartScreen dialog shows our official corporate identity before finalizing installation.
+                The Skydale Global Market Terminal for Windows is digitally signed by Varban Markets Ltd. Always ensure the "Publisher" in the Windows SmartScreen dialog shows our official corporate identity before finalizing installation.
               </p>
             </div>
           </div>
@@ -185,13 +185,13 @@ export default function DesktopPlatformPage() {
           <div className="space-y-6 text-center md:text-left relative z-10">
             <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">Ready to switch <br /> to native?</h2>
             <p className="text-xs md:text-sm text-[#94A3B8] leading-relaxed max-w-md uppercase tracking-widest font-bold">
-              Upgrade your trading environment. Download the Varban Desktop Terminal and experience professional-grade execution today.
+              Upgrade your trading environment. Download the Skydale Global Market Desktop Terminal and experience professional-grade execution today.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 relative z-10 w-full md:w-auto">
             <a
-              href="/downloads/VarbanTerminal_Setup.exe"
-              download="VarbanTerminal_Setup.exe"
+              href="/downloads/SGMTerminal_Setup.exe"
+              download="SGMTerminal_Setup.exe"
               className="bg-[#F36B0B] hover:bg-[#D95800] text-white px-12 py-5 text-[10px] font-bold uppercase tracking-[0.2em] transition-all text-center"
             >
               Get Installer (.EXE)

@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       providerRequestStarted = true;
       const response = await initiateMpesaB2CPayout({
         amountKes, phone, resultToken, timeoutToken,
-        remarks: `Varban withdrawal ${String(payment.ref || transactionId).slice(0, 30)}`,
+        remarks: `SGM withdrawal ${String(payment.ref || transactionId).slice(0, 30)}`,
         occasion: "Wallet withdrawal",
       });
       await paymentRef.update({

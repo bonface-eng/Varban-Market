@@ -561,7 +561,7 @@ export default function AutomationsWorkspace() {
               </div>
               <div className="space-y-3 p-5">
                 <button type="button" onClick={() => { const id = selectedPurchaseTemplate; setSelectedPurchaseTemplate(null); void purchaseAutomation(id); }} disabled={purchasingTemplate === selectedPurchaseTemplate || walletBalance < price} className="flex min-h-16 w-full items-center justify-between rounded-xl border border-[#E7E3E0] p-4 text-left hover:border-[#191719] disabled:cursor-not-allowed disabled:opacity-50">
-                  <span><span className="block text-sm font-semibold text-[#191719]">Varban wallet balance</span><span className="mt-1 block text-[11px] text-[#777477]">Available USD {walletBalance.toFixed(2)} · charged only after server-side confirmation</span></span>
+                  <span><span className="block text-sm font-semibold text-[#191719]">SGM wallet balance</span><span className="mt-1 block text-[11px] text-[#777477]">Available USD {walletBalance.toFixed(2)} · charged only after server-side confirmation</span></span>
                   <span className="text-xs font-bold text-[#191719]">{purchasingTemplate === selectedPurchaseTemplate ? 'Processing…' : walletBalance >= price ? 'Pay now' : 'Insufficient'}</span>
                 </button>
                 <Link href="/client/wallet?tab=deposit&method=mpesa" onClick={() => setSelectedPurchaseTemplate(null)} className="flex min-h-16 items-center justify-between rounded-xl border border-[#E7E3E0] p-4 hover:border-[#F36B0B]">

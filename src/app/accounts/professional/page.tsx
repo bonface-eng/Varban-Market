@@ -87,7 +87,7 @@ export default function ProfessionalAccountsPage() {
             sizes="100vw"
             data-ai-hint={placeholderImages.pro_hero.hint}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#191719] via-[#191719]/70 to-transparent"></div>
+          <div className="absolute inset-0 bg-[#191719]/75"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">

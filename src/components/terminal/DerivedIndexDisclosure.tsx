@@ -5,7 +5,7 @@ interface DerivedIndexDisclosureProps {
   source: "DERIV" | "SYNTHETIC";
 }
 
-/** Varban-authored product and benchmark clarification for volatility instruments. */
+/** SGM-authored product and benchmark clarification for volatility instruments. */
 export default function DerivedIndexDisclosure({ symbol, source }: DerivedIndexDisclosureProps) {
   const isVolatilityIndex = /^(V(10|25|50|75|100)|1HZ(10|25|50|75|100)V)$/.test(symbol);
   if (!isVolatilityIndex) return null;

@@ -4,7 +4,7 @@ import { methodologyMetadata, methodologyReferences, methodologySections } from 
 
 export const metadata = {
   title: "Synthetic Volatility Index Methodology | Skydale Global Market",
-  description: "Read the Varban Synthetic Market Indices methodology, including the stochastic volatility model, calibration, tick integrity, governance and risk controls.",
+  description: "Read the SGM Synthetic Market Indices methodology, including the stochastic volatility model, calibration, tick integrity, governance and risk controls.",
   alternates: { canonical: "/markets/volatility-methodology" },
 };
 
@@ -24,7 +24,7 @@ export default function VolatilityMethodologyPage() {
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#F36B0B]">Index methodology & market integrity</p>
             <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#191719] md:text-5xl">{methodologyMetadata.title}</h1>
             <p className="mt-3 text-xl text-[#191719]">{methodologyMetadata.subtitle}</p>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#777477]">A public technical specification describing the proposed mathematical model, volatility profiles, random-number integrity, tick publication, monitoring and governance for Varban-generated synthetic volatility indices.</p>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#777477]">A public technical specification describing the proposed mathematical model, volatility profiles, random-number integrity, tick publication, monitoring and governance for SGM-generated synthetic volatility indices.</p>
             <div className="mt-6 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-wider text-[#191719]">
               <span className="border border-[#E7E3E0] px-3 py-2">{methodologyMetadata.documentId}</span>
               <span className="border border-[#E7E3E0] px-3 py-2">Version {methodologyMetadata.version}</span>
@@ -50,7 +50,7 @@ export default function VolatilityMethodologyPage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#B54708]"/>
               <div>
                 <h2 className="text-sm font-semibold text-[#7A2E0E]">Methodology status and instrument identity</h2>
-                <p className="mt-2 text-xs leading-6 text-[#7A2E0E]">This is a proposed production standard, not evidence that the VSMI engine is currently deployed, independently audited or approved for real-money trading. Existing Deriv-sourced and Varban demo instruments must retain their actual source labels until they are migrated and validated. VSMI is not Cboe VIX and does not use the Cboe VIX calculation.</p>
+                <p className="mt-2 text-xs leading-6 text-[#7A2E0E]">This is a proposed production standard, not evidence that the VSMI engine is currently deployed, independently audited or approved for real-money trading. Existing Deriv-sourced and SGM demo instruments must retain their actual source labels until they are migrated and validated. VSMI is not Cboe VIX and does not use the Cboe VIX calculation.</p>
               </div>
             </div>
           </section>

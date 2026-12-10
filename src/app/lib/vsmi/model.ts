@@ -62,7 +62,7 @@ export type VSMITick = {
 
 const profile = (target: number): VSMIProfile => ({
   symbol: `VSMI-${target}`,
-  name: `Varban Synthetic Volatility ${target}`,
+  name: `SGM Synthetic Volatility ${target}`,
   targetVolatilityPct: target,
   theta: (target / 100) ** 2,
   basePrice: 1_000,
@@ -148,7 +148,7 @@ export function getVSMISeedCommitment(secret: string, symbol: string, epoch: num
 }
 
 /**
- * Varban RSJ model: regime-switching Heston-style variance plus a
+ * SGM RSJ model: regime-switching Heston-style variance plus a
  * self-exciting (Hawkes-style) compound-Poisson jump process.
  */
 export function stepVSMI(

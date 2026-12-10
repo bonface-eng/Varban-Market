@@ -123,7 +123,7 @@ export default function VpsLandingPage() {
             priority
             data-ai-hint="server cluster"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -183,7 +183,7 @@ export default function VpsLandingPage() {
                   <p>â–º Provisioning 2 vCPU, 4GB DDR5 RAM...</p>
                   <p>â–º Allocating 100GB NVMe SSD storage...</p>
                   <p>â–º Configuring hardware firewall...</p>
-                  <p>â–º Initializing Varban Terminal v4.2...</p>
+                  <p>â–º Initializing Skydale Global Market Terminal v4.2...</p>
                 </div>
                 <p className="text-[#F59E0B] pt-4 font-bold">Provider connection required before provisioning</p>
                 <p className="text-white/45">â„¹ Provisioning and connection details appear after a verified server deployment.</p>

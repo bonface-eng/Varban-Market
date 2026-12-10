@@ -111,7 +111,7 @@ export default function AdminSidebar({ onLinkClick, className, isMobile = false,
         <Link
           href="/admin"
           onClick={onLinkClick}
-          title="Varban Admin"
+          title="SGM Admin"
           className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8EBDC] bg-[#F1FAF2] text-xs font-bold tracking-tight text-[#D95800] transition-colors hover:bg-[#F8F4EF] dark:border-[#1E3044] dark:bg-[#132C1B] dark:text-[#FF9A55]"
         >
           AD

@@ -21,7 +21,7 @@ test("global document supports dynamic mobile browser viewport sizing", () => {
   assert.match(css, /overflow-x:\s*(?:clip|hidden)/);
 });
 
-test("public pages and the document retain a touch-scroll fallback", () => {
+test("public pages scroll with the native document instead of a nested viewport", () => {
   assert.match(rootLayout, /<body className="[^"]*min-h-dvh/);
   assert.doesNotMatch(rootLayout, /<body[^>]*overflow-hidden/);
   assert.match(rootLayout, /<PublicPageViewport>[\s\S]*?<main[\s\S]*?<SiteChrome position="footer" \/>[\s\S]*?<\/PublicPageViewport>/);
@@ -34,13 +34,12 @@ test("public pages and the document retain a touch-scroll fallback", () => {
   assert.doesNotMatch(css, /html\s*\{[^}]*overflow:\s*hidden/);
   assert.doesNotMatch(css, /body\s*\{[^}]*overflow:\s*hidden/);
   assert.match(css, /body \{[\s\S]*?min-height:\s*100dvh[\s\S]*?overflow-y:\s*auto/);
-  assert.match(css, /@media \(max-width:\s*1024px\)[\s\S]*?\.public-page-viewport \{[\s\S]*?overflow:\s*visible/);
-  assert.match(css, /\.public-page-viewport \{[\s\S]*?min-height:\s*0[\s\S]*?overflow-y:\s*auto/);
-  assert.match(css, /\.public-page-viewport--full \{[\s\S]*?flex:\s*1 1 0%[\s\S]*?height:\s*auto/);
-  assert.match(css, /\.public-page-viewport \{[\s\S]*?touch-action:\s*pan-y/);
+  assert.match(css, /\.public-page-viewport \{[\s\S]*?overflow:\s*visible/);
+  assert.match(css, /\.public-page-viewport \{[\s\S]*?touch-action:\s*auto/);
+  assert.match(css, /\.public-page-viewport--full \{[\s\S]*?height:\s*auto[\s\S]*?overflow:\s*visible/);
   assert.match(css, /html, body \{ touch-action: auto; \}/);
   assert.match(css, /\.public-page-viewport--full[\s\S]*?touch-action: auto/);
-  assert.match(css, /\.public-page-viewport \{[\s\S]*?-webkit-overflow-scrolling:\s*touch/);
+  assert.doesNotMatch(css, /\.public-page-viewport \{[^}]*overflow-y:\s*(?:auto|scroll)/);
   assert.ok(css.includes("main {\n  min-width: 0;") || /main \{\s*min-width:\s*0/.test(css));
 });
 
@@ -53,7 +52,7 @@ test("authenticated workspace owns a touch-scrollable vertical content region", 
   assert.match(authedLayout, /data-workspace-content/);
 });
 
-test("registration page remains inside the full-height public scroll viewport", () => {
+test("registration page grows inside the native document scroll flow", () => {
   assert.match(publicViewport, /public-page-viewport--full/);
   assert.match(register, /relative flex min-h-full w-full min-w-0 flex-col overflow-x-clip/);
   assert.doesNotMatch(register, /overflow-y-auto|overscroll-y-contain/);
@@ -94,7 +93,7 @@ test("dialogs and overlays have bounded height and internal vertical scrolling",
 
 test("responsive browser suite covers mobile, tablet and desktop widths", () => {
   const responsive = read("../responsive/workspace-responsive.spec.cjs");
-  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     assert.match(responsive, new RegExp(`width:\\s*${width}\\b`));
   }
   assert.match(responsive, /horizontalOverflow/);

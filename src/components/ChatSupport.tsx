@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Shared Varban Assistant workspace and floating assistant.
+ * Shared SGM Assistant workspace and floating assistant.
  * Desktop and mobile use the same controls and conversation implementation.
  */
 
@@ -216,7 +216,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
         });
       }
     } catch (error) {
-      console.error('Varban Assistant message failed:', error);
+      console.error('SGM Assistant message failed:', error);
       setErrorMessage(userMessageSaved ? chat('savedReplyFailed') : chat('sendFailed'));
       if (!userMessageSaved) setInput(currentInput);
     } finally {
@@ -236,7 +236,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
           title={chat('launch')}
           className="fixed bottom-[calc(env(safe-area-inset-bottom)+1.25rem)] right-4 z-[150] flex h-14 w-14 items-center justify-center rounded-full border border-white bg-white shadow-[0_6px_20px_rgba(15,23,42,.14)] transition hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6 sm:h-[62px] sm:w-[62px]"
         >
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="Varban Assistant" className="h-full w-full rounded-full object-cover" />
+          <img src="/assets/sgm-icon.svg" alt="SGM Assistant" className="h-full w-full rounded-full object-cover" />
           <span className="sr-only">{chat('launch')}</span>
         </button>
       )}
@@ -253,9 +253,9 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
           {!isFullPage && (
           <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-3 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-2">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-9 w-9 shrink-0 rounded-full border border-[#E2E8F0] object-cover" />
+              <img src="/assets/sgm-icon.svg" alt="" className="h-9 w-9 shrink-0 rounded-full border border-[#E2E8F0] object-cover" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#172B4D]">Varban Assistant</p>
+                <p className="truncate text-sm font-semibold text-[#172B4D]">SGM Assistant</p>
                 <p className="text-[11px] text-[#777477]">{isHumanMode ? chat('statusHuman') : chat('statusAi')}</p>
               </div>
             </div>
@@ -293,7 +293,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
             {user && ownsConversation && messagesLoading && messages.length === 0 && <p className="py-8 text-center text-sm text-[#777477]">{chat('loading')}</p>}
             {(!user || (user && ownsConversation)) && messages.length === 0 && (!user || !messagesLoading) && (
               <div className={cn("mx-auto mb-7 pt-5", isFullPage ? "max-w-full" : "max-w-2xl")}>
-                <div className="mb-4 flex items-center gap-3 text-[#1E293B]"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-10 w-10 rounded-full border border-[#E2E8F0] object-cover" /><div><p className="font-semibold">Welcome to Varban Assistant</p><p className="text-xs text-[#777477]">Ask about your account, platform or trading tools.</p></div></div>
+                <div className="mb-4 flex items-center gap-3 text-[#1E293B]"><img src="/assets/sgm-icon.svg" alt="" className="h-10 w-10 rounded-full border border-[#E2E8F0] object-cover" /><div><p className="font-semibold">Welcome to SGM Assistant</p><p className="text-xs text-[#777477]">Ask about your account, platform or trading tools.</p></div></div>
                 <div className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-4 text-sm leading-6 text-[#334155]">I can help you navigate Skydale Global Market, understand platform features and explain general trading concepts. What would you like to work on?</div>
               </div>
             )}
@@ -314,8 +314,8 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
               return (
                 <article key={messageId} className={cn('mb-6', isUser ? 'ml-auto' : 'mr-auto', bubbleMaxWidth)}>
                   <div className={cn('mb-2 flex items-center gap-2', isUser && 'justify-end')}>
-                    {!isUser && <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeepQwUb3ZzU0T6giDQZwa1kZLm9s1IIZTlGy24GfDyQ&s=10" alt="" className="h-8 w-8 rounded-full border border-[#E2E8F0] object-cover" />}
-                    <span className="text-xs font-semibold text-[#777477]">{isUser ? 'You' : 'Varban'}</span>
+                    {!isUser && <img src="/assets/sgm-icon.svg" alt="" className="h-8 w-8 rounded-full border border-[#E2E8F0] object-cover" />}
+                    <span className="text-xs font-semibold text-[#777477]">{isUser ? 'You' : 'SGM'}</span>
                     {time && <span className="text-[10px] text-[#777477]">{time}</span>}
                     {isUser && <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#303B4A] text-white"><UserRound size={16} /></span>}
                   </div>
@@ -354,7 +354,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
             <form id="ai-support" onSubmit={handleSend} className="rounded-2xl border border-[#CBD5E1] bg-[#FFFFFF] p-2 shadow-[0_0_0_2px_rgba(80,160,220,.12)] focus-within:border-sky-500">
               <textarea ref={inputRef} value={input} onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
-                rows={2} maxLength={4000} placeholder={user ? 'Ask Varban anything…' : 'Ask a general question…'}
+                rows={2} maxLength={4000} placeholder={user ? 'Ask SGM anything…' : 'Ask a general question…'}
                 disabled={isLoading || (!user && !guestSessionReady)} aria-label={chat('write')}
                 className="max-h-36 min-h-[52px] w-full resize-y border-0 bg-transparent px-2 py-2 text-sm leading-6 text-[#172B4D] outline-none placeholder:text-[#94A3B8] focus:ring-0 disabled:opacity-60" />
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
@@ -374,7 +374,7 @@ function ChatSupportPanel({ isFullPage }: { isFullPage: boolean }) {
                 </button>
               </div>
             </form>
-            <p className="mt-2 text-center text-[10px] text-[#777477]">Varban Assistant can make mistakes. Check important account and trading information.</p>
+            <p className="mt-2 text-center text-[10px] text-[#777477]">SGM Assistant can make mistakes. Check important account and trading information.</p>
           </footer>
         </section>
       )}

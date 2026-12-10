@@ -358,7 +358,7 @@ export async function subscribeForegroundFcmMessages(
     const messaging = getMessaging(app);
     return onMessage(messaging, (payload) => {
       const data = payload.data || {};
-      const title = payload.notification?.title || data.title || "Varban Price Alert";
+      const title = payload.notification?.title || data.title || "SGM Price Alert";
       const body = payload.notification?.body || data.body || "A tracked instrument crossed your target.";
       const link = typeof data.link === "string" && data.link.startsWith("/") ? data.link : "/client/alerts";
       handler({

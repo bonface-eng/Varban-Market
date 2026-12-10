@@ -111,7 +111,7 @@ export default function SyntheticChart({
         setSmartChartView(() => library.SmartChart as React.ComponentType<any>);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        console.error("[Varban Derived SmartCharts] Library failed to load:", error);
+        console.error("[SGM Derived SmartCharts] Library failed to load:", error);
         if (mounted) {
           setLibraryErrorMessage(message);
           setLibraryError(true);

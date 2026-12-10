@@ -6,7 +6,7 @@ interface DerivedMarketsIconProps {
 }
 
 /**
- * Varban Derived Markets mark: two synchronized synthetic wave layers.
+ * SGM Derived Markets mark: two synchronized synthetic wave layers.
  * Uses currentColor so it inherits active/inactive navigation colours.
  */
 export default function DerivedMarketsIcon({ size = 20, className }: DerivedMarketsIconProps) {

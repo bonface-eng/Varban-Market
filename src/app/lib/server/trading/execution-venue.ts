@@ -7,7 +7,7 @@ import type { ExecutableQuote, LiveSide, VenueFill } from "./live-order-core";
 
 /**
  * A live venue must return independently verifiable executable quotes and
- * actual execution confirmations. The default venue is Varban's disclosed principal book:
+ * actual execution confirmations. The default venue is SGM's disclosed principal book:
  * every fill must match a persisted quote and commit with the Firestore ledger.
  */
 export type VenueOrderRequest = {
@@ -98,8 +98,8 @@ export async function getFinnhubReferenceTick(symbol: string): Promise<FinnhubRe
 }
 
 /**
- * Varban's internal principal venue. This is not an LP simulation: it quotes
- * as Varban's disclosed counterparty and only fills against an unexpired,
+ * SGM's internal principal venue. This is not an LP simulation: it quotes
+ * as SGM's disclosed counterparty and only fills against an unexpired,
  * persisted house quote. The order service must atomically reserve treasury
  * capacity and commit the fill/stop/ledger before the trade becomes Open.
  */
@@ -240,7 +240,7 @@ class VarbanHouseVenue implements ExecutionVenue {
       });
       return { symbol, bid: quote.bid, ask: quote.ask, quoteId: quote.quoteId, quotedAt: quote.quotedAt };
     } catch (error) {
-      console.warn("[Varban house quote]", error);
+      console.warn("[SGM house quote]", error);
       return null;
     }
   }

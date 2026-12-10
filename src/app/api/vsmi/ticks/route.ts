@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * First-party Varban Synthetic Market Indices feed.
+ * First-party SGM Synthetic Market Indices feed.
  * This endpoint never proxies, imports or falls back to a third-party feed.
  * Read-only pilot feed: execution remains disabled pending independent validation.
  */
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     const status = code === "VSMI_MARKET_NOT_FOUND" ? 404 : 503;
     console.error("[VSMI feed]", code);
     return NextResponse.json({
-      error: status === 404 ? "VSMI market not found." : "The Varban synthetic feed is currently unavailable.",
+      error: status === 404 ? "VSMI market not found." : "The SGM synthetic feed is currently unavailable.",
       code,
       source: "VARBAN_VSMI",
       tradingEnabled: false,

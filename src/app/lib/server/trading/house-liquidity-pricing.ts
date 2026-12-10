@@ -1,5 +1,5 @@
 /**
- * Pure pricing and capacity rules for Varban acting as principal against its
+ * Pure pricing and capacity rules for SGM acting as principal against its
  * own reconciled house-liquidity pool. Approved market-data providers are
  * reference-price sources, never the counterparty or executable quote source.
  *
@@ -99,7 +99,7 @@ export function validateAdminSpreadPolicy(policy: AdminSpreadPolicy | null | und
   return null;
 }
 
-/** Builds Varban's firm two-sided price around an approved, fresh reference tick. */
+/** Builds SGM's firm two-sided price around an approved, fresh reference tick. */
 export function buildHouseExecutableQuote(args: {
   tick: ReferenceTick;
   expectedSymbol: string;

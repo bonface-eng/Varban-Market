@@ -40,7 +40,7 @@ const MESSAGES: Record<string, string> = {
   ORDER_TYPE_UNSUPPORTED: 'Live accounts support market orders only.',
   AUTOMATION_UNSUPPORTED: 'Automation is not available on live accounts.',
   STOP_LOSS_REQUIRED: 'A stop loss is required for live trades.',
-  HOUSE_TAKE_PROFIT_REQUIRED: 'Set a take-profit price to cap Varban house exposure.',
+  HOUSE_TAKE_PROFIT_REQUIRED: 'Set a take-profit price to cap SGM house exposure.',
   HOUSE_TREASURY_NOT_RECONCILED: 'The house treasury has not completed independent funding reconciliation.',
   HOUSE_RISK_POLICY_INVALID: 'House risk limits are not configured.',
   HOUSE_GROSS_EXPOSURE_LIMIT: 'House exposure capacity has been reached.',

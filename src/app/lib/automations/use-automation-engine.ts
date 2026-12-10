@@ -221,10 +221,10 @@ export function useAutomationEngine({ marketType, symbol, price, accountMode, ex
 
           try {
             if (ok && settingsRef.current.notifyOnRun && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-              new Notification('Varban Automations', { body: `${automation.name || 'Automation'} submitted a ${signal} ${accountMode.toLowerCase()} order on ${symbol}.` });
+              new Notification('SGM Automations', { body: `${automation.name || 'Automation'} submitted a ${signal} ${accountMode.toLowerCase()} order on ${symbol}.` });
             }
             if (!ok && settingsRef.current.notifyOnFailure && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-              new Notification('Varban Automations', { body: `${automation.name || 'Automation'} failed: ${result?.error || 'Execution rejected'}` });
+              new Notification('SGM Automations', { body: `${automation.name || 'Automation'} failed: ${result?.error || 'Execution rejected'}` });
             }
           } catch (notificationError) {
             console.warn('Automation browser notification could not be displayed:', notificationError);

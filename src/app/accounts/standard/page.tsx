@@ -76,7 +76,7 @@ export default function StandardAccountsPage() {
             sizes="100vw"
             data-ai-hint="modern skyscraper"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">

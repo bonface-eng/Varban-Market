@@ -4,7 +4,7 @@ import { googleAI } from '@genkit-ai/google-genai';
 
 /**
  * @fileOverview AI INITIALIZATION (RE-ACTIVATED).
- * Re-enabled for the Varban Assistant chatbot.
+ * Re-enabled for the SGM Assistant chatbot.
  */
 
 export const ai = genkit({

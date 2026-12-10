@@ -117,7 +117,7 @@ export default function AdminDepositQueue() {
           title={pendingReview?.action === "approve" ? "Approve deposit?" : "Reject deposit?"}
           message={pendingReview ? (pendingReview.action === "approve"
             ? (pendingReview.tx.type === "Crypto Deposit"
-              ? `Before approving, verify on TronScan that this is a successful TRC20 USDT transfer to the Varban deposit address, that the token contract is the official TRON USDT contract, that sufficient confirmations exist, and that the actual received amount equals ${pendingReview.tx.meta_data?.amountUsdt} USDT. The account will then be credited with the verified USDT amount in USD.`
+              ? `Before approving, verify on TronScan that this is a successful TRC20 USDT transfer to the SGM deposit address, that the token contract is the official TRON USDT contract, that sufficient confirmations exist, and that the actual received amount equals ${pendingReview.tx.meta_data?.amountUsdt} USDT. The account will then be credited with the verified USDT amount in USD.`
               : `Confirm Safaricom STK Query result code 0, receipt number, checkout request ID, KES amount and exchange-rate reconciliation before approving this M-Pesa deposit.`)
             : "Reject this deposit submission? The account balance will not be credited.") : ""}
           confirmLabel={pendingReview?.action === "approve" ? "Approve deposit" : "Reject deposit"}

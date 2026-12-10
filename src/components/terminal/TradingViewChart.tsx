@@ -171,7 +171,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({ symbol, refe
       )}
       {Number.isFinite(referencePrice) && Number(referencePrice) > 0 && (
         <div className="absolute right-3 top-3 z-[60] rounded-lg border border-[#E7E3E0] bg-white/95 px-3 py-2 shadow-sm pointer-events-none">
-          <span className="block text-[9px] font-bold uppercase tracking-wider text-[#777477]">Varban reference · Mid</span>
+          <span className="block text-[9px] font-bold uppercase tracking-wider text-[#777477]">SGM reference · Mid</span>
           <span className="block font-mono text-sm font-bold text-[#191719]">{Number(referencePrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 5 })}</span>
         </div>
       )}

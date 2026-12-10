@@ -17,7 +17,7 @@ export default class SmartChartErrorBoundary extends React.Component<Props, Stat
   }
 
   componentDidCatch(error: Error) {
-    console.error("[Varban Derived SmartCharts] Chart render failed:", error);
+    console.error("[SGM Derived SmartCharts] Chart render failed:", error);
   }
 
   render() {

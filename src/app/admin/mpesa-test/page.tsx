@@ -99,7 +99,7 @@ export default function MpesaLiveTestPage() {
             </div>
             <label className="flex items-start gap-3 border border-[#E7C46A] bg-[#FFFBEB] p-4">
               <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#F36B0B]" />
-              <span className="text-xs leading-5 text-[#7A5612]">I understand this is a live payment request. If the recipient authorizes it with their M-Pesa PIN, the selected amount may be debited. This is not a wallet deposit and no funds will be credited to a Varban account.</span>
+              <span className="text-xs leading-5 text-[#7A5612]">I understand this is a live payment request. If the recipient authorizes it with their M-Pesa PIN, the selected amount may be debited. This is not a wallet deposit and no funds will be credited to a SGM account.</span>
             </label>
             {error && <div role="alert" className="border border-[#C43D3D]/30 bg-[#C43D3D]/5 p-3 text-xs text-[#B42318]">{error}</div>}
             <button type="submit" disabled={!confirmed || busy || !user} className="inline-flex h-11 items-center justify-center gap-2 bg-[#F36B0B] px-5 text-[10px] font-bold uppercase tracking-widest text-white hover:bg-[#191719] disabled:cursor-not-allowed disabled:opacity-40">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{busy ? "Sending request..." : "Send live STK prompt"}</button>

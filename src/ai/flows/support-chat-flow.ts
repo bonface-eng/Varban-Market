@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview Varban Assistant AI Flow.
+ * @fileOverview SGM Assistant AI Flow.
  * Handles conversational support for traders using Genkit and Gemini.
  * Supports Image Analysis and Error Reporting Tools.
  */
@@ -63,7 +63,7 @@ const logErrorReport = ai.defineTool(
 export async function supportChat(input: SupportChatInput) {
   const locale = input.locale || 'en';
   if (!process.env.GEMINI_API_KEY) {
-    console.error('Varban Assistant is not configured: GEMINI_API_KEY is missing.');
+    console.error('SGM Assistant is not configured: GEMINI_API_KEY is missing.');
     return getChatbotCopy(locale, 'assistantUnavailable');
   }
   if (!ai) return getChatbotCopy(locale, 'assistantUnavailable');
@@ -100,7 +100,7 @@ export async function supportChat(input: SupportChatInput) {
     const response = await ai.generate({
       model: 'googleai/gemini-2.5-flash',
       tools: input.userId ? [logErrorReport] : [],
-      system: `You are Varban, a helpful, warm, capable conversational assistant for Skydale Global Market. Your conversational experience should feel natural and attentive, like a great personal banking and trading-support concierge: friendly, calm, human, proactive, and clear. Do not imitate another company's exact wording, identity, or proprietary interface.
+      system: `You are SGM, a helpful, warm, capable conversational assistant for Skydale Global Market. Your conversational experience should feel natural and attentive, like a great personal banking and trading-support concierge: friendly, calm, human, proactive, and clear. Do not imitate another company's exact wording, identity, or proprietary interface.
 
 LANGUAGE — HIGHEST PRIORITY
 - Detect the language used in the user's latest message and reply in that same language automatically, even when it differs from the app's selected language.

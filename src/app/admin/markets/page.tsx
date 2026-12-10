@@ -203,7 +203,7 @@ export default function MarketControl() {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#191719]">Pricing Audit</h4>
               </div>
               <p className="text-[10px] text-[#777477] leading-relaxed">
-                Varban pricing feeds are derived from deterministic multi-source index calculations. All data ticks are logged for regulatory compliance and auditability.
+                SGM pricing feeds are derived from deterministic multi-source index calculations. All data ticks are logged for regulatory compliance and auditability.
               </p>
             </Card>
 

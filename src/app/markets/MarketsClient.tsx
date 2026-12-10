@@ -23,7 +23,7 @@ export default function MarketsClient() {
             priority
             data-ai-hint="stock market board"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
@@ -53,8 +53,8 @@ export default function MarketsClient() {
         <section className="mt-12 border border-[#E7E3E0] bg-white p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
           <div className="max-w-2xl">
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F36B0B]">Index methodology & market integrity</p>
-            <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#191719]">How Varban synthetic volatility indices are designed</h2>
-            <p className="mt-2 text-sm leading-6 text-[#777477]">Read the VSMI methodology covering the stochastic price model, volatility profiles, random-number integrity, tick publication, validation and governance. The public document also explains how Varban-generated indices differ from third-party feeds.</p>
+            <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#191719]">How SGM synthetic volatility indices are designed</h2>
+            <p className="mt-2 text-sm leading-6 text-[#777477]">Read the VSMI methodology covering the stochastic price model, volatility profiles, random-number integrity, tick publication, validation and governance. The public document also explains how SGM-generated indices differ from third-party feeds.</p>
           </div>
           <Link href="/markets/volatility-methodology" className="mt-5 inline-flex shrink-0 items-center justify-center border border-[#E7E3E0] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#191719] hover:border-[#F36B0B] hover:text-[#F36B0B] md:mt-0">Read methodology</Link>
         </section>

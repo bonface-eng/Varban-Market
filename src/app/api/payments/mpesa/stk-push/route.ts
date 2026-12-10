@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
         amountKes,
         callbackToken,
         accountReference: customerAccountReference,
-        description: "Varban wallet deposit",
+        description: "SGM wallet deposit",
       });
       await db.runTransaction(async tx => {
         const current = await tx.get(paymentRef);

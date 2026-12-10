@@ -2,7 +2,7 @@
 'use client';
 
 /**
- * @fileOverview Varban for Mobile Platform Page.
+ * @fileOverview Skydale Global Market for Mobile.
  * Features the mobileapp.jpg hero and app ecosystem overview.
  */
 
@@ -61,7 +61,7 @@ export default function MobilePlatformPage() {
             sizes="100vw"
             data-ai-hint={placeholderImages.mobile_app_hero.hint}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#191719] via-[#191719]/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-[#191719]/50"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white">
@@ -76,7 +76,7 @@ export default function MobilePlatformPage() {
             </h1>
 
             <p className="text-sm md:text-lg text-white/80 max-w-xl leading-relaxed font-medium">
-              Experience the power of the Varban Terminal optimized for mobile devices. High-speed execution, advanced charting, and instant deposits anywhere, anytime.
+              Experience the power of the Skydale Global Market Terminal optimized for mobile devices. High-speed execution, advanced charting, and instant deposits anywhere, anytime.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">

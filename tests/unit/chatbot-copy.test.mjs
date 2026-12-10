@@ -21,7 +21,7 @@ test('chat interface has localized copy for every supported app language', () =>
 });
 
 test('unknown locale safely falls back to English and zh shorthand is normalized', () => {
-  assert.equal(getChatbotCopy('unknown', 'launch'), 'Chat with Varban');
+  assert.equal(getChatbotCopy('unknown', 'launch'), 'Chat with SGM');
   assert.equal(getChatbotCopy('zh', 'send'), '发送消息');
   assert.equal(getChatbotCopy(undefined, 'send'), 'Send message');
 });

@@ -149,7 +149,7 @@ export default function Navbar() {
         ]
       }
     },
-    { label: "Varban Academy", href: "https://www.varbanacademy.com", isExternal: true },
+    { label: "Skydale Academy", href: "https://www.varbanacademy.com", isExternal: true },
     { label: t('nav.partners'), href: "/client/referral", isExternal: true }
   ];
 

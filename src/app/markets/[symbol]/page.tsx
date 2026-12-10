@@ -141,7 +141,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ symbol:
             sizes="100vw"
             data-ai-hint="trading graph"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F8F4EF] via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-[#191719]/20"></div>
           <div className="absolute inset-0 bg-[#191719]/50"></div>
         </div>
 

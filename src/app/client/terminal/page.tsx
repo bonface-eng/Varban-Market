@@ -281,7 +281,7 @@ function TerminalContent() {
         <div className="flex items-center space-x-3.5">
           <button onClick={() => setIsMobileMenuOpen(true)} className="rounded-lg p-1.5 xl:hidden text-[#191719] hover:bg-[#F8F4EF]"><Menu className="w-5 h-5" /></button>
           <Link href="/client/dashboard" className="shrink-0">
-            <Image src="/assets/sgm-logo.svg" alt="Varban" width={92} height={22} className="w-auto h-5 object-contain" priority />
+            <Image src="/assets/sgm-logo.svg" alt="SGM" width={92} height={22} className="w-auto h-5 object-contain" priority />
           </Link>
           <div className="h-6 w-px bg-[#E7E3E0]"></div>
           <span className="hidden md:block text-sm font-semibold text-[#191719] whitespace-nowrap">{m(locale, "standardTerminal")}</span>
@@ -460,7 +460,7 @@ function TerminalContent() {
                       <div className="p-6 space-y-6">
                          <h3 className="text-[10px] font-bold uppercase tracking-widest text-[#191719] border-b border-[#F8F4EF] pb-2">{m(locale, "technicalAnalysis")}</h3>
                          <div className="p-4 bg-[#F8F4EF] border border-[#E7E3E0] text-[9px] uppercase font-bold text-[#777477]">
-                            Live market telemetry is synchronized with the Varban global relay.
+                            Live market telemetry is synchronized with the Skydale market feed.
                          </div>
                       </div>
                    )}

@@ -190,7 +190,7 @@ export default function PermissionsTab() {
           <ShieldCheck className="mt-0.5 h-5 w-5 text-[#191719]" />
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold text-[#191719]">{tx('Device permissions')}</h3>
-            <p className="mt-1 text-sm leading-6 text-[#777477]">Choose which optional device capabilities Varban may request on this browser. These preferences are saved in your account per device; browser permission grants are controlled separately by your browser.</p>
+            <p className="mt-1 text-sm leading-6 text-[#777477]">Choose which optional device capabilities Skydale may request on this browser. These preferences are saved in your account per device; browser permission grants are controlled separately by your browser.</p>
             <p className="mt-1 text-[10px] font-medium text-[#777477]">Device reference: {deviceId ? deviceId.slice(0, 8).toUpperCase() : 'Unavailable'}{savedAt ? ` · Saved ${new Date(savedAt).toLocaleString()}` : ' · Not saved yet'}</p>
           </div>
           <button type="button" onClick={() => void refresh()} aria-label="Refresh browser permissions" className="rounded-lg border border-[#E7E3E0] p-2 text-[#777477] hover:bg-[#F7FBF7]"><RefreshCw className="h-4 w-4" /></button>

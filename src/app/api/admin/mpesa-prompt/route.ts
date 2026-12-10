@@ -176,7 +176,7 @@ export async function POST(req: NextRequest) {
     try {
       const provider = await initiateMpesaStkPush({
         phone, amountKes, callbackToken, accountReference,
-        description: "Varban wallet deposit",
+        description: "SGM wallet deposit",
       });
       await db.runTransaction(async tx => {
         const current = await tx.get(paymentRef);

@@ -108,7 +108,7 @@ test('chat popup removes expand controls and suggested prompts', () => {
 });
 
 test('chat popup uses the restored assistant avatar and a light theme', () => {
-  assert.match(chatbotSource, /encrypted-tbn0\.gstatic\.com\/images/);
+  assert.match(chatbotSource, /\/assets\/sgm-icon\.svg/);
   assert.match(chatbotSource, /bg-white text-\[#172B4D\]/);
   assert.doesNotMatch(chatbotSource, /bg-\[#101010\]|bg-\[#171717\]|bg-\[#1B1B1B\]/);
 });

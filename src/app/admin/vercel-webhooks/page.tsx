@@ -105,7 +105,7 @@ export default function AdminVercelWebhooksPage() {
 
         {activeEvent && <section className="border border-[#E7E3E0] bg-white">
           <div className="flex items-center justify-between border-b border-[#E7EFE8] p-4"><div><h2 className="text-sm font-bold text-[#191719]">Delivery payload</h2><p className="mt-1 text-xs text-[#777477]">{activeEvent.eventType} · {activeEvent.region || "Region unavailable"}</p></div><button onClick={() => setSelected(null)} className="min-h-9 border border-[#E7E3E0] px-3 text-xs font-semibold text-[#191719]">Close</button></div>
-          <div className="grid gap-3 p-4 text-xs sm:grid-cols-2"><div><span className="text-[#777477]">Event created</span><p className="mt-1 text-[#191719]">{formatDate(activeEvent.createdAt)}</p></div><div><span className="text-[#777477]">Received by Varban</span><p className="mt-1 text-[#191719]">{formatDate(activeEvent.receivedAt)}</p></div></div>
+          <div className="grid gap-3 p-4 text-xs sm:grid-cols-2"><div><span className="text-[#777477]">Event created</span><p className="mt-1 text-[#191719]">{formatDate(activeEvent.createdAt)}</p></div><div><span className="text-[#777477]">Received by SGM</span><p className="mt-1 text-[#191719]">{formatDate(activeEvent.receivedAt)}</p></div></div>
           <pre className="max-h-[32rem] overflow-auto border-t border-[#E7EFE8] bg-[#F7FBF7] p-4 text-[11px] leading-5 text-[#191719]">{JSON.stringify(activeEvent.payload, null, 2)}</pre>
         </section>}
       </div>

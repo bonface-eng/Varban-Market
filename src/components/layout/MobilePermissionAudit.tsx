@@ -62,7 +62,7 @@ export default function MobilePermissionAudit() {
         <div className="rounded-xl bg-[#F8F4EF] p-2 text-[#191719]"><ShieldCheck className="h-4 w-4"/></div>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold text-[#191719]">Device permissions check</p>
-          <p className="mt-1 text-[10px] leading-4 text-[#777477]">Varban checked optional device access. Trading does not require location, camera or microphone access.</p>
+          <p className="mt-1 text-[10px] leading-4 text-[#777477]">Skydale checked optional device access. Trading does not require location, camera or microphone access.</p>
         </div>
         <button type="button" aria-label="Dismiss device permissions check" onClick={() => {sessionStorage.setItem("varban-mobile-permission-audit-dismissed","1");setVisible(false);}} className="rounded-lg p-1 text-[#777477] hover:bg-[#F8F4EF]"><X className="h-4 w-4"/></button>
       </div>

@@ -114,6 +114,6 @@ export default function HelpPage() {
   if (loading) return <LoadingOverlay />;
 
   return user ? (
-    <AuthedLayout title="Help Centre" subtitle="Guides, answers and support for your Varban account">{content}</AuthedLayout>
+    <AuthedLayout title="Help Centre" subtitle="Guides, answers and support for your Skydale Global Market account">{content}</AuthedLayout>
   ) : content;
 }

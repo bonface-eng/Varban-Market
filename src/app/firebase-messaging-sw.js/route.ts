@@ -27,7 +27,7 @@ try {
   messaging.onBackgroundMessage(function(payload) {
     const data = (payload && payload.data) || {};
     const notif = (payload && payload.notification) || {};
-    const title = notif.title || data.title || 'Varban Price Alert';
+    const title = notif.title || data.title || 'SGM Price Alert';
     const body = notif.body || data.body || 'A tracked market reached your target price.';
     const rawLink = typeof data.link === 'string' && data.link.startsWith('/') ? data.link : '/client/alerts';
 

@@ -1,7 +1,7 @@
 /**
  * Fail-closed readiness contract for trusted live execution.
  *
- * HOUSE_LIQUIDITY is Varban acting as principal against its own reconciled
+ * HOUSE_LIQUIDITY is SGM acting as principal against its own reconciled
  * pool. HYBRID remains available only for the separate client-match/LP model.
  * This evaluator is a policy check, not proof that infrastructure is deployed.
  */
@@ -52,7 +52,7 @@ export function evaluateExecutionReadiness(
 
   if (resolvedMode === 'HOUSE_LIQUIDITY') {
     const house = c.houseLiquidity ?? {};
-    if (house.enabled === false) blockers.push('Varban house-liquidity execution is disabled.');
+    if (house.enabled === false) blockers.push('SGM house-liquidity execution is disabled.');
   } else if (resolvedMode === 'HYBRID') {
     if (c.internalMatchingEnabled === false) blockers.push('Internal matching is disabled.');
     const providers = Array.isArray(c.lpAdapters) ? c.lpAdapters : [];

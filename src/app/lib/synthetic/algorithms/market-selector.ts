@@ -1,7 +1,7 @@
 import type { MarketPricingConfig } from './types';
 
 /**
- * Published pricing/risk configuration for Varban synthetic volatility markets.
+ * Published pricing/risk configuration for SGM synthetic volatility markets.
  * The margin is a pricing parameter, never an instruction to alter market ticks
  * or force a contract result.
  */

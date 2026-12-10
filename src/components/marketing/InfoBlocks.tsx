@@ -47,7 +47,7 @@ export function InfoCtas({ className = "" }: { className?: string }) {
   );
 }
 
-export function WhatIsVarban() {
+export function WhatIsSGM() {
   const { locale } = useTranslation();
   const groups = CATEGORY_ORDER.map((cat) => {
     const items = AVAILABLE_INSTRUMENTS.filter((i) => i.category === cat);
@@ -191,7 +191,7 @@ export function RiskWarningBlock() {
         {m(locale, "riskLead")}
       </p>
       <p className="text-xs text-[#777477] leading-relaxed">
-        You can lose all of the money you commit to any single trade. Trades are settled through Varban&apos;s own system with no outside clearing house,
+        You can lose all of the money you commit to any single trade. Trades are settled through SGM&apos;s own system with no outside clearing house,
         and network speed can affect the price you get when you open or close a trade. Read the full{" "}
         <Link href="/risk-disclosure" className="text-[#F36B0B] font-bold hover:underline">{m(locale, "riskPage")}</Link> {m(locale, "beforeTrade")}.
       </p>

@@ -8,7 +8,7 @@ export interface Instrument {
   maxStake: number;
   durationOptions: string[];
   settlementMethod: string;
-  /** False for reference-only symbols not approved for Varban order execution. */
+  /** False for reference-only symbols not approved for SGM order execution. */
   executionEnabled?: boolean;
 }
 
@@ -1414,7 +1414,7 @@ export const AVAILABLE_INSTRUMENTS: Instrument[] = [
   },
 
   // GLOBAL INDICES — reference-only until a licensed, reliable live feed and
-  // Varban execution venue are configured for each contract.
+  // SGM execution venue are configured for each contract.
   {
     symbol: "US30",
     name: "Dow Jones Industrial Average",

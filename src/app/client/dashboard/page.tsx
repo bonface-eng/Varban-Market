@@ -277,13 +277,7 @@ export default function UserDashboard() {
                     role="img"
                     aria-label={`Equity history over ${equityRange} days`}
                   >
-                    <defs>
-                      <linearGradient id="vm-equity-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#F36B0B" stopOpacity="0.20" />
-                        <stop offset="100%" stopColor="#F36B0B" stopOpacity="0.0" />
-                      </linearGradient>
-                    </defs>
-                    <path d={equityChartPath.area} fill="url(#vm-equity-fill)" />
+                    <path d={equityChartPath.area} fill="#F36B0B" fillOpacity="0.12" />
                     <path d={equityChartPath.line} fill="none" stroke="#F36B0B" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>

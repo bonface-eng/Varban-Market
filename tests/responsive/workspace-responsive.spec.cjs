@@ -4,13 +4,14 @@ const path = require("node:path");
 
 const widths = [
   { name: "mobile-320", width: 320, height: 720 },
-  { name: "mobile-360", width: 360, height: 800 },
+  { name: "mobile-375", width: 375, height: 812 },
   { name: "mobile-390", width: 390, height: 844 },
   { name: "mobile-430", width: 430, height: 932 },
   { name: "tablet-768", width: 768, height: 1024 },
   { name: "tablet-1024", width: 1024, height: 768 },
   { name: "desktop-1280", width: 1280, height: 900 },
   { name: "desktop-1440", width: 1440, height: 1000 },
+  { name: "desktop-1920", width: 1920, height: 1080 },
 ];
 
 const publicRoutes = [
@@ -54,13 +55,13 @@ const protectedRoutes = [
 
 async function verifyMobileTouchScroll(page) {
   const initial = await page.evaluate(() => {
-    const surface = document.querySelector("[data-public-page-scroll]") || document.scrollingElement || document.documentElement;
+    const surface = document.scrollingElement || document.documentElement;
     surface.scrollTop = 0;
     return {
       maxScroll: Math.max(0, surface.scrollHeight - surface.clientHeight),
       width: window.innerWidth,
       height: window.innerHeight,
-      surface: surface.getAttribute?.("data-public-page-scroll") !== null ? "public-page-viewport" : surface.tagName?.toLowerCase(),
+      surface: "document",
     };
   });
   if (initial.maxScroll <= 2) return { ...initial, scrollTop: 0 };
@@ -80,7 +81,7 @@ async function verifyMobileTouchScroll(page) {
     return {
       ...initial,
       scrollTop: await page.evaluate(() => {
-        const surface = document.querySelector("[data-public-page-scroll]") || document.scrollingElement || document.documentElement;
+        const surface = document.scrollingElement || document.documentElement;
         return surface.scrollTop;
       }),
     };
@@ -137,6 +138,7 @@ async function inspectResponsiveLayout(page, width, route, testInfo) {
         if (!surface) return null;
         const style = getComputedStyle(surface);
         return {
+          overflowX: style.overflowX,
           overflowY: style.overflowY,
           touchAction: style.touchAction,
           scrollHeight: surface.scrollHeight,
@@ -192,7 +194,7 @@ test.describe("Responsive public and authentication pages", () => {
     test(`${route} fits mobile, tablet and desktop viewports`, async ({ page }, testInfo) => {
       for (const width of widths) {
         const metrics = await inspectResponsiveLayout(page, width, route, testInfo);
-        if (touchScrollRoutes.includes(route) && [320, 360, 390, 430].includes(width.width)) {
+        if (touchScrollRoutes.includes(route) && [320, 375, 390, 430].includes(width.width)) {
           const touch = await verifyMobileTouchScroll(page);
           if (touch.maxScroll > 2) {
             expect(touch.scrollTop, `${route} did not respond to an upward mobile touch swipe`)
@@ -203,11 +205,12 @@ test.describe("Responsive public and authentication pages", () => {
           `${route} overflows at ${width.width}px: ${JSON.stringify(metrics.wideElements)}`
         ).toBe(false);
         expect(metrics.visualViewportHeight).toBeGreaterThan(0);
-        expect(metrics.publicScrollSurface, `${route} must render the dedicated public scroll viewport`).not.toBeNull();
-        expect(metrics.publicScrollSurface.overflowY).toBe("auto");
-        expect(metrics.publicScrollSurface.touchAction).toContain("pan-y");
-        expect(metrics.bodyOverflowY).toBe("hidden");
-        expect(metrics.documentOverflowY).toBe("hidden");
+        expect(metrics.publicScrollSurface, `${route} must render within the shared public viewport wrapper`).not.toBeNull();
+        expect(metrics.publicScrollSurface.overflowY).toBe("visible");
+        expect(metrics.publicScrollSurface.touchAction).toBe("auto");
+        expect(metrics.bodyOverflowY).not.toBe("hidden");
+        expect(metrics.documentOverflowY).not.toBe("hidden");
+        expect(metrics.documentScrollHeight).toBeGreaterThanOrEqual(metrics.documentClientHeight);
         expect(metrics.scrollSurfaces.every((surface) => surface.reachedBottom),
           `${route} has a vertical scroll region that cannot reach its bottom: ${JSON.stringify(metrics.scrollSurfaces)}`
         ).toBe(true);
@@ -215,10 +218,9 @@ test.describe("Responsive public and authentication pages", () => {
           `${route} has a dialog outside the visible viewport: ${JSON.stringify(metrics.dialogBoundsViolations)}`
         ).toEqual([]);
         if (width.width < 768 && ["/login", "/register", "/forgot-password"].includes(route)) {
-          expect(metrics.nestedScrollSurfaces.every((surface) =>
-            String(surface.className).includes("public-page-viewport")
-          ), `${route} created an unexpected nested touch-scroll surface: ${JSON.stringify(metrics.nestedScrollSurfaces)}`
-          ).toBe(true);
+          expect(metrics.nestedScrollSurfaces,
+            `${route} should rely on document scrolling, not nested scroll containers: ${JSON.stringify(metrics.nestedScrollSurfaces)}`
+          ).toEqual([]);
           for (const control of metrics.controls) {
             expect(control.fontSize,
               `${route} has a mobile input below 16px (${control.tag}): iOS may zoom on focus`

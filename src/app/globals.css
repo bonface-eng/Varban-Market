@@ -355,8 +355,7 @@ iframe {
 }
 
 
-/* Public pages keep a bounded scroll viewport on desktop; touch layouts can
-   fall back to document scrolling when the nested surface is unavailable. */
+/* Public pages use native document scrolling beneath the shared site chrome. */
 html {
   min-height: 100%;
   overflow-x: clip;
@@ -373,27 +372,12 @@ body {
 }
 
 .public-page-viewport {
-  flex: 1 1 0%;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: auto;
   min-width: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #9CA3AF #F3F4F6;
-}
-.public-page-viewport--full {
-  height: calc(100dvh - 5rem);
-}
-.public-page-viewport::-webkit-scrollbar { width: 6px; }
-.public-page-viewport::-webkit-scrollbar-track { background: #F3F4F6; }
-.public-page-viewport::-webkit-scrollbar-thumb {
-  min-height: 32px;
-  background: #9CA3AF;
-  border: 1px solid #F3F4F6;
-  border-radius: 999px;
+  overflow: visible;
+  overscroll-behavior-y: auto;
+  touch-action: auto;
 }
 
 main {
@@ -464,16 +448,14 @@ main {
 html, body { touch-action: auto; }
 .public-page-viewport { touch-action: auto; }
 .public-page-viewport--full {
-  flex: 1 1 0%;
+  flex: 1 0 auto;
   width: 100%;
   min-width: 0;
-  min-height: 0;
+  min-height: auto;
   height: auto;
   max-height: none;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: visible;
   touch-action: auto;
-  -webkit-overflow-scrolling: touch;
 }
 @media (max-width: 767px) {
   .public-page-viewport--full { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }

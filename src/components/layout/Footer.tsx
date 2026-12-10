@@ -3,7 +3,7 @@
 /**
  * @fileOverview Institutional Regulatory Footer.
  * Fully Localized for Multilingual Support.
- * Uses the Varban green accent and shared workspace palette.
+ * Uses the SGM green accent and shared workspace palette.
  */
 
 import Link from "next/link";
@@ -129,7 +129,7 @@ export default function Footer() {
 
         <div className="mt-10 pt-6 border-t border-[#E7E3E0] flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-[#777477]">
-            &copy; {currentYear} Varban Markets Ltd. All rights reserved.
+            &copy; {currentYear} Skydale Global Markets Ltd. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex space-x-5 text-xs font-semibold text-[#D95800]">

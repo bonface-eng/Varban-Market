@@ -165,7 +165,7 @@ export default function DerivedExecutionPanel({ instrument, livePrice, onExecute
           <div className="flex items-center gap-3 bg-[#F8F4EF] p-4 border border-[#E7E3E0]">
              <ShieldCheck className="w-4 h-4 text-[#2D7D34]" />
              <p className="text-[9px] text-[#777477] uppercase font-bold leading-relaxed">
-               Deterministic tick verification active. This contract is governed by the Varban Synthetic Index algorithm v4.2.
+               Deterministic tick verification active. This contract is governed by the Skydale synthetic index algorithm v4.2.
              </p>
           </div>
         </div>

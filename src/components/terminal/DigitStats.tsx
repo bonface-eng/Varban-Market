@@ -42,20 +42,16 @@ export default function DigitStats({ symbol, livePrice, ticks = [], compact = fa
           const aboveExpected = pct >= 10;
           const isCurrent = lastDigit === digit;
           const color = total === 0 ? '#E7E3E0' : aboveExpected ? '#16A36A' : '#D92D20';
-          const ring = total ? Math.max(4, pct / 100 * 360) : 4;
+          const circumference = 2 * Math.PI * 21;
+          const dashLength = total ? Math.max(2, pct / 100 * circumference) : 2;
           return (
             <div key={digit} className="flex flex-col items-center gap-1.5">
-              <div
-                className={cn("relative grid place-items-center rounded-full p-[3px] transition-all duration-500", compact ? "h-11 w-11" : "h-14 w-14")}
-                style={{ background: `conic-gradient(${color} 0deg ${ring}deg, #E7EFE8 ${ring}deg 360deg)` }}
-                aria-label={`Digit ${digit}: ${count} ticks, ${pct.toFixed(1)} percent`}
-              >
-                <div className={cn(
-                  "grid h-full w-full place-items-center rounded-full border bg-white font-mono text-base font-bold transition-all duration-300",
-                  isCurrent ? "border-[#191719] shadow-[0_0_0_2px_rgba(52,64,84,0.12)]" : "border-[#F8F4EF]"
-                )}>
-                  <span className="text-[#191719]">{digit}</span>
-                </div>
+              <div className={cn("relative grid place-items-center", compact ? "h-11 w-11" : "h-14 w-14")} aria-label={`Digit ${digit}: ${count} ticks, ${pct.toFixed(1)} percent`}>
+                <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+                  <circle cx="24" cy="24" r="21" fill="none" stroke="#E7E3E0" strokeWidth="5" />
+                  <circle cx="24" cy="24" r="21" fill="none" stroke={color} strokeWidth="5" strokeDasharray={`${dashLength} ${circumference}`} strokeLinecap="round" />
+                </svg>
+                <span className={cn("relative grid h-[calc(100%-10px)] w-[calc(100%-10px)] place-items-center rounded-full border bg-white font-mono text-base font-bold text-[#191719]", isCurrent ? "border-[#191719] shadow-[0_0_0_2px_rgba(52,64,84,0.12)]" : "border-[#E7E3E0]")}>{digit}</span>
                 {isCurrent && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#191719]" />}
               </div>
               <span className="text-[10px] font-semibold tabular-nums text-[#191719]">{pct.toFixed(1)}%</span>

@@ -92,7 +92,7 @@ export default function CryptoDepositForm() {
       {message && <p role="status" className={`mt-4 rounded-lg border p-3 text-xs leading-relaxed ${message.type === "success" ? "border-[#ABEFC6] bg-[#EAF7EB] text-[#067647]" : "border-[#FDA29B] bg-[#FEF3F2] text-[#B42318]"}`}>{message.text}</p>}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7EFE8] pt-4">
-        <p className="text-[10px] text-[#777477]">Review status: Pending until confirmed by Varban administrators.</p>
+        <p className="text-[10px] text-[#777477]">Review status: Pending until confirmed by Skydale support team.</p>
         <a href="https://tronscan.org/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#191719] hover:underline">Open TronScan <ExternalLink className="h-3 w-3" /></a>
       </div>
       <p className="mt-2 text-[9px] leading-relaxed text-[#777477]">Logo credits: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Tether_USDT.png" target="_blank" rel="noopener noreferrer">Tether USDT by Spuspita (CC BY-SA 4.0)</a> · <a className="underline" href="https://commons.wikimedia.org/wiki/File:Tron.network_logo.svg" target="_blank" rel="noopener noreferrer">TRON logo (public domain)</a>.</p>

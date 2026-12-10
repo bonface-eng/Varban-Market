@@ -27,8 +27,8 @@ export default function AdminVpsInfrastructurePage() {
   const ready = checks.filter(item => item.ready).length;
   return <AuthedLayout title="VPS Infrastructure" subtitle="Physical server integration, provisioning readiness and operational controls">
     <div className="mx-auto max-w-6xl space-y-6 pb-16">
-      <section className="flex flex-col gap-4 rounded-2xl border border-[#DCE6F7] bg-gradient-to-br from-[#F5F8FF] via-white to-[#F7FBF7] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-        <div><p className="text-xs font-semibold uppercase tracking-widest text-[#777477]">Infrastructure control</p><h1 className="mt-1 text-2xl font-bold text-[#191719]">Connect Varban to the physical server</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[#777477]">This page checks server-side configuration without exposing secrets. VPS sales remain disabled until provisioning, telemetry and payment reconciliation pass.</p></div>
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#DCE6F7] bg-[#F8F4EF] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div><p className="text-xs font-semibold uppercase tracking-widest text-[#777477]">Infrastructure control</p><h1 className="mt-1 text-2xl font-bold text-[#191719]">Connect SGM to the physical server</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-[#777477]">This page checks server-side configuration without exposing secrets. VPS sales remain disabled until provisioning, telemetry and payment reconciliation pass.</p></div>
         <button onClick={() => void refresh()} disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#E7E3E0] bg-white px-4 py-2 text-sm font-semibold text-[#191719]">{loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />} Refresh</button>
       </section>
       {error && <div role="alert" className="rounded-xl border border-[#FECDCA] bg-[#FEF3F2] p-4 text-sm text-[#B42318]">{error} Confirm your administrator PIN session.</div>}

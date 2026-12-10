@@ -48,7 +48,7 @@ export async function GET() {
   pdf.text("VSMI | " + methodologyMetadata.documentId + " | Version " + methodologyMetadata.version, left, y); y += 12;
   pdf.setDrawColor(217, 226, 236); pdf.rect(left, y, usable, 26);
   pdf.setFontSize(8); pdf.setTextColor(55, 65, 81);
-  pdf.text(["STATUS: Proposed production standard", "OWNER: Skydale Global Market - Index Methodology & Market Integrity", "SCOPE: Varban-generated synthetic reference-price series"], left + 4, y + 6);
+  pdf.text(["STATUS: Proposed production standard", "OWNER: Skydale Global Market - Index Methodology & Market Integrity", "SCOPE: SGM-generated synthetic reference-price series"], left + 4, y + 6);
   y += 34;
   paragraph("IMPORTANT: This is a public methodology design specification. It does not certify that the VSMI engine is deployed, independently audited, licensed or approved for real-money trading. Production activation requires all controls in Section 13.", 8.5);
   methodologySections.forEach((section) => {

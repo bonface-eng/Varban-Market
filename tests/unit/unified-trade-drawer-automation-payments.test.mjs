@@ -31,7 +31,7 @@ test("admin mobile navigation has its own scrollable region and fixed footer", (
 });
 
 test("automation checkout offers wallet, verified M-Pesa top-up and manual-review USDT top-up", () => {
-  assert.match(automation, /Varban wallet balance/);
+  assert.match(automation, /SGM wallet balance/);
   assert.match(automation, /wallet\?tab=deposit&method=mpesa/);
   assert.match(automation, /wallet\?tab=deposit&method=crypto/);
   assert.match(automation, /not used to unlock strategies directly/);

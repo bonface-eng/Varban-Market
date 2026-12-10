@@ -51,7 +51,7 @@ export default function TechnologyArchitecturePage() {
             className="object-cover opacity-60 transition-transform duration-[2000ms] group-hover:scale-110"
             data-ai-hint={placeholderImages.mt5_hero.hint}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-black/55"></div>
           <div className="absolute bottom-8 left-8">
              <span className="text-[10px] font-bold text-[#F36B0B] uppercase tracking-[0.4em] block mb-1"><LocalizedText copyKey="webTerminal" /></span>
              <h3 className="text-xl font-bold text-white uppercase tracking-tight"><LocalizedText copyKey="chartsOrderWallet" /></h3>

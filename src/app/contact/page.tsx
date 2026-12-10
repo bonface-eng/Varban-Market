@@ -113,7 +113,7 @@ export default function ContactPage() {
                     Send a Message
                   </h2>
                   <p className="text-[11px] text-[#777477] mt-2 uppercase tracking-wider font-bold">
-                    Direct access to the Varban support team.
+                    Direct access to the Skydale Global Market support team.
                   </p>
                 </div>
 

@@ -61,7 +61,7 @@ export default function AdminPurchaseTestsPage() {
 
   return <AuthedLayout title="Purchase Diagnostics" subtitle="Dry-run the customer purchase journeys without moving funds or provisioning infrastructure">
     <div className="mx-auto max-w-6xl space-y-5 pb-16">
-      <section className="border border-[#DCE6F7] bg-gradient-to-br from-[#F5F8FF] via-white to-[#F7FBF7] p-5 sm:p-7">
+      <section className="border border-[#DCE6F7] bg-[#F8F4EF] p-5 sm:p-7">
         <div className="flex items-start gap-3"><Activity className="mt-1 h-5 w-5 text-[#F36B0B]" /><div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777477]">Admin quality assurance</p><h2 className="mt-1 text-xl font-bold text-[#191719]">Purchase flow test bench</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-[#777477]">Tests use the current server-side catalogues and release gates. These diagnostics never call a payment provider, debit a wallet, create an entitlement, write an order or contact a VPS host.</p></div></div>
       </section>
       {error && <p role="alert" className="border border-[#FECDCA] bg-[#FEF3F2] p-3 text-sm text-[#B42318]">{error}</p>}

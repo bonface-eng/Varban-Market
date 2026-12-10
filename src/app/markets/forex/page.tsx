@@ -204,7 +204,7 @@ export default function ForexMarketPage() {
               priority
               data-ai-hint={placeholderImages.forex_hero.hint}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+            <div className="absolute inset-0 bg-black/60"></div>
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
@@ -247,7 +247,7 @@ export default function ForexMarketPage() {
               <Zap className="w-7 h-7 text-[#F36B0B]" />
               <h3 className="text-base font-semibold text-[#191719]">Reliable execution</h3>
               <p className="text-sm text-[#777477] leading-relaxed">
-                Deterministic price matching under 45ms across Varban Terminal and mobile nodes.
+                Deterministic price matching under 45ms across Skydale Global Market Terminal and mobile nodes.
               </p>
             </div>
             <div className="rounded-xl p-8 bg-white border border-[#E7E3E0] space-y-3 hover:border-[#F36B0B]/50 transition-all group">
@@ -263,8 +263,8 @@ export default function ForexMarketPage() {
         {/* SPREADS TABLE SECTION */}
         <section className="max-w-7xl mx-auto px-6 mb-20">
           <div className="mb-8 space-y-1.5">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#191719] font-display">Varban forex instruments</h2>
-            <p className="text-sm text-[#777477]">Instruments currently registered for Varban terminal execution</p>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#191719] font-display">Skydale Global Market forex instruments</h2>
+            <p className="text-sm text-[#777477]">Instruments currently registered for Skydale Global Market terminal execution</p>
           </div>
 
           <Card className="border-[#E7E3E0] overflow-hidden rounded-xl">
@@ -305,7 +305,7 @@ export default function ForexMarketPage() {
               </Table>
             </div>
           </Card>
-          <p className="text-[10px] text-[#777477] mt-4 leading-relaxed">{quotesLoading ? "Loading provider quotesâ€¦" : `Quotes last checked ${quotesUpdatedAt ? new Date(quotesUpdatedAt).toLocaleTimeString() : "â€”"}.`} Closed markets show the providerâ€™s last available reference price and suppress the ended sessionâ€™s percentage change. Prices are third-party reference quotes, not Varban executable bid/ask prices.</p>
+          <p className="text-[10px] text-[#777477] mt-4 leading-relaxed">{quotesLoading ? "Loading provider quotesâ€¦" : `Quotes last checked ${quotesUpdatedAt ? new Date(quotesUpdatedAt).toLocaleTimeString() : "â€”"}.`} Closed markets show the providerâ€™s last available reference price and suppress the ended sessionâ€™s percentage change. Prices are third-party reference quotes, not Skydale executable bid/ask prices.</p>
         </section>
 
 
@@ -381,7 +381,7 @@ export default function ForexMarketPage() {
               <div className="px-6 py-14 text-center text-sm text-[#777477]">No currency pairs match your filters.</div>
             )}
             <div className="px-4 md:px-5 py-4 bg-[#F8F4EF] text-[10px] leading-relaxed text-[#777477]">
-              Reference directory only. A listed pair is not necessarily enabled for Varban execution. The Trade action is shown only for pairs currently present in the Varban Forex instrument registry. TradingView symbols, feeds and regional coverage may vary by provider.
+              Reference directory only. A listed pair is not necessarily enabled for Skydale execution. The Trade action is shown only for pairs currently present in the SGM Forex instrument registry. TradingView symbols, feeds and regional coverage may vary by provider.
             </div>
           </div>
         </section>
@@ -391,7 +391,7 @@ export default function ForexMarketPage() {
           <div className="mb-8 space-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F36B0B]">Digital asset markets</span>
             <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Cryptocurrency markets</h2>
-            <p className="max-w-3xl text-sm text-[#777477]">Browse major digital assets with provider-sourced reference prices. Prices are shown only when the quote is fresh; availability here does not imply Varban execution is enabled.</p>
+            <p className="max-w-3xl text-sm text-[#777477]">Browse major digital assets with provider-sourced reference prices. Prices are shown only when the quote is fresh; availability here does not imply SGM execution is enabled.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 border-l border-t border-[#E7E3E0] bg-white">
             {CRYPTO_ASSETS.map((asset) => {
@@ -411,7 +411,7 @@ export default function ForexMarketPage() {
           <div className="mb-8 space-y-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#F36B0B]">Live third-party market directory</span>
             <h2 className="text-3xl font-bold uppercase tracking-tight text-[#191719] font-display">Full TradingView Forex screener</h2>
-            <p className="max-w-3xl text-sm text-[#777477]">This official TradingView screener provides the broader Forex market list and lets you sort and inspect available currency instruments. Quotes and symbols are supplied by TradingView and its data providers, not by Varban's execution venue.</p>
+            <p className="max-w-3xl text-sm text-[#777477]">This official TradingView screener provides the broader Forex market list and lets you sort and inspect available currency instruments. Quotes and symbols are supplied by TradingView and its data providers, not by Skydale Global Market's execution venue.</p>
           </div>
           <div className="h-[680px] min-h-[560px] overflow-hidden border border-[#E7E3E0] bg-white">
             <TradingViewBase widgetName="screener" className="h-full w-full" config={{
@@ -426,7 +426,7 @@ export default function ForexMarketPage() {
               height: "100%"
             }} />
           </div>
-          <p className="mt-3 text-[10px] leading-relaxed text-[#777477]">TradingView widget data availability may differ by instrument, source and region. Displaying a symbol here does not make it executable through Varban.</p>
+          <p className="mt-3 text-[10px] leading-relaxed text-[#777477]">TradingView widget data availability may differ by instrument, source and region. Displaying a symbol here does not make it executable through Skydale Global Market.</p>
         </section>
 
         {/* MARKET CONDITIONS SECTION */}
@@ -454,7 +454,7 @@ export default function ForexMarketPage() {
             </div>
 
             <div className="bg-[#F8F4EF] p-12 border border-[#E7E3E0] space-y-8">
-              <h3 className="text-xl font-bold uppercase tracking-tight text-[#191719]">Why choose Varban?</h3>
+              <h3 className="text-xl font-bold uppercase tracking-tight text-[#191719]">Why choose Skydale Global Market?</h3>
               <div className="space-y-8">
                 <div className="flex gap-4">
                   <ShieldCheck className="w-6 h-6 text-[#F36B0B] shrink-0" />
@@ -523,7 +523,7 @@ export default function ForexMarketPage() {
           <div className="bg-[#F36B0B] text-white p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-12 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
             <div className="space-y-6 text-center md:text-left relative z-10">
-              <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">Start trading <br /> with Varban.</h2>
+              <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight leading-tight">Start trading <br /> with Skydale Global Market.</h2>
               <p className="text-xs md:text-sm text-white/80 leading-relaxed max-w-md uppercase tracking-widest font-bold">
                 Join thousands of professional traders using our ultra-low latency infrastructure and raw spreads.
               </p>

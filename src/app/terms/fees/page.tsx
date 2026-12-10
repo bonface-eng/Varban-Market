@@ -40,7 +40,7 @@ export default function FeesPage() {
             Fees & Charges
           </h1>
           <p className="text-xs text-[#777477] mt-3 leading-relaxed max-w-3xl">
-            This page lists all costs for trading and moving money on the Varban platform. We prioritize total cost transparency for all traders.
+            This page lists all costs for trading and moving money on the Skydale Global Market platform. We prioritize total cost transparency for all traders.
           </p>
         </div>
 

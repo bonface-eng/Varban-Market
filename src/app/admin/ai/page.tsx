@@ -335,7 +335,7 @@ export default function AdminAICenter() {
                   <div className="flex items-center justify-between p-4 bg-[#F8F4EF] border border-[#E7E3E0]">
                     <div>
                       <span className="text-[10px] font-bold uppercase block text-[#191719]">AI Node Status</span>
-                      <p className="text-[9px] text-[#777477]">Enable or disable the Varban Assistant globally.</p>
+                      <p className="text-[9px] text-[#777477]">Enable or disable the SGM Assistant globally.</p>
                     </div>
                     <button
                       onClick={() => setForm({...configForm, enabled: !configForm.enabled})}

@@ -83,7 +83,7 @@ export default function DemoAccountPage() {
             priority
             data-ai-hint="trading room"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full text-white text-center lg:text-left">
@@ -153,7 +153,7 @@ export default function DemoAccountPage() {
           </div>
           <div className="space-y-8">
             <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#191719] font-display">
-              Explore Varban assets <br /> and markets
+              Explore SGM assets <br /> and markets
             </h2>
             <p className="text-sm md:text-base text-[#777477] leading-relaxed font-medium uppercase tracking-tight">
               Learn to trade with our various assets from leading global financial markets with the same conditions as on live trading accounts.

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from 'next';
-import { WhatIsVarban, HowTradingWorks, FeesSummary, RiskWarningBlock, InfoCtas } from "@/components/marketing/InfoBlocks";
+import { WhatIsSGM, HowTradingWorks, FeesSummary, RiskWarningBlock, InfoCtas } from "@/components/marketing/InfoBlocks";
 import { CompanyInfoBlock } from "@/components/marketing/CompanyInfoBlock";
 import LocalizedText from "@/components/marketing/LocalizedText";
 
@@ -59,7 +59,7 @@ export default function HowItWorksPage() {
         </div>
 
         <div className="mt-12 space-y-8">
-          <WhatIsVarban />
+          <WhatIsSGM />
           <HowTradingWorks />
           <FeesSummary />
           <RiskWarningBlock />

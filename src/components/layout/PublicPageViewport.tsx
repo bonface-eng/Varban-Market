@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { useUser } from "@/firebase";
 
 /**
- * Public pages get one bounded, explicit touch-scroll surface beneath the
- * public navigation. Authenticated workspace routes keep their own shell
- * and their existing .workspace-page-scroll owner.
+ * Public pages flow with the document so browser, touch, keyboard, and
+ * scrollbar scrolling all use the native page. Workspace routes keep their
+ * existing dedicated scroll surface.
  */
 export default function PublicPageViewport({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
