@@ -28,6 +28,7 @@ export default function HeroVideoBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [allowVideo, setAllowVideo] = useState(false);
+  const [isMobileSource, setIsMobileSource] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -35,7 +36,10 @@ export default function HeroVideoBackground() {
     if (typeof window === 'undefined') return;
 
     const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileMq = window.matchMedia('(max-width: 767px)');
     const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+
+    setIsMobileSource(mobileMq.matches);
 
     const evaluateEligibility = () => {
       const restricted = motionMq.matches || shouldSkipVideoForConnection();
@@ -100,7 +104,12 @@ export default function HeroVideoBackground() {
       document.removeEventListener('visibilitychange', syncPlayback);
       video.pause();
     };
-  }, [allowVideo, videoFailed]);
+  }, [allowVideo, videoFailed, isMobileSource]);
+
+  const handleFallbackError = () => {
+    setVideoFailed(true);
+    setVideoReady(false);
+  };
 
   return (
     <div
@@ -138,22 +147,18 @@ export default function HeroVideoBackground() {
           aria-hidden="true"
           onCanPlay={() => setVideoReady(true)}
           onLoadedData={() => setVideoReady(true)}
-          onError={() => {
-            setVideoFailed(true);
-            setVideoReady(false);
-          }}
         >
-          <source src="/assets/sgm-hero-bg-mobile-v1.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/assets/sgm-hero-bg-mobile-v1.webm" type="video/webm" media="(max-width: 767px)" />
-          <source src="/assets/sgm-hero-bg-v1.webm" type="video/webm" />
-          <source
-            src="/assets/sgm-hero-bg-v1.mp4"
-            type="video/mp4"
-            onError={() => {
-              setVideoFailed(true);
-              setVideoReady(false);
-            }}
-          />
+          {isMobileSource ? (
+            <>
+              <source src="/assets/sgm-hero-bg-mobile-v1.mp4" type="video/mp4" />
+              <source src="/assets/sgm-hero-bg-mobile-v1.webm" type="video/webm" onError={handleFallbackError} />
+            </>
+          ) : (
+            <>
+              <source src="/assets/sgm-hero-bg-v1.webm" type="video/webm" />
+              <source src="/assets/sgm-hero-bg-v1.mp4" type="video/mp4" onError={handleFallbackError} />
+            </>
+          )}
         </video>
       )}
 
