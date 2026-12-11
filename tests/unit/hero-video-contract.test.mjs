@@ -37,7 +37,7 @@ test("HeroVideoBackground configures muted autoplay, fallbacks, and pause contro
   assert.match(heroBg, /muted/);
   assert.match(heroBg, /loop/);
   assert.match(heroBg, /playsInline/);
-  assert.match(heroBg, /preload="metadata"/);
+  assert.match(heroBg, /preload=\{isMobileOrTablet \? 'none' : 'metadata'\}/);
   assert.match(heroBg, /disablePictureInPicture/);
   assert.match(heroBg, /tabIndex=\{-1\}/);
   assert.match(heroBg, /aria-hidden="true"/);
