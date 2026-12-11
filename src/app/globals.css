@@ -482,6 +482,8 @@ main {
 
 /* Authentication routes: preserve vertical scrolling and native pinch zoom on mobile. */
 html, body { touch-action: auto; }
+/* Higher-specificity guard against third-party stylesheets (e.g. smartcharts.css) setting touch-action: none on html/body. */
+:root, :root body { touch-action: auto; }
 .public-page-viewport { touch-action: auto; }
 .public-page-viewport--full {
   flex: 1 0 auto;
@@ -918,7 +920,6 @@ html,
 }
 .hero-video-media {
   object-position: 62% 42%;
-  transform: scale(1.02);
 }
 .hero-video-stream {
   opacity: 0;
@@ -983,6 +984,7 @@ html,
     min-height: 100%;
     overflow-x: clip;
     overflow-y: auto;
+    touch-action: auto;
   }
 
   body {
