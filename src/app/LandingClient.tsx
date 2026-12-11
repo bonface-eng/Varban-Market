@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CandlestickChart, Globe2, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import MarketHeroVisual from "@/components/marketing/MarketHeroVisual";
+import HeroVideoBackground from "@/components/marketing/HeroVideoBackground";
 import DeviceShowcase from "@/components/marketing/DeviceShowcase";
 
 const features = [
@@ -27,26 +28,27 @@ const resources = [
 export default function HomePage() {
   return (
     <div className="min-h-full bg-[var(--bg)] text-[var(--text)]">
-      <section className="relative isolate overflow-x-clip border-b border-[var(--border)] bg-[var(--surface)] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+      <section className="hero-video-section relative isolate overflow-x-clip px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+        <HeroVideoBackground />
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[.92fr_1.08fr] lg:gap-12">
-          <div className="relative z-10 mx-auto min-w-0 max-w-xl text-center lg:mx-0 lg:text-left">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--text-muted)]">
+          <div className="hero-overlay-copy relative z-10 mx-auto min-w-0 max-w-xl text-center lg:mx-0 lg:text-left">
+            <p className="hero-overlay-eyebrow mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em]">
               <span className="h-2 w-2 rounded-full bg-[#F36B0B]" aria-hidden="true" /> Skydale Global Market
             </p>
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.65rem]">Trade global markets with clarity</h1>
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-[var(--text-muted)] sm:text-base lg:mx-0">
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[var(--hero-fg)] sm:text-5xl lg:text-[3.65rem]">Trade global markets with clarity</h1>
+            <p className="mx-auto mt-5 max-w-lg text-sm leading-6 text-[var(--hero-muted)] sm:text-base lg:mx-0">
               Access forex, crypto, commodities and indices from one focused platform.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/register" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-6 text-sm font-semibold text-[var(--primary-contrast)] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]">
                 Open an account <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="/markets" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)]">
+              <Link href="/markets" className="hero-overlay-secondary inline-flex min-h-12 items-center justify-center rounded-lg border px-6 text-sm font-semibold transition">
                 Explore markets
               </Link>
             </div>
-            <p className="mx-auto mt-5 max-w-xl text-xs leading-5 text-[var(--text-muted)] lg:mx-0">
-              Trading involves significant risk and may result in loss. <Link className="font-semibold text-[var(--primary)] underline underline-offset-2" href="/risk-disclosure">Read the risk disclosure</Link>.
+            <p className="mx-auto mt-5 max-w-xl text-xs leading-5 text-[var(--hero-muted)] lg:mx-0">
+              Trading involves significant risk and may result in loss. <Link className="font-semibold text-[var(--hero-link)] underline underline-offset-2" href="/risk-disclosure">Read the risk disclosure</Link>.
             </p>
           </div>
           <MarketHeroVisual />
