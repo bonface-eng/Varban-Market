@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CandlestickChart, Globe2, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import MarketHeroVisual from "@/components/marketing/MarketHeroVisual";
+import DeviceShowcase from "@/components/marketing/DeviceShowcase";
 
 const features = [
   { icon: CandlestickChart, title: "Global markets", description: "Explore forex, crypto, indices and commodities." },
@@ -26,9 +27,9 @@ const resources = [
 export default function HomePage() {
   return (
     <div className="min-h-full bg-[var(--bg)] text-[var(--text)]">
-      <section className="relative isolate overflow-hidden border-b border-[var(--border)] bg-[var(--surface)] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
+      <section className="relative isolate overflow-x-clip border-b border-[var(--border)] bg-[var(--surface)] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[.92fr_1.08fr] lg:gap-12">
-          <div className="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
+          <div className="relative z-10 mx-auto min-w-0 max-w-xl text-center lg:mx-0 lg:text-left">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--text-muted)]">
               <span className="h-2 w-2 rounded-full bg-[#F36B0B]" aria-hidden="true" /> Skydale Global Market
             </p>
@@ -52,14 +53,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Platform features" className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-14">
-        {features.map(({ icon: Icon, title, description }) => (
-          <article key={title} className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-0.5">
-            <span className="market-feature-icon mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--primary)]"><Icon size={20} aria-hidden="true" /></span>
-            <h2 className="text-base font-semibold">{title}</h2>
-            <p className="mt-1.5 text-sm leading-5 text-[var(--text-muted)]">{description}</p>
-          </article>
-        ))}
+      <section aria-label="Platform features" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-0.5">
+              <span className="market-feature-icon mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--primary)]"><Icon size={20} aria-hidden="true" /></span>
+              <h2 className="text-base font-semibold">{title}</h2>
+              <p className="mt-1.5 text-sm leading-5 text-[var(--text-muted)]">{description}</p>
+            </article>
+          ))}
+        </div>
+        <DeviceShowcase />
       </section>
 
       <section className="border-y border-[var(--border)] bg-[var(--surface)] px-4 py-10 sm:px-6 lg:py-14">
