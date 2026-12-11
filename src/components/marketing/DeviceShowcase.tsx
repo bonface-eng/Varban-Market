@@ -84,7 +84,7 @@ export default function DeviceShowcase() {
       <div className="device-showcase-stage relative overflow-x-clip rounded-2xl border border-[var(--border)] px-4 py-7 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
         {/* Lightweight vector ambient backdrop; all IDs are unique to this component */}
         <svg
-          className="device-showcase-backdrop pointer-events-none absolute inset-0 h-full w-full"
+          className="device-showcase-backdrop pointer-events-none absolute inset-0 h-full w-full overflow-hidden"
           viewBox="0 0 1200 540"
           preserveAspectRatio="xMidYMid slice"
           fill="none"
