@@ -113,18 +113,47 @@ export default function DeviceShowcase() {
         </svg>
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-[1.24fr_0.76fr] md:gap-6 lg:gap-10">
+          <figure className="device-showcase-item device-showcase-item--mobile min-w-0">
+            <div className="device-showcase-frame device-showcase-frame--mobile mx-auto w-full max-w-[19rem] sm:max-w-[21rem] md:max-w-[23.5rem]">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/assets/sgm-mobile-showcase-360.avif 360w, /assets/sgm-mobile-showcase.avif 582w"
+                  sizes="(max-width: 767px) 92vw, (max-width: 1023px) 34vw, 376px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/assets/sgm-mobile-showcase-360.webp 360w, /assets/sgm-mobile-showcase.webp 582w"
+                  sizes="(max-width: 767px) 92vw, (max-width: 1023px) 34vw, 376px"
+                />
+                <img
+                  src="/assets/sgm-mobile-showcase.png"
+                  alt="Trading app shown on two smartphones"
+                  width={582}
+                  height={683}
+                  loading="lazy"
+                  decoding="async"
+                  className="device-showcase-img device-showcase-img--mobile h-auto w-full select-none object-contain"
+                />
+              </picture>
+            </div>
+            <figcaption className="mt-3 text-center text-xs font-medium text-[var(--text-muted)]">
+              Live quotes, watchlists, and portfolio tracking on the move.
+            </figcaption>
+          </figure>
+
           <figure className="device-showcase-item device-showcase-item--multi min-w-0">
-            <div className="device-showcase-frame device-showcase-frame--multi mx-auto w-full max-w-[38rem]">
+            <div className="device-showcase-frame device-showcase-frame--mobile mx-auto w-full max-w-[38rem]">
               <picture>
                 <source
                   type="image/avif"
                   srcSet="/assets/sgm-multi-device-platform-480.avif 480w, /assets/sgm-multi-device-platform.avif 743w"
-                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 608px"
+                  sizes="(max-width: 767px) 56vw, (max-width: 1023px) 80vw, 640px"
                 />
                 <source
                   type="image/webp"
                   srcSet="/assets/sgm-multi-device-platform-480.webp 480w, /assets/sgm-multi-device-platform.webp 743w"
-                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 56vw, 608px"
+                  sizes="(max-width: 767px) 56vw, (max-width: 1023px) 80vw, 640px"
                 />
                 <img
                   src="/assets/sgm-multi-device-platform.png"
@@ -139,35 +168,6 @@ export default function DeviceShowcase() {
             </div>
             <figcaption className="mt-3 text-center text-xs font-medium text-[var(--text-muted)] md:text-left">
               Synchronized multi-screen workspace across desktop, tablet, and mobile.
-            </figcaption>
-          </figure>
-
-          <figure className="device-showcase-item device-showcase-item--mobile min-w-0">
-            <div className="device-showcase-frame device-showcase-frame--mobile mx-auto w-full max-w-[19rem] sm:max-w-[21rem] md:max-w-[23.5rem]">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcSet="/assets/sgm-mobile-showcase-360.avif 360w, /assets/sgm-mobile-showcase.avif 582w"
-                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 34vw, 376px"
-                />
-                <source
-                  type="image/webp"
-                  srcSet="/assets/sgm-mobile-showcase-360.webp 360w, /assets/sgm-mobile-showcase.webp 582w"
-                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 34vw, 376px"
-                />
-                <img
-                  src="/assets/sgm-mobile-showcase.png"
-                  alt="Skydale Global Market mobile trading app on two smartphones showing live stock quotes and portfolio performance"
-                  width={582}
-                  height={683}
-                  loading="lazy"
-                  decoding="async"
-                  className="device-showcase-img device-showcase-img--mobile h-auto w-full select-none object-contain"
-                />
-              </picture>
-            </div>
-            <figcaption className="mt-3 text-center text-xs font-medium text-[var(--text-muted)]">
-              Live quotes, watchlists, and portfolio tracking on the move.
             </figcaption>
           </figure>
         </div>
