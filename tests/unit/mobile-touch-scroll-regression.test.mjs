@@ -6,7 +6,6 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const rootLayout = read("../../src/app/layout.tsx");
 const css = read("../../src/app/globals.css");
 const heroBg = read("../../src/components/marketing/HeroVideoBackground.tsx");
-const deviceShowcase = read("../../src/components/marketing/DeviceShowcase.tsx");
 const navbar = read("../../src/components/layout/Navbar.tsx");
 
 test("root layout imports smartcharts.css before globals.css and globals.css enforces touch-action: auto", () => {
@@ -16,9 +15,8 @@ test("root layout imports smartcharts.css before globals.css and globals.css enf
   assert.match(css, /:root,\s*:root body\s*\{\s*touch-action:\s*auto;\s*\}/);
 });
 
-test("hero and showcase layers do not project oversized bounding boxes beyond viewport", () => {
+test("hero video layer does not project oversized bounding box beyond viewport", () => {
   assert.doesNotMatch(css, /\.hero-video-media\s*\{[^}]*transform:\s*scale\(/);
-  assert.match(deviceShowcase, /className="device-showcase-backdrop[^"]*overflow-hidden"/);
 });
 
 test("HeroVideoBackground optimizes tablet/mobile source selection, preload, and debounce", () => {

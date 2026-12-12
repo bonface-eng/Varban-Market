@@ -91,11 +91,6 @@
     --warning: #8A4B12;
     --warning-soft: #FFFBEB;
     --shadow: 0 18px 52px rgba(16, 24, 40, 0.16);
-    --ds-multi-filter: brightness(1.04) contrast(0.97) saturate(1.02);
-    --ds-multi-shadow: drop-shadow(0 18px 34px color-mix(in srgb, var(--text) 16%, transparent)) drop-shadow(0 4px 10px color-mix(in srgb, var(--text) 10%, transparent));
-    --ds-mobile-filter: brightness(1) contrast(1.01);
-    --ds-mobile-shadow: drop-shadow(0 18px 32px color-mix(in srgb, var(--text) 14%, transparent));
-    --ds-ground-shadow: color-mix(in srgb, var(--text) 12%, transparent);
     --hero-surface: #0B0E12;
     --hero-scrim-left: rgba(10, 13, 18, 0.82);
     --hero-scrim-mid: rgba(10, 13, 18, 0.56);
@@ -159,11 +154,6 @@
     --warning: #F5C76A;
     --warning-soft: #332A18;
     --shadow: 0 18px 52px rgba(0, 0, 0, 0.38);
-    --ds-multi-filter: brightness(0.97) contrast(1.02);
-    --ds-multi-shadow: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.54)) drop-shadow(0 0 24px color-mix(in srgb, var(--text) 14%, transparent));
-    --ds-mobile-filter: brightness(0.88) contrast(1.03) saturate(0.96);
-    --ds-mobile-shadow: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.56));
-    --ds-ground-shadow: rgba(0, 0, 0, 0.42);
     --hero-surface: #0B0E12;
     --hero-scrim-left: rgba(10, 13, 18, 0.82);
     --hero-scrim-mid: rgba(10, 13, 18, 0.56);
@@ -805,13 +795,6 @@ html,
   .market-float-pair { opacity: 1; }
 }
 
-/* Landing device showcase: theme-aware studio blending & GPU-only motion */
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-    will-change: auto !important;
-  }
-}
 
 /* Landing hero video background, scrim, edge fold blend & crisp overlay text */
 .hero-video-section {
