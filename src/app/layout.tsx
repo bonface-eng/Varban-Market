@@ -127,13 +127,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta id="vm-theme-color" name="theme-color" content="#F8F4EF" />
+        <meta id="vm-theme-color" name="theme-color" content="#000000" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link id="varban-fonts" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" />
         <script
           dangerouslySetInnerHTML={{
-            __html: "(function(){try{var k='varban_theme';var s=localStorage.getItem(k)||'system';var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||(s==='system'&&m);var r=document.documentElement;var c=d?'#151414':'#F8F4EF';r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';var meta=document.getElementById('vm-theme-color');if(meta)meta.content=c;}catch(e){}window.addEventListener('load',function(){var f=document.getElementById('varban-fonts');if(f)f.media='all';},{once:true});})();",
+            __html: "(function(){try{var k='varban_theme';var s=localStorage.getItem(k)||'system';var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var d=s==='dark'||(s==='system'&&m);var r=document.documentElement;var c=d?'#000000':'#F8F4EF';r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';var meta=document.getElementById('vm-theme-color');if(meta)meta.content=c;}catch(e){}window.addEventListener('load',function(){var f=document.getElementById('varban-fonts');if(f)f.media='all';},{once:true});})();",
           }}
         />
         <script
