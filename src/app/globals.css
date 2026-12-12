@@ -812,6 +812,16 @@ html,
     radial-gradient(48% 64% at 78% 48%, color-mix(in srgb, var(--primary) 9%, transparent) 0%, transparent 74%),
     linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, var(--bg)) 0%, color-mix(in srgb, var(--surface-2) 70%, var(--surface)) 58%, color-mix(in srgb, var(--primary) 5%, var(--surface)) 100%);
 }
+
+/* Mobile & tablet: remove orange tint from stage gradients */
+@media (max-width: 1023px) {
+  .device-showcase-stage {
+    background:
+      radial-gradient(64% 72% at 32% 52%, color-mix(in srgb, var(--surface) 92%, transparent) 0%, transparent 72%),
+      radial-gradient(48% 64% at 78% 48%, color-mix(in srgb, var(--text) 9%, transparent) 0%, transparent 74%),
+      linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, var(--bg)) 0%, color-mix(in srgb, var(--surface-2) 70%, var(--surface)) 58%, color-mix(in srgb, var(--text) 5%, var(--surface)) 100%);
+  }
+}
 .device-showcase-frame {
   position: relative;
   isolation: isolate;
