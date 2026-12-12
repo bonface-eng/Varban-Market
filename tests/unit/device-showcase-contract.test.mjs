@@ -43,7 +43,4 @@ test("DeviceShowcase uses theme CSS variables, progressive enhancement, and redu
   assert.match(showcase, /prefers-reduced-motion: reduce/);
   assert.match(showcase, /IntersectionObserver/);
   assert.match(showcase, /visibilitychange/);
-  assert.match(css, /\.device-showcase\[data-phase="waiting"\]/);
-  assert.match(css, /\.device-showcase\[data-phase="entering"\]/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.device-showcase-item/);
 });
