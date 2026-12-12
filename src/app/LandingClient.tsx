@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CandlestickChart, Globe2, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import HeroVideoBackground from "@/components/marketing/HeroVideoBackground";
-import DeviceShowcase from "@/components/marketing/DeviceShowcase";
 
 const features = [
   { icon: CandlestickChart, title: "Global markets", description: "Explore forex, crypto, indices and commodities." },
@@ -63,7 +62,6 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-        <DeviceShowcase />
       </section>
 
       <section className="border-y border-[var(--border)] bg-[var(--surface)] px-4 py-10 sm:px-6 lg:py-14">

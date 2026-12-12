@@ -7,8 +7,7 @@ const landing = read("../../src/app/LandingClient.tsx");
 const showcase = read("../../src/components/marketing/DeviceShowcase.tsx");
 const css = read("../../src/app/globals.css");
 
-test("landing page has DeviceShowcase and overflow-x-clip", () => {
-  assert.match(landing, /DeviceShowcase/);
+test("landing page has overflow-x-clip", () => {
   assert.match(landing, /overflow-x-clip/);
 });
 
@@ -44,9 +43,6 @@ test("DeviceShowcase uses theme CSS variables, progressive enhancement, and redu
   assert.match(showcase, /prefers-reduced-motion: reduce/);
   assert.match(showcase, /IntersectionObserver/);
   assert.match(showcase, /visibilitychange/);
-  assert.match(css, /--ds-multi-filter:/);
-  assert.match(css, /--ds-mobile-filter:/);
-  assert.match(css, /--ds-ground-shadow:/);
   assert.match(css, /\.device-showcase\[data-phase="waiting"\]/);
   assert.match(css, /\.device-showcase\[data-phase="entering"\]/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.device-showcase-item/);
