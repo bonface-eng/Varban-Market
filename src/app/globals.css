@@ -138,18 +138,18 @@
     --vm-text: #CBD5E1;
     --vm-accent: #F36B0B;
     --vm-accent-hover: #D95800;
-    --vm-accent-soft: #382316;
+    --vm-accent-soft: #101010;
     --vm-accent-ink: #FF9A55;
     --vm-surface: #000000;
-    --vm-surface-muted: #000000;
-    --vm-border: #000000;
+    --vm-surface-muted: #080808;
+    --vm-border: #202020;
     --vm-text-muted: #B7B2B0;
     --bg: #000000;
     --surface: #000000;
-    --surface-2: #000000;
+    --surface-2: #080808;
     --text: #EDF4F0;
     --text-muted: #B7B2B0;
-    --border: #000000;
+    --border: #202020;
     --primary: #F36B0B;
     --primary-hover: #D95800;
     --primary-contrast: #FFFFFF;
@@ -820,6 +820,34 @@ html,
       radial-gradient(64% 72% at 32% 52%, color-mix(in srgb, var(--surface) 92%, transparent) 0%, transparent 72%),
       radial-gradient(48% 64% at 78% 48%, color-mix(in srgb, var(--text) 9%, transparent) 0%, transparent 74%),
       linear-gradient(145deg, color-mix(in srgb, var(--surface) 88%, var(--bg)) 0%, color-mix(in srgb, var(--surface-2) 70%, var(--surface)) 58%, color-mix(in srgb, var(--text) 5%, var(--surface)) 100%);
+  }
+}
+
+/* Mobile & tablet: hide trading illustrations */
+@media (max-width: 1023px) {
+  .device-showcase-item--multi,
+  .device-showcase-item--mobile {
+    display: none;
+  }
+}
+
+/* Ensure captions are also hidden when images are hidden */
+@media (max-width: 1023px) {
+  .device-showcase-item--multi .mt-3,
+  .device-showcase-item--mobile .mt-3 {
+    display: none;
+  }
+}
+
+/* Keep desktop illustrations visible */
+@media (min-width: 1024px) {
+  .device-showcase-item--multi,
+  .device-showcase-item--mobile {
+    display: block;
+  }
+  .device-showcase-item--multi .mt-3,
+  .device-showcase-item--mobile .mt-3 {
+    display: block;
   }
 }
 .device-showcase-frame {
