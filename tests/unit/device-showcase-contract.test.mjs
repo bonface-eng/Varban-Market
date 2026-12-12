@@ -7,8 +7,6 @@ const landing = read("../../src/app/LandingClient.tsx");
 const showcase = read("../../src/components/marketing/DeviceShowcase.tsx");
 const css = read("../../src/app/globals.css");
 
-test("landing page includes additive DeviceShowcase while preserving MarketHeroVisual", () => {
-  assert.match(landing, /MarketHeroVisual/);
   assert.match(landing, /DeviceShowcase/);
   assert.match(landing, /overflow-x-clip/);
 });

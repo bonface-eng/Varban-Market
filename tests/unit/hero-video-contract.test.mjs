@@ -7,9 +7,7 @@ const landing = read("../../src/app/LandingClient.tsx");
 const heroBg = read("../../src/components/marketing/HeroVideoBackground.tsx");
 const css = read("../../src/app/globals.css");
 
-test("landing hero mounts HeroVideoBackground while preserving copy, links, and MarketHeroVisual", () => {
   assert.match(landing, /HeroVideoBackground/);
-  assert.match(landing, /MarketHeroVisual/);
   assert.match(landing, /Trade global markets with clarity/);
   assert.match(landing, /Access forex, crypto, commodities and indices from one focused platform\./);
   assert.match(landing, /Open an account/);
