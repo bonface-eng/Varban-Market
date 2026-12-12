@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, CandlestickChart, Globe2, ShieldCheck, Smartphone, Zap } from "lucide-react";
-import MarketHeroVisual from "@/components/marketing/MarketHeroVisual";
 import HeroVideoBackground from "@/components/marketing/HeroVideoBackground";
 import DeviceShowcase from "@/components/marketing/DeviceShowcase";
 
@@ -51,7 +50,6 @@ export default function HomePage() {
               Trading involves significant risk and may result in loss. <Link className="font-semibold text-[var(--hero-link)] underline underline-offset-2" href="/risk-disclosure">Read the risk disclosure</Link>.
             </p>
           </div>
-          <MarketHeroVisual />
         </div>
       </section>
 

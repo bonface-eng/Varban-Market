@@ -306,24 +306,24 @@ export default function UserDashboard() {
                 </Link>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[580px] border-collapse text-left">
+                <table className="w-full min-w-0 border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E7E3E0] bg-[#F7FBF8]">
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477]">{t("tables.reference")}</th>
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477]">{t("tables.instrument")}</th>
-                      <th className="px-4 py-3 text-[11px] font-semibold text-[#777477]">{t("tables.type")}</th>
-                      <th className="px-4 py-3 text-right text-[11px] font-semibold text-[#777477]">{t("tables.stake")}</th>
-                      <th className="px-4 py-3 text-right text-[11px] font-semibold text-[#777477]">{t("tables.outcome")}</th>
+                      <th className="px-4 py-3 min-w-0 text-[11px] font-semibold text-[#777477]">{t("tables.reference")}</th>
+                      <th className="px-4 py-3 min-w-0 text-[11px] font-semibold text-[#777477]">{t("tables.instrument")}</th>
+                      <th className="px-4 py-3 min-w-0 text-[11px] font-semibold text-[#777477]">{t("tables.type")}</th>
+                      <th className="px-4 py-3 min-w-0 text-right text-[11px] font-semibold text-[#777477]">{t("tables.stake")}</th>
+                      <th className="px-4 py-3 min-w-0 text-right text-[11px] font-semibold text-[#777477]">{t("tables.outcome")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E7EFE8] text-xs">
                     {tradesLoading ? (
                       [1, 2, 3].map((i) => (
                         <tr key={i}>
-                          <td className="px-4 py-3"><Skeleton className="h-4 w-16" /></td>
-                          <td className="px-4 py-3"><Skeleton className="h-4 w-20" /></td>
-                          <td className="px-4 py-3"><Skeleton className="h-4 w-12" /></td>
-                          <td className="px-4 py-3 text-right"><Skeleton className="ml-auto h-4 w-16" /></td>
+                          <td className="px-4 py-3 min-w-0"><Skeleton className="h-4 w-16" /></td>
+                          <td className="px-4 py-3 min-w-0"><Skeleton className="h-4 w-20" /></td>
+                          <td className="px-4 py-3 min-w-0"><Skeleton className="h-4 w-12" /></td>
+                          <td className="px-4 py-3 min-w-0 text-right"><Skeleton className="ml-auto h-4 w-16" /></td>
                           <td className="px-4 py-3 text-right"><Skeleton className="ml-auto h-4 w-16" /></td>
                         </tr>
                       ))
@@ -336,10 +336,10 @@ export default function UserDashboard() {
                     ) : (
                       recentTrades.map((trade: any) => (
                         <tr key={trade.id} className="transition-colors hover:bg-[#F7FBF8]">
-                          <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-[#777477]">
+                          <td className="whitespace-nowrap px-4 py-3 min-w-0 font-mono text-[11px] text-[#777477]">
                             {String(trade.id).slice(0, 8).toUpperCase()}
                           </td>
-                          <td className="px-4 py-3 font-medium text-[#191719]">{trade.instrument}</td>
+                          <td className="px-4 py-3 min-w-0 font-medium text-[#191719]">{trade.instrument}</td>
                           <td className="px-4 py-3">
                             <span
                               className={cn(
@@ -352,12 +352,12 @@ export default function UserDashboard() {
                               {trade.vector}
                             </span>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-[#191719]">
+                          <td className="whitespace-nowrap px-4 py-3 min-w-0 text-right font-mono text-[#191719]">
                             ${formatNumber(trade.stake || 0, { minimumFractionDigits: 2 })}
                           </td>
                           <td
                             className={cn(
-                              "whitespace-nowrap px-4 py-3 text-right font-mono font-semibold",
+                              "whitespace-nowrap px-4 py-3 min-w-0 text-right font-mono font-semibold",
                               (trade.profit || 0) >= 0 ? "text-[#D95800]" : "text-[#DC2626]"
                             )}
                           >
@@ -426,7 +426,7 @@ export default function UserDashboard() {
                   <Link
                     key={href}
                     href={href}
-                    className="flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-[#E6EFE8] bg-[#FCFDFC] px-3 py-3.5 text-center text-xs font-semibold text-[#191719] transition hover:border-[#B6E2BA] hover:bg-[#F2FAF3] hover:text-[#D95800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]"
+                    className="flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-[#E6EFE8] bg-white px-3 py-3.5 text-center text-xs font-semibold text-[#191719] transition hover:border-[#B6E2BA] hover:bg-[#F2FAF3] hover:text-[#D95800] dark:bg-[#0D0D0D] dark:text-white dark:hover:bg-[#1A1A1A] dark:hover:text-[#FF9A55] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F36B0B]"
                   >
                     <Icon aria-hidden="true" className="h-4 w-4 text-[#191719]" />
                     <span>{label}</span>
